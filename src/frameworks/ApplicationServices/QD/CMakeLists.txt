@@ -36,9 +36,12 @@ add_framework(QD
     	src/QDDrawing.c
     	src/QDBridge.c
     	src/QDText.c
+    	src/QDTextLayout.c
     	src/QDFonts.c
+    	src/QDBitmapFont.c
     	src/QDUtils.c
     	src/QDPixPat.c
+    	src/QDPalettes.c
 
     DEPENDENCIES
 	CarbonCore
@@ -52,8 +55,8 @@ add_framework(QD
 if (DARLING_PPC)
 	set(qd_ppc_sources "")
 	foreach (source IN ITEMS QD.c QDRects.c QDRegions.c QDLines.c QDPorts.c QDPortState.c QDRgnDef.c QDPolygons.c QDDevices.c
-			QDColor.c QDCursor.c QDProcs.c QDPictures.c QDShapes.c QDDrawing.c QDBridge.c QDText.c QDFonts.c QDUtils.c
-			QDPixPat.c)
+			QDColor.c QDCursor.c QDProcs.c QDPictures.c QDShapes.c QDDrawing.c QDBridge.c QDText.c QDTextLayout.c QDFonts.c QDBitmapFont.c QDUtils.c
+			QDPixPat.c QDPalettes.c)
 		list(APPEND qd_ppc_sources "${CMAKE_CURRENT_SOURCE_DIR}/src/${source}")
 	endforeach ()
 	set(cf_ppc_mirror_dir "${CMAKE_BINARY_DIR}/src/external/corefoundation/ppc-mirror")

@@ -229,6 +229,9 @@
 [submodule "src/external/TextEdit"]
 	path = src/external/TextEdit
 	url = https://github.com/x86sim/darling-TextEdit.git
+[submodule "src/external/Chess"]
+	path = src/external/Chess
+	url = https://github.com/darlinghq/darling-Chess.git
 [submodule "src/external/Console"]
 	path = src/external/Console
 	url = https://github.com/x86sim/darling-Console.git
@@ -486,3 +489,43 @@
 [submodule "src/external/dolphin-ppc"]
 	path = src/external/dolphin-ppc
 	url = https://github.com/x86sim/darling-dolphin-ppc.git
+[submodule "src/external/iterm"]
+	path = src/external/iterm
+	url = https://github.com/darlinghq/darling-iterm.git
+[submodule "src/external/multiversal"]
+	path = src/external/multiversal
+	url = https://github.com/autc04/multiversal
+[submodule "src/external/moira"]
+	path = src/external/moira
+	url = https://github.com/darlinghq/darling-moira.git
+[submodule "src/external/OpenSwiftUI"]
+	path = src/external/OpenSwiftUI
+	url = https://github.com/darlinghq/OpenSwiftUI.git
+	branch = master
+[submodule "src/external/OpenAttributeGraph"]
+	path = src/external/OpenAttributeGraph
+	url = https://github.com/darlinghq/OpenAttributeGraph.git
+	branch = master
+[submodule "src/external/OpenRenderBox"]
+	path = src/external/OpenRenderBox
+	url = https://github.com/darlinghq/OpenRenderBox.git
+	branch = master
+[submodule "src/external/OpenObservation"]
+	path = src/external/OpenObservation
+	url = https://github.com/darlinghq/OpenObservation.git
+	branch = master
+[submodule "src/external/OpenCoreGraphics"]
+	path = src/external/OpenCoreGraphics
+	url = https://github.com/darlinghq/OpenCoreGraphics.git
+	branch = master
+[submodule "src/external/swift-log"]
+	path = src/external/swift-log
+	url = https://github.com/darlinghq/swift-log.git
+	branch = master
+[submodule "src/external/swift-runtime-headers"]
+	path = src/external/swift-runtime-headers
+	url = https://github.com/darlinghq/swift-runtime-headers.git
+	branch = master
+[submodule "src/external/dynarmic"]
+	path = src/external/dynarmic
+	url = https://github.com/darlinghq/dynarmic.git

@@ -271,9 +271,10 @@ struct load_results {
 
 	unsigned long vm_addr_max;
 	bool _32on64;
-	// the image is guest code run by the emulator backend (emu/), not host code: an x86_64, an i386 or a PowerPC
-	// guest
+	// the image is guest code run by the emulator backend (emu/), not host code
 	bool emulated_x86_64;
+	bool emulated_arm64;
+	bool has_dylinker;
 	bool emulated_i386;
 	bool emulated_ppc;
 	int32_t cputype;
@@ -314,6 +315,10 @@ struct load_results {
 // backend (emu/). The build names those architectures (DARLING_EMU_GUEST_*); without any, nothing is emulated.
 static inline bool mldr_emulated_cputype64(int32_t cputype)
 {
+#if DARLING_EMU_GUEST_ARM64
+	if (cputype == CPU_TYPE_ARM64)
+		return true;
+#endif
 #if DARLING_EMU_GUEST_X86_64
 	if (cputype == CPU_TYPE_X86_64)
 		return true;
@@ -342,6 +347,19 @@ static inline bool mldr_emulated_cputype32(int32_t cputype)
 static inline bool mldr_emulated32(const struct load_results* lr)
 {
 	return lr->emulated_i386 || lr->emulated_ppc;
+}
+
+// Whether the host libraries this 32-bit guest calls allocate below 4 GiB (emu/emu_lowheap32.h): every guest where the
+// i386 code runs in the processor's compatibility mode, and ppc guests on every host, as their backend runs in this
+// process too. An i386 guest under FEX on aarch64 keeps the C library's heap: its X11 libraries are reached through
+// the thunks of emu/emu_x11_thunks.c, which need no host heap below 4 GiB.
+static inline bool mldr_lowheap32_wanted(const struct load_results* lr)
+{
+#if DARLING_EMU_COMPAT32
+	return mldr_emulated32(lr);
+#else
+	return lr->emulated_ppc;
+#endif
 }
 
 static inline void mldr_consider_fat_arch(

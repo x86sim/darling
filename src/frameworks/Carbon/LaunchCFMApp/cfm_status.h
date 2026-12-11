@@ -12,7 +12,7 @@
 enum cfm_status {
 	CFM_OK = 0,
 	CFM_ERR_PEF,        /* libpef refused the container or a step of preparing it; cfm_error.pef says why */
-	CFM_ERR_ARCH,       /* a CFM-68K container: there is no 68K emulator */
+	CFM_ERR_ARCH,       /* a CFM-68K container, and the host has no 68K emulator */
 	CFM_ERR_NO_MAIN,    /* an application must define a main symbol (Mac OS Runtime Architectures, p. 1-34) */
 	CFM_ERR_INIT,       /* an initialization routine returned an error; cfm_error.value is the code (GUESS L2) */
 	CFM_ERR_MEMORY,     /* no memory for the working arrays or for a transition vector */
@@ -21,24 +21,34 @@ enum cfm_status {
 	CFM_ERR_MAP,        /* the host could not map a region */
 	CFM_ERR_ADDRESS,    /* the host mapped a region that is unaligned or not wholly below 4 GiB */
 	CFM_ERR_PROTECT,    /* the host could not set a region's protection */
+	CFM_ERR_NOT_M68K,   /* a PowerPC container, and the host runs CFM-68K (runs_m68k) */
+	CFM_ERR_M68K_IMPORTS,  /* a CFM-68K container that imports symbols: no 68k stubs for them yet */
 };
 
 /* Why an import was not resolved: what the resolver last failed to find that was not weak. library and symbol
-   point into the PEF file's buffer; symbol is NULL for CFM_MISS_LIBRARY. */
+   point into the PEF file's buffer, image into the library table; symbol is NULL for CFM_MISS_LIBRARY and
+   CFM_MISS_LOAD. */
 enum cfm_miss_reason {
 	CFM_MISS_NONE = 0,
-	CFM_MISS_LIBRARY,  /* no Mach-O library behind the CFM library */
-	CFM_MISS_LOAD,     /* there is one and the host cannot load it */
+	CFM_MISS_LIBRARY,  /* no Mach-O image behind the CFM library */
+	CFM_MISS_LOAD,     /* there are images behind it and the host cannot load one of them (cfm_miss.image) */
 	CFM_MISS_SYMBOL,   /* the library does not have the symbol */
 	CFM_MISS_CLASS,    /* the import class is not supported (GUESS L9) */
 	CFM_MISS_MEMORY,   /* no memory for a transition vector */
+	CFM_MISS_RUNTIME,  /* the code and data behind a symbol of cfm_stdclib.h could not be placed */
+	CFM_MISS_CALLBACK, /* a parameter takes a procedure pointer that no adapter converts (cfm_adapt.h): cfm_miss.param */
+	CFM_MISS_ADAPTER,  /* an adapter converts it, and the host cannot place the adapter's routine (no bridge, or it refuses): param */
+	CFM_MISS_MARSHAL,  /* no CFM-68K marshaller for this symbol (m68k-classic C4) */
+	CFM_MISS_ENGINE,   /* the 68k engine's native stubs belong to a serve hook: it cannot serve imports */
 };
 
 struct cfm_miss {
 	enum cfm_miss_reason reason;
 	const char *library;
 	const char *symbol;
+	const char *image;  /* CFM_MISS_LOAD only: the Mach-O image that did not load; NULL otherwise */
 	unsigned symbol_class;
+	unsigned param;  /* CFM_MISS_CALLBACK and CFM_MISS_ADAPTER only: the index of the parameter, from 0 */
 };
 
 /* Writes the one-line description of m (empty for CFM_MISS_NONE) into buf, at most cap bytes with the NUL,

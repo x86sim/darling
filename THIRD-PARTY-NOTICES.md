@@ -26,8 +26,8 @@ that is part of this repository itself and not under the GNU GPL 3.0 is listed h
 - Licence: GNU LGPL version 3, or Creative Commons Attribution-Share Alike 3.0 United States
   (`src/Finder/COPYING.Adwaita`, `src/DiskImageMounter/COPYING.Adwaita`).
 - Use: the build makes each application's `.icns` from its iconset, installed in the application
-  bundle in the prefix; DiskImageMounter's images are also installed on the host in the hicolor icon
-  theme as `org.darlinghq.Darling.DiskImageMounter.png`.
+  bundle in the prefix. The same images are installed on the host in the hicolor icon theme as
+  `org.darlinghq.Darling.Finder.png` and `org.darlinghq.Darling.DiskImageMounter.png`.
 
 ## Adwaita icon theme, `src/external/cocotron/AppKit/SystemSymbols` and `SystemImages`
 
@@ -179,3 +179,31 @@ is Darling's own sources built for ppc.
   > AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
   > TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   > SOFTWARE.
+
+## SwiftUI sources, `src/external/OpenSwiftUI` and its companions (submodules)
+
+Not part of this repository's own files; listed here because `SwiftUI.framework` is built from them
+(`src/external/swift/overlays/OpenSwiftUI/README.md`). Each is a repository of the darlinghq
+organisation: `main` is the upstream history, `master` is upstream plus Darling's changes as commits.
+
+- `OpenSwiftUI`, `OpenAttributeGraph`, `OpenRenderBox`, `OpenObservation`, `OpenCoreGraphics`:
+  <https://github.com/OpenSwiftUIProject>, MIT licence (`LICENSE` in each; copyright Kyle-Ye).
+  OpenSwiftUI's `CREDITS.md` names the further sources it contains (Respring, MIT, and header
+  material from Apple Open Source projects under the APSL).
+- `swift-log`: <https://github.com/apple/swift-log>, Apache License 2.0 (`LICENSE.txt`, `NOTICE.txt`).
+- `swift-runtime-headers`: a subset of the headers of <https://github.com/swiftlang/swift>, tag
+  `swift-6.3.3-RELEASE`, unmodified; Apache License 2.0 with the Runtime Library Exception
+  (`LICENSE.txt`).
+
+## Dynarmic (optional ARM64 emulator backend)
+
+- Source: <https://github.com/x86sim/dynarmic>, commit
+  `e3ab5d90af011e68dbe6bcca78b95a80d6e8b35c`, pinned in `src/external/dynarmic`
+  through the unmodified <https://github.com/darlinghq/dynarmic> fork.
+- Dynarmic license: 0BSD. Copyright (C) 2017 merryhime <git@mary.rs>. Individual
+  copyright notices and license terms are in Dynarmic's source tree.
+- The x86-64 build uses Boost headers (Boost Software License 1.0), fmt (MIT),
+  mcl (MIT), robin-map (MIT), Xbyak (BSD-3-Clause), Zydis (MIT), and Zycore
+  (MIT). Darling uses the system fmt package. The Dynarmic repository pins
+  the bundled versions of the other dependencies, and each
+  dependency carries its own license and copyright notices.

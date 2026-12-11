@@ -3,6 +3,7 @@
 #endif
 
 #include "emu_dlsym32.h"
+#include "emu_syscall_shared.h"
 #include "emu_guest_alloc32.h"
 #include "emu_hostobj32.h"
 #include "emu_hostlib32.h"
@@ -91,6 +92,7 @@ static bool ensure_stub_pool_locked(void)
 		return false;
 	}
 	__builtin___clear_cache((char*)base, (char*)base + area_sz);
+	emu_protect_code_range((uint64_t)(uintptr_t)base, area_sz, PROT_READ | PROT_EXEC);
 	g_dlsym32_stubs = base;
 	return true;
 }
@@ -99,11 +101,14 @@ static uint32_t wrap_func_with_sig(void* sym_addr, const char* sym_name, const c
 	char* err_out, size_t err_cap);
 static uint32_t wrap_slot(const struct dlsym32_slot* want, char* err_out, size_t err_cap);
 
-// Functions of the signature table whose pointer arguments all point to bytes (a name), which read the same in either
-// byte order
+// Functions of the signature table whose pointer arguments all point to bytes (a name) or are not dereferenced at all,
+// which read the same in either byte order
 static bool pointers_are_bytes(const char* name)
 {
-	static const char* const names[] = { "eglGetProcAddress", "glXGetProcAddress", "glXGetProcAddressARB" };
+	// free and realloc only hand back the address of a block the host allocator gave out; they never look into it.
+	// memfd_create takes the name of the file (bytes)
+	static const char* const names[] = { "eglGetProcAddress", "glXGetProcAddress", "glXGetProcAddressARB", "free",
+		"realloc", "memfd_create" };
 	for (size_t i = 0; name && i < sizeof(names) / sizeof(names[0]); i++)
 		if (strcmp(name, names[i]) == 0)
 			return true;
@@ -217,6 +222,7 @@ bool emu_dlsym32_slot_info(uint32_t slot, struct emu_dlsym32_slot_info* out)
 	pthread_mutex_lock(&g_dlsym32_mutex);
 	if (slot < g_dlsym32_count) {
 		const struct dlsym32_slot* s = &g_dlsym32_slots[slot];
+		out->name = s->name;
 		out->hl_lib = s->thunk ? NULL : s->hl_lib;
 		out->hl_type = s->hl_type;
 		out->sig = s->thunk ? NULL : s->sig;

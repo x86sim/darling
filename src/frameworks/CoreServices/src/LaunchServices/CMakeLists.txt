@@ -5,6 +5,8 @@ set(SUBFRAMEWORK_VERSION "A")
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(PC_DBUS REQUIRED dbus-1)
 include_directories(${PC_DBUS_INCLUDE_DIRS})
+# Darling's private commpage capability bits (darling/commpage_caps.h)
+include_directories(${CMAKE_SOURCE_DIR}/src/external/xnu/darling/include)
 
 generate_sdk_subframework(LaunchServices
 	BASE_PATH ${coreservices_sdk_path}
@@ -32,6 +34,7 @@ add_framework(LaunchServices
 		LSHostOpenBus.c
 		LSInfo.m
 		LSOpen.m
+		NSURL+LaunchServices.m
 		UTType.m
 
 	DEPENDENCIES
@@ -87,14 +90,15 @@ if (DARLING_PPC)
 		INCLUDE_DIRECTORIES "${ls_ppc_mirror}"
 			"${cf_ppc_mirror_dir}/corefoundation" "${cf_ppc_mirror_dir}/corefoundation/include"
 			"${fnd_ppc_mirror}/include" "${fnd_ppc_mirror}/include/Foundation" "${fmdb_ppc_mirror}"
-			${DARLING_PPC_DBUS_INCLUDE_DIRS}
+			${DARLING_PPC_DBUS_INCLUDE_DIRS} "${CMAKE_SOURCE_DIR}/src/external/xnu/darling/include"
 		DEFINITIONS -DU_SHOW_CPLUSPLUS_API=1
 		COMPILE_OPTIONS -fconstant-cfstrings
 		OUTPUT_NAME LaunchServices
 		INSTALL_NAME /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
 		COMPATIBILITY_VERSION ${DYLIB_COMPAT_VERSION}
 		CURRENT_VERSION ${DYLIB_CURRENT_VERSION}
-		LIBRARIES system objc CoreFoundation Foundation cxx icucore CarbonCore AE FMDB sqlite3 darling_dbus_loader
+		# libgcc_s.1: the unwinder of C++ code for Mac OS X 10.5 (_Unwind_Resume)
+		LIBRARIES system objc CoreFoundation Foundation cxx icucore CarbonCore AE FMDB sqlite3 darling_dbus_loader gcc_s_1
 		STATIC_LIBGCC)
 	add_dependencies(LaunchServices_ppc launchservices_ppc_mirror_target cf_ppc_mirror foundation_ppc_mirror_target
 		fmdb_ppc_mirror_target)
@@ -102,3 +106,4 @@ if (DARLING_PPC)
 endif ()
 
 add_subdirectory(launchservicesd)
+add_subdirectory(lsregister)

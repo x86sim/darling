@@ -33,7 +33,13 @@ extern "C" {
 //
 // The backend exports darling_ppc_abi_version, which returns this number; mldr refuses a backend with another.
 // Bump it on any change below.
-#define EMU_PPC_BACKEND_ABI_VERSION 1U
+//
+// Version 2 adds darling_ppc_invalidate and darling_ppc_protect, so that cores which translate guest code can
+// follow the guest's writes to it and its page protections.
+//
+// Version 3 adds darling_ppc_interrupt and the interrupt callback, so that mldr can run the guest's signal handlers
+// at a point where the guest's registers are in a state it can change.
+#define EMU_PPC_BACKEND_ABI_VERSION 3U
 
 // The registers of a guest thread, as the backend hands them to mldr and takes them back.
 struct emu_ppc_cpu {
@@ -56,7 +62,8 @@ struct emu_ppc_cpu {
 enum emu_ppc_exception {
 	// an illegal or privileged instruction, or a trap (tw, twi); cause: EMU_PPC_CAUSE_*
 	EMU_PPC_EXCEPTION_PROGRAM = 1,
-	// a misaligned lwarx, stwcx. or other access that has to be aligned; address: the address accessed
+	// a misaligned access that the CPU leaves to the system (a floating-point load or store, lmw, stmw) or that cannot
+	// be done (lwarx, stwcx.); address: the address accessed
 	EMU_PPC_EXCEPTION_ALIGNMENT = 2,
 	// an access that the backend found to be invalid (eciwx, ecowx); address: the address accessed
 	EMU_PPC_EXCEPTION_DATA = 3,
@@ -83,12 +90,29 @@ struct emu_ppc_host_ops {
 		uint32_t address);
 	// The 64-bit time base, which mftb reads.
 	uint64_t (*time_base)(void);
+	// darling_ppc_interrupt was called on this thread: the guest is at a point between instructions (a block boundary
+	// on the cores that translate), cpu->pc the next one, and it goes on from cpu->pc afterwards. The registers in
+	// `cpu` may be changed, to run a signal handler of the guest.
+	enum emu_ppc_next (*interrupt)(struct emu_ppc_cpu* cpu);
 };
 
 typedef uint32_t (*emu_ppc_abi_version_fn)(void);
+// Asks the guest code that runs on the calling thread (now or at its next run) to call the interrupt callback soon. It
+// only stores a flag, so it may be called from a signal handler. A thread that never ran guest code ignores it.
+typedef void (*emu_ppc_interrupt_fn)(void);
 // Runs a guest thread from the registers in `cpu` on the calling host thread, until a callback returns
 // EMU_PPC_STOP. `cpu` then holds the thread's registers.
 typedef void (*emu_ppc_run_fn)(struct emu_ppc_cpu* cpu, const struct emu_ppc_host_ops* ops);
+
+// The guest's code changed, or went away: [start, start + length) of the guest's memory (the part below 4 GiB) holds
+// other instructions now, in every thread's translated code. Call it after the new code is written, and, for a page
+// that became writable, after darling_ppc_protect reported that. Any thread may call it, one that never ran guest
+// code included; the threads that are running pick it up at their next block boundary.
+typedef void (*emu_ppc_invalidate_fn)(uint64_t start, uint64_t length);
+// The protection (PROT_READ, PROT_WRITE, PROT_EXEC) the guest's pages [start, start + length) have now, from an mmap,
+// mprotect, munmap (PROT_NONE) or mremap. Pages known to be read-only run without a check for their code changing,
+// because that takes an mprotect, so report every change. Any thread may call it.
+typedef void (*emu_ppc_protect_fn)(uint64_t start, uint64_t length, int prot);
 
 #ifdef __cplusplus
 }

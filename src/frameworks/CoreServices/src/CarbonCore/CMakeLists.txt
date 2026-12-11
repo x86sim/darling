@@ -6,6 +6,7 @@ set(CarbonCore_SRCS
 	TextUtils.cpp
 	StringCompare.cpp
 	MacMemory.cpp
+	MacRecordHeap.c
 	MacLocales.cpp
 	UnicodeUtilities.cpp
 	Script.cpp
@@ -15,6 +16,7 @@ set(CarbonCore_SRCS
 	FileManager.cpp
 	FileManagerHFS.cpp
 	DateTimeUtils.cpp
+	DateTimeStrings.cpp
 	FixMath.cpp
 	MathLib.cpp
 	ToolUtils.cpp
@@ -35,6 +37,8 @@ set(CarbonCore_SRCS
 	Debugging.cpp
 	CoreServicesPriv.cpp
 	BackupCore.c
+	MachineExceptions.c
+	LowMem.c
 )
 
 set(DYLIB_COMPAT_VERSION "1.0.0")
@@ -72,7 +76,8 @@ add_framework(CarbonCore
 if (DARLING_PPC)
 	set(cf_ppc_mirror_dir "${CMAKE_BINARY_DIR}/src/external/corefoundation/ppc-mirror")
 	darling_ppc_library(CarbonCore
-		SOURCES ${CarbonCore_SRCS}
+		# CFMLoaderHook.c: the registration hook of GetSharedLibrary and FindSymbol, in this slice only
+		SOURCES ${CarbonCore_SRCS} CFMLoaderHook.c
 		COMPILE_DEPENDS "${cf_ppc_mirror_dir}/corefoundation.stamp"
 		INCLUDE_DIRECTORIES "${cf_ppc_mirror_dir}/corefoundation" "${cf_ppc_mirror_dir}/corefoundation/include"
 		DEFINITIONS -DU_SHOW_CPLUSPLUS_API=1

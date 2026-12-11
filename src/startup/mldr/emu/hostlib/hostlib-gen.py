@@ -47,8 +47,11 @@ The .hostlib file has one directive per line ("#" starts a comment):
     view <struct> <typedef>        describe <struct>, which the headers leave undefined, with the layout of <typedef>
                                    (or of what it points to): a struct a library exposes only through a cast
     field <struct> <field> <ann>   count=<sibling field> or count=<n>: a pointer to an array that long;
-                                   string: a char pointer to a string (in an imported file, a field of a struct no
-                                   function uses is ignored)
+                                   string: a char pointer to a string;
+                                   guestwrites: a field of a hostowned struct that the guest may set (client data,
+                                   such as FreeType's generic): carried over to the host before each call that takes
+                                   the struct, although the rest of the struct is only read
+                                   (in an imported file, a field of a struct no function uses is ignored)
     fn <function> <arg>:<ann>...   <arg> is 1-based, or "ret". <ann> is one of in, out, inout (what the function does
                                    with the data a pointer points to; by default what the pointer's constness says),
                                    count=<arg> or n=<n> (it points to an array that long; count=<arg>*<arg>: as long
@@ -60,7 +63,8 @@ The .hostlib file has one directive per line ("#" starts a comment):
                                    result, or the pointer an out argument receives, points to an array as long as the
                                    integer argument <arg> points to after the call)
 
-Needs python3 with the clang bindings (clang.cindex) and the library's development headers. It is run by hand when a
+Needs python3 with the clang bindings (clang.cindex) and the library's development headers. The library is looked for in
+the directories of HOSTLIB_GEN_LIBDIR (separated as PATH is), then the system's. The generator is run by hand when a
 library is added or its API changes, and its output is checked in: building Darling does not need it.
 """
 
@@ -144,7 +148,10 @@ def read_config(path, cfg=None, imported=False):
 
 def exported_functions(soname):
     path = None
-    for d in ("/usr/lib", "/usr/lib64", "/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu"):
+    # HOSTLIB_GEN_LIBDIR (directories, separated as PATH is) is searched first: a library that Darling builds itself, such as
+    # libdarling-m68k.so, is in no system directory
+    dirs = [d for d in os.environ.get("HOSTLIB_GEN_LIBDIR", "").split(os.pathsep) if d]
+    for d in dirs + ["/usr/lib", "/usr/lib64", "/usr/lib/x86_64-linux-gnu", "/lib/x86_64-linux-gnu"]:
         if os.path.exists(os.path.join(d, soname)):
             path = os.path.join(d, soname)
             break
@@ -239,6 +246,8 @@ class Types:
                     m = re.fullmatch(r"count=(\w+)", ann)
                     if ann == "string":
                         rows[-1]["ann"] = "EMU_HL_FA_STRING"
+                    elif ann == "guestwrites":
+                        rows[-1]["ann"] = "EMU_HL_FA_GUEST_WRITES"
                     elif m and m.group(1).isdigit():
                         rows[-1]["ann"], rows[-1]["count"] = "EMU_HL_FA_COUNT_CONST", m.group(1)
                     elif m and m.group(1) in names:
@@ -250,6 +259,8 @@ class Types:
                 self.fields += rows
                 if any(r["bits"] for r in rows):
                     entry["flags"].append("EMU_HL_F_BITFIELDS")
+                if any(r["ann"] == "EMU_HL_FA_GUEST_WRITES" for r in rows):
+                    entry["flags"].append("EMU_HL_F_GUEST_WRITES")
         elif kind in (K.FUNCTIONPROTO, K.FUNCTIONNOPROTO):
             entry["kind"] = "FUNCTION"
             entry["ref"] = self.intern(c64.get_result(), c32.get_result())

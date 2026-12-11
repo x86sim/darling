@@ -41,13 +41,16 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #if DARLING_EMU
 #include "emu/emu_bridge.h"
 #include "emu/emu_space32.h"
+#include "emu/emu_lowheap32.h"
 #endif
 #if DARLING_EMU_GUEST_PPC
 #include "emu/ppc/emu_ppc.h"
 #endif
+#if DARLING_EMU_GUEST_ARM64
+#include "emu/arm64/emu_arm64.h"
+#endif
 #if DARLING_EMU_COMPAT32
 #include "emu/emu_compat32.h"
-#include "emu/emu_lowheap32.h"
 #endif
 #include "socket_bitmap.h"
 #include "image_protection.h"
@@ -63,6 +66,7 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <sys/un.h>
 #include <darlingserver/rpc.h>
 #include <darlingserver/rpc-supplement.h>
+#include "rpc_arch.h"
 #include <sys/ptrace.h>
 #include <pthread.h>
 #include <sys/utsname.h>
@@ -579,6 +583,10 @@ int main(int argc, char** argv, char** envp)
 	// called from main() (see the helper).
 	mldr_load_results.ptrauth_disabled = maybe_disable_ptrauth(mldr_load_results.arm64e);
 
+#if DARLING_EMU_GUEST_ARM64
+	if (mldr_load_results.emulated_arm64)
+		emu_arm64_copy_arguments(&mldr_load_results);
+#endif
 	if (mldr_load_results._32on64)
 		setup_stack32(filename, &mldr_load_results);
 	else
@@ -672,7 +680,14 @@ void load(const char* path, cpu_type_t forced_arch, bool expect_dylinker, char**
 #else
 		// a big-endian image (PowerPC) is not i386
 		if (!big_endian_guest_in_process(magic == MH_CIGAM))
+		{
+			if (magic == MH_CIGAM)
+			{
+				fprintf(stderr, "mldr: cannot run the PowerPC program %s: this Darling was built without PowerPC support\n", path);
+				exit(1);
+			}
 			require_i386_in_process();
+		}
 		lseek(fd, 0, SEEK_SET);
 		load32(fd, expect_dylinker, lr);
 #endif
@@ -707,6 +722,9 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 #endif
 #if DARLING_EMU_GUEST_I386 && !defined(__x86_64__)
 		CPU_TYPE_X86,
+#endif
+#if DARLING_EMU_GUEST_ARM64
+		CPU_TYPE_ARM64,
 #endif
 #if DARLING_EMU_GUEST_PPC
 		CPU_TYPE_POWERPC,
@@ -789,7 +807,16 @@ static void load_fat(int fd, cpu_type_t forced_arch, bool expect_dylinker, char*
 		load32(fd, expect_dylinker, lr);
 #else
 		if (!big_endian_guest_in_process(slice.cputype == CPU_TYPE_POWERPC))
+		{
+			// a PowerPC slice that this build cannot run (no PowerPC guest): not an i386 program
+			if (slice.cputype == CPU_TYPE_POWERPC)
+			{
+				fprintf(stderr, "mldr: cannot run the PowerPC program %s: this Darling was built without PowerPC support\n",
+					exec_path ? exec_path : "(unknown)");
+				exit(1);
+			}
 			require_i386_in_process();
+		}
 		load32(fd, expect_dylinker, lr);
 #endif
 	}
@@ -821,6 +848,12 @@ int native_prot(int prot)
 	return protOut;
 }
 
+// The architecture the calls to darlingserver name (resources/dserver-rpc-defs.h); rpc_arch.h has the rule.
+int mldr_rpc_architecture(void)
+{
+	return mldr_rpc_architecture_of(&mldr_load_results);
+}
+
 #if defined(__x86_64__)
 // Whether this mldr runs a 32-bit big-endian image (`big_endian`) itself: a PowerPC image, through the emulator
 // backend (emu/ppc/emu_ppc.h), when the build has it.
@@ -833,25 +866,6 @@ static bool big_endian_guest_in_process(bool big_endian)
 	return false;
 #endif
 }
-
-#if __x86_64__
-// The architecture the calls to darlingserver name (resources/dserver-rpc-defs.h). darlingserver takes the task's
-// from the exec check-in, and lays out the Mach messages it delivers (out-of-line memory and port descriptors) and
-// the thread states it hands over to match; an i386 program this mldr runs makes those calls from its own i386
-// libsystem_kernel, so the task has to be an i386 one. A PowerPC program's task is a ppc one, for the same reason.
-int mldr_rpc_architecture(void)
-{
-#if DARLING_EMU_GUEST_I386
-	if (mldr_load_results.emulated_i386)
-		return dserver_rpc_architecture_i386;
-#endif
-#if DARLING_EMU_GUEST_PPC
-	if (mldr_load_results.emulated_ppc)
-		return dserver_rpc_architecture_ppc;
-#endif
-	return dserver_rpc_architecture_x86_64;
-}
-#endif
 
 // This mldr runs an i386 image itself, in the processor's compatibility mode (emu/emu_compat32.h). Exits when it
 // cannot: the build has no i386 backend, or the kernel runs no 32-bit code.
@@ -1186,6 +1200,11 @@ static void ensure_top_range_free(struct load_results* lr, bool is_64_bit, unsig
 	if (mldr_emulated32(lr))
 		return;
 #endif
+#if DARLING_EMU_GUEST_ARM64
+	// This fixed ARM64 address is separate from the x86-64 stack range.
+	if (lr->emulated_arm64)
+		return;
+#endif
 	unsigned long start = commpage_address(is_64_bit) - stack_size;
 	unsigned long length = commpage_length(is_64_bit) + stack_size;
 
@@ -1243,20 +1262,35 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 		size = limit.rlim_cur;
 	}
 
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64) {
+		// The host cannot grow a stack on a Dynarmic memory callback:
+		// Linux sees the host SP. Map the guest stack to its limit and
+		// let Linux commit its anonymous pages when the guest uses them.
+		const unsigned long max_stack = 8UL * 1024 * 1024;
+		size = (limit.rlim_cur == RLIM_INFINITY) ? max_stack : limit.rlim_cur;
+		size = PAGE_ALIGN(size);
+	}
+#endif
 	ensure_top_range_free(lr, is_64_bit, size);
 
 #if DARLING_EMU_GUEST32
 	if (mldr_emulated32(lr)) {
 		// guest memory: the commpage and the stack below it are placed by the guest's allocator
 		emu_space32_setup(lr, size);
-#if DARLING_EMU_COMPAT32
 		// the host libraries the guest calls allocate below 4 GiB from now on, so that the guest can hold what they
 		// return (emu/emu_lowheap32.h)
-		emu_lowheap32_enable();
-#endif
+		if (mldr_lowheap32_wanted(lr))
+			emu_lowheap32_enable();
 	} else {
 #endif
-	commpage_setup_arch(is_64_bit, lr->emulated_x86_64);
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64) {
+		lr->stack_top = emu_arm64_setup_commpage();
+	} else
+#endif
+	{
+		commpage_setup_arch(is_64_bit, lr->emulated_x86_64);
 
 	// Using the default stack top would cause the stack to be placed just above the commpage
 	// and would collide with it eventually.
@@ -1266,6 +1300,7 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 #else
 	#error Unsupported architecture
 #endif
+	}
 
 	// The personality is inherited across fork and exec, so drop whatever the
 	// previous process of this tree had; the main executable's header decides
@@ -1277,6 +1312,10 @@ static void setup_space(struct load_results* lr, bool is_64_bit) {
 		fprintf(stderr, "Failed to allocate stack of %lu bytes: %d (%s)\n", size, errno, strerror(errno));
 		exit(1);
 	}
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64)
+		emu_arm64_register_memory(lr->stack_top - size, size, PROT_READ | PROT_WRITE);
+#endif
 #if DARLING_EMU_GUEST32
 	}
 #endif
@@ -1485,6 +1524,10 @@ static void seal_segment(const char* name, uintptr_t address, uint64_t file_size
 
 static void start_thread(struct load_results* lr) {
 	// An emulated guest's main thread runs in the emulator backend (neither returns).
+#if DARLING_EMU_GUEST_ARM64
+	if (lr->emulated_arm64)
+		emu_arm64_start_main_thread(lr);
+#endif
 #if DARLING_EMU_GUEST_X86_64
 	if (lr->emulated_x86_64)
 		emu_start_main_thread(lr);

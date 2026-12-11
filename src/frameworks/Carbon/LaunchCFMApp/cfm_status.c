@@ -9,6 +9,8 @@ const char *cfm_status_string(enum cfm_status status)
 	case CFM_OK: return "ok";
 	case CFM_ERR_PEF: return "pef";
 	case CFM_ERR_ARCH: return "arch";
+	case CFM_ERR_NOT_M68K: return "not-m68k";
+	case CFM_ERR_M68K_IMPORTS: return "m68k-imports";
 	case CFM_ERR_NO_MAIN: return "no-main";
 	case CFM_ERR_INIT: return "init";
 	case CFM_ERR_MEMORY: return "memory";
@@ -27,7 +29,7 @@ int cfm_miss_message(const struct cfm_miss *m, char *buf, size_t cap)
 	case CFM_MISS_LIBRARY:
 		return snprintf(buf, cap, "library \"%s\" has no Mach-O mapping", m->library);
 	case CFM_MISS_LOAD:
-		return snprintf(buf, cap, "library \"%s\" could not be loaded", m->library);
+		return snprintf(buf, cap, "image \"%s\" of library \"%s\" could not be loaded", m->image, m->library);
 	case CFM_MISS_SYMBOL:
 		return snprintf(buf, cap, "symbol \"%s\" not found in \"%s\" (class %u)", m->symbol, m->library,
 			m->symbol_class);
@@ -37,6 +39,20 @@ int cfm_miss_message(const struct cfm_miss *m, char *buf, size_t cap)
 	case CFM_MISS_MEMORY:
 		return snprintf(buf, cap, "no memory for the transition vector of symbol \"%s\" in \"%s\"", m->symbol,
 			m->library);
+	case CFM_MISS_RUNTIME:
+		return snprintf(buf, cap, "could not set up the runtime for symbol \"%s\" in \"%s\"", m->symbol,
+			m->library);
+	case CFM_MISS_CALLBACK:
+		return snprintf(buf, cap, "parameter %u of \"%s\" in \"%s\" is a procedure pointer, and nothing converts a PEF "
+			"transition vector for the Mach-O function", m->param, m->symbol, m->library);
+	case CFM_MISS_ADAPTER:
+		return snprintf(buf, cap, "parameter %u of \"%s\" in \"%s\" is a procedure pointer, and the host cannot place the adapter "
+			"that converts it", m->param, m->symbol, m->library);
+	case CFM_MISS_MARSHAL:
+		return snprintf(buf, cap, "no CFM-68K marshaller for symbol \"%s\" in \"%s\"", m->symbol, m->library);
+	case CFM_MISS_ENGINE:
+		return snprintf(buf, cap, "the 68k engine serves its native stubs through a hook, so \"%s\" in \"%s\" cannot be bound to one",
+			m->symbol, m->library);
 	case CFM_MISS_NONE:
 		break;
 	}
@@ -46,7 +62,7 @@ int cfm_miss_message(const struct cfm_miss *m, char *buf, size_t cap)
 /* base, then ": " and the import that was not found, if one is recorded */
 static int with_miss(const struct cfm_error *e, const char *base, char *buf, size_t cap)
 {
-	char miss[200];
+	char miss[256];
 
 	if (e->miss.reason == CFM_MISS_NONE)
 		return snprintf(buf, cap, "%s", base);
@@ -61,6 +77,10 @@ int cfm_error_message(const struct cfm_error *e, char *buf, size_t cap)
 		return with_miss(e, pef_status_string(e->pef), buf, cap);
 	case CFM_ERR_ARCH:
 		return snprintf(buf, cap, "CFM-68K fragments are not supported (no 68K emulator)");
+	case CFM_ERR_NOT_M68K:
+		return snprintf(buf, cap, "this host runs CFM-68K fragments, and the fragment is a PowerPC one");
+	case CFM_ERR_M68K_IMPORTS:
+		return snprintf(buf, cap, "CFM-68K fragments that import symbols are not supported yet");
 	case CFM_ERR_NO_MAIN:
 		return snprintf(buf, cap, "the fragment has no main symbol");
 	case CFM_ERR_INIT:

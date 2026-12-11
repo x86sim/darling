@@ -28,12 +28,13 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 //       jpeglib.h jconfig.h jmorecfg.h gif_lib.h tiffio.h tiff.h tiffconf.h tiffvers.h fontconfig; do
 //     ln -s /usr/include/${h#*:} inc/${h%%:*}; done
 //   N=$DESTDIR/usr/libexec/darling/usr/lib/native   # the installed wrappers
-//   clang -target i386-apple-macos10.13 -isysroot $SDK -Iinc -o i386_host_libs tests/mldr/i386_host_libs.c \
+//   clang -target i386-apple-macos10.13 -isysroot $SDK -Iinc -Isrc/startup/mldr/elfcalls -o i386_host_libs tests/mldr/i386_host_libs.c \
 //     $N/libFreeType.dylib $N/libpng.dylib $N/libjpeg.dylib $N/libgif.dylib $N/libtiff.dylib $N/libfontconfig.dylib
 //
 // Run it in Darling (it reads LiberationSans-Regular.ttf from the host's /usr/share/fonts/liberation), optionally
 // with one of freetype, png, jpeg, gif, tiff or fontconfig to run that part alone.
 #include <stdio.h>
+#include <time.h>
 #include <stdlib.h>
 #include <string.h>
 #include <setjmp.h>
@@ -48,6 +49,11 @@ along with Darling.  If not, see <http://www.gnu.org/licenses/>.
 #include <gif_lib.h>
 #include <tiffio.h>
 #include <fontconfig/fontconfig.h>
+#ifdef __i386__
+#include <elfcalls.h>
+
+extern struct elf_calls* _elfcalls;
+#endif
 
 static int failures;
 #define CHECK(c, ...) do { int ok_ = !!(c); printf("%s: ", ok_ ? "ok" : "FAIL"); printf(__VA_ARGS__); printf("\n"); if (!ok_) failures++; } while (0)
@@ -82,6 +88,11 @@ static void face_finalizer(void* object)
 		finalizer_calls = -100;
 }
 
+// the same for the glyph slot and the size of a face, which hang off it
+static int slot_finalizer_calls, size_finalizer_calls;
+static void slot_finalizer(void* object) { (void)object; slot_finalizer_calls++; }
+static void size_finalizer(void* object) { (void)object; size_finalizer_calls++; }
+
 static void test_freetype(void)
 {
 	FT_Library lib = NULL;
@@ -106,6 +117,11 @@ static void test_freetype(void)
 	CHECK(FT_Load_Glyph(face, gi, FT_LOAD_NO_BITMAP) == 0, "FT_Load_Glyph");
 	FT_GlyphSlot slot = face->glyph;
 	CHECK(slot->format == FT_GLYPH_FORMAT_OUTLINE && slot->outline.n_points > 4, "outline: %d points, %d contours", slot->outline.n_points, slot->outline.n_contours);
+	// the contour ends: 'A' has an outer contour and the hole of its counter, whose last points are the last of the outline
+	CHECK(slot->outline.n_contours == 2 && slot->outline.contours != NULL && slot->outline.contours[0] > 0 &&
+		slot->outline.contours[0] < slot->outline.contours[1] && slot->outline.contours[1] == slot->outline.n_points - 1,
+		"outline contour ends: %d, %d", slot->outline.n_contours > 0 ? slot->outline.contours[0] : -1,
+		slot->outline.n_contours > 1 ? slot->outline.contours[1] : -1);
 	CHECK(slot->advance.x > 15 * 64 && slot->advance.x < 30 * 64, "advance %ld", slot->advance.x);
 	const FT_Pos x0 = slot->outline.points[0].x;
 	FT_Outline_Translate(&slot->outline, 64, 0);
@@ -148,10 +164,31 @@ static void test_freetype(void)
 	CHECK(out.n_points == (short)np && out.points[np - 1].x != 0x7fffffff, "FT_Stroker_Export: %d points", out.n_points);
 	FT_Outline_Done(lib, &out);
 	FT_Stroker_Done(stroker);
+#ifdef __i386__
+	{
+		// a lookup of a character takes the face, with the glyph slot and the outline it leads to: it must not
+		// convert the whole of them on every call (500000 calls took more than two seconds when it did)
+		struct timespec t0, t1;
+		clock_gettime(CLOCK_MONOTONIC, &t0);
+		FT_UInt found = 0;
+		for (int i = 0; i < 500000; i++)
+			found += FT_Get_Char_Index(face, 'A' + i % 26) != 0;
+		clock_gettime(CLOCK_MONOTONIC, &t1);
+		const double ms = (t1.tv_sec - t0.tv_sec) * 1000.0 + (t1.tv_nsec - t0.tv_nsec) / 1e6;
+		CHECK(found == 500000 && ms < 2000, "500000 FT_Get_Char_Index calls: %.0f ms (budget 2000)", ms);
+	}
+#endif
 	face->generic.data = &finalizer_data;
 	face->generic.finalizer = face_finalizer;
+	face->glyph->generic.data = &finalizer_data;
+	face->glyph->generic.finalizer = slot_finalizer;
+	face->size->generic.data = &finalizer_data;
+	face->size->generic.finalizer = size_finalizer;
 	FT_Face done = face;
 	CHECK(FT_Done_Face(face) == 0, "FT_Done_Face");
+	CHECK(slot_finalizer_calls == 1 && size_finalizer_calls == 1,
+		"FT_Generic finalizers of the glyph slot and the size called once (%d, %d calls)", slot_finalizer_calls,
+		size_finalizer_calls);
 	CHECK(finalizer_calls == 1 && finalized_object == done, "FT_Generic finalizer called once with the face (%d calls)",
 		finalizer_calls);
 	CHECK(FT_Done_FreeType(lib) == 0, "FT_Done_FreeType");
@@ -258,7 +295,55 @@ static void test_jpeg(void)
 	// owns to the host (one it does not take aborts the program).
 	free(out);
 	CHECK(1, "the guest freed the buffer jpeg_mem_dest allocated");
+
+#ifdef __i386__
+	// a library that wants to release such a buffer with the host's own free looks it up in the host C library by
+	// name; the bridge must give that lookup a callable function (it used to refuse it and abort the program)
+	unsigned char* out2 = NULL;
+	unsigned long out2size = 0;
+	jpeg_create_compress(&cc);
+	jpeg_mem_dest(&cc, &out2, &out2size);
+	cc.image_width = W; cc.image_height = H; cc.input_components = 1; cc.in_color_space = JCS_GRAYSCALE;
+	jpeg_set_defaults(&cc);
+	jpeg_start_compress(&cc, TRUE);
+	while (cc.next_scanline < cc.image_height) {
+		JSAMPROW row = img[cc.next_scanline];
+		jpeg_write_scanlines(&cc, &row, 1);
+	}
+	jpeg_finish_compress(&cc);
+	jpeg_destroy_compress(&cc);
+	CHECK(out2 != NULL && out2size > 100, "jpeg compressed to memory again: %lu bytes", out2size);
+	void (*host_free)(void*) = ELFCALLS_SIGN(ELFCALL(_elfcalls, dlsym_fatal)(NULL, "free"));
+	if (out2) host_free(out2);
+	CHECK(host_free != NULL, "the guest freed the buffer through the host's free");
+#endif
 }
+
+#ifdef __i386__
+// the host's allocator functions, looked up by name as a library does: a block comes back zeroed or with its contents
+// kept, and is released again
+static void test_host_allocator(void)
+{
+	void* (*host_malloc)(size_t) = ELFCALLS_SIGN(ELFCALL(_elfcalls, dlsym_fatal)(NULL, "malloc"));
+	void* (*host_calloc)(size_t, size_t) = ELFCALLS_SIGN(ELFCALL(_elfcalls, dlsym_fatal)(NULL, "calloc"));
+	void* (*host_realloc)(void*, size_t) = ELFCALLS_SIGN(ELFCALL(_elfcalls, dlsym_fatal)(NULL, "realloc"));
+	void (*host_free)(void*) = ELFCALLS_SIGN(ELFCALL(_elfcalls, dlsym_fatal)(NULL, "free"));
+	unsigned char* a = host_malloc(16);
+	CHECK(a != NULL, "host malloc");
+	if (!a) return;
+	memset(a, 0x5a, 16);
+	unsigned char* b = host_realloc(a, 4096);
+	CHECK(b != NULL && b[0] == 0x5a && b[15] == 0x5a, "host realloc keeps the contents");
+	unsigned char* c = host_calloc(8, 8);
+	int zero = c != NULL;
+	for (int i = 0; zero && i < 64; i++) zero = c[i] == 0;
+	CHECK(zero, "host calloc zeroes the block");
+	host_free(b);
+	host_free(c);
+	host_free(NULL);
+	CHECK(1, "host free released the blocks");
+}
+#endif
 
 // a 2x2 GIF with a four-color palette: pixels 0 1 / 1 0
 static const unsigned char gif_bytes[] = {
@@ -303,15 +388,15 @@ static void make_tiff(void)
 	memcpy(t, "II*\0", 4); put32(t + 4, 8);
 	static const unsigned short tags[][4] = {
 		{ 256, 3, 1, 2 }, { 257, 3, 1, 2 }, { 258, 3, 3, 0 }, { 259, 3, 1, 1 }, { 262, 3, 1, 2 },
-		{ 273, 4, 1, 0 }, { 277, 3, 1, 3 }, { 278, 3, 1, 2 }, { 279, 4, 1, 12 }, { 305, 2, 5, 0 },
+		{ 273, 4, 1, 0 }, { 277, 3, 1, 3 }, { 278, 3, 1, 2 }, { 279, 4, 1, 12 }, { 305, 2, 5, 0 }, { 318, 5, 2, 0 },
 	};
 	const unsigned n = sizeof(tags) / sizeof(tags[0]);
 	unsigned char* d = t + 8; put16(d, n); d += 2;
-	const unsigned extra = 8 + 2 + n * 12 + 4, bps_at = extra, sw_at = extra + 6, data_at = extra + 12;
+	const unsigned extra = 8 + 2 + n * 12 + 4, bps_at = extra, sw_at = extra + 6, data_at = extra + 12, wp_at = data_at + 12;
 	for (unsigned i = 0; i < n; i++, d += 12) {
 		put16(d, tags[i][0]); put16(d + 2, tags[i][1]); put32(d + 4, tags[i][2]);
 		unsigned v = tags[i][3];
-		if (tags[i][0] == 258) v = bps_at; else if (tags[i][0] == 273) v = data_at; else if (tags[i][0] == 305) v = sw_at;
+		if (tags[i][0] == 258) v = bps_at; else if (tags[i][0] == 273) v = data_at; else if (tags[i][0] == 305) v = sw_at; else if (tags[i][0] == 318) v = wp_at;
 		if (tags[i][1] == 3 && tags[i][2] == 1) put16(d + 8, v); else put32(d + 8, v);
 	}
 	put32(d, 0);
@@ -319,7 +404,9 @@ static void make_tiff(void)
 	memcpy(t + sw_at, "test", 5);
 	static const unsigned char px[12] = { 255,0,0, 0,255,0, 0,0,255, 255,255,255 };
 	memcpy(t + data_at, px, 12);
-	tiff_size = data_at + 12;
+	// the white point: two rationals (3127/10000 and 3290/10000)
+	put32(t + wp_at, 3127); put32(t + wp_at + 4, 10000); put32(t + wp_at + 8, 3290); put32(t + wp_at + 12, 10000);
+	tiff_size = wp_at + 16;
 }
 static struct membuf g_tiff;
 static tmsize_t tiff_read(thandle_t h, void* buf, tmsize_t n) { struct membuf* m = h; if (m->pos + n > m->size) n = m->size - m->pos; memcpy(buf, m->data + m->pos, n); m->pos += n; return n; }
@@ -352,6 +439,9 @@ static void test_tiff(void)
 	CHECK(TIFFGetField(tif, TIFFTAG_IMAGEWIDTH, &w) && TIFFGetField(tif, TIFFTAG_IMAGELENGTH, &h) && w == 2 && h == 2, "TIFFGetField size %ux%u", w, h);
 	CHECK(TIFFGetField(tif, TIFFTAG_BITSPERSAMPLE, &bps) && TIFFGetFieldDefaulted(tif, TIFFTAG_SAMPLESPERPIXEL, &spp) && bps == 8 && spp == 3, "TIFFGetField %u bits, %u samples", bps, spp);
 	CHECK(TIFFGetField(tif, TIFFTAG_SOFTWARE, &sw) && sw && strcmp(sw, "test") == 0, "TIFFGetField string %s", sw ? sw : "(null)");
+	float* white = NULL;
+	CHECK(TIFFGetField(tif, TIFFTAG_WHITEPOINT, &white) && white && white[0] > 0.3126f && white[0] < 0.3128f && white[1] > 0.3289f && white[1] < 0.3291f,
+		"TIFFGetField array of floats %g %g", white ? white[0] : -1.f, white ? white[1] : -1.f);
 	uint32_t raster[4];
 	CHECK(TIFFReadRGBAImageOriented(tif, w, h, raster, ORIENTATION_TOPLEFT, 0) == 1 && raster[0] == 0xff0000ffu && raster[3] == 0xffffffffu, "TIFFReadRGBAImageOriented %08x %08x", raster[0], raster[3]);
 	TIFFClose(tif);
@@ -392,6 +482,9 @@ int main(int argc, char** argv)
 	if (!only || !strcmp(only, "freetype")) test_freetype();
 	if (!only || !strcmp(only, "png")) test_png();
 	if (!only || !strcmp(only, "jpeg")) test_jpeg();
+#ifdef __i386__
+	if (!only || !strcmp(only, "allocator")) test_host_allocator();
+#endif
 	if (!only || !strcmp(only, "gif")) test_gif();
 	if (!only || !strcmp(only, "tiff")) test_tiff();
 	if (!only || !strcmp(only, "fontconfig")) test_fontconfig();

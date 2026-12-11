@@ -25,9 +25,11 @@ endif()
 # backend is a library mldr loads at run time (FEX's libdarling-fexcore.so). On x86_64 hosts the
 # guest is i386, run natively in the processor's compatibility mode inside the 64-bit mldr
 # (mldr/emu/emu_compat32.h); a kernel that runs no 32-bit code runs no i386 programs. Adding ppc to the list
-# (on x86_64 hosts, besides i386) runs 32-bit PowerPC programs with the PowerPC backend (mldr/emu/ppc/emu_ppc.h).
+# runs 32-bit PowerPC programs with the PowerPC backend (mldr/emu/ppc/emu_ppc.h).
 # Other guest architectures (and these, when left out of the list) can be run by the external
 # emulator backend instead, which is configured at run time (mldr/emu/emu_external.h).
+option(WITH_DYNARMIC "Build the Dynarmic backend for ARM64 guests on x86_64 hosts" OFF)
+
 if (NOT DEFINED DARLING_EMU_GUESTS)
 	if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
 		set(DARLING_EMU_GUESTS x86_64 i386)
@@ -36,6 +38,13 @@ if (NOT DEFINED DARLING_EMU_GUESTS)
 	else()
 		set(DARLING_EMU_GUESTS "")
 	endif()
+endif()
+if (WITH_DYNARMIC)
+	if (NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86[-_]64|AMD64|amd64)$")
+		message(FATAL_ERROR "WITH_DYNARMIC needs an x86_64 host")
+	endif()
+	list(APPEND DARLING_EMU_GUESTS arm64)
+	list(REMOVE_DUPLICATES DARLING_EMU_GUESTS)
 endif()
 set(DARLING_EMU_COMPAT32 OFF)
 set(DARLING_EMU_PPC OFF)
@@ -48,9 +57,9 @@ set(DARLING_EMU_DEFINITIONS "")
 if (DARLING_EMU_GUESTS)
 	if (CMAKE_SYSTEM_PROCESSOR MATCHES "x86[-_]64|AMD64|amd64")
 		set(x86_64_host_guests ${DARLING_EMU_GUESTS})
-		list(REMOVE_ITEM x86_64_host_guests ppc)
+		list(REMOVE_ITEM x86_64_host_guests ppc arm64)
 		if (NOT x86_64_host_guests STREQUAL "i386")
-			message(FATAL_ERROR "DARLING_EMU_GUESTS: x86_64 hosts run i386 guests, and ppc ones besides them (x86_64 is their own architecture)")
+			message(FATAL_ERROR "DARLING_EMU_GUESTS: x86_64 hosts run i386 guests and optionally ppc and arm64 guests")
 		endif()
 		set(DARLING_EMU_COMPAT32 ON)
 		list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_COMPAT32=1)
@@ -65,6 +74,11 @@ if (DARLING_EMU_GUESTS)
 			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_X86_64=1)
 		elseif (guest STREQUAL "i386")
 			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_I386=1)
+		elseif (guest STREQUAL "arm64")
+			if (NOT WITH_DYNARMIC)
+				message(FATAL_ERROR "DARLING_EMU_GUESTS arm64 needs -DWITH_DYNARMIC=ON")
+			endif()
+			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_ARM64=1)
 		elseif (guest STREQUAL "ppc")
 			list(APPEND DARLING_EMU_DEFINITIONS DARLING_EMU_GUEST_PPC=1)
 			set(DARLING_EMU_PPC ON)
@@ -221,8 +235,17 @@ add_executable(launcher_muvm_trampoline_test
 	${CMAKE_SOURCE_DIR}/tests/launcher/muvm-trampoline.c muvm-trampoline.c)
 target_include_directories(launcher_muvm_trampoline_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(launcher_muvm_trampoline_test PRIVATE
-	DARLING_TARGET_NATIVE_SLICE=DARLING_TARGET_SLICE_ARM64 DARLING_EMU_GUEST_X86_64=1 DARLING_EMU_GUEST_I386=1)
+	DARLING_TARGET_NATIVE_SLICE=DARLING_TARGET_SLICE_ARM64 DARLING_EMU_GUEST_X86_64=1 DARLING_EMU_GUEST_I386=1
+	DARLING_EMU_GUEST_PPC=1)
 add_test(NAME launcher_muvm_trampoline COMMAND launcher_muvm_trampoline_test)
+
+# the same host without a ppc guest: a ppc program is not handed to muvm
+add_executable(launcher_muvm_trampoline_noppc_test
+	${CMAKE_SOURCE_DIR}/tests/launcher/muvm-trampoline.c muvm-trampoline.c)
+target_include_directories(launcher_muvm_trampoline_noppc_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(launcher_muvm_trampoline_noppc_test PRIVATE
+	DARLING_TARGET_NATIVE_SLICE=DARLING_TARGET_SLICE_ARM64 DARLING_EMU_GUEST_X86_64=1 DARLING_EMU_GUEST_I386=1)
+add_test(NAME launcher_muvm_trampoline_noppc COMMAND launcher_muvm_trampoline_noppc_test)
 
 # the setuid launcher's checks before it joins the server's mount namespace
 add_executable(launcher_server_test ${CMAKE_SOURCE_DIR}/tests/launcher/server.c launcher-server.c)
