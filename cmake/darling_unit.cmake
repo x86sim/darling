@@ -5,7 +5,8 @@
 #       add_subdirectory(), unless <unit> is in DARLING_PREBUILT_UNITS (imported once from
 #       DARLING_UNITS_DIR/<unit>.cmake: each target comes back as an imported target or empty
 #       custom target whose files are already in the build directory) or in DARLING_SKIP_UNITS
-#       (skipped completely: built and installed by another job, and nothing here links against it).
+#       (skipped completely: built and installed by another job, and nothing here links against it) or in
+#       DARLING_OMIT_UNITS (not built at all: a product that ships Darling without them, nothing else links them).
 #   darling_export_unit(<unit> [GLOBAL_PROPERTIES <property>...])
 #       writes DARLING_UNITS_DIR/<unit>.cmake, and <unit>.targets, the ninja targets that build the
 #       unit. Called for each unit in DARLING_EXPORT_UNITS, after its last darling_add_unit().
@@ -19,13 +20,14 @@ include_guard(GLOBAL)
 
 set(DARLING_PREBUILT_UNITS "" CACHE STRING "Units to import from DARLING_UNITS_DIR instead of building them")
 set(DARLING_SKIP_UNITS "" CACHE STRING "Units whose directories are skipped (built in another job)")
+set(DARLING_OMIT_UNITS "" CACHE STRING "Units not built at all (a Darling without them; nothing else may link them)")
 set(DARLING_EXPORT_UNITS "" CACHE STRING "Units to describe in DARLING_UNITS_DIR for a build that imports them")
 set(DARLING_UNITS_DIR "${CMAKE_BINARY_DIR}/units" CACHE PATH "Where units are described")
 
 macro(darling_add_unit unit dir)
 	if ("${unit}" IN_LIST DARLING_PREBUILT_UNITS)
 		_darling_import_unit("${unit}")
-	elseif ("${unit}" IN_LIST DARLING_SKIP_UNITS)
+	elseif ("${unit}" IN_LIST DARLING_SKIP_UNITS OR "${unit}" IN_LIST DARLING_OMIT_UNITS)
 	else ()
 		add_subdirectory(${dir} ${ARGN})
 		# the build directory names the directory: one source directory can be added twice (libsimple)
