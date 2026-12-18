@@ -85,6 +85,11 @@ static char g_mldrPath[4096];
 static char g_libexecPath[4096];
 // the invoking user's name, once looked up
 static char g_loginName[256];
+// The filesystem mode recorded before retryKernelOverlay() replaced it, while that retry is under way ("" otherwise)
+static char g_overlayRetryOf[32];
+static void retryKernelOverlay(void);
+static bool recordFsMode(const char* mode, bool chosen);
+#define FSMODE_FILE "/.darling-fsmode"
 
 #if defined(__ANDROID__)
 	// Android hosts have neither setuid installs nor user namespaces to count on.
@@ -603,6 +608,7 @@ int main(int argc, char ** argv)
 		restoreRootIds();
 		
 		setupWorkdir();
+		retryKernelOverlay();
 		pidInit = spawnInitProcess();
 		putInitPid(pidInit);
 		
@@ -1726,10 +1732,28 @@ pid_t spawnInitProcess(void)
 			fprintf(stderr, "Cannot wait for darlingserver: %s\n", strerror(errno));
 			exit(1);
 		}
-		if (WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE && chooseFsMode())
-			return spawnInitProcess();
+		if (WIFEXITED(status) && WEXITSTATUS(status) == EX_UNAVAILABLE)
+		{
+			// the kernel's overlayfs still cannot be used: back to the mode the prefix fell back to, without asking
+			if (g_overlayRetryOf[0] != '\0')
+			{
+				bool restored = recordFsMode(g_overlayRetryOf, false);
+				g_overlayRetryOf[0] = '\0';
+				if (restored)
+					return spawnInitProcess();
+			}
+			else if (chooseFsMode())
+				return spawnInitProcess();
+		}
 		reportServerExit("while setting up the prefix", status);
 		exit(1);
+	}
+
+	if (g_overlayRetryOf[0] != '\0')
+	{
+		fprintf(stderr, "The prefix %s uses the kernel's overlayfs again instead of %s (recorded in %s%s).\n",
+			prefix, g_overlayRetryOf, prefix, FSMODE_FILE);
+		g_overlayRetryOf[0] = '\0';
 	}
 
 	/*
@@ -1766,8 +1790,6 @@ pid_t spawnInitProcess(void)
 	return pid;
 }
 
-#define FSMODE_FILE "/.darling-fsmode"
-
 static bool commandInPath(const char* name)
 {
 	const char* path = getenv("PATH");
@@ -1797,8 +1819,10 @@ static bool commandInPath(const char* name)
 	return found;
 }
 
-// Records the filesystem mode in the prefix, where darlingserver looks for it
-static bool recordFsMode(const char* mode)
+// Records the filesystem mode in the prefix, where darlingserver looks for it (on the first line).
+// A mode the user picked is marked on a second line, so that it is never replaced without asking
+// (see launcherRetryFsMode()).
+static bool recordFsMode(const char* mode, bool chosen)
 {
 	char* path = (char*) alloca(strlen(prefix) + sizeof(FSMODE_FILE));
 	FILE* fp;
@@ -1815,18 +1839,20 @@ static bool recordFsMode(const char* mode)
 		fprintf(stderr, "Cannot record the filesystem mode in %s: %s\n", path, strerror(errno));
 		return false;
 	}
-	fprintf(fp, "%s\n", mode);
+	fprintf(fp, "%s\n%s", mode, chosen ? "chosen\n" : "");
 	fclose(fp);
 	return true;
 }
 
-// The filesystem mode recorded in the prefix, read as the user (the file is theirs); false if none
-static bool readFsMode(char* out, size_t size)
+// The filesystem mode recorded in the prefix, read as the user (the file is theirs); false if none.
+// chosen (if not NULL): whether the user picked it (see recordFsMode()).
+static bool readFsMode(char* out, size_t size, bool* chosen)
 {
 	char* path = (char*) alloca(strlen(prefix) + sizeof(FSMODE_FILE));
 	struct stat st;
 	FILE* fp = NULL;
 	int fd;
+	char mark[16];
 
 	strcpy(path, prefix);
 	strcat(path, FSMODE_FILE);
@@ -1844,10 +1870,27 @@ static bool readFsMode(char* out, size_t size)
 		return false;
 	}
 	bool ok = fgets(out, size, fp) != NULL;
+	if (chosen)
+		*chosen = ok && fgets(mark, sizeof(mark), fp) != NULL && strncmp(mark, "chosen", 6) == 0;
 	fclose(fp);
 	if (ok)
 		out[strcspn(out, "\r\n")] = '\0';
 	return ok;
+}
+
+// A prefix that fell back to fuse-overlayfs tries the kernel's overlayfs again (see
+// launcherRetryFsMode()); spawnInitProcess() records which one worked.
+static void retryKernelOverlay(void)
+{
+	char recorded[32];
+	bool chosen;
+
+	// the environment's choice wins over the recorded one (see darlingserver)
+	if (getenv("DARLING_NOOVERLAYFS") != NULL || !readFsMode(recorded, sizeof(recorded), &chosen))
+		return;
+	const char* retry = launcherRetryFsMode(recorded, chosen);
+	if (retry != NULL && recordFsMode(retry, false))
+		strcpy(g_overlayRetryOf, recorded);
 }
 
 int chooseFsMode(void)
@@ -1867,9 +1910,9 @@ int chooseFsMode(void)
 		{
 			char recorded[32];
 			bool fuseUsable = commandInPath("fuse-overlayfs") && access("/dev/fuse", R_OK | W_OK) == 0;
-			const char* next = launcherNextFsMode(readFsMode(recorded, sizeof(recorded)) ? recorded : NULL, fuseUsable);
+			const char* next = launcherNextFsMode(readFsMode(recorded, sizeof(recorded), NULL) ? recorded : NULL, fuseUsable);
 
-			if (next != NULL && recordFsMode(next))
+			if (next != NULL && recordFsMode(next, false))
 			{
 				fprintf(stderr, "Trying the '%s' mode instead (recorded in %s%s).\n\n", next, prefix, FSMODE_FILE);
 				return 1;
@@ -1896,7 +1939,7 @@ int chooseFsMode(void)
 		exit(1);
 	}
 
-	if (!recordFsMode(modes[choice - 1]))
+	if (!recordFsMode(modes[choice - 1], true))
 		exit(1);
 	return 1;
 }

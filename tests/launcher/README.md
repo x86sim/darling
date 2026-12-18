@@ -51,7 +51,7 @@ cc -std=gnu11 -Wall -Wextra -D_GNU_SOURCE -Isrc/startup tests/launcher/mode.c sr
 
 covers how the launcher tells it is privileged (effective uid 0, a secure exec or any capability; privileged
 without uid 0 is refused), the mode selection (a privileged launcher ignores `DARLING_NONROOT`/`DARLING_ROOTLESS`), the install
-prefix taken from the executable's path in the unprivileged modes only, the user name rules, the filesystem mode tried next when a prefix cannot be assembled without anyone to ask
+prefix taken from the executable's path in the unprivileged modes only, the user name rules, the filesystem mode tried next when a prefix cannot be assembled without anyone to ask, the kernel overlay tried again for a prefix that fell back to fuse-overlayfs
 (overlayfs, then fuse-overlayfs where it runs, then the copy) and the process
 tree walk used by the non-root shutdown, and the namespace test that makes an unprivileged launcher refuse a container started in another mode.
 

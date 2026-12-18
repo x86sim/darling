@@ -222,6 +222,19 @@ static void testNextFsMode(void)
 	CHECK(launcherNextFsMode("copy", false) == NULL);
 }
 
+static void testRetryFsMode(void)
+{
+	// a prefix that fell back to fuse-overlayfs tries the kernel's overlayfs again first
+	CHECK(strcmp(launcherRetryFsMode("fuse-overlayfs", false), "overlayfs") == 0);
+	// unless the user picked fuse-overlayfs
+	CHECK(launcherRetryFsMode("fuse-overlayfs", true) == NULL);
+	// a copy stays one (its files would hide the system's own), and the others need nothing
+	CHECK(launcherRetryFsMode("copy", false) == NULL);
+	CHECK(launcherRetryFsMode("overlayfs", false) == NULL);
+	CHECK(launcherRetryFsMode("bogus", false) == NULL);
+	CHECK(launcherRetryFsMode(NULL, false) == NULL);
+}
+
 int main(void)
 {
 	testPrivilege();
@@ -229,6 +242,7 @@ int main(void)
 	testPrefix();
 	testLoginName();
 	testNextFsMode();
+	testRetryFsMode();
 	testDescendants();
 	testServerMode();
 	if (g_failures == 0)

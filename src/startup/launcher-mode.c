@@ -82,6 +82,13 @@ const char* launcherNextFsMode(const char* failed, bool fuseOverlayfsUsable)
 	return fuseOverlayfsUsable ? "fuse-overlayfs" : "copy";
 }
 
+const char* launcherRetryFsMode(const char* recorded, bool chosen)
+{
+	if (recorded != NULL && !chosen && strcmp(recorded, "fuse-overlayfs") == 0)
+		return "overlayfs";
+	return NULL;
+}
+
 const char* launcherPickLoginName(const char* login, const char* userEnv, bool userEnvIsUid,
 	const char* lognameEnv, bool lognameEnvIsUid, const char* fallback)
 {

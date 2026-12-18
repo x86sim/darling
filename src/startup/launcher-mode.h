@@ -101,4 +101,12 @@ const char* launcherPickLoginName(const char* login, const char* userEnv, bool u
 // copy, which works anywhere. Returns NULL after the copy: there is nothing left to try.
 const char* launcherNextFsMode(const char* failed, bool fuseOverlayfsUsable);
 
+// The filesystem mode to try first instead of the recorded one: the kernel's overlayfs once more
+// when the prefix records fuse-overlayfs that Darling fell back to (chosen: the user picked the
+// recorded mode). The kernel's overlayfs may have failed only for a while (the prefix's
+// filesystem briefly on FUSE, as a home directory being mounted), and a prefix would otherwise
+// stay on the fallback for good. A copy is not tried again: the files copied into the prefix
+// would then hide the system's own. Returns NULL to use the recorded mode.
+const char* launcherRetryFsMode(const char* recorded, bool chosen);
+
 #endif
