@@ -30,15 +30,17 @@ static bool commandInPath(const char* name)
 	return fuse;
 }
 
-static bool readFsMode(char* out, size_t size)
+static bool readFsMode(char* out, size_t size, bool* chosen)
 {
+	(void) chosen;
 	if (recordedMode != NULL)
 		snprintf(out, size, "%s", recordedMode);
 	return recordedMode != NULL;
 }
 
-static bool recordFsMode(const char* mode)
+static bool recordFsMode(const char* mode, bool chosen)
 {
+	(void) chosen;
 	return write(records, mode, strlen(mode)) == (ssize_t) strlen(mode);
 }
 
