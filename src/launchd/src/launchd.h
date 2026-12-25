@@ -31,6 +31,8 @@ struct kevent;
 struct conncb;
 
 extern bool pid1_magic;
+// x86Sim: the system launchd of a container without a PID namespace (Darling's non-root mode, DARLING_NONROOT)
+extern bool launchd_no_pid_namespace;
 extern bool launchd_shutting_down;
 extern bool fake_launchd_shutting_down;
 extern bool network_up;

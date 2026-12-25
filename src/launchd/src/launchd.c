@@ -165,13 +165,31 @@ main(int argc, char *const *argv)
 	// Set by darlingserver when the container has no PID namespace of its own (the non-root mode), in
 	// which launchd is an ordinary child process and cannot be process 1.
 	bool no_pid_namespace = getenv("DARLING_NONROOT") != NULL && strcmp(getenv("DARLING_NONROOT"), "1") == 0;
+	// ... and the system launchd of such a container gives its jobs its pid in __DARLING_SYSTEM_LAUNCHD (see below), so
+	// that a per-user launchd it starts is not refused here.
+	const char* system_launchd = getenv("__DARLING_SYSTEM_LAUNCHD");
+	bool started_by_system_launchd = system_launchd != NULL && atoi(system_launchd) == getppid();
 
-	if (getpid() != 1 && getppid() != 1 && !no_pid_namespace) {
+	if (getpid() != 1 && getppid() != 1 && !no_pid_namespace && !started_by_system_launchd) {
 		fprintf(stderr, "%s: This program is not meant to be run directly.\n", getprogname());
 		exit(EXIT_FAILURE);
 	}
 
 	launchd_runtime_init();
+
+	// x86Sim: DARLING_NONROOT made this launchd the container's system launchd (pid1_magic, runtime.c); its jobs must
+	// not inherit it. A per-user launchd that did took itself for the system launchd too: it bootstrapped the system
+	// domain a second time (every daemon twice, `darling shell` never answered), and when it stopped, it sent SIGTERM
+	// to every "stray" process in /proc, which without a PID namespace is every process of the user on the host.
+	if (no_pid_namespace) {
+		unsetenv("DARLING_NONROOT");
+		unsetenv("__DARLING_SYSTEM_LAUNCHD");
+		if (pid1_magic) {
+			char pid[16];
+			snprintf(pid, sizeof(pid), "%d", (int) getpid());
+			setenv("__DARLING_SYSTEM_LAUNCHD", pid, 1);
+		}
+	}
 
 	// The system launchd is started without an environment on macOS, so its jobs get the standard PATH
 	// unless they set their own. Here darlingserver passes it the host's environment, whose PATH names
