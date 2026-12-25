@@ -119,6 +119,7 @@ static const int sigigns[] = { SIGHUP, SIGINT, SIGPIPE, SIGALRM, SIGTERM,
 };
 static sigset_t sigign_set;
 bool pid1_magic;
+bool launchd_no_pid_namespace;
 bool launchd_apple_internal;
 bool launchd_flat_mach_namespace = true;
 bool launchd_malloc_log_stacks = false;
@@ -1390,8 +1391,11 @@ do_file_init(void)
 
 	// Without a PID namespace (the non-root mode) launchd is not process 1 but is the container's
 	// system launchd all the same.
-	if (getpid() == 1 || (getenv("DARLING_NONROOT") != NULL && strcmp(getenv("DARLING_NONROOT"), "1") == 0)) {
+	if (getpid() == 1) {
 		pid1_magic = true;
+	} else if (getenv("DARLING_NONROOT") != NULL && strcmp(getenv("DARLING_NONROOT"), "1") == 0) {
+		pid1_magic = true;
+		launchd_no_pid_namespace = true;
 	}
 
 	if (stat("/AppleInternal", &sb) == 0 && stat("/var/db/disableAppleInternal", &sb) == -1) {

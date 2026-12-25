@@ -6943,7 +6943,10 @@ jobmgr_log_stray_children(jobmgr_t jm, bool kill_strays)
 	pid_t *pids = NULL;
 	int i = 0, kp_cnt = 0;
 
-	if (likely(jm->parentmgr || !pid1_magic)) {
+	// x86Sim: without a PID namespace every process of the host is listed here, so none of them is a stray of
+	// ours: since `darling shutdown` lets launchd stop by itself, this sent SIGTERM to the user's whole session.
+	// The launcher stops what is left of the container (darling.c).
+	if (likely(jm->parentmgr || !pid1_magic || launchd_no_pid_namespace)) {
 		return;
 	}
 
