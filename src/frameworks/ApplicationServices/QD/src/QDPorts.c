@@ -70,6 +70,7 @@ static QDErr portSetup(struct QDPort *port, short PixelDepth, const Rect *bounds
 	port->flushShadow = NULL;
 	port->flushShadowLength = 0;
 	port->flushShadowValid = false;
+	SetRect(&port->composeArea, 0, 0, 0, 0);
 	PixMap display;
 	memset(&display, 0, sizeof(display));
 	Boolean onDisplay = PixelDepth == 0 && QDDisplayPixelFormat(&display);
@@ -657,6 +658,9 @@ extern CGError _CGSDisplayCollectFramebufferDamage(CGDirectDisplayID display, CG
 // Whether what the program wrote is applied to the window ports (the handler is installed)
 static Boolean gScreenWritesTaken;
 
+// Whether the portBits of a window port is the screen's memory (_QDSetPortBitsAreScreen, below)
+static Boolean gPortBitsAreScreen;
+
 static void screenWritesDamage(CGDirectDisplayID display, CGRect damage, const void *before, size_t beforeRowBytes) {
 	const char *screen = CGDisplayBaseAddress(display);
 	size_t screenRowBytes = CGDisplayBytesPerRow(display), depth = CGDisplayBitsPerPixel(display);
@@ -691,6 +695,15 @@ void QDPortTakeScreenWrites(struct QDPort *p, const Rect *local) {
 	int dh = p->globalOrigin.h - p->portRect.left, dv = p->globalOrigin.v - p->portRect.top;
 	if (area.right <= area.left || area.bottom <= area.top)
 		return;
+	// what is drawn there goes into the screen's memory too once the call is over (QDWindowPortsComposeOnScreen)
+	Rect drawn;
+
+	if (SectRect(&area, &p->portRect, &drawn)) {
+		if (EmptyRect(&p->composeArea))
+			p->composeArea = drawn;
+		else
+			UnionRect(&p->composeArea, &drawn, &p->composeArea);
+	}
 	_CGSDisplayCollectFramebufferDamage(CGMainDisplayID(), CGRectMake(area.left + dh, area.top + dv, area.right - area.left, area.bottom - area.top));
 }
 
@@ -706,13 +719,38 @@ void QDPortTakeScreenWrites(struct QDPort *p, const Rect *local) {
 // (qd.screenBits): a program of that era draws into portBits.baseAddr and reads and writes the screen through qd.screenBits, and the two
 // are one memory on a Mac (Inside Macintosh: Imaging With QuickDraw, "GrafPort": the portBits of a window is the screen's BitMap).
 // Only for a display of the depth of the window's pixels, whose rows the BitMap can describe.
-static Boolean gPortBitsAreScreen;
 
-// Called by the Window Manager when the classic screen starts (_HIClassicScreenBegin): there the display's memory is the one that shows
-// what the program draws, so the portBits of a window port describe it. A program of the classic launcher that has its windows on the
-// system's own (the window system composes the pixels of each window) has portBits that describe the pixels of the window.
+// Called by the Window Manager when the classic screen starts (_HIClassicScreenBegin) and by the launcher of 68k programs: the portBits of
+// a window port describe the display's memory. With windows of the window system (each composed from a buffer of its own) what the program
+// writes there is copied into the windows it falls in (screenWritesDamage), and what QuickDraw draws in the windows is composed into that
+// memory after each call of the program (QDWindowPortsComposeOnScreen), so that the memory holds what the windows show.
 void _QDSetPortBitsAreScreen(Boolean on) {
 	gPortBitsAreScreen = on;
+}
+
+Boolean QDPortBitsAreScreenMemory(void) {
+	return gPortBitsAreScreen && QDWindowPortsAreScreenMemory();
+}
+
+Boolean QDWindowPortsAreScreenMemory(void) {
+	return gWindowPortsOnScreen && gScreenWritesTaken;
+}
+
+// The window ports of a classic program are the screen's memory, so what QuickDraw draws in a window replaces what the program wrote into
+// the screen's memory there, and a value the program writes there afterwards replaces QuickDraw's pixel, also the value it had written
+// before QuickDraw drew. The writes are found by comparing the memory with what it held before (screenWritesDamage), so the memory must
+// hold what QuickDraw drew before the program writes again: what a call drew is composed into it when the call is over. The 68k launcher
+// does that after each call of the program (classic_screen_after, for the program whose portBits is the screen); a PowerPC program calls
+// QuickDraw directly, so the drawing calls of QuickDraw compose when the outermost of them ends (a call nested in another does not).
+static unsigned gScreenDrawingDepth;
+
+void QDScreenDrawingBegin(void) {
+	__atomic_add_fetch(&gScreenDrawingDepth, 1, __ATOMIC_RELAXED);
+}
+
+void QDScreenDrawingEnd(void) {
+	if (__atomic_sub_fetch(&gScreenDrawingDepth, 1, __ATOMIC_RELAXED) == 0 && !gPortBitsAreScreen && QDWindowPortsAreScreenMemory())
+		_QDWindowPortsComposeOnScreen();
 }
 
 static Boolean displayView(Boolean screenMapped, short pixelSize, Ptr *base, short *rowBytes) {
@@ -761,8 +799,10 @@ void QDPortRestoreOwnBits(struct QDPort *p) {
 
 // SetPortBits of classic QuickDraw for a window port that has the BitMap in its record (_QDPortUseGrafPortLayout): the port draws into
 // the BitMap of the program (1 bit a pixel: baseAddr, rowBytes, bounds, which stay the program's), or into its own pixels again when the
-// BitMap is the one the window had (its saved portBits). Reference: Inside Macintosh: Imaging With QuickDraw, "SetPortBits".
-// Returns false when the port did not take it (not a GrafPort layout, a depth other than 1, a BitMap that does not hold its rows).
+// BitMap is the one the window had (its saved portBits). A BitMap is one bit a pixel whatever the depth of the window's own pixels (a
+// GrafPort on a screen of 8 bits draws at that depth only into the screen's memory): the port draws at 1 bit a pixel, 0 white and 1
+// black, until it gets its own pixels back. Reference: Inside Macintosh: Imaging With QuickDraw, "SetPortBits" and "BitMap".
+// Returns false when the port did not take it (not a GrafPort layout, a BitMap that does not hold its rows).
 Boolean _QDPortSetBitMap(CGrafPtr port, Ptr baseAddr, short rowBytes, const Rect *bounds) {
 	struct QDPort *p = PORT_FROM(port);
 
@@ -782,7 +822,7 @@ Boolean _QDPortSetBitMap(CGrafPtr port, Ptr baseAddr, short rowBytes, const Rect
 	}
 	if (!p->bitsRedirected && (baseAddr == p->pixels || baseAddr == shown))
 		return true;
-	if (p->pixMap.pixelSize != 1 || rowBytes <= 0 || (rowBytes & 0xC000) != 0 || bounds->right <= bounds->left || bounds->bottom <= bounds->top
+	if (rowBytes <= 0 || (rowBytes & 0xC000) != 0 || bounds->right <= bounds->left || bounds->bottom <= bounds->top
 		|| (bounds->right - bounds->left + 7) / 8 > rowBytes)
 		return false;
 	if (!p->bitsRedirected) {
@@ -805,6 +845,12 @@ Boolean _QDPortSetBitMap(CGrafPtr port, Ptr baseAddr, short rowBytes, const Rect
 	p->pixMap.baseAddr = baseAddr;
 	p->pixMap.rowBytes = (short) (kQDRowBytesFlag | (rowBytes & 0x3FFF));
 	p->pixMap.bounds = *bounds;
+	p->pixMap.pixelType = 0;
+	p->pixMap.pixelSize = 1;
+	p->pixMap.cmpCount = 1;
+	p->pixMap.cmpSize = 1;
+	p->pixMap.pixelFormat = 1; // k1MonochromePixelFormat
+	p->pixMap.pmTable = NULL; // the 1-bit ramp: 0 is white, 1 is black (store and load in QDDrawing.c)
 	QDPortSyncBitMapView(p);
 	return true;
 }
@@ -977,6 +1023,7 @@ static void updateScreenMapping(struct QDPort *p) {
 			return; // the window keeps the pixels it has
 		portAdopt(p, region, length, rowBytes, &bounds, true);
 		p->screenMappedByMmap = byMmap;
+		_QDWindowPortsShownChanged();
 	} else if (p->screenMapped) {
 		QDPortUnmapScreen(p);
 	}

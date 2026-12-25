@@ -138,6 +138,7 @@ include(dsym)
 include(xcproj)
 include(architecture)
 include(create_symlink)
+include(write_if_different)
 include(darling_open_source_sdk)
 
 set(CLANG_RECOMMENDED_MINIMUM_VERSION 11)
@@ -313,6 +314,26 @@ add_test(NAME launchctl_loopback
 	COMMAND sh "${CMAKE_SOURCE_DIR}/tests/launchd/loopback-setup-host.sh"
 		"${CMAKE_SOURCE_DIR}" "${HOST_CC}")
 
+# the wire format between WebKit.framework's proxy slices and the WebKit runner
+add_test(NAME webkit_runner_wire
+	COMMAND sh "${CMAKE_SOURCE_DIR}/tests/webkit-runner/wire-host.sh"
+		"${CMAKE_SOURCE_DIR}" "${HOST_CC}")
+add_test(NAME webkit_runner_modern
+	COMMAND sh "${CMAKE_SOURCE_DIR}/tests/webkit-runner/modern-host.sh"
+		"${CMAKE_SOURCE_DIR}" "${HOST_CC}")
+
+add_test(NAME webkit_runner_legacy_wire
+	COMMAND sh "${CMAKE_SOURCE_DIR}/tests/webkit-runner/legacy-host.sh"
+		"${CMAKE_SOURCE_DIR}" "${HOST_CC}")
+add_test(NAME webkit_runner_input_wire
+	COMMAND sh "${CMAKE_SOURCE_DIR}/tests/webkit-runner/input-wire-host.sh"
+		"${CMAKE_SOURCE_DIR}" "${HOST_CC}")
+
+# the script value encoding of the same protocol
+add_test(NAME webkit_runner_value
+	COMMAND sh "${CMAKE_SOURCE_DIR}/tests/webkit-runner/value-host.sh"
+		"${CMAKE_SOURCE_DIR}" "${HOST_CC}")
+
 # Tests of the install and packaging scripts; they need no Darling build
 find_package(Python3 QUIET COMPONENTS Interpreter)
 if (Python3_Interpreter_FOUND)
@@ -372,6 +393,9 @@ if (Python3_Interpreter_FOUND)
 	add_test(NAME carboncore_folders_header
 		COMMAND sh ${CMAKE_SOURCE_DIR}/tests/headers/carboncore-folders-header.sh
 			${CMAKE_SOURCE_DIR}/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk)
+	add_test(NAME iosurface_module
+		COMMAND sh ${CMAKE_SOURCE_DIR}/tests/headers/iosurface-module.sh
+			${CMAKE_SOURCE_DIR}/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk)
 	add_test(NAME coreaudio_wave_layout_tags
 		COMMAND sh ${CMAKE_SOURCE_DIR}/tests/headers/coreaudio-wave-layout-tags.sh
 			${CMAKE_SOURCE_DIR}/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk)
@@ -379,6 +403,9 @@ endif()
 
 # Host-side unit tests, run with ctest from the build directory
 
+# tools/ctest-summary.sh on a ctest project of its own
+add_test(NAME ctest_summary
+	COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/tools/ctest-summary-test.sh ${CMAKE_CTEST_COMMAND})
 # tools/uninstall on fake installations
 add_test(NAME uninstall_script
 	COMMAND sh ${CMAKE_SOURCE_DIR}/tests/uninstall.sh ${CMAKE_SOURCE_DIR})
