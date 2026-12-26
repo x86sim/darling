@@ -44,7 +44,8 @@ static NSSet *codedClasses(void)
 			[INIntentDonationMetadata class], [INSendMessageIntentDonationMetadata class], [INIntent class],
 			[INSendMessageAttachment class], [INSendMessageIntent class], [INCallRecordFilter class],
 			[INCallRecord class], [INStartCallIntent class], [INIntentResponse class], [INShortcut class],
-			[INRelevanceProvider class], [INDateRelevanceProvider class], [INRelevantShortcut class], [INMessage class], nil];
+			[INRelevanceProvider class], [INDateRelevanceProvider class], [INRelevantShortcut class], [INMessage class],
+			[INObject class], nil];
 	});
 	return classes;
 }
@@ -106,6 +107,11 @@ static id copyKeys(id object, NSZone *zone)
 #define IN_BLANK_INIT \
 	- (instancetype)initForCopy { return [super init]; }
 
+static BOOL sameOrEqual(id a, id b)
+{
+	return a == b || [a isEqual: b];
+}
+
 @implementation INSpeakableString
 IN_CODED(@"vocabularyIdentifier", @"spokenPhrase", @"pronunciationHint")
 IN_BLANK_INIT
@@ -122,7 +128,27 @@ IN_BLANK_INIT
 
 - (instancetype)initWithSpokenPhrase:(NSString *)spokenPhrase
 {
-	return [self initWithVocabularyIdentifier: nil spokenPhrase: spokenPhrase pronunciationHint: nil];
+	return [self initWithVocabularyIdentifier: spokenPhrase spokenPhrase: spokenPhrase pronunciationHint: nil];
+}
+
+- (NSArray<id<INSpeakable>> *)alternativeSpeakableMatches
+{
+	return nil;
+}
+
+// Test: tests/src/intents-equality.m
+- (BOOL)isEqual:(id)object
+{
+	if (![object isKindOfClass: [INSpeakableString class]])
+		return NO;
+	INSpeakableString *other = object;
+	return sameOrEqual(self.vocabularyIdentifier, other.vocabularyIdentifier) && sameOrEqual(self.spokenPhrase, other.spokenPhrase)
+		&& sameOrEqual(self.pronunciationHint, other.pronunciationHint);
+}
+
+- (NSUInteger)hash
+{
+	return self.vocabularyIdentifier.hash * 31 + self.spokenPhrase.hash;
 }
 
 @end
@@ -144,6 +170,20 @@ IN_BLANK_INIT
 	_type = type;
 	_label = [label copy];
 	return self;
+}
+
+// The label doesn't count.
+- (BOOL)isEqual:(id)object
+{
+	if (![object isKindOfClass: [INPersonHandle class]])
+		return NO;
+	INPersonHandle *other = object;
+	return self.type == other.type && sameOrEqual(self.value, other.value);
+}
+
+- (NSUInteger)hash
+{
+	return self.value.hash * 31 + self.type;
 }
 
 @end
@@ -193,6 +233,114 @@ IN_CODED(@"name", @"systemName", @"imageData", @"URL")
 	return [self imageWithURL: URL];
 }
 
+- (BOOL)isEqual:(id)object
+{
+	if (![object isKindOfClass: [INImage class]])
+		return NO;
+	INImage *other = object;
+	return sameOrEqual(self.name, other.name) && sameOrEqual(self.systemName, other.systemName)
+		&& sameOrEqual(self.imageData, other.imageData) && sameOrEqual(self.URL, other.URL);
+}
+
+- (NSUInteger)hash
+{
+	return self.name.hash ^ self.systemName.hash ^ self.imageData.hash ^ self.URL.hash;
+}
+
+@end
+
+@implementation INObject
+
+- (instancetype)initWithIdentifier:(NSString *)identifier displayString:(NSString *)displayString pronunciationHint:(NSString *)pronunciationHint
+{
+	if (!(self = [super init]))
+		return nil;
+	_identifier = [identifier copy];
+	_displayString = [displayString copy];
+	_pronunciationHint = [pronunciationHint copy];
+	return self;
+}
+
+- (instancetype)initWithIdentifier:(NSString *)identifier displayString:(NSString *)displayString
+{
+	return [self initWithIdentifier: identifier displayString: displayString pronunciationHint: nil];
+}
+
+- (instancetype)initWithIdentifier:(NSString *)identifier displayString:(NSString *)displayString pronunciationHint:(NSString *)pronunciationHint subtitleString:(NSString *)subtitleString displayImage:(INImage *)displayImage
+{
+	if (!(self = [self initWithIdentifier: identifier displayString: displayString pronunciationHint: pronunciationHint]))
+		return nil;
+	_subtitleString = [subtitleString copy];
+	_displayImage = displayImage;
+	return self;
+}
+
+- (instancetype)initWithIdentifier:(NSString *)identifier displayString:(NSString *)displayString subtitleString:(NSString *)subtitleString displayImage:(INImage *)displayImage
+{
+	if (!(self = [self initWithIdentifier: identifier displayString: displayString pronunciationHint: nil]))
+		return nil;
+	_subtitleString = [subtitleString copy];
+	_displayImage = displayImage;
+	return self;
+}
+
+- (NSString *)spokenPhrase
+{
+	return self.displayString;
+}
+
+- (NSString *)vocabularyIdentifier
+{
+	return self.identifier;
+}
+
++ (NSArray<NSString *> *)darlingCodedKeys
+{
+	return @[@"identifier", @"displayString", @"pronunciationHint", @"subtitleString", @"displayImage", @"alternativeSpeakableMatches"];
+}
+
++ (BOOL)supportsSecureCoding
+{
+	return YES;
+}
+
+- (instancetype)initWithCoder:(NSCoder *)coder
+{
+	if (!(self = [super init]))
+		return nil;
+	return decodeKeys(self, coder);
+}
+
+- (void)encodeWithCoder:(NSCoder *)coder
+{
+	encodeKeys(self, coder);
+}
+
+// As on macOS, although some properties can change.
+- (id)copyWithZone:(NSZone *)zone
+{
+	return self;
+}
+
+// As on macOS, the class and the alternative matches don't count.
+- (BOOL)isEqual:(id)object
+{
+	if (self == object)
+		return YES;
+	if (![object isKindOfClass: [INObject class]])
+		return NO;
+	INObject *other = object;
+	return sameOrEqual(self.identifier, other.identifier) && sameOrEqual(self.displayString, other.displayString)
+		&& sameOrEqual(self.pronunciationHint, other.pronunciationHint) && sameOrEqual(self.subtitleString, other.subtitleString)
+		&& sameOrEqual(self.displayImage, other.displayImage);
+}
+
+// Only what can't change, so that an object can stay in a set.
+- (NSUInteger)hash
+{
+	return (self.identifier.hash * 31 + self.displayString.hash) * 31 + self.pronunciationHint.hash;
+}
+
 @end
 
 @implementation INFile
@@ -223,6 +371,21 @@ IN_CODED(@"data", @"filename", @"typeIdentifier", @"fileURL")
 	if (_data == nil && _fileURL != nil)
 		return [NSData dataWithContentsOfURL: _fileURL] ?: [NSData data];
 	return _data ?: [NSData data];
+}
+
+// A file with a URL and one with that file's data are different. Copying a file with a URL loads its data.
+- (BOOL)isEqual:(id)object
+{
+	if (![object isKindOfClass: [INFile class]])
+		return NO;
+	INFile *other = object;
+	return sameOrEqual(_fileURL, other->_fileURL) && (_fileURL != nil || sameOrEqual(_data, other->_data))
+		&& sameOrEqual(_filename, other->_filename) && sameOrEqual(_typeIdentifier, other->_typeIdentifier);
+}
+
+- (NSUInteger)hash
+{
+	return ((_fileURL != nil ? _fileURL.hash : _data.hash) * 31 + _filename.hash) * 31 + _typeIdentifier.hash;
 }
 
 @end
@@ -833,6 +996,25 @@ IN_MORE_KEYS(@"code")
 }
 
 + (instancetype)confirmationRequiredWithStringToConfirm:(NSString *)string
+{
+	return [self new];
+}
+
+@end
+
+@implementation INObjectResolutionResult
+
++ (instancetype)successWithResolvedObject:(INObject *)resolvedObject
+{
+	return resolvedObject != nil ? [self new] : nil;
+}
+
++ (instancetype)disambiguationWithObjectsToDisambiguate:(NSArray<INObject *> *)objects
+{
+	return objects.count != 0 ? [self new] : nil;
+}
+
++ (instancetype)confirmationRequiredWithObjectToConfirm:(INObject *)object
 {
 	return [self new];
 }
