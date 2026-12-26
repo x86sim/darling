@@ -4,3392 +4,3394 @@
 #include "../../emu_hostlib.h"
 
 static const char strings[] =
-	"int (struct AVStream *, long, long, int, int, int)" "\0"
-	"int" "\0"
-	"struct AVStream *" "\0"
-	"struct AVStream" "\0"
-	"const struct AVClass *" "\0"
-	"const struct AVClass" "\0"
-	"const char *" "\0"
-	"const char" "\0"
-	"const char *(*)(void *)" "\0"
-	"const char *(void *)" "\0"
-	"void *" "\0"
-	"void" "\0"
-	"const struct AVOption *" "\0"
-	"const struct AVOption" "\0"
-	"enum AVOptionType" "\0"
-	"union AVOption::(unnamed at /usr/include/libavutil/opt.h:450:5)" "\0"
-	"long" "\0"
-	"double" "\0"
-	"struct AVRational" "\0"
-	"const struct AVOptionArrayDef *" "\0"
-	"const struct AVOptionArrayDef" "\0"
-	"unsigned int" "\0"
-	"char" "\0"
-	"AVClassCategory" "\0"
-	"AVClassCategory (*)(void *)" "\0"
-	"AVClassCategory (void *)" "\0"
-	"int (*)(struct AVOptionRanges **, void *, const char *, int)" "\0"
-	"int (struct AVOptionRanges **, void *, const char *, int)" "\0"
-	"struct AVOptionRanges **" "\0"
-	"struct AVOptionRanges *" "\0"
-	"struct AVOptionRanges" "\0"
-	"struct AVOptionRange **" "\0"
-	"struct AVOptionRange *" "\0"
-	"struct AVOptionRange" "\0"
-	"void *(*)(void *, void *)" "\0"
-	"void *(void *, void *)" "\0"
-	"const struct AVClass *(*)(void **)" "\0"
-	"const struct AVClass *(void **)" "\0"
-	"void **" "\0"
-	"struct AVCodecParameters *" "\0"
-	"struct AVCodecParameters" "\0"
-	"enum AVMediaType" "\0"
-	"enum AVCodecID" "\0"
-	"unsigned char *" "\0"
-	"unsigned char" "\0"
-	"struct AVPacketSideData *" "\0"
-	"struct AVPacketSideData" "\0"
-	"unsigned long" "\0"
-	"enum AVPacketSideDataType" "\0"
-	"enum AVFieldOrder" "\0"
-	"enum AVColorRange" "\0"
-	"enum AVColorPrimaries" "\0"
-	"enum AVColorTransferCharacteristic" "\0"
-	"enum AVColorSpace" "\0"
-	"enum AVChromaLocation" "\0"
-	"struct AVChannelLayout" "\0"
-	"enum AVChannelOrder" "\0"
-	"union AVChannelLayout::(unnamed at /usr/include/libavutil/channel_layout.h:347:5)" "\0"
-	"struct AVChannelCustom *" "\0"
-	"struct AVChannelCustom" "\0"
-	"enum AVChannel" "\0"
-	"char[16]" "\0"
-	"enum AVAlphaMode" "\0"
-	"enum AVDiscard" "\0"
-	"struct AVDictionary *" "\0"
-	"struct AVDictionary" "\0"
-	"struct AVPacket" "\0"
-	"struct AVBufferRef *" "\0"
-	"struct AVBufferRef" "\0"
-	"struct AVBuffer *" "\0"
-	"struct AVBuffer" "\0"
-	"struct AVRational (struct AVRational, struct AVRational)" "\0"
-	"long (struct AVRational, long, struct AVRational, long)" "\0"
-	"enum AVAlphaMode (const char *)" "\0"
-	"const char *(enum AVAlphaMode)" "\0"
-	"int (struct AVIOContext *, struct AVPacket *, int)" "\0"
-	"struct AVIOContext *" "\0"
-	"struct AVIOContext" "\0"
-	"int (*)(void *, unsigned char *, int)" "\0"
-	"int (void *, unsigned char *, int)" "\0"
-	"int (*)(void *, const unsigned char *, int)" "\0"
-	"int (void *, const unsigned char *, int)" "\0"
-	"const unsigned char *" "\0"
-	"const unsigned char" "\0"
-	"long (*)(void *, long, int)" "\0"
-	"long (void *, long, int)" "\0"
-	"unsigned long (*)(unsigned long, const unsigned char *, unsigned int)" "\0"
-	"unsigned long (unsigned long, const unsigned char *, unsigned int)" "\0"
-	"int (*)(void *, int)" "\0"
-	"int (void *, int)" "\0"
-	"long (*)(void *, int, long, int)" "\0"
-	"long (void *, int, long, int)" "\0"
-	"int (*)(void *, const unsigned char *, int, enum AVIODataMarkerType, long)" "\0"
-	"int (void *, const unsigned char *, int, enum AVIODataMarkerType, long)" "\0"
-	"enum AVIODataMarkerType" "\0"
-	"struct AVPacket *" "\0"
-	"double (double)" "\0"
-	"struct AVBufferRef *(unsigned long)" "\0"
-	"struct AVBufferRef *(unsigned char *, unsigned long, void (*)(void *, unsigned char *), void *, int)" "\0"
-	"void (*)(void *, unsigned char *)" "\0"
-	"void (void *, unsigned char *)" "\0"
-	"void *(const struct AVBufferRef *)" "\0"
-	"const struct AVBufferRef *" "\0"
-	"int (const struct AVBufferRef *)" "\0"
-	"int (struct AVBufferRef **)" "\0"
-	"struct AVBufferRef **" "\0"
-	"struct AVBufferRef *(struct AVBufferPool *)" "\0"
-	"struct AVBufferPool *" "\0"
-	"struct AVBufferPool" "\0"
-	"struct AVBufferPool *(unsigned long, struct AVBufferRef *(*)(unsigned long))" "\0"
-	"struct AVBufferRef *(*)(unsigned long)" "\0"
-	"struct AVBufferPool *(unsigned long, void *, struct AVBufferRef *(*)(void *, unsigned long), void (*)(void *))" "\0"
-	"struct AVBufferRef *(*)(void *, unsigned long)" "\0"
-	"struct AVBufferRef *(void *, unsigned long)" "\0"
-	"void (*)(void *)" "\0"
-	"void (void *)" "\0"
-	"void (struct AVBufferPool **)" "\0"
-	"struct AVBufferPool **" "\0"
-	"int (struct AVBufferRef **, unsigned long)" "\0"
-	"struct AVBufferRef *(const struct AVBufferRef *)" "\0"
-	"int (struct AVBufferRef **, const struct AVBufferRef *)" "\0"
-	"void (struct AVBufferRef **)" "\0"
-	"void *(unsigned long, unsigned long)" "\0"
-	"int (char *, unsigned long, enum AVChannel)" "\0"
-	"char *" "\0"
-	"void (struct AVBPrint *, enum AVChannel)" "\0"
-	"struct AVBPrint *" "\0"
-	"struct AVBPrint" "\0"
-	"enum AVChannel (const char *)" "\0"
-	"int (const struct AVChannelLayout *)" "\0"
-	"const struct AVChannelLayout *" "\0"
-	"enum AVChannel (const struct AVChannelLayout *, unsigned int)" "\0"
-	"enum AVChannel (const struct AVChannelLayout *, const char *)" "\0"
-	"int (const struct AVChannelLayout *, const struct AVChannelLayout *)" "\0"
-	"int (struct AVChannelLayout *, const struct AVChannelLayout *)" "\0"
-	"struct AVChannelLayout *" "\0"
-	"int (struct AVChannelLayout *, int)" "\0"
-	"void (struct AVChannelLayout *, int)" "\0"
-	"int (const struct AVChannelLayout *, char *, unsigned long)" "\0"
-	"int (const struct AVChannelLayout *, struct AVBPrint *)" "\0"
-	"int (struct AVChannelLayout *, unsigned long)" "\0"
-	"int (struct AVChannelLayout *, const char *)" "\0"
-	"int (const struct AVChannelLayout *, enum AVChannel)" "\0"
-	"int (const struct AVChannelLayout *, const char *)" "\0"
-	"int (struct AVChannelLayout *, enum AVChannelOrder, int)" "\0"
-	"const struct AVChannelLayout *(void **)" "\0"
-	"unsigned long (const struct AVChannelLayout *, unsigned long)" "\0"
-	"void (struct AVChannelLayout *)" "\0"
-	"int (int *, int *, enum AVChromaLocation)" "\0"
-	"int *" "\0"
-	"int (const char *)" "\0"
-	"const char *(enum AVChromaLocation)" "\0"
-	"enum AVChromaLocation (int, int)" "\0"
-	"enum AVCodecID (const struct AVCodecTag *const *, unsigned int)" "\0"
-	"const struct AVCodecTag *const *" "\0"
-	"const struct AVCodecTag *const" "\0"
-	"const struct AVCodecTag" "\0"
-	"unsigned int (const struct AVCodecTag *const *, enum AVCodecID)" "\0"
-	"int (const struct AVCodecTag *const *, enum AVCodecID, unsigned int *)" "\0"
-	"unsigned int *" "\0"
-	"int (const struct AVCodec *)" "\0"
-	"const struct AVCodec *" "\0"
-	"const struct AVCodec" "\0"
-	"const struct AVProfile *" "\0"
-	"const struct AVProfile" "\0"
-	"const struct AVCodec *(void **)" "\0"
-	"const char *(enum AVColorPrimaries)" "\0"
-	"const char *(enum AVColorRange)" "\0"
-	"const char *(enum AVColorSpace)" "\0"
-	"const char *(enum AVColorTransferCharacteristic)" "\0"
-	"long (unsigned long, unsigned long, unsigned long)" "\0"
-	"int (long, struct AVRational, long, struct AVRational)" "\0"
-	"struct AVContainerFifo *(unsigned int)" "\0"
-	"struct AVContainerFifo *" "\0"
-	"struct AVContainerFifo" "\0"
-	"struct AVCPBProperties *(unsigned long *)" "\0"
-	"struct AVCPBProperties *" "\0"
-	"struct AVCPBProperties" "\0"
-	"unsigned long *" "\0"
-	"int (void)" "\0"
-	"void (int)" "\0"
-	"unsigned long (void)" "\0"
-	"struct AVRational (double, int)" "\0"
-	"const struct AVInputFormat *(void **)" "\0"
-	"const struct AVInputFormat *" "\0"
-	"const struct AVInputFormat" "\0"
-	"int (struct AVDictionary **, const struct AVDictionary *, int)" "\0"
-	"struct AVDictionary **" "\0"
-	"const struct AVDictionary *" "\0"
-	"int (const struct AVDictionary *)" "\0"
-	"void (struct AVDictionary **)" "\0"
-	"struct AVDictionaryEntry *(const struct AVDictionary *, const char *, const struct AVDictionaryEntry *, int)" "\0"
-	"struct AVDictionaryEntry *" "\0"
-	"struct AVDictionaryEntry" "\0"
-	"const struct AVDictionaryEntry *" "\0"
-	"int (const struct AVDictionary *, char **, char, char)" "\0"
-	"char **" "\0"
-	"const struct AVDictionaryEntry *(const struct AVDictionary *, const struct AVDictionaryEntry *)" "\0"
-	"int (struct AVDictionary **, const char *, const char *, const char *, int)" "\0"
-	"int (struct AVDictionary **, const char *, const char *, int)" "\0"
-	"int (struct AVDictionary **, const char *, long, int)" "\0"
-	"const char *(int)" "\0"
-	"void (struct AVFormatContext *, int, const char *, int)" "\0"
-	"struct AVFormatContext *" "\0"
-	"struct AVFormatContext" "\0"
-	"const struct AVOutputFormat *" "\0"
-	"const struct AVOutputFormat" "\0"
-	"struct AVStream **" "\0"
-	"struct AVStreamGroup **" "\0"
-	"struct AVStreamGroup *" "\0"
-	"struct AVStreamGroup" "\0"
-	"enum AVStreamGroupParamsType" "\0"
-	"union AVStreamGroup::(unnamed at /usr/include/libavformat/avformat.h:1219:5)" "\0"
-	"struct AVIAMFAudioElement *" "\0"
-	"struct AVIAMFAudioElement" "\0"
-	"struct AVIAMFMixPresentation *" "\0"
-	"struct AVIAMFMixPresentation" "\0"
-	"struct AVStreamGroupTileGrid *" "\0"
-	"struct AVStreamGroupTileGrid" "\0"
-	"struct AVStreamGroupTileGrid::(unnamed at /usr/include/libavformat/avformat.h:1010:5) *" "\0"
-	"struct AVStreamGroupTileGrid::(unnamed at /usr/include/libavformat/avformat.h:1010:5)" "\0"
-	"unsigned char[4]" "\0"
-	"struct AVStreamGroupLayeredVideo *" "\0"
-	"struct AVStreamGroupLayeredVideo" "\0"
-	"union AVStreamGroupLayeredVideo::(anonymous at /usr/include/libavformat/avformat.h:1113:5)" "\0"
-	"struct AVStreamGroupTREF *" "\0"
-	"struct AVStreamGroupTREF" "\0"
-	"struct AVStreamGroupEntry **" "\0"
-	"struct AVStreamGroupEntry *" "\0"
-	"struct AVStreamGroupEntry" "\0"
-	"enum AVStreamGroupEntryType" "\0"
-	"union AVStreamGroupEntry::(anonymous at /usr/include/libavformat/avformat.h:1181:5)" "\0"
-	"struct AVChapter **" "\0"
-	"struct AVChapter *" "\0"
-	"struct AVChapter" "\0"
-	"struct AVProgram **" "\0"
-	"struct AVProgram *" "\0"
-	"struct AVProgram" "\0"
-	"struct AVIOInterruptCB" "\0"
-	"int (*)(void *)" "\0"
-	"int (void *)" "\0"
-	"enum AVDurationEstimationMethod" "\0"
-	"int (*)(struct AVFormatContext *, int, void *, unsigned long)" "\0"
-	"int (struct AVFormatContext *, int, void *, unsigned long)" "\0"
-	"int (*)(struct AVFormatContext *, struct AVIOContext **, const char *, int, struct AVDictionary **)" "\0"
-	"int (struct AVFormatContext *, struct AVIOContext **, const char *, int, struct AVDictionary **)" "\0"
-	"struct AVIOContext **" "\0"
-	"int (*)(struct AVFormatContext *, struct AVIOContext *)" "\0"
-	"int (struct AVFormatContext *, struct AVIOContext *)" "\0"
-	"void *(void **, int *, unsigned long, const unsigned char *)" "\0"
-	"void (void *, int *, void *)" "\0"
-	"int (void *, int *, void *)" "\0"
-	"void (void *, unsigned int *, unsigned long)" "\0"
-	"void *(void *, unsigned int *, unsigned long)" "\0"
-	"enum AVPixelFormat (enum AVPixelFormat, enum AVPixelFormat, enum AVPixelFormat, int, int *)" "\0"
-	"enum AVPixelFormat" "\0"
-	"int (struct AVFormatContext *, enum AVMediaType, int, int, const struct AVCodec **, int)" "\0"
-	"const struct AVCodec **" "\0"
-	"int (struct AVFormatContext *)" "\0"
-	"const struct AVInputFormat *(const char *)" "\0"
-	"int (struct AVRational, const struct AVRational *)" "\0"
-	"const struct AVRational *" "\0"
-	"struct AVProgram *(struct AVFormatContext *, struct AVProgram *, int)" "\0"
-	"char *(char *, unsigned int)" "\0"
-	"struct AVFrame *(void)" "\0"
-	"struct AVFrame *" "\0"
-	"struct AVFrame" "\0"
-	"unsigned char *[8]" "\0"
-	"int[8]" "\0"
-	"unsigned char **" "\0"
-	"enum AVPictureType" "\0"
-	"struct AVBufferRef *[8]" "\0"
-	"struct AVFrameSideData **" "\0"
-	"struct AVFrameSideData *" "\0"
-	"struct AVFrameSideData" "\0"
-	"enum AVFrameSideDataType" "\0"
-	"int (struct AVFrame *, int)" "\0"
-	"struct AVFrame *(const struct AVFrame *)" "\0"
-	"const struct AVFrame *" "\0"
-	"int (struct AVFrame *, const struct AVFrame *)" "\0"
-	"void (struct AVFrame **)" "\0"
-	"struct AVFrame **" "\0"
-	"struct AVBufferRef *(const struct AVFrame *, int)" "\0"
-	"struct AVFrameSideData *(const struct AVFrame *, enum AVFrameSideDataType)" "\0"
-	"int (struct AVFrame *)" "\0"
-	"void (struct AVFrame *, struct AVFrame *)" "\0"
-	"struct AVFrameSideData *(struct AVFrame *, enum AVFrameSideDataType, unsigned long)" "\0"
-	"struct AVFrameSideData *(struct AVFrame *, enum AVFrameSideDataType, struct AVBufferRef *)" "\0"
-	"void (struct AVFrame *, enum AVFrameSideDataType)" "\0"
-	"struct AVFrameSideData *(struct AVFrameSideData ***, int *, enum AVFrameSideDataType, struct AVBufferRef **, unsigned int)" "\0"
-	"struct AVFrameSideData ***" "\0"
-	"int (struct AVFrameSideData ***, int *, const struct AVFrameSideData *, unsigned int)" "\0"
-	"const struct AVFrameSideData *" "\0"
-	"const struct AVSideDataDescriptor *(enum AVFrameSideDataType)" "\0"
-	"const struct AVSideDataDescriptor *" "\0"
-	"const struct AVSideDataDescriptor" "\0"
-	"void (struct AVFrameSideData ***, int *)" "\0"
-	"const struct AVFrameSideData *(const struct AVFrameSideData *const *, int, enum AVFrameSideDataType)" "\0"
-	"const struct AVFrameSideData *const *" "\0"
-	"const struct AVFrameSideData *const" "\0"
-	"const char *(enum AVFrameSideDataType)" "\0"
-	"struct AVFrameSideData *(struct AVFrameSideData ***, int *, enum AVFrameSideDataType, unsigned long, unsigned int)" "\0"
-	"void (struct AVFrameSideData ***, int *, enum AVFrameSideDataType)" "\0"
-	"void (struct AVFrameSideData ***, int *, int)" "\0"
-	"void (struct AVFrame *)" "\0"
-	"long (long, long)" "\0"
-	"struct AVRational (struct AVRational, struct AVRational, int, struct AVRational)" "\0"
-	"enum AVSampleFormat (enum AVSampleFormat, int)" "\0"
-	"enum AVSampleFormat" "\0"
-	"int (struct AVCodecContext *, int)" "\0"
-	"struct AVCodecContext *" "\0"
-	"struct AVCodecContext" "\0"
-	"struct AVCodecInternal *" "\0"
-	"struct AVCodecInternal" "\0"
-	"void (*)(struct AVCodecContext *, const struct AVFrame *, int *, int, int, int)" "\0"
-	"void (struct AVCodecContext *, const struct AVFrame *, int *, int, int, int)" "\0"
-	"enum AVPixelFormat (*)(struct AVCodecContext *, const enum AVPixelFormat *)" "\0"
-	"enum AVPixelFormat (struct AVCodecContext *, const enum AVPixelFormat *)" "\0"
-	"const enum AVPixelFormat *" "\0"
-	"const enum AVPixelFormat" "\0"
-	"float" "\0"
-	"unsigned short *" "\0"
-	"unsigned short" "\0"
-	"enum AVAudioServiceType" "\0"
-	"int (*)(struct AVCodecContext *, struct AVFrame *, int)" "\0"
-	"int (struct AVCodecContext *, struct AVFrame *, int)" "\0"
-	"struct RcOverride *" "\0"
-	"struct RcOverride" "\0"
-	"const struct AVHWAccel *" "\0"
-	"const struct AVHWAccel" "\0"
-	"unsigned long[8]" "\0"
-	"int (*)(struct AVCodecContext *, int (*)(struct AVCodecContext *, void *), void *, int *, int, int)" "\0"
-	"int (struct AVCodecContext *, int (*)(struct AVCodecContext *, void *), void *, int *, int, int)" "\0"
-	"int (*)(struct AVCodecContext *, void *)" "\0"
-	"int (struct AVCodecContext *, void *)" "\0"
-	"int (*)(struct AVCodecContext *, int (*)(struct AVCodecContext *, void *, int, int), void *, int *, int)" "\0"
-	"int (struct AVCodecContext *, int (*)(struct AVCodecContext *, void *, int, int), void *, int *, int)" "\0"
-	"int (*)(struct AVCodecContext *, void *, int, int)" "\0"
-	"int (struct AVCodecContext *, void *, int, int)" "\0"
-	"const struct AVCodecDescriptor *" "\0"
-	"const struct AVCodecDescriptor" "\0"
-	"const char *const *" "\0"
-	"const char *const" "\0"
-	"int (*)(struct AVCodecContext *, struct AVPacket *, int)" "\0"
-	"int (struct AVCodecContext *, struct AVPacket *, int)" "\0"
-	"int (struct AVCodecParameters *, int)" "\0"
-	"int (const struct AVPixFmtDescriptor *)" "\0"
-	"const struct AVPixFmtDescriptor *" "\0"
-	"const struct AVPixFmtDescriptor" "\0"
-	"struct AVComponentDescriptor[4]" "\0"
-	"struct AVComponentDescriptor" "\0"
-	"int (enum AVCodecID)" "\0"
-	"int (enum AVSampleFormat)" "\0"
-	"int (char *, int, const char *, int)" "\0"
-	"int (char *, int, const char *, int, int)" "\0"
-	"const char *(enum AVMediaType)" "\0"
-	"int (struct AVFormatContext *, int, long *, long *)" "\0"
-	"long *" "\0"
-	"enum AVSampleFormat (enum AVSampleFormat)" "\0"
-	"enum AVCodecID (enum AVSampleFormat, int)" "\0"
-	"char (enum AVPictureType)" "\0"
-	"enum AVPixelFormat (const char *)" "\0"
-	"int (enum AVPixelFormat, enum AVPixelFormat, int)" "\0"
-	"const char *(enum AVPixelFormat)" "\0"
-	"char *(char *, int, enum AVPixelFormat)" "\0"
-	"const char *(const struct AVCodec *, int)" "\0"
-	"enum AVSampleFormat (const char *)" "\0"
-	"const char *(enum AVSampleFormat)" "\0"
-	"char *(char *, int, enum AVSampleFormat)" "\0"
-	"struct AVRational (void)" "\0"
-	"int (struct AVPacket *, int)" "\0"
-	"enum AVCodecID (const struct AVOutputFormat *, const char *, const char *, const char *, enum AVMediaType)" "\0"
-	"const struct AVOutputFormat *(const char *, const char *, const char *)" "\0"
-	"struct AVRational (struct AVFormatContext *, struct AVStream *, struct AVFrame *)" "\0"
-	"void (struct _IO_FILE *, const unsigned char *, int)" "\0"
-	"struct _IO_FILE *" "\0"
-	"struct _IO_FILE" "\0"
-	"struct _IO_marker *" "\0"
-	"struct _IO_marker" "\0"
-	"char[1]" "\0"
-	"signed char" "\0"
-	"struct _IO_codecvt *" "\0"
-	"struct _IO_codecvt" "\0"
-	"struct _IO_wide_data *" "\0"
-	"struct _IO_wide_data" "\0"
-	"struct _IO_FILE **" "\0"
-	"char[8]" "\0"
-	"void (void *, int, const unsigned char *, int)" "\0"
-	"struct AVBufferRef *(enum AVHWDeviceType)" "\0"
-	"enum AVHWDeviceType" "\0"
-	"int (struct AVBufferRef **, enum AVHWDeviceType, const char *, struct AVDictionary *, int)" "\0"
-	"int (struct AVBufferRef **, enum AVHWDeviceType, struct AVBufferRef *, int)" "\0"
-	"int (struct AVBufferRef **, enum AVHWDeviceType, struct AVBufferRef *, struct AVDictionary *, int)" "\0"
-	"int (struct AVBufferRef *)" "\0"
-	"enum AVHWDeviceType (const char *)" "\0"
-	"struct AVHWFramesConstraints *(struct AVBufferRef *, const void *)" "\0"
-	"struct AVHWFramesConstraints *" "\0"
-	"struct AVHWFramesConstraints" "\0"
-	"enum AVPixelFormat *" "\0"
-	"const void *" "\0"
-	"const void" "\0"
-	"const char *(enum AVHWDeviceType)" "\0"
-	"void *(struct AVBufferRef *)" "\0"
-	"enum AVHWDeviceType (enum AVHWDeviceType)" "\0"
-	"void (struct AVHWFramesConstraints **)" "\0"
-	"struct AVHWFramesConstraints **" "\0"
-	"struct AVBufferRef *(struct AVBufferRef *)" "\0"
-	"int (struct AVBufferRef **, enum AVPixelFormat, struct AVBufferRef *, struct AVBufferRef *, int)" "\0"
-	"int (struct AVBufferRef *, struct AVFrame *, int)" "\0"
-	"int (struct AVBufferRef *, struct AVFrame *)" "\0"
-	"int (struct AVFrame *, const struct AVFrame *, int)" "\0"
-	"int (struct AVBufferRef *, enum AVHWFrameTransferDirection, enum AVPixelFormat **, int)" "\0"
-	"enum AVHWFrameTransferDirection" "\0"
-	"enum AVPixelFormat **" "\0"
-	"int (unsigned char **, int *, int, int, enum AVPixelFormat, int)" "\0"
-	"int (unsigned int, unsigned int, struct AVRational)" "\0"
-	"int (unsigned int, unsigned int, int, void *)" "\0"
-	"int (unsigned int, unsigned int, long, enum AVPixelFormat, int, void *)" "\0"
-	"void (unsigned char *const *, const int *, const unsigned char *const *, const int *, enum AVPixelFormat, int, int)" "\0"
-	"unsigned char *const *" "\0"
-	"unsigned char *const" "\0"
-	"const int *" "\0"
-	"const int" "\0"
-	"const unsigned char *const *" "\0"
-	"const unsigned char *const" "\0"
-	"void (unsigned char *, int, const unsigned char *, int, int, int)" "\0"
-	"void (unsigned char *, long, const unsigned char *, long, long, int)" "\0"
-	"int (unsigned char *, int, const unsigned char *const *, const int *, enum AVPixelFormat, int, int, int)" "\0"
-	"void (unsigned char *const *, const long *, const unsigned char *const *, const long *, enum AVPixelFormat, int, int)" "\0"
-	"const long *" "\0"
-	"const long" "\0"
-	"int (unsigned char **, int *, const unsigned char *, enum AVPixelFormat, int, int, int)" "\0"
-	"int (unsigned char *const *, const long *, enum AVPixelFormat, enum AVColorRange, int, int)" "\0"
-	"int (unsigned char *const *, const long *, enum AVPixelFormat, const unsigned int *, int, int, int)" "\0"
-	"const unsigned int *" "\0"
-	"const unsigned int" "\0"
-	"int (int *, enum AVPixelFormat, int)" "\0"
-	"void (int *, int *, const struct AVPixFmtDescriptor *)" "\0"
-	"int (unsigned long *, enum AVPixelFormat, int, const long *)" "\0"
-	"int (unsigned char **, enum AVPixelFormat, int, unsigned char *, const int *)" "\0"
-	"int (enum AVPixelFormat, int, int, int)" "\0"
-	"int (enum AVPixelFormat, int, int)" "\0"
-	"int (struct AVStream *, long, int)" "\0"
-	"void (struct AVPacket *)" "\0"
-	"int (struct AVFormatContext *, struct AVPacket *)" "\0"
-	"int (struct AVFormatContext *, int, struct AVFrame *)" "\0"
-	"void (void *, int, const char *, ...)" "\0"
-	"int (unsigned int)" "\0"
-	"void (void *, int, const char *, struct __va_list_tag *)" "\0"
-	"struct __va_list_tag *" "\0"
-	"struct __va_list_tag" "\0"
-	"void (void *, int, const char *, struct __va_list_tag *, char *, int, int *)" "\0"
-	"int (void *, int, const char *, struct __va_list_tag *, char *, int, int *)" "\0"
-	"void (void *, int, int, int *, const char *, ...)" "\0"
-	"void (void (*)(void *, int, const char *, struct __va_list_tag *))" "\0"
-	"void (*)(void *, int, const char *, struct __va_list_tag *)" "\0"
-	"void *(unsigned long)" "\0"
-	"int (const char *, const char *)" "\0"
-	"void (unsigned long)" "\0"
-	"void (unsigned char *, int, int)" "\0"
-	"void *(const void *, unsigned long)" "\0"
-	"int (const struct AVCodecParameters *, struct AVRational, struct AVBPrint *)" "\0"
-	"const struct AVCodecParameters *" "\0"
-	"const struct AVOutputFormat *(void **)" "\0"
-	"int (struct AVRational, struct AVRational, struct AVRational)" "\0"
-	"struct AVProgram *(struct AVFormatContext *, int)" "\0"
-	"const struct AVClass *(const struct AVClass *, void **)" "\0"
-	"int (void *, const void *)" "\0"
-	"int (void *, const struct AVOption *, const char *, double *)" "\0"
-	"double *" "\0"
-	"int (void *, const struct AVOption *, const char *, int *)" "\0"
-	"int (void *, const struct AVOption *, const char *, float *)" "\0"
-	"float *" "\0"
-	"int (void *, const struct AVOption *, const char *, long *)" "\0"
-	"int (void *, const struct AVOption *, const char *, struct AVRational *)" "\0"
-	"struct AVRational *" "\0"
-	"int (void *, const struct AVOption *, const char *, unsigned int *)" "\0"
-	"const struct AVOption *(void *, const char *, const char *, int, int)" "\0"
-	"const struct AVOption *(void *, const char *, const char *, int, int, void **)" "\0"
-	"int (void *, const char *, const char *)" "\0"
-	"void (struct AVOptionRanges **)" "\0"
-	"int (void *, const char *, int, unsigned char **)" "\0"
-	"int (void *, const char *, int, unsigned int, unsigned int, enum AVOptionType, void *)" "\0"
-	"int (void *, const char *, int, unsigned int *)" "\0"
-	"int (void *, const char *, int, struct AVChannelLayout *)" "\0"
-	"int (void *, const char *, int, struct AVDictionary **)" "\0"
-	"int (void *, const char *, int, double *)" "\0"
-	"int (void *, const char *, int, int *, int *)" "\0"
-	"int (void *, const char *, int, long *)" "\0"
-	"int (const char **, const char *, const char *, unsigned int, char **, char **)" "\0"
-	"const char **" "\0"
-	"int (void *, const char *, int, enum AVPixelFormat *)" "\0"
-	"int (void *, const char *, int, struct AVRational *)" "\0"
-	"int (void *, const char *, int, enum AVSampleFormat *)" "\0"
-	"enum AVSampleFormat *" "\0"
-	"int (void *, const struct AVOption *)" "\0"
-	"int (void *, const char *, int)" "\0"
-	"const struct AVOption *(const void *, const struct AVOption *)" "\0"
-	"int (void *, int, int, char **, char, char)" "\0"
-	"int (void *, const char *, const char *, int)" "\0"
-	"int (void *, const char *, int, unsigned int, unsigned int, enum AVOptionType, const void *)" "\0"
-	"int (void *, const char *, const unsigned char *, int, int)" "\0"
-	"int (void *, const char *, const struct AVChannelLayout *, int)" "\0"
-	"void (void *, int, int)" "\0"
-	"int (void *, struct AVDictionary **)" "\0"
-	"int (void *, struct AVDictionary **, int)" "\0"
-	"int (void *, const char *, const struct AVDictionary *, int)" "\0"
-	"int (void *, const char *, double, int)" "\0"
-	"int (void *, const char *, const char *const *, const char *, const char *)" "\0"
-	"int (void *, const char *, int, int, int)" "\0"
-	"int (void *, const char *, long, int)" "\0"
-	"int (void *, const char *, enum AVPixelFormat, int)" "\0"
-	"int (void *, const char *, struct AVRational, int)" "\0"
-	"int (void *, const char *, enum AVSampleFormat, int)" "\0"
-	"int (void *, void *, int, int)" "\0"
-	"int (struct AVPacket *, enum AVPacketSideDataType, unsigned char *, unsigned long)" "\0"
-	"struct AVPacket *(void)" "\0"
-	"struct AVPacket *(const struct AVPacket *)" "\0"
-	"const struct AVPacket *" "\0"
-	"int (struct AVPacket *, const struct AVPacket *)" "\0"
-	"void (struct AVPacket **)" "\0"
-	"struct AVPacket **" "\0"
-	"int (struct AVPacket *, unsigned char *, int)" "\0"
-	"unsigned char *(const struct AVPacket *, enum AVPacketSideDataType, unsigned long *)" "\0"
-	"int (struct AVPacket *)" "\0"
-	"void (struct AVPacket *, struct AVPacket *)" "\0"
-	"unsigned char *(struct AVPacket *, enum AVPacketSideDataType, unsigned long)" "\0"
-	"unsigned char *(const struct AVDictionary *, unsigned long *)" "\0"
-	"void (struct AVPacket *, struct AVRational, struct AVRational)" "\0"
-	"int (struct AVPacket *, enum AVPacketSideDataType, unsigned long)" "\0"
-	"struct AVPacketSideData *(struct AVPacketSideData **, int *, enum AVPacketSideDataType, void *, unsigned long, int)" "\0"
-	"struct AVPacketSideData **" "\0"
-	"void (struct AVPacketSideData **, int *)" "\0"
-	"int (struct AVPacketSideData **, int *, const struct AVFrameSideData *, unsigned int)" "\0"
-	"const struct AVPacketSideData *(const struct AVPacketSideData *, int, enum AVPacketSideDataType)" "\0"
-	"const struct AVPacketSideData *" "\0"
-	"const char *(enum AVPacketSideDataType)" "\0"
-	"struct AVPacketSideData *(struct AVPacketSideData **, int *, enum AVPacketSideDataType, unsigned long, int)" "\0"
-	"void (struct AVPacketSideData *, int *, enum AVPacketSideDataType)" "\0"
-	"int (struct AVFrameSideData ***, int *, const struct AVPacketSideData *, unsigned int)" "\0"
-	"int (const unsigned char *, unsigned long, struct AVDictionary **)" "\0"
-	"int (unsigned int *, const char *)" "\0"
-	"void (struct AVCodecParserContext *)" "\0"
-	"struct AVCodecParserContext *" "\0"
-	"struct AVCodecParserContext" "\0"
-	"const struct AVCodecParser *" "\0"
-	"const struct AVCodecParser" "\0"
-	"enum AVCodecID[7]" "\0"
-	"long[4]" "\0"
-	"enum AVPictureStructure" "\0"
-	"struct AVCodecParserContext *(enum AVCodecID)" "\0"
-	"const struct AVCodecParser *(void **)" "\0"
-	"int (struct AVCodecParserContext *, struct AVCodecContext *, unsigned char **, int *, const unsigned char *, int, long, long, long)" "\0"
-	"int (enum AVPixelFormat)" "\0"
-	"const struct AVPixFmtDescriptor *(enum AVPixelFormat)" "\0"
-	"enum AVPixelFormat (const struct AVPixFmtDescriptor *)" "\0"
-	"const struct AVPixFmtDescriptor *(const struct AVPixFmtDescriptor *)" "\0"
-	"int (enum AVPixelFormat, int *, int *)" "\0"
-	"enum AVPixelFormat (enum AVPixelFormat)" "\0"
-	"void (struct _IO_FILE *, const struct AVPacket *, int, const struct AVStream *)" "\0"
-	"const struct AVStream *" "\0"
-	"void (void *, int, const struct AVPacket *, int, const struct AVStream *)" "\0"
-	"int (struct AVIOContext *, const struct AVInputFormat **, const char *, void *, unsigned int, unsigned int)" "\0"
-	"const struct AVInputFormat **" "\0"
-	"const struct AVInputFormat *(const struct AVProbeData *, int)" "\0"
-	"const struct AVProbeData *" "\0"
-	"const struct AVProbeData" "\0"
-	"const struct AVInputFormat *(const struct AVProbeData *, int, int *)" "\0"
-	"void (struct AVFormatContext *, int, unsigned int)" "\0"
-	"int (struct AVFormatContext *, int, unsigned int)" "\0"
-	"int (struct AVFormatContext *, const struct AVFormatContext *, int, int)" "\0"
-	"const struct AVFormatContext *" "\0"
-	"unsigned int (struct AVRational)" "\0"
-	"void (unsigned short *, const unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int)" "\0"
-	"const unsigned char **" "\0"
-	"void (void *, const unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int, int)" "\0"
-	"void *(void *, unsigned long)" "\0"
-	"void *(void *, unsigned long, unsigned long)" "\0"
-	"int (void *, unsigned long)" "\0"
-	"int (void *, unsigned long, unsigned long)" "\0"
-	"int (int *, int *, long, long, long)" "\0"
-	"long (long, long, long)" "\0"
-	"long (struct AVRational, long, struct AVRational, int, long *, struct AVRational)" "\0"
-	"long (long, struct AVRational, struct AVRational)" "\0"
-	"long (long, struct AVRational, struct AVRational, enum AVRounding)" "\0"
-	"enum AVRounding" "\0"
-	"long (long, long, long, enum AVRounding)" "\0"
-	"int (unsigned char **, int *, int, int, enum AVSampleFormat, int)" "\0"
-	"int (unsigned char ***, int *, int, int, enum AVSampleFormat, int)" "\0"
-	"unsigned char ***" "\0"
-	"int (unsigned char *const *, unsigned char *const *, int, int, int, int, enum AVSampleFormat)" "\0"
-	"int (unsigned char **, int *, const unsigned char *, int, int, enum AVSampleFormat, int)" "\0"
-	"int (int *, int, int, enum AVSampleFormat, int)" "\0"
-	"int (unsigned char *const *, int, int, int, enum AVSampleFormat)" "\0"
-	"int (struct AVFormatContext **, int, char *, int)" "\0"
-	"struct AVFormatContext **" "\0"
-	"int (struct AVFormatContext *, int, long, int)" "\0"
-	"int (void *, const char *, const char *, const char *)" "\0"
-	"void (struct AVPacket *, int)" "\0"
-	"int (unsigned long, unsigned long, unsigned long *)" "\0"
-	"char *(const char *)" "\0"
-	"const struct AVClass *(void)" "\0"
-	"long (const struct AVStream *)" "\0"
-	"struct AVCodecParserContext *(const struct AVStream *)" "\0"
-	"int (int, char *, unsigned long)" "\0"
-	"char *(const char *, unsigned long)" "\0"
-	"void (char *, int, char *, int, char *, int, int *, char *, int, const char *)" "\0"
-	"const char *(void)" "\0"
-	"void (const unsigned short *, unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int)" "\0"
-	"const unsigned short *" "\0"
-	"const unsigned short" "\0"
-	"void (const void *, unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int)" "\0"
-	"int (struct AVFormatContext *, int)" "\0"
-	"unsigned int (unsigned char *, unsigned int)" "\0"
-	"void (struct AVCodecContext *, int *, int *)" "\0"
-	"void (struct AVCodecContext *, int *, int *, int *)" "\0"
-	"struct AVCodecContext *(const struct AVCodec *)" "\0"
-	"int (struct AVCodecContext *, struct AVSubtitle *, int *, const struct AVPacket *)" "\0"
-	"struct AVSubtitle *" "\0"
-	"struct AVSubtitle" "\0"
-	"struct AVSubtitleRect **" "\0"
-	"struct AVSubtitleRect *" "\0"
-	"struct AVSubtitleRect" "\0"
-	"unsigned char *[4]" "\0"
-	"int[4]" "\0"
-	"enum AVSubtitleType" "\0"
-	"const struct AVCodecDescriptor *(enum AVCodecID)" "\0"
-	"const struct AVCodecDescriptor *(const char *)" "\0"
-	"const struct AVCodecDescriptor *(const struct AVCodecDescriptor *)" "\0"
-	"int (struct AVCodecContext *, struct AVDictionary **)" "\0"
-	"int (struct AVCodecContext *, unsigned char *, int, const struct AVSubtitle *)" "\0"
-	"const struct AVSubtitle *" "\0"
-	"int (struct AVFrame *, int, enum AVSampleFormat, const unsigned char *, int, int)" "\0"
-	"enum AVPixelFormat (const enum AVPixelFormat *, enum AVPixelFormat, int, int *)" "\0"
-	"const struct AVCodec *(enum AVCodecID)" "\0"
-	"const struct AVCodec *(const char *)" "\0"
-	"void (struct AVCodecContext *)" "\0"
-	"void (struct AVCodecContext **)" "\0"
-	"struct AVCodecContext **" "\0"
-	"const struct AVCodecHWConfig *(const struct AVCodec *, int)" "\0"
-	"const struct AVCodecHWConfig *" "\0"
-	"const struct AVCodecHWConfig" "\0"
-	"int (struct AVCodecContext *, struct AVBufferRef *, enum AVPixelFormat, struct AVBufferRef **)" "\0"
-	"const char *(enum AVCodecID)" "\0"
-	"int (const struct AVCodecContext *, const struct AVCodec *, enum AVCodecConfig, unsigned int, const void **, int *)" "\0"
-	"const struct AVCodecContext *" "\0"
-	"enum AVCodecConfig" "\0"
-	"const void **" "\0"
-	"enum AVMediaType (enum AVCodecID)" "\0"
-	"int (struct AVCodecContext *)" "\0"
-	"int (struct AVCodecContext *, const struct AVCodec *, struct AVDictionary **)" "\0"
-	"struct AVCodecParameters *(void)" "\0"
-	"int (struct AVCodecParameters *, const struct AVCodecParameters *)" "\0"
-	"void (struct AVCodecParameters **)" "\0"
-	"struct AVCodecParameters **" "\0"
-	"int (struct AVCodecParameters *, const struct AVCodecContext *)" "\0"
-	"int (struct AVCodecContext *, const struct AVCodecParameters *)" "\0"
-	"unsigned int (enum AVPixelFormat)" "\0"
-	"const char *(enum AVCodecID, int)" "\0"
-	"int (struct AVCodecContext *, struct AVFrame *)" "\0"
-	"int (struct AVCodecContext *, struct AVFrame *, unsigned int)" "\0"
-	"int (struct AVCodecContext *, struct AVPacket *)" "\0"
-	"int (struct AVCodecContext *, const struct AVFrame *)" "\0"
-	"int (struct AVCodecContext *, const struct AVPacket *)" "\0"
-	"void (char *, int, struct AVCodecContext *, int)" "\0"
-	"unsigned int (void)" "\0"
-	"struct AVFormatContext *(void)" "\0"
-	"int (struct AVFormatContext **, const struct AVOutputFormat *, const char *, const char *)" "\0"
-	"void (struct AVFormatContext **)" "\0"
-	"int (struct AVFormatContext *, struct AVDictionary **)" "\0"
-	"void (struct AVFormatContext *)" "\0"
-	"const struct AVCodecTag *(void)" "\0"
-	"const struct AVCodecTag *" "\0"
-	"int (const struct AVStream *)" "\0"
-	"const struct AVIndexEntry *(struct AVStream *, int)" "\0"
-	"const struct AVIndexEntry *" "\0"
-	"const struct AVIndexEntry" "\0"
-	"const struct AVIndexEntry *(struct AVStream *, long, int)" "\0"
-	"int (struct AVFormatContext *, struct AVStream *, const char *)" "\0"
-	"struct AVStream *(struct AVFormatContext *, const struct AVCodec *)" "\0"
-	"int (struct AVFormatContext **, const char *, const struct AVInputFormat *, struct AVDictionary **)" "\0"
-	"int (const struct AVOutputFormat *, enum AVCodecID, int)" "\0"
-	"int (struct AVFormatContext *, enum AVFormatCommandID, void **)" "\0"
-	"enum AVFormatCommandID" "\0"
-	"int (struct AVFormatContext *, int, long, long, long, int)" "\0"
-	"int (struct AVFormatContext *, enum AVFormatCommandID, void *)" "\0"
-	"int (struct AVStreamGroup *, struct AVStream *)" "\0"
-	"int (struct AVStreamGroup *, struct AVStreamGroup *)" "\0"
-	"struct AVStreamGroup *(struct AVFormatContext *, enum AVStreamGroupParamsType, struct AVDictionary **)" "\0"
-	"const char *(enum AVStreamGroupParamsType)" "\0"
-	"int (struct AVIOContext *, struct AVIOContext **)" "\0"
-	"struct AVIOContext *(unsigned char *, int, int, void *, int (*)(void *, unsigned char *, int), int (*)(void *, const unsigned char *, int), long (*)(void *, long, int))" "\0"
-	"int (const char *, int)" "\0"
-	"int (struct AVIOContext *)" "\0"
-	"int (struct AVIODirContext **)" "\0"
-	"struct AVIODirContext **" "\0"
-	"struct AVIODirContext *" "\0"
-	"struct AVIODirContext" "\0"
-	"int (struct AVIOContext *, unsigned char **)" "\0"
-	"int (struct AVIOContext **)" "\0"
-	"void (struct AVIOContext **)" "\0"
-	"const char *(void **, int)" "\0"
-	"const char *(const char *)" "\0"
-	"void (struct AVIOContext *)" "\0"
-	"void (struct AVIODirEntry **)" "\0"
-	"struct AVIODirEntry **" "\0"
-	"struct AVIODirEntry *" "\0"
-	"struct AVIODirEntry" "\0"
-	"int (struct AVIOContext *, int, char *, int)" "\0"
-	"int (struct AVIOContext **, const char *, int)" "\0"
-	"int (struct AVIOContext **, const char *, int, const struct AVIOInterruptCB *, struct AVDictionary **)" "\0"
-	"const struct AVIOInterruptCB *" "\0"
-	"int (struct AVIODirContext **, const char *, struct AVDictionary **)" "\0"
-	"int (struct AVIODirContext **, const char *, const struct AVIOInterruptCB *, struct AVDictionary **)" "\0"
-	"int (struct AVIOContext *, int)" "\0"
-	"void (struct AVIOContext *, const char *const *)" "\0"
-	"int (struct AVIOContext *, const char *, ...)" "\0"
-	"const struct AVClass *(const char *)" "\0"
-	"int (struct AVIOContext *, const char *)" "\0"
-	"unsigned int (struct AVIOContext *)" "\0"
-	"unsigned long (struct AVIOContext *)" "\0"
-	"int (struct AVIOContext *, unsigned char *, int)" "\0"
-	"int (struct AVIODirContext *, struct AVIODirEntry **)" "\0"
-	"int (struct AVIOContext *, struct AVBPrint *, unsigned long)" "\0"
-	"long (struct AVIOContext *, long, int)" "\0"
-	"long (struct AVIOContext *, int, long, int)" "\0"
-	"long (struct AVIOContext *)" "\0"
-	"long (struct AVIOContext *, long)" "\0"
-	"int (struct AVIOContext *, const char *, struct __va_list_tag *)" "\0"
-	"void (struct AVIOContext *, int)" "\0"
-	"void (struct AVIOContext *, unsigned int)" "\0"
-	"void (struct AVIOContext *, unsigned long)" "\0"
-	"void (struct AVIOContext *, const unsigned char *, int)" "\0"
-	"void (struct AVIOContext *, long, enum AVIODataMarkerType)" "\0"
-	"void (struct AVSubtitle *)" "\0"
-	"struct SwrContext *(void)" "\0"
-	"struct SwrContext *" "\0"
-	"struct SwrContext" "\0"
-	"int (struct SwrContext **, const struct AVChannelLayout *, enum AVSampleFormat, int, const struct AVChannelLayout *, enum AVSampleFormat, int, int, void *)" "\0"
-	"struct SwrContext **" "\0"
-	"int (const struct AVChannelLayout *, const struct AVChannelLayout *, double, double, double, double, double, double *, long, enum AVMatrixEncoding, void *)" "\0"
-	"enum AVMatrixEncoding" "\0"
-	"void (struct SwrContext *)" "\0"
-	"int (struct SwrContext *, const struct AVFrame *, const struct AVFrame *)" "\0"
-	"int (struct SwrContext *, unsigned char *const *, int, const unsigned char *const *, int)" "\0"
-	"int (struct SwrContext *, struct AVFrame *, const struct AVFrame *)" "\0"
-	"int (struct SwrContext *, int)" "\0"
-	"void (struct SwrContext **)" "\0"
-	"long (struct SwrContext *, long)" "\0"
-	"int (struct SwrContext *)" "\0"
-	"int (struct SwrContext *, const int *)" "\0"
-	"int (struct SwrContext *, int, int)" "\0"
-	"int (struct SwrContext *, const double *, int)" "\0"
-	"const double *" "\0"
-	"const double" "\0"
-	"struct SwsVector *(int)" "\0"
-	"struct SwsVector *" "\0"
-	"struct SwsVector" "\0"
-	"struct SwsContext *(void)" "\0"
-	"struct SwsContext *" "\0"
-	"struct SwsContext" "\0"
-	"double[2]" "\0"
-	"enum SwsDither" "\0"
-	"enum SwsAlphaBlend" "\0"
-	"enum SwsScaler" "\0"
-	"enum SwsBackend" "\0"
-	"void (const unsigned char *, unsigned char *, int, const unsigned char *)" "\0"
-	"void (struct SwsContext *)" "\0"
-	"int (struct SwsContext *, const struct AVFrame *, const struct AVFrame *)" "\0"
-	"int (struct SwsContext *, struct AVFrame *, const struct AVFrame *)" "\0"
-	"void (struct SwsFilter *)" "\0"
-	"struct SwsFilter *" "\0"
-	"struct SwsFilter" "\0"
-	"void (struct SwsVector *)" "\0"
-	"void (struct SwsContext **)" "\0"
-	"struct SwsContext **" "\0"
-	"struct SwsContext *(struct SwsContext *, int, int, enum AVPixelFormat, int, int, enum AVPixelFormat, int, struct SwsFilter *, struct SwsFilter *, const double *)" "\0"
-	"const int *(int)" "\0"
-	"int (struct SwsContext *, int **, int *, int **, int *, int *, int *, int *)" "\0"
-	"int **" "\0"
-	"struct SwsContext *(int, int, enum AVPixelFormat, int, int, enum AVPixelFormat, int, struct SwsFilter *, struct SwsFilter *, const double *)" "\0"
-	"struct SwsFilter *(float, float, float, float, float, float, int)" "\0"
-	"struct SwsVector *(double, double)" "\0"
-	"int (struct SwsContext *, struct SwsFilter *, struct SwsFilter *)" "\0"
-	"int (const struct AVFrame *, const struct AVFrame *)" "\0"
-	"void (struct SwsVector *, double)" "\0"
-	"int (struct SwsContext *, unsigned int, unsigned int)" "\0"
-	"unsigned int (const struct SwsContext *)" "\0"
-	"const struct SwsContext *" "\0"
-	"int (struct SwsContext *, const unsigned char *const *, const int *, int, int, unsigned char *const *, const int *)" "\0"
-	"int (struct SwsContext *, const int *, int, const int *, int, int, int, int)" "\0"
-	"int (enum AVColorSpace, int)" "\0"
-	"int (enum AVPixelFormat, int)" "\0"
-	"int (const struct AVFrame *, int)" "\0"
-	"int (enum AVColorPrimaries, int)" "\0"
-	"int (enum AVColorTransferCharacteristic, int)" "\0"
-	"num" "\0"
-	"den" "\0"
-	"def" "\0"
-	"size_min" "\0"
-	"size_max" "\0"
-	"sep" "\0"
-	"i64" "\0"
-	"dbl" "\0"
-	"str" "\0"
-	"q" "\0"
-	"arr" "\0"
-	"name" "\0"
-	"help" "\0"
-	"offset" "\0"
-	"type" "\0"
-	"default_val" "\0"
-	"min" "\0"
-	"max" "\0"
-	"flags" "\0"
-	"unit" "\0"
-	"value_min" "\0"
-	"value_max" "\0"
-	"component_min" "\0"
-	"component_max" "\0"
-	"is_range" "\0"
-	"range" "\0"
-	"nb_ranges" "\0"
-	"nb_components" "\0"
-	"class_name" "\0"
-	"item_name" "\0"
-	"option" "\0"
-	"version" "\0"
-	"log_level_offset_offset" "\0"
-	"parent_log_context_offset" "\0"
-	"category" "\0"
-	"get_category" "\0"
-	"query_ranges" "\0"
-	"child_next" "\0"
-	"child_class_iterate" "\0"
-	"state_flags_offset" "\0"
-	"data" "\0"
-	"size" "\0"
-	"id" "\0"
-	"opaque" "\0"
-	"mask" "\0"
-	"map" "\0"
-	"order" "\0"
-	"nb_channels" "\0"
-	"u" "\0"
-	"codec_type" "\0"
-	"codec_id" "\0"
-	"codec_tag" "\0"
-	"extradata" "\0"
-	"extradata_size" "\0"
-	"coded_side_data" "\0"
-	"nb_coded_side_data" "\0"
-	"format" "\0"
-	"bit_rate" "\0"
-	"bits_per_coded_sample" "\0"
-	"bits_per_raw_sample" "\0"
-	"profile" "\0"
-	"level" "\0"
-	"width" "\0"
-	"height" "\0"
-	"sample_aspect_ratio" "\0"
-	"framerate" "\0"
-	"field_order" "\0"
-	"color_range" "\0"
-	"color_primaries" "\0"
-	"color_trc" "\0"
-	"color_space" "\0"
-	"chroma_location" "\0"
-	"video_delay" "\0"
-	"ch_layout" "\0"
-	"sample_rate" "\0"
-	"block_align" "\0"
-	"frame_size" "\0"
-	"initial_padding" "\0"
-	"trailing_padding" "\0"
-	"seek_preroll" "\0"
-	"alpha_mode" "\0"
-	"buffer" "\0"
-	"buf" "\0"
-	"pts" "\0"
-	"dts" "\0"
-	"stream_index" "\0"
-	"side_data" "\0"
-	"side_data_elems" "\0"
-	"duration" "\0"
-	"pos" "\0"
-	"opaque_ref" "\0"
-	"time_base" "\0"
-	"av_class" "\0"
-	"index" "\0"
-	"codecpar" "\0"
-	"priv_data" "\0"
-	"start_time" "\0"
-	"nb_frames" "\0"
-	"disposition" "\0"
-	"discard" "\0"
-	"metadata" "\0"
-	"avg_frame_rate" "\0"
-	"attached_pic" "\0"
-	"event_flags" "\0"
-	"r_frame_rate" "\0"
-	"pts_wrap_bits" "\0"
-	"buffer_size" "\0"
-	"buf_ptr" "\0"
-	"buf_end" "\0"
-	"read_packet" "\0"
-	"write_packet" "\0"
-	"seek" "\0"
-	"eof_reached" "\0"
-	"error" "\0"
-	"write_flag" "\0"
-	"max_packet_size" "\0"
-	"min_packet_size" "\0"
-	"checksum" "\0"
-	"checksum_ptr" "\0"
-	"update_checksum" "\0"
-	"read_pause" "\0"
-	"read_seek" "\0"
-	"seekable" "\0"
-	"direct" "\0"
-	"protocol_whitelist" "\0"
-	"protocol_blacklist" "\0"
-	"write_data_type" "\0"
-	"ignore_boundary_point" "\0"
-	"buf_ptr_max" "\0"
-	"bytes_read" "\0"
-	"bytes_written" "\0"
-	"long_name" "\0"
-	"capabilities" "\0"
-	"max_lowres" "\0"
-	"priv_class" "\0"
-	"profiles" "\0"
-	"wrapper_name" "\0"
-	"max_bitrate" "\0"
-	"min_bitrate" "\0"
-	"avg_bitrate" "\0"
-	"vbv_delay" "\0"
-	"extensions" "\0"
-	"mime_type" "\0"
-	"key" "\0"
-	"value" "\0"
-	"audio_codec" "\0"
-	"video_codec" "\0"
-	"subtitle_codec" "\0"
-	"idx" "\0"
-	"horizontal" "\0"
-	"vertical" "\0"
-	"nb_tiles" "\0"
-	"coded_width" "\0"
-	"coded_height" "\0"
-	"offsets" "\0"
-	"background" "\0"
-	"horizontal_offset" "\0"
-	"vertical_offset" "\0"
-	"el_index" "\0"
-	"lcevc_index" "\0"
-	"metadata_index" "\0"
-	"iamf_audio_element" "\0"
-	"iamf_mix_presentation" "\0"
-	"tile_grid" "\0"
-	"layered_video" "\0"
-	"lcevc" "\0"
-	"tref" "\0"
-	"stream" "\0"
-	"stream_group" "\0"
-	"params" "\0"
-	"nb_streams" "\0"
-	"streams" "\0"
-	"nb_entries" "\0"
-	"entries" "\0"
-	"start" "\0"
-	"end" "\0"
-	"nb_stream_indexes" "\0"
-	"program_num" "\0"
-	"pmt_pid" "\0"
-	"pcr_pid" "\0"
-	"pmt_version" "\0"
-	"end_time" "\0"
-	"pts_wrap_reference" "\0"
-	"pts_wrap_behavior" "\0"
-	"callback" "\0"
-	"iformat" "\0"
-	"oformat" "\0"
-	"pb" "\0"
-	"ctx_flags" "\0"
-	"nb_stream_groups" "\0"
-	"stream_groups" "\0"
-	"nb_chapters" "\0"
-	"chapters" "\0"
-	"url" "\0"
-	"packet_size" "\0"
-	"max_delay" "\0"
-	"probesize" "\0"
-	"max_analyze_duration" "\0"
-	"keylen" "\0"
-	"nb_programs" "\0"
-	"programs" "\0"
-	"video_codec_id" "\0"
-	"audio_codec_id" "\0"
-	"subtitle_codec_id" "\0"
-	"data_codec_id" "\0"
-	"start_time_realtime" "\0"
-	"fps_probe_size" "\0"
-	"error_recognition" "\0"
-	"interrupt_callback" "\0"
-	"debug" "\0"
-	"max_streams" "\0"
-	"max_index_size" "\0"
-	"max_picture_buffer" "\0"
-	"max_interleave_delta" "\0"
-	"max_ts_probe" "\0"
-	"max_chunk_duration" "\0"
-	"max_chunk_size" "\0"
-	"max_probe_packets" "\0"
-	"strict_std_compliance" "\0"
-	"avoid_negative_ts" "\0"
-	"audio_preload" "\0"
-	"use_wallclock_as_timestamps" "\0"
-	"skip_estimate_duration_from_pts" "\0"
-	"avio_flags" "\0"
-	"duration_estimation_method" "\0"
-	"skip_initial_bytes" "\0"
-	"correct_ts_overflow" "\0"
-	"seek2any" "\0"
-	"flush_packets" "\0"
-	"probe_score" "\0"
-	"format_probesize" "\0"
-	"codec_whitelist" "\0"
-	"format_whitelist" "\0"
-	"io_repositioned" "\0"
-	"data_codec" "\0"
-	"metadata_header_padding" "\0"
-	"control_message_cb" "\0"
-	"output_ts_offset" "\0"
-	"dump_separator" "\0"
-	"io_open" "\0"
-	"io_close2" "\0"
-	"duration_probesize" "\0"
-	"recursion_limit" "\0"
-	"linesize" "\0"
-	"extended_data" "\0"
-	"nb_samples" "\0"
-	"pict_type" "\0"
-	"pkt_dts" "\0"
-	"quality" "\0"
-	"repeat_pict" "\0"
-	"extended_buf" "\0"
-	"nb_extended_buf" "\0"
-	"nb_side_data" "\0"
-	"colorspace" "\0"
-	"best_effort_timestamp" "\0"
-	"decode_error_flags" "\0"
-	"hw_frames_ctx" "\0"
-	"crop_top" "\0"
-	"crop_bottom" "\0"
-	"crop_left" "\0"
-	"crop_right" "\0"
-	"private_ref" "\0"
-	"props" "\0"
-	"start_frame" "\0"
-	"end_frame" "\0"
-	"qscale" "\0"
-	"quality_factor" "\0"
-	"pix_fmt" "\0"
-	"mime_types" "\0"
-	"log_level_offset" "\0"
-	"codec" "\0"
-	"internal" "\0"
-	"flags2" "\0"
-	"pkt_timebase" "\0"
-	"delay" "\0"
-	"sw_pix_fmt" "\0"
-	"chroma_sample_location" "\0"
-	"refs" "\0"
-	"has_b_frames" "\0"
-	"slice_flags" "\0"
-	"draw_horiz_band" "\0"
-	"get_format" "\0"
-	"max_b_frames" "\0"
-	"b_quant_factor" "\0"
-	"b_quant_offset" "\0"
-	"i_quant_factor" "\0"
-	"i_quant_offset" "\0"
-	"lumi_masking" "\0"
-	"temporal_cplx_masking" "\0"
-	"spatial_cplx_masking" "\0"
-	"p_masking" "\0"
-	"dark_masking" "\0"
-	"nsse_weight" "\0"
-	"me_cmp" "\0"
-	"me_sub_cmp" "\0"
-	"mb_cmp" "\0"
-	"ildct_cmp" "\0"
-	"dia_size" "\0"
-	"last_predictor_count" "\0"
-	"me_pre_cmp" "\0"
-	"pre_dia_size" "\0"
-	"me_subpel_quality" "\0"
-	"me_range" "\0"
-	"mb_decision" "\0"
-	"intra_matrix" "\0"
-	"inter_matrix" "\0"
-	"chroma_intra_matrix" "\0"
-	"intra_dc_precision" "\0"
-	"mb_lmin" "\0"
-	"mb_lmax" "\0"
-	"bidir_refine" "\0"
-	"keyint_min" "\0"
-	"gop_size" "\0"
-	"mv0_threshold" "\0"
-	"slices" "\0"
-	"sample_fmt" "\0"
-	"cutoff" "\0"
-	"audio_service_type" "\0"
-	"request_sample_fmt" "\0"
-	"get_buffer2" "\0"
-	"bit_rate_tolerance" "\0"
-	"global_quality" "\0"
-	"compression_level" "\0"
-	"qcompress" "\0"
-	"qblur" "\0"
-	"qmin" "\0"
-	"qmax" "\0"
-	"max_qdiff" "\0"
-	"rc_buffer_size" "\0"
-	"rc_override_count" "\0"
-	"rc_override" "\0"
-	"rc_max_rate" "\0"
-	"rc_min_rate" "\0"
-	"rc_max_available_vbv_use" "\0"
-	"rc_min_vbv_overflow_use" "\0"
-	"rc_initial_buffer_occupancy" "\0"
-	"trellis" "\0"
-	"stats_out" "\0"
-	"stats_in" "\0"
-	"workaround_bugs" "\0"
-	"error_concealment" "\0"
-	"err_recognition" "\0"
-	"hwaccel" "\0"
-	"hwaccel_context" "\0"
-	"hw_device_ctx" "\0"
-	"hwaccel_flags" "\0"
-	"extra_hw_frames" "\0"
-	"dct_algo" "\0"
-	"idct_algo" "\0"
-	"thread_count" "\0"
-	"thread_type" "\0"
-	"active_thread_type" "\0"
-	"execute" "\0"
-	"execute2" "\0"
-	"skip_loop_filter" "\0"
-	"skip_idct" "\0"
-	"skip_frame" "\0"
-	"skip_alpha" "\0"
-	"skip_top" "\0"
-	"skip_bottom" "\0"
-	"lowres" "\0"
-	"codec_descriptor" "\0"
-	"sub_charenc" "\0"
-	"sub_charenc_mode" "\0"
-	"subtitle_header_size" "\0"
-	"subtitle_header" "\0"
-	"export_side_data" "\0"
-	"max_pixels" "\0"
-	"apply_cropping" "\0"
-	"discard_damaged_percentage" "\0"
-	"max_samples" "\0"
-	"get_encode_buffer" "\0"
-	"frame_num" "\0"
-	"side_data_prefer_packet" "\0"
-	"nb_side_data_prefer_packet" "\0"
-	"decoded_side_data" "\0"
-	"nb_decoded_side_data" "\0"
-	"skip_pred" "\0"
-	"plane" "\0"
-	"step" "\0"
-	"shift" "\0"
-	"depth" "\0"
-	"log2_chroma_w" "\0"
-	"log2_chroma_h" "\0"
-	"comp" "\0"
-	"alias" "\0"
-	"_flags" "\0"
-	"_IO_read_ptr" "\0"
-	"_IO_read_end" "\0"
-	"_IO_read_base" "\0"
-	"_IO_write_base" "\0"
-	"_IO_write_ptr" "\0"
-	"_IO_write_end" "\0"
-	"_IO_buf_base" "\0"
-	"_IO_buf_end" "\0"
-	"_IO_save_base" "\0"
-	"_IO_backup_base" "\0"
-	"_IO_save_end" "\0"
-	"_markers" "\0"
-	"_chain" "\0"
-	"_fileno" "\0"
-	"_flags2" "\0"
-	"_short_backupbuf" "\0"
-	"_old_offset" "\0"
-	"_cur_column" "\0"
-	"_vtable_offset" "\0"
-	"_shortbuf" "\0"
-	"_lock" "\0"
-	"_offset" "\0"
-	"_codecvt" "\0"
-	"_wide_data" "\0"
-	"_freeres_list" "\0"
-	"_freeres_buf" "\0"
-	"_prevchain" "\0"
-	"_mode" "\0"
-	"_unused3" "\0"
-	"_total_written" "\0"
-	"_unused2" "\0"
-	"valid_hw_formats" "\0"
-	"valid_sw_formats" "\0"
-	"min_width" "\0"
-	"min_height" "\0"
-	"max_width" "\0"
-	"max_height" "\0"
-	"codec_ids" "\0"
-	"parser" "\0"
-	"frame_offset" "\0"
-	"cur_offset" "\0"
-	"next_frame_offset" "\0"
-	"last_pts" "\0"
-	"last_dts" "\0"
-	"fetch_timestamp" "\0"
-	"cur_frame_start_index" "\0"
-	"cur_frame_offset" "\0"
-	"cur_frame_pts" "\0"
-	"cur_frame_dts" "\0"
-	"cur_frame_end" "\0"
-	"key_frame" "\0"
-	"dts_sync_point" "\0"
-	"dts_ref_dts_delta" "\0"
-	"pts_dts_delta" "\0"
-	"cur_frame_pos" "\0"
-	"last_pos" "\0"
-	"picture_structure" "\0"
-	"output_picture_number" "\0"
-	"filename" "\0"
-	"buf_size" "\0"
-	"x" "\0"
-	"y" "\0"
-	"w" "\0"
-	"h" "\0"
-	"nb_colors" "\0"
-	"text" "\0"
-	"ass" "\0"
-	"start_display_time" "\0"
-	"end_display_time" "\0"
-	"num_rects" "\0"
-	"rects" "\0"
-	"methods" "\0"
-	"device_type" "\0"
-	"timestamp" "\0"
-	"min_distance" "\0"
-	"utf8" "\0"
-	"modification_timestamp" "\0"
-	"access_timestamp" "\0"
-	"status_change_timestamp" "\0"
-	"user_id" "\0"
-	"group_id" "\0"
-	"filemode" "\0"
-	"coeff" "\0"
-	"length" "\0"
-	"scaler_params" "\0"
-	"threads" "\0"
-	"dither" "\0"
-	"alpha_blend" "\0"
-	"gamma_flag" "\0"
-	"src_w" "\0"
-	"src_h" "\0"
-	"dst_w" "\0"
-	"dst_h" "\0"
-	"src_format" "\0"
-	"dst_format" "\0"
-	"src_range" "\0"
-	"dst_range" "\0"
-	"src_v_chr_pos" "\0"
-	"src_h_chr_pos" "\0"
-	"dst_v_chr_pos" "\0"
-	"dst_h_chr_pos" "\0"
-	"intent" "\0"
-	"scaler" "\0"
-	"scaler_sub" "\0"
-	"backends" "\0"
-	"lumH" "\0"
-	"lumV" "\0"
-	"chrH" "\0"
-	"chrV" "\0"
-	"av_add_index_entry" "\0"
-	"av_add_q" "\0"
-	"av_add_stable" "\0"
-	"av_alpha_mode_from_name" "\0"
-	"av_alpha_mode_name" "\0"
-	"av_append_packet" "\0"
-	"av_bessel_i0" "\0"
-	"av_buffer_alloc" "\0"
-	"av_buffer_allocz" "\0"
-	"av_buffer_create" "\0"
-	"av_buffer_default_free" "\0"
-	"av_buffer_get_opaque" "\0"
-	"av_buffer_get_ref_count" "\0"
-	"av_buffer_is_writable" "\0"
-	"av_buffer_make_writable" "\0"
-	"av_buffer_pool_buffer_get_opaque" "\0"
-	"av_buffer_pool_get" "\0"
-	"av_buffer_pool_init" "\0"
-	"av_buffer_pool_init2" "\0"
-	"av_buffer_pool_uninit" "\0"
-	"av_buffer_realloc" "\0"
-	"av_buffer_ref" "\0"
-	"av_buffer_replace" "\0"
-	"av_buffer_unref" "\0"
-	"av_calloc" "\0"
-	"av_channel_description" "\0"
-	"av_channel_description_bprint" "\0"
-	"av_channel_from_string" "\0"
-	"av_channel_layout_ambisonic_order" "\0"
-	"av_channel_layout_channel_from_index" "\0"
-	"av_channel_layout_channel_from_string" "\0"
-	"av_channel_layout_check" "\0"
-	"av_channel_layout_compare" "\0"
-	"av_channel_layout_copy" "\0"
-	"av_channel_layout_custom_init" "\0"
-	"av_channel_layout_default" "\0"
-	"av_channel_layout_describe" "\0"
-	"av_channel_layout_describe_bprint" "\0"
-	"av_channel_layout_from_mask" "\0"
-	"av_channel_layout_from_string" "\0"
-	"av_channel_layout_index_from_channel" "\0"
-	"av_channel_layout_index_from_string" "\0"
-	"av_channel_layout_retype" "\0"
-	"av_channel_layout_standard" "\0"
-	"av_channel_layout_subset" "\0"
-	"av_channel_layout_uninit" "\0"
-	"av_channel_name" "\0"
-	"av_channel_name_bprint" "\0"
-	"av_chroma_location_enum_to_pos" "\0"
-	"av_chroma_location_from_name" "\0"
-	"av_chroma_location_name" "\0"
-	"av_chroma_location_pos_to_enum" "\0"
-	"av_codec_get_id" "\0"
-	"av_codec_get_tag" "\0"
-	"av_codec_get_tag2" "\0"
-	"av_codec_is_decoder" "\0"
-	"av_codec_is_encoder" "\0"
-	"av_codec_iterate" "\0"
-	"av_color_primaries_from_name" "\0"
-	"av_color_primaries_name" "\0"
-	"av_color_range_from_name" "\0"
-	"av_color_range_name" "\0"
-	"av_color_space_from_name" "\0"
-	"av_color_space_name" "\0"
-	"av_color_transfer_from_name" "\0"
-	"av_color_transfer_name" "\0"
-	"av_compare_mod" "\0"
-	"av_compare_ts" "\0"
-	"av_container_fifo_alloc_avpacket" "\0"
-	"av_cpb_properties_alloc" "\0"
-	"av_cpu_count" "\0"
-	"av_cpu_force_count" "\0"
-	"av_cpu_max_align" "\0"
-	"av_d2q" "\0"
-	"av_default_get_category" "\0"
-	"av_default_item_name" "\0"
-	"av_demuxer_iterate" "\0"
-	"av_dict_copy" "\0"
-	"av_dict_count" "\0"
-	"av_dict_free" "\0"
-	"av_dict_get" "\0"
-	"av_dict_get_string" "\0"
-	"av_dict_iterate" "\0"
-	"av_dict_parse_string" "\0"
-	"av_dict_set" "\0"
-	"av_dict_set_int" "\0"
-	"av_disposition_from_string" "\0"
-	"av_disposition_to_string" "\0"
-	"av_div_q" "\0"
-	"av_dump_format" "\0"
-	"av_dynarray2_add" "\0"
-	"av_dynarray_add" "\0"
-	"av_dynarray_add_nofree" "\0"
-	"av_fast_malloc" "\0"
-	"av_fast_mallocz" "\0"
-	"av_fast_padded_malloc" "\0"
-	"av_fast_padded_mallocz" "\0"
-	"av_fast_realloc" "\0"
-	"av_filename_number_test" "\0"
-	"av_find_best_pix_fmt_of_2" "\0"
-	"av_find_best_stream" "\0"
-	"av_find_default_stream_index" "\0"
-	"av_find_input_format" "\0"
-	"av_find_nearest_q_idx" "\0"
-	"av_find_program_from_stream" "\0"
-	"av_force_cpu_flags" "\0"
-	"av_fourcc_make_string" "\0"
-	"av_frame_alloc" "\0"
-	"av_frame_apply_cropping" "\0"
-	"av_frame_clone" "\0"
-	"av_frame_copy" "\0"
-	"av_frame_copy_props" "\0"
-	"av_frame_free" "\0"
-	"av_frame_get_buffer" "\0"
-	"av_frame_get_plane_buffer" "\0"
-	"av_frame_get_side_data" "\0"
-	"av_frame_is_writable" "\0"
-	"av_frame_make_writable" "\0"
-	"av_frame_move_ref" "\0"
-	"av_frame_new_side_data" "\0"
-	"av_frame_new_side_data_from_buf" "\0"
-	"av_frame_ref" "\0"
-	"av_frame_remove_side_data" "\0"
-	"av_frame_replace" "\0"
-	"av_frame_side_data_add" "\0"
-	"av_frame_side_data_clone" "\0"
-	"av_frame_side_data_desc" "\0"
-	"av_frame_side_data_free" "\0"
-	"av_frame_side_data_get_c" "\0"
-	"av_frame_side_data_name" "\0"
-	"av_frame_side_data_new" "\0"
-	"av_frame_side_data_remove" "\0"
-	"av_frame_side_data_remove_by_props" "\0"
-	"av_frame_unref" "\0"
-	"av_free" "\0"
-	"av_freep" "\0"
-	"av_gcd" "\0"
-	"av_gcd_q" "\0"
-	"av_get_alt_sample_fmt" "\0"
-	"av_get_audio_frame_duration" "\0"
-	"av_get_audio_frame_duration2" "\0"
-	"av_get_bits_per_pixel" "\0"
-	"av_get_bits_per_sample" "\0"
-	"av_get_bytes_per_sample" "\0"
-	"av_get_cpu_flags" "\0"
-	"av_get_exact_bits_per_sample" "\0"
-	"av_get_frame_filename" "\0"
-	"av_get_frame_filename2" "\0"
-	"av_get_media_type_string" "\0"
-	"av_get_output_timestamp" "\0"
-	"av_get_packed_sample_fmt" "\0"
-	"av_get_packet" "\0"
-	"av_get_padded_bits_per_pixel" "\0"
-	"av_get_pcm_codec" "\0"
-	"av_get_picture_type_char" "\0"
-	"av_get_pix_fmt" "\0"
-	"av_get_pix_fmt_loss" "\0"
-	"av_get_pix_fmt_name" "\0"
-	"av_get_pix_fmt_string" "\0"
-	"av_get_planar_sample_fmt" "\0"
-	"av_get_profile_name" "\0"
-	"av_get_sample_fmt" "\0"
-	"av_get_sample_fmt_name" "\0"
-	"av_get_sample_fmt_string" "\0"
-	"av_get_time_base_q" "\0"
-	"av_grow_packet" "\0"
-	"av_guess_codec" "\0"
-	"av_guess_format" "\0"
-	"av_guess_frame_rate" "\0"
-	"av_guess_sample_aspect_ratio" "\0"
-	"av_hex_dump" "\0"
-	"av_hex_dump_log" "\0"
-	"av_hwdevice_ctx_alloc" "\0"
-	"av_hwdevice_ctx_create" "\0"
-	"av_hwdevice_ctx_create_derived" "\0"
-	"av_hwdevice_ctx_create_derived_opts" "\0"
-	"av_hwdevice_ctx_init" "\0"
-	"av_hwdevice_find_type_by_name" "\0"
-	"av_hwdevice_get_hwframe_constraints" "\0"
-	"av_hwdevice_get_type_name" "\0"
-	"av_hwdevice_hwconfig_alloc" "\0"
-	"av_hwdevice_iterate_types" "\0"
-	"av_hwframe_constraints_free" "\0"
-	"av_hwframe_ctx_alloc" "\0"
-	"av_hwframe_ctx_create_derived" "\0"
-	"av_hwframe_ctx_init" "\0"
-	"av_hwframe_get_buffer" "\0"
-	"av_hwframe_get_transfer_buffer" "\0"
-	"av_hwframe_map" "\0"
-	"av_hwframe_transfer_data" "\0"
-	"av_hwframe_transfer_get_formats" "\0"
-	"av_image_alloc" "\0"
-	"av_image_check_sar" "\0"
-	"av_image_check_size" "\0"
-	"av_image_check_size2" "\0"
-	"av_image_copy" "\0"
-	"av_image_copy_plane" "\0"
-	"av_image_copy_plane_uc_from" "\0"
-	"av_image_copy_to_buffer" "\0"
-	"av_image_copy_uc_from" "\0"
-	"av_image_fill_arrays" "\0"
-	"av_image_fill_black" "\0"
-	"av_image_fill_color" "\0"
-	"av_image_fill_linesizes" "\0"
-	"av_image_fill_max_pixsteps" "\0"
-	"av_image_fill_plane_sizes" "\0"
-	"av_image_fill_pointers" "\0"
-	"av_image_get_buffer_size" "\0"
-	"av_image_get_linesize" "\0"
-	"av_index_search_timestamp" "\0"
-	"av_init_packet" "\0"
-	"av_interleaved_write_frame" "\0"
-	"av_interleaved_write_uncoded_frame" "\0"
-	"av_log" "\0"
-	"av_log2" "\0"
-	"av_log2_16bit" "\0"
-	"av_log_default_callback" "\0"
-	"av_log_format_line" "\0"
-	"av_log_format_line2" "\0"
-	"av_log_get_flags" "\0"
-	"av_log_get_level" "\0"
-	"av_log_once" "\0"
-	"av_log_set_callback" "\0"
-	"av_log_set_flags" "\0"
-	"av_log_set_level" "\0"
-	"av_malloc" "\0"
-	"av_malloc_array" "\0"
-	"av_mallocz" "\0"
-	"av_match_ext" "\0"
-	"av_max_alloc" "\0"
-	"av_memcpy_backptr" "\0"
-	"av_memdup" "\0"
-	"av_mime_codec_str" "\0"
-	"av_mul_q" "\0"
-	"av_muxer_iterate" "\0"
-	"av_nearer_q" "\0"
-	"av_new_packet" "\0"
-	"av_new_program" "\0"
-	"av_opt_child_class_iterate" "\0"
-	"av_opt_child_next" "\0"
-	"av_opt_copy" "\0"
-	"av_opt_eval_double" "\0"
-	"av_opt_eval_flags" "\0"
-	"av_opt_eval_float" "\0"
-	"av_opt_eval_int" "\0"
-	"av_opt_eval_int64" "\0"
-	"av_opt_eval_q" "\0"
-	"av_opt_eval_uint" "\0"
-	"av_opt_find" "\0"
-	"av_opt_find2" "\0"
-	"av_opt_flag_is_set" "\0"
-	"av_opt_free" "\0"
-	"av_opt_freep_ranges" "\0"
-	"av_opt_get" "\0"
-	"av_opt_get_array" "\0"
-	"av_opt_get_array_size" "\0"
-	"av_opt_get_chlayout" "\0"
-	"av_opt_get_dict_val" "\0"
-	"av_opt_get_double" "\0"
-	"av_opt_get_image_size" "\0"
-	"av_opt_get_int" "\0"
-	"av_opt_get_key_value" "\0"
-	"av_opt_get_pixel_fmt" "\0"
-	"av_opt_get_q" "\0"
-	"av_opt_get_sample_fmt" "\0"
-	"av_opt_get_video_rate" "\0"
-	"av_opt_is_set_to_default" "\0"
-	"av_opt_is_set_to_default_by_name" "\0"
-	"av_opt_next" "\0"
-	"av_opt_query_ranges" "\0"
-	"av_opt_query_ranges_default" "\0"
-	"av_opt_serialize" "\0"
-	"av_opt_set" "\0"
-	"av_opt_set_array" "\0"
-	"av_opt_set_bin" "\0"
-	"av_opt_set_chlayout" "\0"
-	"av_opt_set_defaults" "\0"
-	"av_opt_set_defaults2" "\0"
-	"av_opt_set_dict" "\0"
-	"av_opt_set_dict2" "\0"
-	"av_opt_set_dict_val" "\0"
-	"av_opt_set_double" "\0"
-	"av_opt_set_from_string" "\0"
-	"av_opt_set_image_size" "\0"
-	"av_opt_set_int" "\0"
-	"av_opt_set_pixel_fmt" "\0"
-	"av_opt_set_q" "\0"
-	"av_opt_set_sample_fmt" "\0"
-	"av_opt_set_video_rate" "\0"
-	"av_opt_show2" "\0"
-	"av_packet_add_side_data" "\0"
-	"av_packet_alloc" "\0"
-	"av_packet_clone" "\0"
-	"av_packet_copy_props" "\0"
-	"av_packet_free" "\0"
-	"av_packet_free_side_data" "\0"
-	"av_packet_from_data" "\0"
-	"av_packet_get_side_data" "\0"
-	"av_packet_make_refcounted" "\0"
-	"av_packet_make_writable" "\0"
-	"av_packet_move_ref" "\0"
-	"av_packet_new_side_data" "\0"
-	"av_packet_pack_dictionary" "\0"
-	"av_packet_ref" "\0"
-	"av_packet_rescale_ts" "\0"
-	"av_packet_shrink_side_data" "\0"
-	"av_packet_side_data_add" "\0"
-	"av_packet_side_data_free" "\0"
-	"av_packet_side_data_from_frame" "\0"
-	"av_packet_side_data_get" "\0"
-	"av_packet_side_data_name" "\0"
-	"av_packet_side_data_new" "\0"
-	"av_packet_side_data_remove" "\0"
-	"av_packet_side_data_to_frame" "\0"
-	"av_packet_unpack_dictionary" "\0"
-	"av_packet_unref" "\0"
-	"av_parse_cpu_caps" "\0"
-	"av_parser_close" "\0"
-	"av_parser_init" "\0"
-	"av_parser_iterate" "\0"
-	"av_parser_parse2" "\0"
-	"av_pix_fmt_count_planes" "\0"
-	"av_pix_fmt_desc_get" "\0"
-	"av_pix_fmt_desc_get_id" "\0"
-	"av_pix_fmt_desc_next" "\0"
-	"av_pix_fmt_get_chroma_sub_sample" "\0"
-	"av_pix_fmt_swap_endianness" "\0"
-	"av_pkt_dump2" "\0"
-	"av_pkt_dump_log2" "\0"
-	"av_probe_input_buffer" "\0"
-	"av_probe_input_buffer2" "\0"
-	"av_probe_input_format" "\0"
-	"av_probe_input_format2" "\0"
-	"av_probe_input_format3" "\0"
-	"av_program_add_stream_index" "\0"
-	"av_program_add_stream_index2" "\0"
-	"av_program_copy" "\0"
-	"av_q2intfloat" "\0"
-	"av_read_frame" "\0"
-	"av_read_image_line" "\0"
-	"av_read_image_line2" "\0"
-	"av_read_pause" "\0"
-	"av_read_play" "\0"
-	"av_realloc" "\0"
-	"av_realloc_array" "\0"
-	"av_realloc_f" "\0"
-	"av_reallocp" "\0"
-	"av_reallocp_array" "\0"
-	"av_reduce" "\0"
-	"av_rescale" "\0"
-	"av_rescale_delta" "\0"
-	"av_rescale_q" "\0"
-	"av_rescale_q_rnd" "\0"
-	"av_rescale_rnd" "\0"
-	"av_sample_fmt_is_planar" "\0"
-	"av_samples_alloc" "\0"
-	"av_samples_alloc_array_and_samples" "\0"
-	"av_samples_copy" "\0"
-	"av_samples_fill_arrays" "\0"
-	"av_samples_get_buffer_size" "\0"
-	"av_samples_set_silence" "\0"
-	"av_sdp_create" "\0"
-	"av_seek_frame" "\0"
-	"av_set_options_string" "\0"
-	"av_shrink_packet" "\0"
-	"av_size_mult" "\0"
-	"av_strdup" "\0"
-	"av_stream_get_class" "\0"
-	"av_stream_get_first_dts" "\0"
-	"av_stream_get_parser" "\0"
-	"av_stream_group_get_class" "\0"
-	"av_strerror" "\0"
-	"av_strndup" "\0"
-	"av_sub_q" "\0"
-	"av_url_split" "\0"
-	"av_version_info" "\0"
-	"av_vlog" "\0"
-	"av_write_frame" "\0"
-	"av_write_image_line" "\0"
-	"av_write_image_line2" "\0"
-	"av_write_trailer" "\0"
-	"av_write_uncoded_frame" "\0"
-	"av_write_uncoded_frame_query" "\0"
-	"av_xiphlacing" "\0"
-	"avcodec_align_dimensions" "\0"
-	"avcodec_align_dimensions2" "\0"
-	"avcodec_alloc_context3" "\0"
-	"avcodec_configuration" "\0"
-	"avcodec_decode_subtitle2" "\0"
-	"avcodec_default_execute" "\0"
-	"avcodec_default_execute2" "\0"
-	"avcodec_default_get_buffer2" "\0"
-	"avcodec_default_get_encode_buffer" "\0"
-	"avcodec_default_get_format" "\0"
-	"avcodec_descriptor_get" "\0"
-	"avcodec_descriptor_get_by_name" "\0"
-	"avcodec_descriptor_next" "\0"
-	"avcodec_encode_reconfigure" "\0"
-	"avcodec_encode_subtitle" "\0"
-	"avcodec_fill_audio_frame" "\0"
-	"avcodec_find_best_pix_fmt_of_list" "\0"
-	"avcodec_find_decoder" "\0"
-	"avcodec_find_decoder_by_name" "\0"
-	"avcodec_find_encoder" "\0"
-	"avcodec_find_encoder_by_name" "\0"
-	"avcodec_flush_buffers" "\0"
-	"avcodec_free_context" "\0"
-	"avcodec_get_class" "\0"
-	"avcodec_get_hw_config" "\0"
-	"avcodec_get_hw_frames_parameters" "\0"
-	"avcodec_get_name" "\0"
-	"avcodec_get_subtitle_rect_class" "\0"
-	"avcodec_get_supported_config" "\0"
-	"avcodec_get_type" "\0"
-	"avcodec_is_open" "\0"
-	"avcodec_license" "\0"
-	"avcodec_open2" "\0"
-	"avcodec_parameters_alloc" "\0"
-	"avcodec_parameters_copy" "\0"
-	"avcodec_parameters_free" "\0"
-	"avcodec_parameters_from_context" "\0"
-	"avcodec_parameters_to_context" "\0"
-	"avcodec_pix_fmt_to_codec_tag" "\0"
-	"avcodec_profile_name" "\0"
-	"avcodec_receive_frame" "\0"
-	"avcodec_receive_frame_flags" "\0"
-	"avcodec_receive_packet" "\0"
-	"avcodec_send_frame" "\0"
-	"avcodec_send_packet" "\0"
-	"avcodec_string" "\0"
-	"avcodec_version" "\0"
-	"avformat_alloc_context" "\0"
-	"avformat_alloc_output_context2" "\0"
-	"avformat_close_input" "\0"
-	"avformat_configuration" "\0"
-	"avformat_find_stream_info" "\0"
-	"avformat_flush" "\0"
-	"avformat_free_context" "\0"
-	"avformat_get_class" "\0"
-	"avformat_get_mov_audio_tags" "\0"
-	"avformat_get_mov_video_tags" "\0"
-	"avformat_get_riff_audio_tags" "\0"
-	"avformat_get_riff_video_tags" "\0"
-	"avformat_index_get_entries_count" "\0"
-	"avformat_index_get_entry" "\0"
-	"avformat_index_get_entry_from_timestamp" "\0"
-	"avformat_init_output" "\0"
-	"avformat_license" "\0"
-	"avformat_match_stream_specifier" "\0"
-	"avformat_network_deinit" "\0"
-	"avformat_network_init" "\0"
-	"avformat_new_stream" "\0"
-	"avformat_open_input" "\0"
-	"avformat_query_codec" "\0"
-	"avformat_queue_attached_pictures" "\0"
-	"avformat_receive_command_reply" "\0"
-	"avformat_seek_file" "\0"
-	"avformat_send_command" "\0"
-	"avformat_stream_group_add_stream" "\0"
-	"avformat_stream_group_add_stream_group" "\0"
-	"avformat_stream_group_create" "\0"
-	"avformat_stream_group_name" "\0"
-	"avformat_version" "\0"
-	"avformat_write_header" "\0"
-	"avio_accept" "\0"
-	"avio_alloc_context" "\0"
-	"avio_check" "\0"
-	"avio_close" "\0"
-	"avio_close_dir" "\0"
-	"avio_close_dyn_buf" "\0"
-	"avio_closep" "\0"
-	"avio_context_free" "\0"
-	"avio_enum_protocols" "\0"
-	"avio_feof" "\0"
-	"avio_find_protocol_name" "\0"
-	"avio_flush" "\0"
-	"avio_free_directory_entry" "\0"
-	"avio_get_dyn_buf" "\0"
-	"avio_get_str" "\0"
-	"avio_get_str16be" "\0"
-	"avio_get_str16le" "\0"
-	"avio_handshake" "\0"
-	"avio_open" "\0"
-	"avio_open2" "\0"
-	"avio_open_dir" "\0"
-	"avio_open_dir2" "\0"
-	"avio_open_dyn_buf" "\0"
-	"avio_pause" "\0"
-	"avio_print_string_array" "\0"
-	"avio_printf" "\0"
-	"avio_protocol_get_class" "\0"
-	"avio_put_str" "\0"
-	"avio_put_str16be" "\0"
-	"avio_put_str16le" "\0"
-	"avio_r8" "\0"
-	"avio_rb16" "\0"
-	"avio_rb24" "\0"
-	"avio_rb32" "\0"
-	"avio_rb64" "\0"
-	"avio_read" "\0"
-	"avio_read_dir" "\0"
-	"avio_read_partial" "\0"
-	"avio_read_to_bprint" "\0"
-	"avio_rl16" "\0"
-	"avio_rl24" "\0"
-	"avio_rl32" "\0"
-	"avio_rl64" "\0"
-	"avio_seek" "\0"
-	"avio_seek_time" "\0"
-	"avio_size" "\0"
-	"avio_skip" "\0"
-	"avio_vprintf" "\0"
-	"avio_w8" "\0"
-	"avio_wb16" "\0"
-	"avio_wb24" "\0"
-	"avio_wb32" "\0"
-	"avio_wb64" "\0"
-	"avio_wl16" "\0"
-	"avio_wl24" "\0"
-	"avio_wl32" "\0"
-	"avio_wl64" "\0"
-	"avio_write" "\0"
-	"avio_write_marker" "\0"
-	"avsubtitle_free" "\0"
-	"avutil_configuration" "\0"
-	"avutil_license" "\0"
-	"avutil_version" "\0"
-	"swr_alloc" "\0"
-	"swr_alloc_set_opts2" "\0"
-	"swr_build_matrix2" "\0"
-	"swr_close" "\0"
-	"swr_config_frame" "\0"
-	"swr_convert" "\0"
-	"swr_convert_frame" "\0"
-	"swr_drop_output" "\0"
-	"swr_free" "\0"
-	"swr_get_class" "\0"
-	"swr_get_delay" "\0"
-	"swr_get_out_samples" "\0"
-	"swr_init" "\0"
-	"swr_inject_silence" "\0"
-	"swr_is_initialized" "\0"
-	"swr_next_pts" "\0"
-	"swr_set_channel_mapping" "\0"
-	"swr_set_compensation" "\0"
-	"swr_set_matrix" "\0"
-	"swresample_configuration" "\0"
-	"swresample_license" "\0"
-	"swresample_version" "\0"
-	"sws_allocVec" "\0"
-	"sws_alloc_context" "\0"
-	"sws_convertPalette8ToPacked24" "\0"
-	"sws_convertPalette8ToPacked32" "\0"
-	"sws_frame_end" "\0"
-	"sws_frame_setup" "\0"
-	"sws_frame_start" "\0"
-	"sws_freeContext" "\0"
-	"sws_freeFilter" "\0"
-	"sws_freeVec" "\0"
-	"sws_free_context" "\0"
-	"sws_getCachedContext" "\0"
-	"sws_getCoefficients" "\0"
-	"sws_getColorspaceDetails" "\0"
-	"sws_getContext" "\0"
-	"sws_getDefaultFilter" "\0"
-	"sws_getGaussianVec" "\0"
-	"sws_get_class" "\0"
-	"sws_init_context" "\0"
-	"sws_isSupportedEndiannessConversion" "\0"
-	"sws_isSupportedInput" "\0"
-	"sws_isSupportedOutput" "\0"
-	"sws_is_noop" "\0"
-	"sws_normalizeVec" "\0"
-	"sws_receive_slice" "\0"
-	"sws_receive_slice_alignment" "\0"
-	"sws_scale" "\0"
-	"sws_scaleVec" "\0"
-	"sws_scale_frame" "\0"
-	"sws_send_slice" "\0"
-	"sws_setColorspaceDetails" "\0"
-	"sws_test_colorspace" "\0"
-	"sws_test_format" "\0"
-	"sws_test_frame" "\0"
-	"sws_test_hw_format" "\0"
-	"sws_test_primaries" "\0"
-	"sws_test_transfer" "\0"
-	"swscale_configuration" "\0"
-	"swscale_license" "\0"
-	"swscale_version" "\0";
+	"\0"
+	"int (struct AVStream *, long, long, int, int, int)\0"
+	"int\0"
+	"struct AVStream *\0"
+	"struct AVStream\0"
+	"const struct AVClass *\0"
+	"const struct AVClass\0"
+	"const char *\0"
+	"const char\0"
+	"const char *(*)(void *)\0"
+	"const char *(void *)\0"
+	"void *\0"
+	"void\0"
+	"const struct AVOption *\0"
+	"const struct AVOption\0"
+	"enum AVOptionType\0"
+	"union AVOption::(unnamed at /usr/include/libavutil/opt.h:450:5)\0"
+	"long\0"
+	"double\0"
+	"struct AVRational\0"
+	"const struct AVOptionArrayDef *\0"
+	"const struct AVOptionArrayDef\0"
+	"unsigned int\0"
+	"char\0"
+	"AVClassCategory\0"
+	"AVClassCategory (*)(void *)\0"
+	"AVClassCategory (void *)\0"
+	"int (*)(struct AVOptionRanges **, void *, const char *, int)\0"
+	"int (struct AVOptionRanges **, void *, const char *, int)\0"
+	"struct AVOptionRanges **\0"
+	"struct AVOptionRanges *\0"
+	"struct AVOptionRanges\0"
+	"struct AVOptionRange **\0"
+	"struct AVOptionRange *\0"
+	"struct AVOptionRange\0"
+	"void *(*)(void *, void *)\0"
+	"void *(void *, void *)\0"
+	"const struct AVClass *(*)(void **)\0"
+	"const struct AVClass *(void **)\0"
+	"void **\0"
+	"struct AVCodecParameters *\0"
+	"struct AVCodecParameters\0"
+	"enum AVMediaType\0"
+	"enum AVCodecID\0"
+	"unsigned char *\0"
+	"unsigned char\0"
+	"struct AVPacketSideData *\0"
+	"struct AVPacketSideData\0"
+	"unsigned long\0"
+	"enum AVPacketSideDataType\0"
+	"enum AVFieldOrder\0"
+	"enum AVColorRange\0"
+	"enum AVColorPrimaries\0"
+	"enum AVColorTransferCharacteristic\0"
+	"enum AVColorSpace\0"
+	"enum AVChromaLocation\0"
+	"struct AVChannelLayout\0"
+	"enum AVChannelOrder\0"
+	"union AVChannelLayout::(unnamed at /usr/include/libavutil/channel_layout.h:347:5)\0"
+	"struct AVChannelCustom *\0"
+	"struct AVChannelCustom\0"
+	"enum AVChannel\0"
+	"char[16]\0"
+	"enum AVAlphaMode\0"
+	"enum AVDiscard\0"
+	"struct AVDictionary *\0"
+	"struct AVDictionary\0"
+	"struct AVPacket\0"
+	"struct AVBufferRef *\0"
+	"struct AVBufferRef\0"
+	"struct AVBuffer *\0"
+	"struct AVBuffer\0"
+	"struct AVRational (struct AVRational, struct AVRational)\0"
+	"long (struct AVRational, long, struct AVRational, long)\0"
+	"enum AVAlphaMode (const char *)\0"
+	"const char *(enum AVAlphaMode)\0"
+	"int (struct AVIOContext *, struct AVPacket *, int)\0"
+	"struct AVIOContext *\0"
+	"struct AVIOContext\0"
+	"int (*)(void *, unsigned char *, int)\0"
+	"int (void *, unsigned char *, int)\0"
+	"int (*)(void *, const unsigned char *, int)\0"
+	"int (void *, const unsigned char *, int)\0"
+	"const unsigned char *\0"
+	"const unsigned char\0"
+	"long (*)(void *, long, int)\0"
+	"long (void *, long, int)\0"
+	"unsigned long (*)(unsigned long, const unsigned char *, unsigned int)\0"
+	"unsigned long (unsigned long, const unsigned char *, unsigned int)\0"
+	"int (*)(void *, int)\0"
+	"int (void *, int)\0"
+	"long (*)(void *, int, long, int)\0"
+	"long (void *, int, long, int)\0"
+	"int (*)(void *, const unsigned char *, int, enum AVIODataMarkerType, long)\0"
+	"int (void *, const unsigned char *, int, enum AVIODataMarkerType, long)\0"
+	"enum AVIODataMarkerType\0"
+	"struct AVPacket *\0"
+	"double (double)\0"
+	"struct AVBufferRef *(unsigned long)\0"
+	"struct AVBufferRef *(unsigned char *, unsigned long, void (*)(void *, unsigned char *), void *, int)\0"
+	"void (*)(void *, unsigned char *)\0"
+	"void (void *, unsigned char *)\0"
+	"void *(const struct AVBufferRef *)\0"
+	"const struct AVBufferRef *\0"
+	"int (const struct AVBufferRef *)\0"
+	"int (struct AVBufferRef **)\0"
+	"struct AVBufferRef **\0"
+	"struct AVBufferRef *(struct AVBufferPool *)\0"
+	"struct AVBufferPool *\0"
+	"struct AVBufferPool\0"
+	"struct AVBufferPool *(unsigned long, struct AVBufferRef *(*)(unsigned long))\0"
+	"struct AVBufferRef *(*)(unsigned long)\0"
+	"struct AVBufferPool *(unsigned long, void *, struct AVBufferRef *(*)(void *, unsigned long), void (*)(void *))\0"
+	"struct AVBufferRef *(*)(void *, unsigned long)\0"
+	"struct AVBufferRef *(void *, unsigned long)\0"
+	"void (*)(void *)\0"
+	"void (void *)\0"
+	"void (struct AVBufferPool **)\0"
+	"struct AVBufferPool **\0"
+	"int (struct AVBufferRef **, unsigned long)\0"
+	"struct AVBufferRef *(const struct AVBufferRef *)\0"
+	"int (struct AVBufferRef **, const struct AVBufferRef *)\0"
+	"void (struct AVBufferRef **)\0"
+	"void *(unsigned long, unsigned long)\0"
+	"int (char *, unsigned long, enum AVChannel)\0"
+	"char *\0"
+	"void (struct AVBPrint *, enum AVChannel)\0"
+	"struct AVBPrint *\0"
+	"struct AVBPrint\0"
+	"enum AVChannel (const char *)\0"
+	"int (const struct AVChannelLayout *)\0"
+	"const struct AVChannelLayout *\0"
+	"enum AVChannel (const struct AVChannelLayout *, unsigned int)\0"
+	"enum AVChannel (const struct AVChannelLayout *, const char *)\0"
+	"int (const struct AVChannelLayout *, const struct AVChannelLayout *)\0"
+	"int (struct AVChannelLayout *, const struct AVChannelLayout *)\0"
+	"struct AVChannelLayout *\0"
+	"int (struct AVChannelLayout *, int)\0"
+	"void (struct AVChannelLayout *, int)\0"
+	"int (const struct AVChannelLayout *, char *, unsigned long)\0"
+	"int (const struct AVChannelLayout *, struct AVBPrint *)\0"
+	"int (struct AVChannelLayout *, unsigned long)\0"
+	"int (struct AVChannelLayout *, const char *)\0"
+	"int (const struct AVChannelLayout *, enum AVChannel)\0"
+	"int (const struct AVChannelLayout *, const char *)\0"
+	"int (struct AVChannelLayout *, enum AVChannelOrder, int)\0"
+	"const struct AVChannelLayout *(void **)\0"
+	"unsigned long (const struct AVChannelLayout *, unsigned long)\0"
+	"void (struct AVChannelLayout *)\0"
+	"int (int *, int *, enum AVChromaLocation)\0"
+	"int *\0"
+	"int (const char *)\0"
+	"const char *(enum AVChromaLocation)\0"
+	"enum AVChromaLocation (int, int)\0"
+	"enum AVCodecID (const struct AVCodecTag *const *, unsigned int)\0"
+	"const struct AVCodecTag *const *\0"
+	"const struct AVCodecTag *const\0"
+	"const struct AVCodecTag\0"
+	"unsigned int (const struct AVCodecTag *const *, enum AVCodecID)\0"
+	"int (const struct AVCodecTag *const *, enum AVCodecID, unsigned int *)\0"
+	"unsigned int *\0"
+	"int (const struct AVCodec *)\0"
+	"const struct AVCodec *\0"
+	"const struct AVCodec\0"
+	"const struct AVProfile *\0"
+	"const struct AVProfile\0"
+	"const struct AVCodec *(void **)\0"
+	"const char *(enum AVColorPrimaries)\0"
+	"const char *(enum AVColorRange)\0"
+	"const char *(enum AVColorSpace)\0"
+	"const char *(enum AVColorTransferCharacteristic)\0"
+	"long (unsigned long, unsigned long, unsigned long)\0"
+	"int (long, struct AVRational, long, struct AVRational)\0"
+	"struct AVContainerFifo *(unsigned int)\0"
+	"struct AVContainerFifo *\0"
+	"struct AVContainerFifo\0"
+	"struct AVCPBProperties *(unsigned long *)\0"
+	"struct AVCPBProperties *\0"
+	"struct AVCPBProperties\0"
+	"unsigned long *\0"
+	"int (void)\0"
+	"void (int)\0"
+	"unsigned long (void)\0"
+	"struct AVRational (double, int)\0"
+	"const struct AVInputFormat *(void **)\0"
+	"const struct AVInputFormat *\0"
+	"const struct AVInputFormat\0"
+	"int (struct AVDictionary **, const struct AVDictionary *, int)\0"
+	"struct AVDictionary **\0"
+	"const struct AVDictionary *\0"
+	"int (const struct AVDictionary *)\0"
+	"void (struct AVDictionary **)\0"
+	"struct AVDictionaryEntry *(const struct AVDictionary *, const char *, const struct AVDictionaryEntry *, int)\0"
+	"struct AVDictionaryEntry *\0"
+	"struct AVDictionaryEntry\0"
+	"const struct AVDictionaryEntry *\0"
+	"int (const struct AVDictionary *, char **, char, char)\0"
+	"char **\0"
+	"const struct AVDictionaryEntry *(const struct AVDictionary *, const struct AVDictionaryEntry *)\0"
+	"int (struct AVDictionary **, const char *, const char *, const char *, int)\0"
+	"int (struct AVDictionary **, const char *, const char *, int)\0"
+	"int (struct AVDictionary **, const char *, long, int)\0"
+	"const char *(int)\0"
+	"void (struct AVFormatContext *, int, const char *, int)\0"
+	"struct AVFormatContext *\0"
+	"struct AVFormatContext\0"
+	"const struct AVOutputFormat *\0"
+	"const struct AVOutputFormat\0"
+	"struct AVStream **\0"
+	"struct AVStreamGroup **\0"
+	"struct AVStreamGroup *\0"
+	"struct AVStreamGroup\0"
+	"enum AVStreamGroupParamsType\0"
+	"union AVStreamGroup::(unnamed at /usr/include/libavformat/avformat.h:1219:5)\0"
+	"struct AVIAMFAudioElement *\0"
+	"struct AVIAMFAudioElement\0"
+	"struct AVIAMFMixPresentation *\0"
+	"struct AVIAMFMixPresentation\0"
+	"struct AVStreamGroupTileGrid *\0"
+	"struct AVStreamGroupTileGrid\0"
+	"struct AVStreamGroupTileGrid::(unnamed at /usr/include/libavformat/avformat.h:1010:5) *\0"
+	"struct AVStreamGroupTileGrid::(unnamed at /usr/include/libavformat/avformat.h:1010:5)\0"
+	"unsigned char[4]\0"
+	"struct AVStreamGroupLayeredVideo *\0"
+	"struct AVStreamGroupLayeredVideo\0"
+	"union AVStreamGroupLayeredVideo::(anonymous at /usr/include/libavformat/avformat.h:1113:5)\0"
+	"struct AVStreamGroupTREF *\0"
+	"struct AVStreamGroupTREF\0"
+	"struct AVStreamGroupEntry **\0"
+	"struct AVStreamGroupEntry *\0"
+	"struct AVStreamGroupEntry\0"
+	"enum AVStreamGroupEntryType\0"
+	"union AVStreamGroupEntry::(anonymous at /usr/include/libavformat/avformat.h:1181:5)\0"
+	"struct AVChapter **\0"
+	"struct AVChapter *\0"
+	"struct AVChapter\0"
+	"struct AVProgram **\0"
+	"struct AVProgram *\0"
+	"struct AVProgram\0"
+	"struct AVIOInterruptCB\0"
+	"int (*)(void *)\0"
+	"int (void *)\0"
+	"enum AVDurationEstimationMethod\0"
+	"int (*)(struct AVFormatContext *, int, void *, unsigned long)\0"
+	"int (struct AVFormatContext *, int, void *, unsigned long)\0"
+	"int (*)(struct AVFormatContext *, struct AVIOContext **, const char *, int, struct AVDictionary **)\0"
+	"int (struct AVFormatContext *, struct AVIOContext **, const char *, int, struct AVDictionary **)\0"
+	"struct AVIOContext **\0"
+	"int (*)(struct AVFormatContext *, struct AVIOContext *)\0"
+	"int (struct AVFormatContext *, struct AVIOContext *)\0"
+	"void *(void **, int *, unsigned long, const unsigned char *)\0"
+	"void (void *, int *, void *)\0"
+	"int (void *, int *, void *)\0"
+	"void (void *, unsigned int *, unsigned long)\0"
+	"void *(void *, unsigned int *, unsigned long)\0"
+	"enum AVPixelFormat (enum AVPixelFormat, enum AVPixelFormat, enum AVPixelFormat, int, int *)\0"
+	"enum AVPixelFormat\0"
+	"int (struct AVFormatContext *, enum AVMediaType, int, int, const struct AVCodec **, int)\0"
+	"const struct AVCodec **\0"
+	"int (struct AVFormatContext *)\0"
+	"const struct AVInputFormat *(const char *)\0"
+	"int (struct AVRational, const struct AVRational *)\0"
+	"const struct AVRational *\0"
+	"struct AVProgram *(struct AVFormatContext *, struct AVProgram *, int)\0"
+	"char *(char *, unsigned int)\0"
+	"struct AVFrame *(void)\0"
+	"struct AVFrame *\0"
+	"struct AVFrame\0"
+	"unsigned char *[8]\0"
+	"int[8]\0"
+	"unsigned char **\0"
+	"enum AVPictureType\0"
+	"struct AVBufferRef *[8]\0"
+	"struct AVFrameSideData **\0"
+	"struct AVFrameSideData *\0"
+	"struct AVFrameSideData\0"
+	"enum AVFrameSideDataType\0"
+	"int (struct AVFrame *, int)\0"
+	"struct AVFrame *(const struct AVFrame *)\0"
+	"const struct AVFrame *\0"
+	"int (struct AVFrame *, const struct AVFrame *)\0"
+	"void (struct AVFrame **)\0"
+	"struct AVFrame **\0"
+	"struct AVBufferRef *(const struct AVFrame *, int)\0"
+	"struct AVFrameSideData *(const struct AVFrame *, enum AVFrameSideDataType)\0"
+	"int (struct AVFrame *)\0"
+	"void (struct AVFrame *, struct AVFrame *)\0"
+	"struct AVFrameSideData *(struct AVFrame *, enum AVFrameSideDataType, unsigned long)\0"
+	"struct AVFrameSideData *(struct AVFrame *, enum AVFrameSideDataType, struct AVBufferRef *)\0"
+	"void (struct AVFrame *, enum AVFrameSideDataType)\0"
+	"struct AVFrameSideData *(struct AVFrameSideData ***, int *, enum AVFrameSideDataType, struct AVBufferRef **, unsigned int)\0"
+	"struct AVFrameSideData ***\0"
+	"int (struct AVFrameSideData ***, int *, const struct AVFrameSideData *, unsigned int)\0"
+	"const struct AVFrameSideData *\0"
+	"const struct AVSideDataDescriptor *(enum AVFrameSideDataType)\0"
+	"const struct AVSideDataDescriptor *\0"
+	"const struct AVSideDataDescriptor\0"
+	"void (struct AVFrameSideData ***, int *)\0"
+	"const struct AVFrameSideData *(const struct AVFrameSideData *const *, int, enum AVFrameSideDataType)\0"
+	"const struct AVFrameSideData *const *\0"
+	"const struct AVFrameSideData *const\0"
+	"const char *(enum AVFrameSideDataType)\0"
+	"struct AVFrameSideData *(struct AVFrameSideData ***, int *, enum AVFrameSideDataType, unsigned long, unsigned int)\0"
+	"void (struct AVFrameSideData ***, int *, enum AVFrameSideDataType)\0"
+	"void (struct AVFrameSideData ***, int *, int)\0"
+	"void (struct AVFrame *)\0"
+	"long (long, long)\0"
+	"struct AVRational (struct AVRational, struct AVRational, int, struct AVRational)\0"
+	"enum AVSampleFormat (enum AVSampleFormat, int)\0"
+	"enum AVSampleFormat\0"
+	"int (struct AVCodecContext *, int)\0"
+	"struct AVCodecContext *\0"
+	"struct AVCodecContext\0"
+	"struct AVCodecInternal *\0"
+	"struct AVCodecInternal\0"
+	"void (*)(struct AVCodecContext *, const struct AVFrame *, int *, int, int, int)\0"
+	"void (struct AVCodecContext *, const struct AVFrame *, int *, int, int, int)\0"
+	"enum AVPixelFormat (*)(struct AVCodecContext *, const enum AVPixelFormat *)\0"
+	"enum AVPixelFormat (struct AVCodecContext *, const enum AVPixelFormat *)\0"
+	"const enum AVPixelFormat *\0"
+	"const enum AVPixelFormat\0"
+	"float\0"
+	"unsigned short *\0"
+	"unsigned short\0"
+	"enum AVAudioServiceType\0"
+	"int (*)(struct AVCodecContext *, struct AVFrame *, int)\0"
+	"int (struct AVCodecContext *, struct AVFrame *, int)\0"
+	"struct RcOverride *\0"
+	"struct RcOverride\0"
+	"const struct AVHWAccel *\0"
+	"const struct AVHWAccel\0"
+	"unsigned long[8]\0"
+	"int (*)(struct AVCodecContext *, int (*)(struct AVCodecContext *, void *), void *, int *, int, int)\0"
+	"int (struct AVCodecContext *, int (*)(struct AVCodecContext *, void *), void *, int *, int, int)\0"
+	"int (*)(struct AVCodecContext *, void *)\0"
+	"int (struct AVCodecContext *, void *)\0"
+	"int (*)(struct AVCodecContext *, int (*)(struct AVCodecContext *, void *, int, int), void *, int *, int)\0"
+	"int (struct AVCodecContext *, int (*)(struct AVCodecContext *, void *, int, int), void *, int *, int)\0"
+	"int (*)(struct AVCodecContext *, void *, int, int)\0"
+	"int (struct AVCodecContext *, void *, int, int)\0"
+	"const struct AVCodecDescriptor *\0"
+	"const struct AVCodecDescriptor\0"
+	"const char *const *\0"
+	"const char *const\0"
+	"int (*)(struct AVCodecContext *, struct AVPacket *, int)\0"
+	"int (struct AVCodecContext *, struct AVPacket *, int)\0"
+	"int (struct AVCodecParameters *, int)\0"
+	"int (const struct AVPixFmtDescriptor *)\0"
+	"const struct AVPixFmtDescriptor *\0"
+	"const struct AVPixFmtDescriptor\0"
+	"struct AVComponentDescriptor[4]\0"
+	"struct AVComponentDescriptor\0"
+	"int (enum AVCodecID)\0"
+	"int (enum AVSampleFormat)\0"
+	"int (char *, int, const char *, int)\0"
+	"int (char *, int, const char *, int, int)\0"
+	"const char *(enum AVMediaType)\0"
+	"int (struct AVFormatContext *, int, long *, long *)\0"
+	"long *\0"
+	"enum AVSampleFormat (enum AVSampleFormat)\0"
+	"enum AVCodecID (enum AVSampleFormat, int)\0"
+	"char (enum AVPictureType)\0"
+	"enum AVPixelFormat (const char *)\0"
+	"int (enum AVPixelFormat, enum AVPixelFormat, int)\0"
+	"const char *(enum AVPixelFormat)\0"
+	"char *(char *, int, enum AVPixelFormat)\0"
+	"const char *(const struct AVCodec *, int)\0"
+	"enum AVSampleFormat (const char *)\0"
+	"const char *(enum AVSampleFormat)\0"
+	"char *(char *, int, enum AVSampleFormat)\0"
+	"struct AVRational (void)\0"
+	"int (struct AVPacket *, int)\0"
+	"enum AVCodecID (const struct AVOutputFormat *, const char *, const char *, const char *, enum AVMediaType)\0"
+	"const struct AVOutputFormat *(const char *, const char *, const char *)\0"
+	"struct AVRational (struct AVFormatContext *, struct AVStream *, struct AVFrame *)\0"
+	"void (struct _IO_FILE *, const unsigned char *, int)\0"
+	"struct _IO_FILE *\0"
+	"struct _IO_FILE\0"
+	"struct _IO_marker *\0"
+	"struct _IO_marker\0"
+	"char[1]\0"
+	"signed char\0"
+	"struct _IO_codecvt *\0"
+	"struct _IO_codecvt\0"
+	"struct _IO_wide_data *\0"
+	"struct _IO_wide_data\0"
+	"struct _IO_FILE **\0"
+	"char[8]\0"
+	"void (void *, int, const unsigned char *, int)\0"
+	"struct AVBufferRef *(enum AVHWDeviceType)\0"
+	"enum AVHWDeviceType\0"
+	"int (struct AVBufferRef **, enum AVHWDeviceType, const char *, struct AVDictionary *, int)\0"
+	"int (struct AVBufferRef **, enum AVHWDeviceType, struct AVBufferRef *, int)\0"
+	"int (struct AVBufferRef **, enum AVHWDeviceType, struct AVBufferRef *, struct AVDictionary *, int)\0"
+	"int (struct AVBufferRef *)\0"
+	"enum AVHWDeviceType (const char *)\0"
+	"struct AVHWFramesConstraints *(struct AVBufferRef *, const void *)\0"
+	"struct AVHWFramesConstraints *\0"
+	"struct AVHWFramesConstraints\0"
+	"enum AVPixelFormat *\0"
+	"const void *\0"
+	"const void\0"
+	"const char *(enum AVHWDeviceType)\0"
+	"void *(struct AVBufferRef *)\0"
+	"enum AVHWDeviceType (enum AVHWDeviceType)\0"
+	"void (struct AVHWFramesConstraints **)\0"
+	"struct AVHWFramesConstraints **\0"
+	"struct AVBufferRef *(struct AVBufferRef *)\0"
+	"int (struct AVBufferRef **, enum AVPixelFormat, struct AVBufferRef *, struct AVBufferRef *, int)\0"
+	"int (struct AVBufferRef *, struct AVFrame *, int)\0"
+	"int (struct AVBufferRef *, struct AVFrame *)\0"
+	"int (struct AVFrame *, const struct AVFrame *, int)\0"
+	"int (struct AVBufferRef *, enum AVHWFrameTransferDirection, enum AVPixelFormat **, int)\0"
+	"enum AVHWFrameTransferDirection\0"
+	"enum AVPixelFormat **\0"
+	"int (unsigned char **, int *, int, int, enum AVPixelFormat, int)\0"
+	"int (unsigned int, unsigned int, struct AVRational)\0"
+	"int (unsigned int, unsigned int, int, void *)\0"
+	"int (unsigned int, unsigned int, long, enum AVPixelFormat, int, void *)\0"
+	"void (unsigned char *const *, const int *, const unsigned char *const *, const int *, enum AVPixelFormat, int, int)\0"
+	"unsigned char *const *\0"
+	"unsigned char *const\0"
+	"const int *\0"
+	"const int\0"
+	"const unsigned char *const *\0"
+	"const unsigned char *const\0"
+	"void (unsigned char *, int, const unsigned char *, int, int, int)\0"
+	"void (unsigned char *, long, const unsigned char *, long, long, int)\0"
+	"int (unsigned char *, int, const unsigned char *const *, const int *, enum AVPixelFormat, int, int, int)\0"
+	"void (unsigned char *const *, const long *, const unsigned char *const *, const long *, enum AVPixelFormat, int, int)\0"
+	"const long *\0"
+	"const long\0"
+	"int (unsigned char **, int *, const unsigned char *, enum AVPixelFormat, int, int, int)\0"
+	"int (unsigned char *const *, const long *, enum AVPixelFormat, enum AVColorRange, int, int)\0"
+	"int (unsigned char *const *, const long *, enum AVPixelFormat, const unsigned int *, int, int, int)\0"
+	"const unsigned int *\0"
+	"const unsigned int\0"
+	"int (int *, enum AVPixelFormat, int)\0"
+	"void (int *, int *, const struct AVPixFmtDescriptor *)\0"
+	"int (unsigned long *, enum AVPixelFormat, int, const long *)\0"
+	"int (unsigned char **, enum AVPixelFormat, int, unsigned char *, const int *)\0"
+	"int (enum AVPixelFormat, int, int, int)\0"
+	"int (enum AVPixelFormat, int, int)\0"
+	"int (struct AVStream *, long, int)\0"
+	"void (struct AVPacket *)\0"
+	"int (struct AVFormatContext *, struct AVPacket *)\0"
+	"int (struct AVFormatContext *, int, struct AVFrame *)\0"
+	"void (void *, int, const char *, ...)\0"
+	"int (unsigned int)\0"
+	"void (void *, int, const char *, struct __va_list_tag *)\0"
+	"struct __va_list_tag *\0"
+	"struct __va_list_tag\0"
+	"void (void *, int, const char *, struct __va_list_tag *, char *, int, int *)\0"
+	"int (void *, int, const char *, struct __va_list_tag *, char *, int, int *)\0"
+	"void (void *, int, int, int *, const char *, ...)\0"
+	"void (void (*)(void *, int, const char *, struct __va_list_tag *))\0"
+	"void (*)(void *, int, const char *, struct __va_list_tag *)\0"
+	"void *(unsigned long)\0"
+	"int (const char *, const char *)\0"
+	"void (unsigned long)\0"
+	"void (unsigned char *, int, int)\0"
+	"void *(const void *, unsigned long)\0"
+	"int (const struct AVCodecParameters *, struct AVRational, struct AVBPrint *)\0"
+	"const struct AVCodecParameters *\0"
+	"const struct AVOutputFormat *(void **)\0"
+	"int (struct AVRational, struct AVRational, struct AVRational)\0"
+	"struct AVProgram *(struct AVFormatContext *, int)\0"
+	"const struct AVClass *(const struct AVClass *, void **)\0"
+	"int (void *, const void *)\0"
+	"int (void *, const struct AVOption *, const char *, double *)\0"
+	"double *\0"
+	"int (void *, const struct AVOption *, const char *, int *)\0"
+	"int (void *, const struct AVOption *, const char *, float *)\0"
+	"float *\0"
+	"int (void *, const struct AVOption *, const char *, long *)\0"
+	"int (void *, const struct AVOption *, const char *, struct AVRational *)\0"
+	"struct AVRational *\0"
+	"int (void *, const struct AVOption *, const char *, unsigned int *)\0"
+	"const struct AVOption *(void *, const char *, const char *, int, int)\0"
+	"const struct AVOption *(void *, const char *, const char *, int, int, void **)\0"
+	"int (void *, const char *, const char *)\0"
+	"void (struct AVOptionRanges **)\0"
+	"int (void *, const char *, int, unsigned char **)\0"
+	"int (void *, const char *, int, unsigned int, unsigned int, enum AVOptionType, void *)\0"
+	"int (void *, const char *, int, unsigned int *)\0"
+	"int (void *, const char *, int, struct AVChannelLayout *)\0"
+	"int (void *, const char *, int, struct AVDictionary **)\0"
+	"int (void *, const char *, int, double *)\0"
+	"int (void *, const char *, int, int *, int *)\0"
+	"int (void *, const char *, int, long *)\0"
+	"int (const char **, const char *, const char *, unsigned int, char **, char **)\0"
+	"const char **\0"
+	"int (void *, const char *, int, enum AVPixelFormat *)\0"
+	"int (void *, const char *, int, struct AVRational *)\0"
+	"int (void *, const char *, int, enum AVSampleFormat *)\0"
+	"enum AVSampleFormat *\0"
+	"int (void *, const struct AVOption *)\0"
+	"int (void *, const char *, int)\0"
+	"const struct AVOption *(const void *, const struct AVOption *)\0"
+	"int (void *, int, int, char **, char, char)\0"
+	"int (void *, const char *, const char *, int)\0"
+	"int (void *, const char *, int, unsigned int, unsigned int, enum AVOptionType, const void *)\0"
+	"int (void *, const char *, const unsigned char *, int, int)\0"
+	"int (void *, const char *, const struct AVChannelLayout *, int)\0"
+	"void (void *, int, int)\0"
+	"int (void *, struct AVDictionary **)\0"
+	"int (void *, struct AVDictionary **, int)\0"
+	"int (void *, const char *, const struct AVDictionary *, int)\0"
+	"int (void *, const char *, double, int)\0"
+	"int (void *, const char *, const char *const *, const char *, const char *)\0"
+	"int (void *, const char *, int, int, int)\0"
+	"int (void *, const char *, long, int)\0"
+	"int (void *, const char *, enum AVPixelFormat, int)\0"
+	"int (void *, const char *, struct AVRational, int)\0"
+	"int (void *, const char *, enum AVSampleFormat, int)\0"
+	"int (void *, void *, int, int)\0"
+	"int (struct AVPacket *, enum AVPacketSideDataType, unsigned char *, unsigned long)\0"
+	"struct AVPacket *(void)\0"
+	"struct AVPacket *(const struct AVPacket *)\0"
+	"const struct AVPacket *\0"
+	"int (struct AVPacket *, const struct AVPacket *)\0"
+	"void (struct AVPacket **)\0"
+	"struct AVPacket **\0"
+	"int (struct AVPacket *, unsigned char *, int)\0"
+	"unsigned char *(const struct AVPacket *, enum AVPacketSideDataType, unsigned long *)\0"
+	"int (struct AVPacket *)\0"
+	"void (struct AVPacket *, struct AVPacket *)\0"
+	"unsigned char *(struct AVPacket *, enum AVPacketSideDataType, unsigned long)\0"
+	"unsigned char *(const struct AVDictionary *, unsigned long *)\0"
+	"void (struct AVPacket *, struct AVRational, struct AVRational)\0"
+	"int (struct AVPacket *, enum AVPacketSideDataType, unsigned long)\0"
+	"struct AVPacketSideData *(struct AVPacketSideData **, int *, enum AVPacketSideDataType, void *, unsigned long, int)\0"
+	"struct AVPacketSideData **\0"
+	"void (struct AVPacketSideData **, int *)\0"
+	"int (struct AVPacketSideData **, int *, const struct AVFrameSideData *, unsigned int)\0"
+	"const struct AVPacketSideData *(const struct AVPacketSideData *, int, enum AVPacketSideDataType)\0"
+	"const struct AVPacketSideData *\0"
+	"const char *(enum AVPacketSideDataType)\0"
+	"struct AVPacketSideData *(struct AVPacketSideData **, int *, enum AVPacketSideDataType, unsigned long, int)\0"
+	"void (struct AVPacketSideData *, int *, enum AVPacketSideDataType)\0"
+	"int (struct AVFrameSideData ***, int *, const struct AVPacketSideData *, unsigned int)\0"
+	"int (const unsigned char *, unsigned long, struct AVDictionary **)\0"
+	"int (unsigned int *, const char *)\0"
+	"void (struct AVCodecParserContext *)\0"
+	"struct AVCodecParserContext *\0"
+	"struct AVCodecParserContext\0"
+	"const struct AVCodecParser *\0"
+	"const struct AVCodecParser\0"
+	"enum AVCodecID[7]\0"
+	"long[4]\0"
+	"enum AVPictureStructure\0"
+	"struct AVCodecParserContext *(enum AVCodecID)\0"
+	"const struct AVCodecParser *(void **)\0"
+	"int (struct AVCodecParserContext *, struct AVCodecContext *, unsigned char **, int *, const unsigned char *, int, long, long, long)\0"
+	"int (enum AVPixelFormat)\0"
+	"const struct AVPixFmtDescriptor *(enum AVPixelFormat)\0"
+	"enum AVPixelFormat (const struct AVPixFmtDescriptor *)\0"
+	"const struct AVPixFmtDescriptor *(const struct AVPixFmtDescriptor *)\0"
+	"int (enum AVPixelFormat, int *, int *)\0"
+	"enum AVPixelFormat (enum AVPixelFormat)\0"
+	"void (struct _IO_FILE *, const struct AVPacket *, int, const struct AVStream *)\0"
+	"const struct AVStream *\0"
+	"void (void *, int, const struct AVPacket *, int, const struct AVStream *)\0"
+	"int (struct AVIOContext *, const struct AVInputFormat **, const char *, void *, unsigned int, unsigned int)\0"
+	"const struct AVInputFormat **\0"
+	"const struct AVInputFormat *(const struct AVProbeData *, int)\0"
+	"const struct AVProbeData *\0"
+	"const struct AVProbeData\0"
+	"const struct AVInputFormat *(const struct AVProbeData *, int, int *)\0"
+	"void (struct AVFormatContext *, int, unsigned int)\0"
+	"int (struct AVFormatContext *, int, unsigned int)\0"
+	"int (struct AVFormatContext *, const struct AVFormatContext *, int, int)\0"
+	"const struct AVFormatContext *\0"
+	"unsigned int (struct AVRational)\0"
+	"void (unsigned short *, const unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int)\0"
+	"const unsigned char **\0"
+	"void (void *, const unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int, int)\0"
+	"void *(void *, unsigned long)\0"
+	"void *(void *, unsigned long, unsigned long)\0"
+	"int (void *, unsigned long)\0"
+	"int (void *, unsigned long, unsigned long)\0"
+	"int (int *, int *, long, long, long)\0"
+	"long (long, long, long)\0"
+	"long (struct AVRational, long, struct AVRational, int, long *, struct AVRational)\0"
+	"long (long, struct AVRational, struct AVRational)\0"
+	"long (long, struct AVRational, struct AVRational, enum AVRounding)\0"
+	"enum AVRounding\0"
+	"long (long, long, long, enum AVRounding)\0"
+	"int (unsigned char **, int *, int, int, enum AVSampleFormat, int)\0"
+	"int (unsigned char ***, int *, int, int, enum AVSampleFormat, int)\0"
+	"unsigned char ***\0"
+	"int (unsigned char *const *, unsigned char *const *, int, int, int, int, enum AVSampleFormat)\0"
+	"int (unsigned char **, int *, const unsigned char *, int, int, enum AVSampleFormat, int)\0"
+	"int (int *, int, int, enum AVSampleFormat, int)\0"
+	"int (unsigned char *const *, int, int, int, enum AVSampleFormat)\0"
+	"int (struct AVFormatContext **, int, char *, int)\0"
+	"struct AVFormatContext **\0"
+	"int (struct AVFormatContext *, int, long, int)\0"
+	"int (void *, const char *, const char *, const char *)\0"
+	"void (struct AVPacket *, int)\0"
+	"int (unsigned long, unsigned long, unsigned long *)\0"
+	"char *(const char *)\0"
+	"const struct AVClass *(void)\0"
+	"long (const struct AVStream *)\0"
+	"struct AVCodecParserContext *(const struct AVStream *)\0"
+	"int (int, char *, unsigned long)\0"
+	"char *(const char *, unsigned long)\0"
+	"void (char *, int, char *, int, char *, int, int *, char *, int, const char *)\0"
+	"const char *(void)\0"
+	"void (const unsigned short *, unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int)\0"
+	"const unsigned short *\0"
+	"const unsigned short\0"
+	"void (const void *, unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int)\0"
+	"int (struct AVFormatContext *, int)\0"
+	"unsigned int (unsigned char *, unsigned int)\0"
+	"void (struct AVCodecContext *, int *, int *)\0"
+	"void (struct AVCodecContext *, int *, int *, int *)\0"
+	"struct AVCodecContext *(const struct AVCodec *)\0"
+	"int (struct AVCodecContext *, struct AVSubtitle *, int *, const struct AVPacket *)\0"
+	"struct AVSubtitle *\0"
+	"struct AVSubtitle\0"
+	"struct AVSubtitleRect **\0"
+	"struct AVSubtitleRect *\0"
+	"struct AVSubtitleRect\0"
+	"unsigned char *[4]\0"
+	"int[4]\0"
+	"enum AVSubtitleType\0"
+	"const struct AVCodecDescriptor *(enum AVCodecID)\0"
+	"const struct AVCodecDescriptor *(const char *)\0"
+	"const struct AVCodecDescriptor *(const struct AVCodecDescriptor *)\0"
+	"int (struct AVCodecContext *, struct AVDictionary **)\0"
+	"int (struct AVCodecContext *, unsigned char *, int, const struct AVSubtitle *)\0"
+	"const struct AVSubtitle *\0"
+	"int (struct AVFrame *, int, enum AVSampleFormat, const unsigned char *, int, int)\0"
+	"enum AVPixelFormat (const enum AVPixelFormat *, enum AVPixelFormat, int, int *)\0"
+	"const struct AVCodec *(enum AVCodecID)\0"
+	"const struct AVCodec *(const char *)\0"
+	"void (struct AVCodecContext *)\0"
+	"void (struct AVCodecContext **)\0"
+	"struct AVCodecContext **\0"
+	"const struct AVCodecHWConfig *(const struct AVCodec *, int)\0"
+	"const struct AVCodecHWConfig *\0"
+	"const struct AVCodecHWConfig\0"
+	"int (struct AVCodecContext *, struct AVBufferRef *, enum AVPixelFormat, struct AVBufferRef **)\0"
+	"const char *(enum AVCodecID)\0"
+	"int (const struct AVCodecContext *, const struct AVCodec *, enum AVCodecConfig, unsigned int, const void **, int *)\0"
+	"const struct AVCodecContext *\0"
+	"enum AVCodecConfig\0"
+	"const void **\0"
+	"enum AVMediaType (enum AVCodecID)\0"
+	"int (struct AVCodecContext *)\0"
+	"int (struct AVCodecContext *, const struct AVCodec *, struct AVDictionary **)\0"
+	"struct AVCodecParameters *(void)\0"
+	"int (struct AVCodecParameters *, const struct AVCodecParameters *)\0"
+	"void (struct AVCodecParameters **)\0"
+	"struct AVCodecParameters **\0"
+	"int (struct AVCodecParameters *, const struct AVCodecContext *)\0"
+	"int (struct AVCodecContext *, const struct AVCodecParameters *)\0"
+	"unsigned int (enum AVPixelFormat)\0"
+	"const char *(enum AVCodecID, int)\0"
+	"int (struct AVCodecContext *, struct AVFrame *)\0"
+	"int (struct AVCodecContext *, struct AVFrame *, unsigned int)\0"
+	"int (struct AVCodecContext *, struct AVPacket *)\0"
+	"int (struct AVCodecContext *, const struct AVFrame *)\0"
+	"int (struct AVCodecContext *, const struct AVPacket *)\0"
+	"void (char *, int, struct AVCodecContext *, int)\0"
+	"unsigned int (void)\0"
+	"struct AVFormatContext *(void)\0"
+	"int (struct AVFormatContext **, const struct AVOutputFormat *, const char *, const char *)\0"
+	"void (struct AVFormatContext **)\0"
+	"int (struct AVFormatContext *, struct AVDictionary **)\0"
+	"void (struct AVFormatContext *)\0"
+	"const struct AVCodecTag *(void)\0"
+	"const struct AVCodecTag *\0"
+	"int (const struct AVStream *)\0"
+	"const struct AVIndexEntry *(struct AVStream *, int)\0"
+	"const struct AVIndexEntry *\0"
+	"const struct AVIndexEntry\0"
+	"const struct AVIndexEntry *(struct AVStream *, long, int)\0"
+	"int (struct AVFormatContext *, struct AVStream *, const char *)\0"
+	"struct AVStream *(struct AVFormatContext *, const struct AVCodec *)\0"
+	"int (struct AVFormatContext **, const char *, const struct AVInputFormat *, struct AVDictionary **)\0"
+	"int (const struct AVOutputFormat *, enum AVCodecID, int)\0"
+	"int (struct AVFormatContext *, enum AVFormatCommandID, void **)\0"
+	"enum AVFormatCommandID\0"
+	"int (struct AVFormatContext *, int, long, long, long, int)\0"
+	"int (struct AVFormatContext *, enum AVFormatCommandID, void *)\0"
+	"int (struct AVStreamGroup *, struct AVStream *)\0"
+	"int (struct AVStreamGroup *, struct AVStreamGroup *)\0"
+	"struct AVStreamGroup *(struct AVFormatContext *, enum AVStreamGroupParamsType, struct AVDictionary **)\0"
+	"const char *(enum AVStreamGroupParamsType)\0"
+	"int (struct AVIOContext *, struct AVIOContext **)\0"
+	"struct AVIOContext *(unsigned char *, int, int, void *, int (*)(void *, unsigned char *, int), int (*)(void *, const unsigned char *, int), long (*)(void *, long, int))\0"
+	"int (const char *, int)\0"
+	"int (struct AVIOContext *)\0"
+	"int (struct AVIODirContext **)\0"
+	"struct AVIODirContext **\0"
+	"struct AVIODirContext *\0"
+	"struct AVIODirContext\0"
+	"int (struct AVIOContext *, unsigned char **)\0"
+	"int (struct AVIOContext **)\0"
+	"void (struct AVIOContext **)\0"
+	"const char *(void **, int)\0"
+	"const char *(const char *)\0"
+	"void (struct AVIOContext *)\0"
+	"void (struct AVIODirEntry **)\0"
+	"struct AVIODirEntry **\0"
+	"struct AVIODirEntry *\0"
+	"struct AVIODirEntry\0"
+	"int (struct AVIOContext *, int, char *, int)\0"
+	"int (struct AVIOContext **, const char *, int)\0"
+	"int (struct AVIOContext **, const char *, int, const struct AVIOInterruptCB *, struct AVDictionary **)\0"
+	"const struct AVIOInterruptCB *\0"
+	"int (struct AVIODirContext **, const char *, struct AVDictionary **)\0"
+	"int (struct AVIODirContext **, const char *, const struct AVIOInterruptCB *, struct AVDictionary **)\0"
+	"int (struct AVIOContext *, int)\0"
+	"void (struct AVIOContext *, const char *const *)\0"
+	"int (struct AVIOContext *, const char *, ...)\0"
+	"const struct AVClass *(const char *)\0"
+	"int (struct AVIOContext *, const char *)\0"
+	"unsigned int (struct AVIOContext *)\0"
+	"unsigned long (struct AVIOContext *)\0"
+	"int (struct AVIOContext *, unsigned char *, int)\0"
+	"int (struct AVIODirContext *, struct AVIODirEntry **)\0"
+	"int (struct AVIOContext *, struct AVBPrint *, unsigned long)\0"
+	"long (struct AVIOContext *, long, int)\0"
+	"long (struct AVIOContext *, int, long, int)\0"
+	"long (struct AVIOContext *)\0"
+	"long (struct AVIOContext *, long)\0"
+	"int (struct AVIOContext *, const char *, struct __va_list_tag *)\0"
+	"void (struct AVIOContext *, int)\0"
+	"void (struct AVIOContext *, unsigned int)\0"
+	"void (struct AVIOContext *, unsigned long)\0"
+	"void (struct AVIOContext *, const unsigned char *, int)\0"
+	"void (struct AVIOContext *, long, enum AVIODataMarkerType)\0"
+	"void (struct AVSubtitle *)\0"
+	"struct SwrContext *(void)\0"
+	"struct SwrContext *\0"
+	"struct SwrContext\0"
+	"int (struct SwrContext **, const struct AVChannelLayout *, enum AVSampleFormat, int, const struct AVChannelLayout *, enum AVSampleFormat, int, int, void *)\0"
+	"struct SwrContext **\0"
+	"int (const struct AVChannelLayout *, const struct AVChannelLayout *, double, double, double, double, double, double *, long, enum AVMatrixEncoding, void *)\0"
+	"enum AVMatrixEncoding\0"
+	"void (struct SwrContext *)\0"
+	"int (struct SwrContext *, const struct AVFrame *, const struct AVFrame *)\0"
+	"int (struct SwrContext *, unsigned char *const *, int, const unsigned char *const *, int)\0"
+	"int (struct SwrContext *, struct AVFrame *, const struct AVFrame *)\0"
+	"int (struct SwrContext *, int)\0"
+	"void (struct SwrContext **)\0"
+	"long (struct SwrContext *, long)\0"
+	"int (struct SwrContext *)\0"
+	"int (struct SwrContext *, const int *)\0"
+	"int (struct SwrContext *, int, int)\0"
+	"int (struct SwrContext *, const double *, int)\0"
+	"const double *\0"
+	"const double\0"
+	"struct SwsVector *(int)\0"
+	"struct SwsVector *\0"
+	"struct SwsVector\0"
+	"struct SwsContext *(void)\0"
+	"struct SwsContext *\0"
+	"struct SwsContext\0"
+	"double[2]\0"
+	"enum SwsDither\0"
+	"enum SwsAlphaBlend\0"
+	"enum SwsScaler\0"
+	"enum SwsBackend\0"
+	"void (const unsigned char *, unsigned char *, int, const unsigned char *)\0"
+	"void (struct SwsContext *)\0"
+	"int (struct SwsContext *, const struct AVFrame *, const struct AVFrame *)\0"
+	"int (struct SwsContext *, struct AVFrame *, const struct AVFrame *)\0"
+	"void (struct SwsFilter *)\0"
+	"struct SwsFilter *\0"
+	"struct SwsFilter\0"
+	"void (struct SwsVector *)\0"
+	"void (struct SwsContext **)\0"
+	"struct SwsContext **\0"
+	"struct SwsContext *(struct SwsContext *, int, int, enum AVPixelFormat, int, int, enum AVPixelFormat, int, struct SwsFilter *, struct SwsFilter *, const double *)\0"
+	"const int *(int)\0"
+	"int (struct SwsContext *, int **, int *, int **, int *, int *, int *, int *)\0"
+	"int **\0"
+	"struct SwsContext *(int, int, enum AVPixelFormat, int, int, enum AVPixelFormat, int, struct SwsFilter *, struct SwsFilter *, const double *)\0"
+	"struct SwsFilter *(float, float, float, float, float, float, int)\0"
+	"struct SwsVector *(double, double)\0"
+	"int (struct SwsContext *, struct SwsFilter *, struct SwsFilter *)\0"
+	"int (const struct AVFrame *, const struct AVFrame *)\0"
+	"void (struct SwsVector *, double)\0"
+	"int (struct SwsContext *, unsigned int, unsigned int)\0"
+	"unsigned int (const struct SwsContext *)\0"
+	"const struct SwsContext *\0"
+	"int (struct SwsContext *, const unsigned char *const *, const int *, int, int, unsigned char *const *, const int *)\0"
+	"int (struct SwsContext *, const int *, int, const int *, int, int, int, int)\0"
+	"int (enum AVColorSpace, int)\0"
+	"int (enum AVPixelFormat, int)\0"
+	"int (const struct AVFrame *, int)\0"
+	"int (enum AVColorPrimaries, int)\0"
+	"int (enum AVColorTransferCharacteristic, int)\0"
+	"num\0"
+	"den\0"
+	"def\0"
+	"size_min\0"
+	"size_max\0"
+	"sep\0"
+	"i64\0"
+	"dbl\0"
+	"str\0"
+	"q\0"
+	"arr\0"
+	"name\0"
+	"help\0"
+	"offset\0"
+	"type\0"
+	"default_val\0"
+	"min\0"
+	"max\0"
+	"flags\0"
+	"unit\0"
+	"value_min\0"
+	"value_max\0"
+	"component_min\0"
+	"component_max\0"
+	"is_range\0"
+	"range\0"
+	"nb_ranges\0"
+	"nb_components\0"
+	"class_name\0"
+	"item_name\0"
+	"option\0"
+	"version\0"
+	"log_level_offset_offset\0"
+	"parent_log_context_offset\0"
+	"category\0"
+	"get_category\0"
+	"query_ranges\0"
+	"child_next\0"
+	"child_class_iterate\0"
+	"state_flags_offset\0"
+	"data\0"
+	"size\0"
+	"id\0"
+	"opaque\0"
+	"mask\0"
+	"map\0"
+	"order\0"
+	"nb_channels\0"
+	"u\0"
+	"codec_type\0"
+	"codec_id\0"
+	"codec_tag\0"
+	"extradata\0"
+	"extradata_size\0"
+	"coded_side_data\0"
+	"nb_coded_side_data\0"
+	"format\0"
+	"bit_rate\0"
+	"bits_per_coded_sample\0"
+	"bits_per_raw_sample\0"
+	"profile\0"
+	"level\0"
+	"width\0"
+	"height\0"
+	"sample_aspect_ratio\0"
+	"framerate\0"
+	"field_order\0"
+	"color_range\0"
+	"color_primaries\0"
+	"color_trc\0"
+	"color_space\0"
+	"chroma_location\0"
+	"video_delay\0"
+	"ch_layout\0"
+	"sample_rate\0"
+	"block_align\0"
+	"frame_size\0"
+	"initial_padding\0"
+	"trailing_padding\0"
+	"seek_preroll\0"
+	"alpha_mode\0"
+	"buffer\0"
+	"buf\0"
+	"pts\0"
+	"dts\0"
+	"stream_index\0"
+	"side_data\0"
+	"side_data_elems\0"
+	"duration\0"
+	"pos\0"
+	"opaque_ref\0"
+	"time_base\0"
+	"av_class\0"
+	"index\0"
+	"codecpar\0"
+	"priv_data\0"
+	"start_time\0"
+	"nb_frames\0"
+	"disposition\0"
+	"discard\0"
+	"metadata\0"
+	"avg_frame_rate\0"
+	"attached_pic\0"
+	"event_flags\0"
+	"r_frame_rate\0"
+	"pts_wrap_bits\0"
+	"buffer_size\0"
+	"buf_ptr\0"
+	"buf_end\0"
+	"read_packet\0"
+	"write_packet\0"
+	"seek\0"
+	"eof_reached\0"
+	"error\0"
+	"write_flag\0"
+	"max_packet_size\0"
+	"min_packet_size\0"
+	"checksum\0"
+	"checksum_ptr\0"
+	"update_checksum\0"
+	"read_pause\0"
+	"read_seek\0"
+	"seekable\0"
+	"direct\0"
+	"protocol_whitelist\0"
+	"protocol_blacklist\0"
+	"write_data_type\0"
+	"ignore_boundary_point\0"
+	"buf_ptr_max\0"
+	"bytes_read\0"
+	"bytes_written\0"
+	"long_name\0"
+	"capabilities\0"
+	"max_lowres\0"
+	"priv_class\0"
+	"profiles\0"
+	"wrapper_name\0"
+	"max_bitrate\0"
+	"min_bitrate\0"
+	"avg_bitrate\0"
+	"vbv_delay\0"
+	"extensions\0"
+	"mime_type\0"
+	"key\0"
+	"value\0"
+	"audio_codec\0"
+	"video_codec\0"
+	"subtitle_codec\0"
+	"idx\0"
+	"horizontal\0"
+	"vertical\0"
+	"nb_tiles\0"
+	"coded_width\0"
+	"coded_height\0"
+	"offsets\0"
+	"background\0"
+	"horizontal_offset\0"
+	"vertical_offset\0"
+	"el_index\0"
+	"lcevc_index\0"
+	"metadata_index\0"
+	"iamf_audio_element\0"
+	"iamf_mix_presentation\0"
+	"tile_grid\0"
+	"layered_video\0"
+	"lcevc\0"
+	"tref\0"
+	"stream\0"
+	"stream_group\0"
+	"params\0"
+	"nb_streams\0"
+	"streams\0"
+	"nb_entries\0"
+	"entries\0"
+	"start\0"
+	"end\0"
+	"nb_stream_indexes\0"
+	"program_num\0"
+	"pmt_pid\0"
+	"pcr_pid\0"
+	"pmt_version\0"
+	"end_time\0"
+	"pts_wrap_reference\0"
+	"pts_wrap_behavior\0"
+	"callback\0"
+	"iformat\0"
+	"oformat\0"
+	"pb\0"
+	"ctx_flags\0"
+	"nb_stream_groups\0"
+	"stream_groups\0"
+	"nb_chapters\0"
+	"chapters\0"
+	"url\0"
+	"packet_size\0"
+	"max_delay\0"
+	"probesize\0"
+	"max_analyze_duration\0"
+	"keylen\0"
+	"nb_programs\0"
+	"programs\0"
+	"video_codec_id\0"
+	"audio_codec_id\0"
+	"subtitle_codec_id\0"
+	"data_codec_id\0"
+	"start_time_realtime\0"
+	"fps_probe_size\0"
+	"error_recognition\0"
+	"interrupt_callback\0"
+	"debug\0"
+	"max_streams\0"
+	"max_index_size\0"
+	"max_picture_buffer\0"
+	"max_interleave_delta\0"
+	"max_ts_probe\0"
+	"max_chunk_duration\0"
+	"max_chunk_size\0"
+	"max_probe_packets\0"
+	"strict_std_compliance\0"
+	"avoid_negative_ts\0"
+	"audio_preload\0"
+	"use_wallclock_as_timestamps\0"
+	"skip_estimate_duration_from_pts\0"
+	"avio_flags\0"
+	"duration_estimation_method\0"
+	"skip_initial_bytes\0"
+	"correct_ts_overflow\0"
+	"seek2any\0"
+	"flush_packets\0"
+	"probe_score\0"
+	"format_probesize\0"
+	"codec_whitelist\0"
+	"format_whitelist\0"
+	"io_repositioned\0"
+	"data_codec\0"
+	"metadata_header_padding\0"
+	"control_message_cb\0"
+	"output_ts_offset\0"
+	"dump_separator\0"
+	"io_open\0"
+	"io_close2\0"
+	"duration_probesize\0"
+	"recursion_limit\0"
+	"linesize\0"
+	"extended_data\0"
+	"nb_samples\0"
+	"pict_type\0"
+	"pkt_dts\0"
+	"quality\0"
+	"repeat_pict\0"
+	"extended_buf\0"
+	"nb_extended_buf\0"
+	"nb_side_data\0"
+	"colorspace\0"
+	"best_effort_timestamp\0"
+	"decode_error_flags\0"
+	"hw_frames_ctx\0"
+	"crop_top\0"
+	"crop_bottom\0"
+	"crop_left\0"
+	"crop_right\0"
+	"private_ref\0"
+	"props\0"
+	"start_frame\0"
+	"end_frame\0"
+	"qscale\0"
+	"quality_factor\0"
+	"pix_fmt\0"
+	"mime_types\0"
+	"log_level_offset\0"
+	"codec\0"
+	"internal\0"
+	"flags2\0"
+	"pkt_timebase\0"
+	"delay\0"
+	"sw_pix_fmt\0"
+	"chroma_sample_location\0"
+	"refs\0"
+	"has_b_frames\0"
+	"slice_flags\0"
+	"draw_horiz_band\0"
+	"get_format\0"
+	"max_b_frames\0"
+	"b_quant_factor\0"
+	"b_quant_offset\0"
+	"i_quant_factor\0"
+	"i_quant_offset\0"
+	"lumi_masking\0"
+	"temporal_cplx_masking\0"
+	"spatial_cplx_masking\0"
+	"p_masking\0"
+	"dark_masking\0"
+	"nsse_weight\0"
+	"me_cmp\0"
+	"me_sub_cmp\0"
+	"mb_cmp\0"
+	"ildct_cmp\0"
+	"dia_size\0"
+	"last_predictor_count\0"
+	"me_pre_cmp\0"
+	"pre_dia_size\0"
+	"me_subpel_quality\0"
+	"me_range\0"
+	"mb_decision\0"
+	"intra_matrix\0"
+	"inter_matrix\0"
+	"chroma_intra_matrix\0"
+	"intra_dc_precision\0"
+	"mb_lmin\0"
+	"mb_lmax\0"
+	"bidir_refine\0"
+	"keyint_min\0"
+	"gop_size\0"
+	"mv0_threshold\0"
+	"slices\0"
+	"sample_fmt\0"
+	"cutoff\0"
+	"audio_service_type\0"
+	"request_sample_fmt\0"
+	"get_buffer2\0"
+	"bit_rate_tolerance\0"
+	"global_quality\0"
+	"compression_level\0"
+	"qcompress\0"
+	"qblur\0"
+	"qmin\0"
+	"qmax\0"
+	"max_qdiff\0"
+	"rc_buffer_size\0"
+	"rc_override_count\0"
+	"rc_override\0"
+	"rc_max_rate\0"
+	"rc_min_rate\0"
+	"rc_max_available_vbv_use\0"
+	"rc_min_vbv_overflow_use\0"
+	"rc_initial_buffer_occupancy\0"
+	"trellis\0"
+	"stats_out\0"
+	"stats_in\0"
+	"workaround_bugs\0"
+	"error_concealment\0"
+	"err_recognition\0"
+	"hwaccel\0"
+	"hwaccel_context\0"
+	"hw_device_ctx\0"
+	"hwaccel_flags\0"
+	"extra_hw_frames\0"
+	"dct_algo\0"
+	"idct_algo\0"
+	"thread_count\0"
+	"thread_type\0"
+	"active_thread_type\0"
+	"execute\0"
+	"execute2\0"
+	"skip_loop_filter\0"
+	"skip_idct\0"
+	"skip_frame\0"
+	"skip_alpha\0"
+	"skip_top\0"
+	"skip_bottom\0"
+	"lowres\0"
+	"codec_descriptor\0"
+	"sub_charenc\0"
+	"sub_charenc_mode\0"
+	"subtitle_header_size\0"
+	"subtitle_header\0"
+	"export_side_data\0"
+	"max_pixels\0"
+	"apply_cropping\0"
+	"discard_damaged_percentage\0"
+	"max_samples\0"
+	"get_encode_buffer\0"
+	"frame_num\0"
+	"side_data_prefer_packet\0"
+	"nb_side_data_prefer_packet\0"
+	"decoded_side_data\0"
+	"nb_decoded_side_data\0"
+	"skip_pred\0"
+	"plane\0"
+	"step\0"
+	"shift\0"
+	"depth\0"
+	"log2_chroma_w\0"
+	"log2_chroma_h\0"
+	"comp\0"
+	"alias\0"
+	"_flags\0"
+	"_IO_read_ptr\0"
+	"_IO_read_end\0"
+	"_IO_read_base\0"
+	"_IO_write_base\0"
+	"_IO_write_ptr\0"
+	"_IO_write_end\0"
+	"_IO_buf_base\0"
+	"_IO_buf_end\0"
+	"_IO_save_base\0"
+	"_IO_backup_base\0"
+	"_IO_save_end\0"
+	"_markers\0"
+	"_chain\0"
+	"_fileno\0"
+	"_flags2\0"
+	"_short_backupbuf\0"
+	"_old_offset\0"
+	"_cur_column\0"
+	"_vtable_offset\0"
+	"_shortbuf\0"
+	"_lock\0"
+	"_offset\0"
+	"_codecvt\0"
+	"_wide_data\0"
+	"_freeres_list\0"
+	"_freeres_buf\0"
+	"_prevchain\0"
+	"_mode\0"
+	"_unused3\0"
+	"_total_written\0"
+	"_unused2\0"
+	"valid_hw_formats\0"
+	"valid_sw_formats\0"
+	"min_width\0"
+	"min_height\0"
+	"max_width\0"
+	"max_height\0"
+	"codec_ids\0"
+	"parser\0"
+	"frame_offset\0"
+	"cur_offset\0"
+	"next_frame_offset\0"
+	"last_pts\0"
+	"last_dts\0"
+	"fetch_timestamp\0"
+	"cur_frame_start_index\0"
+	"cur_frame_offset\0"
+	"cur_frame_pts\0"
+	"cur_frame_dts\0"
+	"cur_frame_end\0"
+	"key_frame\0"
+	"dts_sync_point\0"
+	"dts_ref_dts_delta\0"
+	"pts_dts_delta\0"
+	"cur_frame_pos\0"
+	"last_pos\0"
+	"picture_structure\0"
+	"output_picture_number\0"
+	"filename\0"
+	"buf_size\0"
+	"x\0"
+	"y\0"
+	"w\0"
+	"h\0"
+	"nb_colors\0"
+	"text\0"
+	"ass\0"
+	"start_display_time\0"
+	"end_display_time\0"
+	"num_rects\0"
+	"rects\0"
+	"methods\0"
+	"device_type\0"
+	"timestamp\0"
+	"min_distance\0"
+	"utf8\0"
+	"modification_timestamp\0"
+	"access_timestamp\0"
+	"status_change_timestamp\0"
+	"user_id\0"
+	"group_id\0"
+	"filemode\0"
+	"coeff\0"
+	"length\0"
+	"scaler_params\0"
+	"threads\0"
+	"dither\0"
+	"alpha_blend\0"
+	"gamma_flag\0"
+	"src_w\0"
+	"src_h\0"
+	"dst_w\0"
+	"dst_h\0"
+	"src_format\0"
+	"dst_format\0"
+	"src_range\0"
+	"dst_range\0"
+	"src_v_chr_pos\0"
+	"src_h_chr_pos\0"
+	"dst_v_chr_pos\0"
+	"dst_h_chr_pos\0"
+	"intent\0"
+	"scaler\0"
+	"scaler_sub\0"
+	"backends\0"
+	"lumH\0"
+	"lumV\0"
+	"chrH\0"
+	"chrV\0"
+	"av_add_index_entry\0"
+	"av_add_q\0"
+	"av_add_stable\0"
+	"av_alpha_mode_from_name\0"
+	"av_alpha_mode_name\0"
+	"av_append_packet\0"
+	"av_bessel_i0\0"
+	"av_buffer_alloc\0"
+	"av_buffer_allocz\0"
+	"av_buffer_create\0"
+	"av_buffer_default_free\0"
+	"av_buffer_get_opaque\0"
+	"av_buffer_get_ref_count\0"
+	"av_buffer_is_writable\0"
+	"av_buffer_make_writable\0"
+	"av_buffer_pool_buffer_get_opaque\0"
+	"av_buffer_pool_get\0"
+	"av_buffer_pool_init\0"
+	"av_buffer_pool_init2\0"
+	"av_buffer_pool_uninit\0"
+	"av_buffer_realloc\0"
+	"av_buffer_ref\0"
+	"av_buffer_replace\0"
+	"av_buffer_unref\0"
+	"av_calloc\0"
+	"av_channel_description\0"
+	"av_channel_description_bprint\0"
+	"av_channel_from_string\0"
+	"av_channel_layout_ambisonic_order\0"
+	"av_channel_layout_channel_from_index\0"
+	"av_channel_layout_channel_from_string\0"
+	"av_channel_layout_check\0"
+	"av_channel_layout_compare\0"
+	"av_channel_layout_copy\0"
+	"av_channel_layout_custom_init\0"
+	"av_channel_layout_default\0"
+	"av_channel_layout_describe\0"
+	"av_channel_layout_describe_bprint\0"
+	"av_channel_layout_from_mask\0"
+	"av_channel_layout_from_string\0"
+	"av_channel_layout_index_from_channel\0"
+	"av_channel_layout_index_from_string\0"
+	"av_channel_layout_retype\0"
+	"av_channel_layout_standard\0"
+	"av_channel_layout_subset\0"
+	"av_channel_layout_uninit\0"
+	"av_channel_name\0"
+	"av_channel_name_bprint\0"
+	"av_chroma_location_enum_to_pos\0"
+	"av_chroma_location_from_name\0"
+	"av_chroma_location_name\0"
+	"av_chroma_location_pos_to_enum\0"
+	"av_codec_get_id\0"
+	"av_codec_get_tag\0"
+	"av_codec_get_tag2\0"
+	"av_codec_is_decoder\0"
+	"av_codec_is_encoder\0"
+	"av_codec_iterate\0"
+	"av_color_primaries_from_name\0"
+	"av_color_primaries_name\0"
+	"av_color_range_from_name\0"
+	"av_color_range_name\0"
+	"av_color_space_from_name\0"
+	"av_color_space_name\0"
+	"av_color_transfer_from_name\0"
+	"av_color_transfer_name\0"
+	"av_compare_mod\0"
+	"av_compare_ts\0"
+	"av_container_fifo_alloc_avpacket\0"
+	"av_cpb_properties_alloc\0"
+	"av_cpu_count\0"
+	"av_cpu_force_count\0"
+	"av_cpu_max_align\0"
+	"av_d2q\0"
+	"av_default_get_category\0"
+	"av_default_item_name\0"
+	"av_demuxer_iterate\0"
+	"av_dict_copy\0"
+	"av_dict_count\0"
+	"av_dict_free\0"
+	"av_dict_get\0"
+	"av_dict_get_string\0"
+	"av_dict_iterate\0"
+	"av_dict_parse_string\0"
+	"av_dict_set\0"
+	"av_dict_set_int\0"
+	"av_disposition_from_string\0"
+	"av_disposition_to_string\0"
+	"av_div_q\0"
+	"av_dump_format\0"
+	"av_dynarray2_add\0"
+	"av_dynarray_add\0"
+	"av_dynarray_add_nofree\0"
+	"av_fast_malloc\0"
+	"av_fast_mallocz\0"
+	"av_fast_padded_malloc\0"
+	"av_fast_padded_mallocz\0"
+	"av_fast_realloc\0"
+	"av_filename_number_test\0"
+	"av_find_best_pix_fmt_of_2\0"
+	"av_find_best_stream\0"
+	"av_find_default_stream_index\0"
+	"av_find_input_format\0"
+	"av_find_nearest_q_idx\0"
+	"av_find_program_from_stream\0"
+	"av_force_cpu_flags\0"
+	"av_fourcc_make_string\0"
+	"av_frame_alloc\0"
+	"av_frame_apply_cropping\0"
+	"av_frame_clone\0"
+	"av_frame_copy\0"
+	"av_frame_copy_props\0"
+	"av_frame_free\0"
+	"av_frame_get_buffer\0"
+	"av_frame_get_plane_buffer\0"
+	"av_frame_get_side_data\0"
+	"av_frame_is_writable\0"
+	"av_frame_make_writable\0"
+	"av_frame_move_ref\0"
+	"av_frame_new_side_data\0"
+	"av_frame_new_side_data_from_buf\0"
+	"av_frame_ref\0"
+	"av_frame_remove_side_data\0"
+	"av_frame_replace\0"
+	"av_frame_side_data_add\0"
+	"av_frame_side_data_clone\0"
+	"av_frame_side_data_desc\0"
+	"av_frame_side_data_free\0"
+	"av_frame_side_data_get_c\0"
+	"av_frame_side_data_name\0"
+	"av_frame_side_data_new\0"
+	"av_frame_side_data_remove\0"
+	"av_frame_side_data_remove_by_props\0"
+	"av_frame_unref\0"
+	"av_free\0"
+	"av_freep\0"
+	"av_gcd\0"
+	"av_gcd_q\0"
+	"av_get_alt_sample_fmt\0"
+	"av_get_audio_frame_duration\0"
+	"av_get_audio_frame_duration2\0"
+	"av_get_bits_per_pixel\0"
+	"av_get_bits_per_sample\0"
+	"av_get_bytes_per_sample\0"
+	"av_get_cpu_flags\0"
+	"av_get_exact_bits_per_sample\0"
+	"av_get_frame_filename\0"
+	"av_get_frame_filename2\0"
+	"av_get_media_type_string\0"
+	"av_get_output_timestamp\0"
+	"av_get_packed_sample_fmt\0"
+	"av_get_packet\0"
+	"av_get_padded_bits_per_pixel\0"
+	"av_get_pcm_codec\0"
+	"av_get_picture_type_char\0"
+	"av_get_pix_fmt\0"
+	"av_get_pix_fmt_loss\0"
+	"av_get_pix_fmt_name\0"
+	"av_get_pix_fmt_string\0"
+	"av_get_planar_sample_fmt\0"
+	"av_get_profile_name\0"
+	"av_get_sample_fmt\0"
+	"av_get_sample_fmt_name\0"
+	"av_get_sample_fmt_string\0"
+	"av_get_time_base_q\0"
+	"av_grow_packet\0"
+	"av_guess_codec\0"
+	"av_guess_format\0"
+	"av_guess_frame_rate\0"
+	"av_guess_sample_aspect_ratio\0"
+	"av_hex_dump\0"
+	"av_hex_dump_log\0"
+	"av_hwdevice_ctx_alloc\0"
+	"av_hwdevice_ctx_create\0"
+	"av_hwdevice_ctx_create_derived\0"
+	"av_hwdevice_ctx_create_derived_opts\0"
+	"av_hwdevice_ctx_init\0"
+	"av_hwdevice_find_type_by_name\0"
+	"av_hwdevice_get_hwframe_constraints\0"
+	"av_hwdevice_get_type_name\0"
+	"av_hwdevice_hwconfig_alloc\0"
+	"av_hwdevice_iterate_types\0"
+	"av_hwframe_constraints_free\0"
+	"av_hwframe_ctx_alloc\0"
+	"av_hwframe_ctx_create_derived\0"
+	"av_hwframe_ctx_init\0"
+	"av_hwframe_get_buffer\0"
+	"av_hwframe_get_transfer_buffer\0"
+	"av_hwframe_map\0"
+	"av_hwframe_transfer_data\0"
+	"av_hwframe_transfer_get_formats\0"
+	"av_image_alloc\0"
+	"av_image_check_sar\0"
+	"av_image_check_size\0"
+	"av_image_check_size2\0"
+	"av_image_copy\0"
+	"av_image_copy_plane\0"
+	"av_image_copy_plane_uc_from\0"
+	"av_image_copy_to_buffer\0"
+	"av_image_copy_uc_from\0"
+	"av_image_fill_arrays\0"
+	"av_image_fill_black\0"
+	"av_image_fill_color\0"
+	"av_image_fill_linesizes\0"
+	"av_image_fill_max_pixsteps\0"
+	"av_image_fill_plane_sizes\0"
+	"av_image_fill_pointers\0"
+	"av_image_get_buffer_size\0"
+	"av_image_get_linesize\0"
+	"av_index_search_timestamp\0"
+	"av_init_packet\0"
+	"av_interleaved_write_frame\0"
+	"av_interleaved_write_uncoded_frame\0"
+	"av_log\0"
+	"av_log2\0"
+	"av_log2_16bit\0"
+	"av_log_default_callback\0"
+	"av_log_format_line\0"
+	"av_log_format_line2\0"
+	"av_log_get_flags\0"
+	"av_log_get_level\0"
+	"av_log_once\0"
+	"av_log_set_callback\0"
+	"av_log_set_flags\0"
+	"av_log_set_level\0"
+	"av_malloc\0"
+	"av_malloc_array\0"
+	"av_mallocz\0"
+	"av_match_ext\0"
+	"av_max_alloc\0"
+	"av_memcpy_backptr\0"
+	"av_memdup\0"
+	"av_mime_codec_str\0"
+	"av_mul_q\0"
+	"av_muxer_iterate\0"
+	"av_nearer_q\0"
+	"av_new_packet\0"
+	"av_new_program\0"
+	"av_opt_child_class_iterate\0"
+	"av_opt_child_next\0"
+	"av_opt_copy\0"
+	"av_opt_eval_double\0"
+	"av_opt_eval_flags\0"
+	"av_opt_eval_float\0"
+	"av_opt_eval_int\0"
+	"av_opt_eval_int64\0"
+	"av_opt_eval_q\0"
+	"av_opt_eval_uint\0"
+	"av_opt_find\0"
+	"av_opt_find2\0"
+	"av_opt_flag_is_set\0"
+	"av_opt_free\0"
+	"av_opt_freep_ranges\0"
+	"av_opt_get\0"
+	"av_opt_get_array\0"
+	"av_opt_get_array_size\0"
+	"av_opt_get_chlayout\0"
+	"av_opt_get_dict_val\0"
+	"av_opt_get_double\0"
+	"av_opt_get_image_size\0"
+	"av_opt_get_int\0"
+	"av_opt_get_key_value\0"
+	"av_opt_get_pixel_fmt\0"
+	"av_opt_get_q\0"
+	"av_opt_get_sample_fmt\0"
+	"av_opt_get_video_rate\0"
+	"av_opt_is_set_to_default\0"
+	"av_opt_is_set_to_default_by_name\0"
+	"av_opt_next\0"
+	"av_opt_query_ranges\0"
+	"av_opt_query_ranges_default\0"
+	"av_opt_serialize\0"
+	"av_opt_set\0"
+	"av_opt_set_array\0"
+	"av_opt_set_bin\0"
+	"av_opt_set_chlayout\0"
+	"av_opt_set_defaults\0"
+	"av_opt_set_defaults2\0"
+	"av_opt_set_dict\0"
+	"av_opt_set_dict2\0"
+	"av_opt_set_dict_val\0"
+	"av_opt_set_double\0"
+	"av_opt_set_from_string\0"
+	"av_opt_set_image_size\0"
+	"av_opt_set_int\0"
+	"av_opt_set_pixel_fmt\0"
+	"av_opt_set_q\0"
+	"av_opt_set_sample_fmt\0"
+	"av_opt_set_video_rate\0"
+	"av_opt_show2\0"
+	"av_packet_add_side_data\0"
+	"av_packet_alloc\0"
+	"av_packet_clone\0"
+	"av_packet_copy_props\0"
+	"av_packet_free\0"
+	"av_packet_free_side_data\0"
+	"av_packet_from_data\0"
+	"av_packet_get_side_data\0"
+	"av_packet_make_refcounted\0"
+	"av_packet_make_writable\0"
+	"av_packet_move_ref\0"
+	"av_packet_new_side_data\0"
+	"av_packet_pack_dictionary\0"
+	"av_packet_ref\0"
+	"av_packet_rescale_ts\0"
+	"av_packet_shrink_side_data\0"
+	"av_packet_side_data_add\0"
+	"av_packet_side_data_free\0"
+	"av_packet_side_data_from_frame\0"
+	"av_packet_side_data_get\0"
+	"av_packet_side_data_name\0"
+	"av_packet_side_data_new\0"
+	"av_packet_side_data_remove\0"
+	"av_packet_side_data_to_frame\0"
+	"av_packet_unpack_dictionary\0"
+	"av_packet_unref\0"
+	"av_parse_cpu_caps\0"
+	"av_parser_close\0"
+	"av_parser_init\0"
+	"av_parser_iterate\0"
+	"av_parser_parse2\0"
+	"av_pix_fmt_count_planes\0"
+	"av_pix_fmt_desc_get\0"
+	"av_pix_fmt_desc_get_id\0"
+	"av_pix_fmt_desc_next\0"
+	"av_pix_fmt_get_chroma_sub_sample\0"
+	"av_pix_fmt_swap_endianness\0"
+	"av_pkt_dump2\0"
+	"av_pkt_dump_log2\0"
+	"av_probe_input_buffer\0"
+	"av_probe_input_buffer2\0"
+	"av_probe_input_format\0"
+	"av_probe_input_format2\0"
+	"av_probe_input_format3\0"
+	"av_program_add_stream_index\0"
+	"av_program_add_stream_index2\0"
+	"av_program_copy\0"
+	"av_q2intfloat\0"
+	"av_read_frame\0"
+	"av_read_image_line\0"
+	"av_read_image_line2\0"
+	"av_read_pause\0"
+	"av_read_play\0"
+	"av_realloc\0"
+	"av_realloc_array\0"
+	"av_realloc_f\0"
+	"av_reallocp\0"
+	"av_reallocp_array\0"
+	"av_reduce\0"
+	"av_rescale\0"
+	"av_rescale_delta\0"
+	"av_rescale_q\0"
+	"av_rescale_q_rnd\0"
+	"av_rescale_rnd\0"
+	"av_sample_fmt_is_planar\0"
+	"av_samples_alloc\0"
+	"av_samples_alloc_array_and_samples\0"
+	"av_samples_copy\0"
+	"av_samples_fill_arrays\0"
+	"av_samples_get_buffer_size\0"
+	"av_samples_set_silence\0"
+	"av_sdp_create\0"
+	"av_seek_frame\0"
+	"av_set_options_string\0"
+	"av_shrink_packet\0"
+	"av_size_mult\0"
+	"av_strdup\0"
+	"av_stream_get_class\0"
+	"av_stream_get_first_dts\0"
+	"av_stream_get_parser\0"
+	"av_stream_group_get_class\0"
+	"av_strerror\0"
+	"av_strndup\0"
+	"av_sub_q\0"
+	"av_url_split\0"
+	"av_version_info\0"
+	"av_vlog\0"
+	"av_write_frame\0"
+	"av_write_image_line\0"
+	"av_write_image_line2\0"
+	"av_write_trailer\0"
+	"av_write_uncoded_frame\0"
+	"av_write_uncoded_frame_query\0"
+	"av_xiphlacing\0"
+	"avcodec_align_dimensions\0"
+	"avcodec_align_dimensions2\0"
+	"avcodec_alloc_context3\0"
+	"avcodec_configuration\0"
+	"avcodec_decode_subtitle2\0"
+	"avcodec_default_execute\0"
+	"avcodec_default_execute2\0"
+	"avcodec_default_get_buffer2\0"
+	"avcodec_default_get_encode_buffer\0"
+	"avcodec_default_get_format\0"
+	"avcodec_descriptor_get\0"
+	"avcodec_descriptor_get_by_name\0"
+	"avcodec_descriptor_next\0"
+	"avcodec_encode_reconfigure\0"
+	"avcodec_encode_subtitle\0"
+	"avcodec_fill_audio_frame\0"
+	"avcodec_find_best_pix_fmt_of_list\0"
+	"avcodec_find_decoder\0"
+	"avcodec_find_decoder_by_name\0"
+	"avcodec_find_encoder\0"
+	"avcodec_find_encoder_by_name\0"
+	"avcodec_flush_buffers\0"
+	"avcodec_free_context\0"
+	"avcodec_get_class\0"
+	"avcodec_get_hw_config\0"
+	"avcodec_get_hw_frames_parameters\0"
+	"avcodec_get_name\0"
+	"avcodec_get_subtitle_rect_class\0"
+	"avcodec_get_supported_config\0"
+	"avcodec_get_type\0"
+	"avcodec_is_open\0"
+	"avcodec_license\0"
+	"avcodec_open2\0"
+	"avcodec_parameters_alloc\0"
+	"avcodec_parameters_copy\0"
+	"avcodec_parameters_free\0"
+	"avcodec_parameters_from_context\0"
+	"avcodec_parameters_to_context\0"
+	"avcodec_pix_fmt_to_codec_tag\0"
+	"avcodec_profile_name\0"
+	"avcodec_receive_frame\0"
+	"avcodec_receive_frame_flags\0"
+	"avcodec_receive_packet\0"
+	"avcodec_send_frame\0"
+	"avcodec_send_packet\0"
+	"avcodec_string\0"
+	"avcodec_version\0"
+	"avformat_alloc_context\0"
+	"avformat_alloc_output_context2\0"
+	"avformat_close_input\0"
+	"avformat_configuration\0"
+	"avformat_find_stream_info\0"
+	"avformat_flush\0"
+	"avformat_free_context\0"
+	"avformat_get_class\0"
+	"avformat_get_mov_audio_tags\0"
+	"avformat_get_mov_video_tags\0"
+	"avformat_get_riff_audio_tags\0"
+	"avformat_get_riff_video_tags\0"
+	"avformat_index_get_entries_count\0"
+	"avformat_index_get_entry\0"
+	"avformat_index_get_entry_from_timestamp\0"
+	"avformat_init_output\0"
+	"avformat_license\0"
+	"avformat_match_stream_specifier\0"
+	"avformat_network_deinit\0"
+	"avformat_network_init\0"
+	"avformat_new_stream\0"
+	"avformat_open_input\0"
+	"avformat_query_codec\0"
+	"avformat_queue_attached_pictures\0"
+	"avformat_receive_command_reply\0"
+	"avformat_seek_file\0"
+	"avformat_send_command\0"
+	"avformat_stream_group_add_stream\0"
+	"avformat_stream_group_add_stream_group\0"
+	"avformat_stream_group_create\0"
+	"avformat_stream_group_name\0"
+	"avformat_version\0"
+	"avformat_write_header\0"
+	"avio_accept\0"
+	"avio_alloc_context\0"
+	"avio_check\0"
+	"avio_close\0"
+	"avio_close_dir\0"
+	"avio_close_dyn_buf\0"
+	"avio_closep\0"
+	"avio_context_free\0"
+	"avio_enum_protocols\0"
+	"avio_feof\0"
+	"avio_find_protocol_name\0"
+	"avio_flush\0"
+	"avio_free_directory_entry\0"
+	"avio_get_dyn_buf\0"
+	"avio_get_str\0"
+	"avio_get_str16be\0"
+	"avio_get_str16le\0"
+	"avio_handshake\0"
+	"avio_open\0"
+	"avio_open2\0"
+	"avio_open_dir\0"
+	"avio_open_dir2\0"
+	"avio_open_dyn_buf\0"
+	"avio_pause\0"
+	"avio_print_string_array\0"
+	"avio_printf\0"
+	"avio_protocol_get_class\0"
+	"avio_put_str\0"
+	"avio_put_str16be\0"
+	"avio_put_str16le\0"
+	"avio_r8\0"
+	"avio_rb16\0"
+	"avio_rb24\0"
+	"avio_rb32\0"
+	"avio_rb64\0"
+	"avio_read\0"
+	"avio_read_dir\0"
+	"avio_read_partial\0"
+	"avio_read_to_bprint\0"
+	"avio_rl16\0"
+	"avio_rl24\0"
+	"avio_rl32\0"
+	"avio_rl64\0"
+	"avio_seek\0"
+	"avio_seek_time\0"
+	"avio_size\0"
+	"avio_skip\0"
+	"avio_vprintf\0"
+	"avio_w8\0"
+	"avio_wb16\0"
+	"avio_wb24\0"
+	"avio_wb32\0"
+	"avio_wb64\0"
+	"avio_wl16\0"
+	"avio_wl24\0"
+	"avio_wl32\0"
+	"avio_wl64\0"
+	"avio_write\0"
+	"avio_write_marker\0"
+	"avsubtitle_free\0"
+	"avutil_configuration\0"
+	"avutil_license\0"
+	"avutil_version\0"
+	"swr_alloc\0"
+	"swr_alloc_set_opts2\0"
+	"swr_build_matrix2\0"
+	"swr_close\0"
+	"swr_config_frame\0"
+	"swr_convert\0"
+	"swr_convert_frame\0"
+	"swr_drop_output\0"
+	"swr_free\0"
+	"swr_get_class\0"
+	"swr_get_delay\0"
+	"swr_get_out_samples\0"
+	"swr_init\0"
+	"swr_inject_silence\0"
+	"swr_is_initialized\0"
+	"swr_next_pts\0"
+	"swr_set_channel_mapping\0"
+	"swr_set_compensation\0"
+	"swr_set_matrix\0"
+	"swresample_configuration\0"
+	"swresample_license\0"
+	"swresample_version\0"
+	"sws_allocVec\0"
+	"sws_alloc_context\0"
+	"sws_convertPalette8ToPacked24\0"
+	"sws_convertPalette8ToPacked32\0"
+	"sws_frame_end\0"
+	"sws_frame_setup\0"
+	"sws_frame_start\0"
+	"sws_freeContext\0"
+	"sws_freeFilter\0"
+	"sws_freeVec\0"
+	"sws_free_context\0"
+	"sws_getCachedContext\0"
+	"sws_getCoefficients\0"
+	"sws_getColorspaceDetails\0"
+	"sws_getContext\0"
+	"sws_getDefaultFilter\0"
+	"sws_getGaussianVec\0"
+	"sws_get_class\0"
+	"sws_init_context\0"
+	"sws_isSupportedEndiannessConversion\0"
+	"sws_isSupportedInput\0"
+	"sws_isSupportedOutput\0"
+	"sws_is_noop\0"
+	"sws_normalizeVec\0"
+	"sws_receive_slice\0"
+	"sws_receive_slice_alignment\0"
+	"sws_scale\0"
+	"sws_scaleVec\0"
+	"sws_scale_frame\0"
+	"sws_send_slice\0"
+	"sws_setColorspaceDetails\0"
+	"sws_test_colorspace\0"
+	"sws_test_format\0"
+	"sws_test_frame\0"
+	"sws_test_hw_format\0"
+	"sws_test_primaries\0"
+	"sws_test_transfer\0"
+	"swscale_configuration\0"
+	"swscale_license\0"
+	"swscale_version\0"
+	;
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 9, 6, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
-	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 51 },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 55 },
-	/* 3 */ { EMU_HL_STRUCT, 0, 0, 102, 18, { 172, 216, 172 }, { 4, 8, 4 }, 73 },
-	/* 4 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 89 },
-	/* 5 */ { EMU_HL_STRUCT, 0, 0, 29, 12, { 48, 80, 48 }, { 4, 8, 4 }, 112 },
-	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 133 },
-	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 146 },
-	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 157 },
-	/* 9 */ { EMU_HL_FUNCTION, 0, 6, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 181 },
-	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 202 },
-	/* 11 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 209 },
-	/* 12 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 214 },
-	/* 13 */ { EMU_HL_STRUCT, 0, 0, 11, 9, { 48, 64, 48 }, { 4, 8, 4 }, 238 },
-	/* 14 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 260 },
-	/* 15 */ { EMU_HL_UNION, 0, 0, 6, 5, { 8, 8, 8 }, { 4, 8, 8 }, 278 },
-	/* 16 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 342 },
-	/* 17 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 347 },
-	/* 18 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 0, 2, { 8, 8, 8 }, { 4, 4, 4 }, 354 },
-	/* 19 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 372 },
-	/* 20 */ { EMU_HL_STRUCT, 0, 0, 2, 4, { 16, 24, 16 }, { 4, 8, 4 }, 404 },
-	/* 21 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 434 },
-	/* 22 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 447 },
-	/* 23 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 452 },
-	/* 24 */ { EMU_HL_POINTER, 0, 25, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 468 },
-	/* 25 */ { EMU_HL_FUNCTION, 0, 23, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, 496 },
-	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 521 },
-	/* 27 */ { EMU_HL_FUNCTION, 0, 1, 2, 4, { 0, 0, 0 }, { 0, 0, 0 }, 582 },
-	/* 28 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 640 },
-	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 665 },
-	/* 30 */ { EMU_HL_STRUCT, 0, 0, 26, 3, { 12, 16, 12 }, { 4, 8, 4 }, 689 },
-	/* 31 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 711 },
-	/* 32 */ { EMU_HL_POINTER, 0, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 735 },
-	/* 33 */ { EMU_HL_STRUCT, 0, 0, 20, 6, { 40, 48, 40 }, { 4, 8, 4 }, 758 },
-	/* 34 */ { EMU_HL_POINTER, 0, 35, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 779 },
-	/* 35 */ { EMU_HL_FUNCTION, 0, 10, 6, 2, { 0, 0, 0 }, { 0, 0, 0 }, 805 },
-	/* 36 */ { EMU_HL_POINTER, 0, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 828 },
-	/* 37 */ { EMU_HL_FUNCTION, 0, 4, 8, 1, { 0, 0, 0 }, { 0, 0, 0 }, 863 },
-	/* 38 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 895 },
-	/* 39 */ { EMU_HL_POINTER, 0, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 903 },
-	/* 40 */ { EMU_HL_STRUCT, 0, 0, 53, 32, { 156, 184, 156 }, { 4, 8, 4 }, 930 },
-	/* 41 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 955 },
-	/* 42 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 972 },
-	/* 43 */ { EMU_HL_POINTER, 0, 44, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 987 },
-	/* 44 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1003 },
-	/* 45 */ { EMU_HL_POINTER, 0, 46, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1017 },
-	/* 46 */ { EMU_HL_STRUCT, 0, 0, 41, 3, { 12, 24, 12 }, { 4, 8, 4 }, 1043 },
-	/* 47 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1067 },
-	/* 48 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1081 },
-	/* 49 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1107 },
-	/* 50 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1125 },
-	/* 51 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1143 },
-	/* 52 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1165 },
-	/* 53 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1200 },
-	/* 54 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1218 },
-	/* 55 */ { EMU_HL_STRUCT, 0, 0, 49, 4, { 20, 24, 20 }, { 4, 8, 4 }, 1240 },
-	/* 56 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1263 },
-	/* 57 */ { EMU_HL_UNION, 0, 0, 47, 2, { 8, 8, 8 }, { 4, 8, 8 }, 1283 },
-	/* 58 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 1067 },
-	/* 59 */ { EMU_HL_POINTER, 0, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1365 },
-	/* 60 */ { EMU_HL_STRUCT, 0, 0, 44, 3, { 24, 32, 24 }, { 4, 8, 4 }, 1390 },
-	/* 61 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1413 },
-	/* 62 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 22, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, 1428 },
-	/* 63 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1437 },
-	/* 64 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1454 },
-	/* 65 */ { EMU_HL_POINTER, 0, 66, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1469 },
-	/* 66 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1491 },
-	/* 67 */ { EMU_HL_STRUCT, 0, 0, 88, 14, { 76, 104, 76 }, { 4, 8, 4 }, 1511 },
-	/* 68 */ { EMU_HL_POINTER, 0, 69, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1527 },
-	/* 69 */ { EMU_HL_STRUCT, 0, 0, 85, 3, { 12, 24, 12 }, { 4, 8, 4 }, 1548 },
-	/* 70 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1567 },
-	/* 71 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1585 },
-	/* 72 */ { EMU_HL_FUNCTION, 0, 18, 15, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1601 },
-	/* 73 */ { EMU_HL_FUNCTION, 0, 16, 17, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1658 },
-	/* 74 */ { EMU_HL_FUNCTION, 0, 63, 21, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1714 },
-	/* 75 */ { EMU_HL_FUNCTION, 0, 6, 22, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1746 },
-	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 46, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1777 },
-	/* 77 */ { EMU_HL_POINTER, 0, 78, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1828 },
-	/* 78 */ { EMU_HL_STRUCT, 0, 0, 120, 29, { 128, 208, 128 }, { 4, 8, 4 }, 1849 },
-	/* 79 */ { EMU_HL_POINTER, 0, 80, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1868 },
-	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 23, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1906 },
-	/* 81 */ { EMU_HL_POINTER, 0, 82, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1941 },
-	/* 82 */ { EMU_HL_FUNCTION, 0, 1, 26, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1985 },
-	/* 83 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 84, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2026 },
-	/* 84 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2048 },
-	/* 85 */ { EMU_HL_POINTER, 0, 86, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2068 },
-	/* 86 */ { EMU_HL_FUNCTION, 0, 16, 29, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2096 },
-	/* 87 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1067 },
-	/* 88 */ { EMU_HL_POINTER, 0, 89, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2121 },
-	/* 89 */ { EMU_HL_FUNCTION, 0, 87, 32, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2191 },
-	/* 90 */ { EMU_HL_POINTER, 0, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2258 },
-	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 35, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2279 },
-	/* 92 */ { EMU_HL_POINTER, 0, 93, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2297 },
-	/* 93 */ { EMU_HL_FUNCTION, 0, 16, 37, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2330 },
-	/* 94 */ { EMU_HL_POINTER, 0, 95, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2360 },
-	/* 95 */ { EMU_HL_FUNCTION, 0, 1, 41, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2435 },
-	/* 96 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2507 },
-	/* 97 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2531 },
-	/* 98 */ { EMU_HL_FUNCTION, 0, 17, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2549 },
-	/* 99 */ { EMU_HL_FUNCTION, 0, 68, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2565 },
-	/* 100 */ { EMU_HL_FUNCTION, 0, 68, 53, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2601 },
-	/* 101 */ { EMU_HL_POINTER, 0, 102, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2702 },
-	/* 102 */ { EMU_HL_FUNCTION, 0, 11, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2736 },
-	/* 103 */ { EMU_HL_FUNCTION, 0, 10, 58, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2767 },
-	/* 104 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 69, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2802 },
-	/* 105 */ { EMU_HL_FUNCTION, 0, 1, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2829 },
-	/* 106 */ { EMU_HL_FUNCTION, 0, 1, 60, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2862 },
-	/* 107 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2890 },
-	/* 108 */ { EMU_HL_FUNCTION, 0, 68, 61, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2912 },
-	/* 109 */ { EMU_HL_POINTER, 0, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2956 },
-	/* 110 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2978 },
-	/* 111 */ { EMU_HL_FUNCTION, 0, 109, 62, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2998 },
-	/* 112 */ { EMU_HL_POINTER, 0, 99, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3075 },
-	/* 113 */ { EMU_HL_FUNCTION, 0, 109, 67, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3114 },
-	/* 114 */ { EMU_HL_POINTER, 0, 115, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3225 },
-	/* 115 */ { EMU_HL_FUNCTION, 0, 68, 64, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3272 },
-	/* 116 */ { EMU_HL_POINTER, 0, 117, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3316 },
-	/* 117 */ { EMU_HL_FUNCTION, 0, 11, 66, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3333 },
-	/* 118 */ { EMU_HL_FUNCTION, 0, 11, 71, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3347 },
-	/* 119 */ { EMU_HL_POINTER, 0, 109, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3377 },
-	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 72, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3400 },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 68, 74, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3443 },
-	/* 122 */ { EMU_HL_FUNCTION, 0, 1, 75, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3492 },
-	/* 123 */ { EMU_HL_FUNCTION, 0, 11, 77, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3548 },
-	/* 124 */ { EMU_HL_FUNCTION, 0, 10, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3577 },
-	/* 125 */ { EMU_HL_FUNCTION, 0, 1, 80, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3614 },
-	/* 126 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3658 },
-	/* 127 */ { EMU_HL_FUNCTION, 0, 11, 83, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3665 },
-	/* 128 */ { EMU_HL_POINTER, 0, 129, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3706 },
-	/* 129 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3724 },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 61, 85, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3740 },
-	/* 131 */ { EMU_HL_FUNCTION, 0, 1, 86, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3770 },
-	/* 132 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3807 },
-	/* 133 */ { EMU_HL_FUNCTION, 0, 61, 87, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3838 },
-	/* 134 */ { EMU_HL_FUNCTION, 0, 61, 89, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3900 },
-	/* 135 */ { EMU_HL_FUNCTION, 0, 1, 91, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3962 },
-	/* 136 */ { EMU_HL_FUNCTION, 0, 1, 93, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4031 },
-	/* 137 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4094 },
-	/* 138 */ { EMU_HL_FUNCTION, 0, 1, 95, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4119 },
-	/* 139 */ { EMU_HL_FUNCTION, 0, 11, 97, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4155 },
-	/* 140 */ { EMU_HL_FUNCTION, 0, 1, 99, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4192 },
-	/* 141 */ { EMU_HL_FUNCTION, 0, 1, 102, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4252 },
-	/* 142 */ { EMU_HL_FUNCTION, 0, 1, 104, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4308 },
-	/* 143 */ { EMU_HL_FUNCTION, 0, 1, 106, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4354 },
-	/* 144 */ { EMU_HL_FUNCTION, 0, 1, 108, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4399 },
-	/* 145 */ { EMU_HL_FUNCTION, 0, 1, 110, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4452 },
-	/* 146 */ { EMU_HL_FUNCTION, 0, 1, 112, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4503 },
-	/* 147 */ { EMU_HL_FUNCTION, 0, 132, 115, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4560 },
-	/* 148 */ { EMU_HL_FUNCTION, 0, 58, 116, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4600 },
-	/* 149 */ { EMU_HL_FUNCTION, 0, 11, 118, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4662 },
-	/* 150 */ { EMU_HL_FUNCTION, 0, 1, 119, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4694 },
-	/* 151 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4736 },
-	/* 152 */ { EMU_HL_FUNCTION, 0, 1, 122, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4742 },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 6, 123, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4761 },
-	/* 154 */ { EMU_HL_FUNCTION, 0, 54, 124, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4797 },
-	/* 155 */ { EMU_HL_FUNCTION, 0, 42, 126, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4830 },
-	/* 156 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 157, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4894 },
-	/* 157 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4927 },
-	/* 158 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4958 },
-	/* 159 */ { EMU_HL_FUNCTION, 0, 21, 128, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4982 },
-	/* 160 */ { EMU_HL_FUNCTION, 0, 1, 130, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5046 },
-	/* 161 */ { EMU_HL_POINTER, 0, 21, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5117 },
-	/* 162 */ { EMU_HL_FUNCTION, 0, 1, 133, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5132 },
-	/* 163 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 164, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5161 },
-	/* 164 */ { EMU_HL_STRUCT, 0, 0, 151, 9, { 36, 56, 36 }, { 4, 8, 4 }, 5184 },
-	/* 165 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 166, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5205 },
-	/* 166 */ { EMU_HL_STRUCT, 0, 0, 149, 2, { 8, 16, 8 }, { 4, 8, 4 }, 5230 },
-	/* 167 */ { EMU_HL_FUNCTION, 0, 163, 134, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5253 },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 6, 135, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5285 },
-	/* 169 */ { EMU_HL_FUNCTION, 0, 6, 136, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5321 },
-	/* 170 */ { EMU_HL_FUNCTION, 0, 6, 137, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5353 },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 6, 138, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5385 },
-	/* 172 */ { EMU_HL_FUNCTION, 0, 16, 139, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5434 },
-	/* 173 */ { EMU_HL_FUNCTION, 0, 1, 142, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5485 },
-	/* 174 */ { EMU_HL_FUNCTION, 0, 175, 146, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5540 },
-	/* 175 */ { EMU_HL_POINTER, 0, 176, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5579 },
-	/* 176 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5604 },
-	/* 177 */ { EMU_HL_FUNCTION, 0, 178, 147, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5627 },
-	/* 178 */ { EMU_HL_POINTER, 0, 179, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5669 },
-	/* 179 */ { EMU_HL_STRUCT, 0, 0, 160, 5, { 40, 40, 40 }, { 4, 8, 8 }, 5694 },
-	/* 180 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5717 },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 1, 148, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5733 },
-	/* 182 */ { EMU_HL_FUNCTION, 0, 11, 148, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5744 },
-	/* 183 */ { EMU_HL_FUNCTION, 0, 47, 149, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5755 },
-	/* 184 */ { EMU_HL_FUNCTION, 0, 18, 149, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5776 },
-	/* 185 */ { EMU_HL_FUNCTION, 0, 186, 151, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5808 },
-	/* 186 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 187, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5846 },
-	/* 187 */ { EMU_HL_STRUCT, 0, 0, 165, 7, { 28, 56, 28 }, { 4, 8, 4 }, 5875 },
-	/* 188 */ { EMU_HL_FUNCTION, 0, 1, 152, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5902 },
-	/* 189 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5965 },
-	/* 190 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 66, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5988 },
-	/* 191 */ { EMU_HL_FUNCTION, 0, 1, 155, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6016 },
-	/* 192 */ { EMU_HL_FUNCTION, 0, 11, 156, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6050 },
-	/* 193 */ { EMU_HL_FUNCTION, 0, 194, 157, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6080 },
-	/* 194 */ { EMU_HL_POINTER, 0, 195, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6189 },
-	/* 195 */ { EMU_HL_STRUCT, 0, 0, 172, 2, { 8, 16, 8 }, { 4, 8, 4 }, 6216 },
-	/* 196 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 195, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6241 },
-	/* 197 */ { EMU_HL_FUNCTION, 0, 1, 161, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6274 },
-	/* 198 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6329 },
-	/* 199 */ { EMU_HL_FUNCTION, 0, 196, 165, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6337 },
-	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 167, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6433 },
-	/* 201 */ { EMU_HL_FUNCTION, 0, 1, 172, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6509 },
-	/* 202 */ { EMU_HL_FUNCTION, 0, 1, 176, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6571 },
-	/* 203 */ { EMU_HL_FUNCTION, 0, 6, 180, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6625 },
-	/* 204 */ { EMU_HL_FUNCTION, 0, 11, 193, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6643 },
-	/* 205 */ { EMU_HL_POINTER, 0, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6699 },
-	/* 206 */ { EMU_HL_STRUCT, 0, 0, 252, 76, { 348, 488, 348 }, { 4, 8, 4 }, 6724 },
-	/* 207 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 208, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6747 },
-	/* 208 */ { EMU_HL_STRUCT, 0, 0, 174, 10, { 40, 64, 40 }, { 4, 8, 4 }, 6777 },
-	/* 209 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6805 },
-	/* 210 */ { EMU_HL_POINTER, 0, 211, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6824 },
-	/* 211 */ { EMU_HL_POINTER, 0, 212, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6848 },
-	/* 212 */ { EMU_HL_STRUCT, 0, 0, 217, 14, { 60, 104, 60 }, { 4, 8, 4 }, 6871 },
-	/* 213 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6892 },
-	/* 214 */ { EMU_HL_UNION, 0, 0, 207, 6, { 4, 8, 4 }, { 4, 8, 4 }, 6921 },
-	/* 215 */ { EMU_HL_POINTER, 0, 216, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6998 },
-	/* 216 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7026 },
-	/* 217 */ { EMU_HL_POINTER, 0, 218, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7052 },
-	/* 218 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7083 },
-	/* 219 */ { EMU_HL_POINTER, 0, 220, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7112 },
-	/* 220 */ { EMU_HL_STRUCT, 0, 0, 187, 12, { 48, 72, 48 }, { 4, 8, 4 }, 7143 },
-	/* 221 */ { EMU_HL_POINTER, 0, 222, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7172 },
-	/* 222 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 184, 3, { 12, 12, 12 }, { 4, 4, 4 }, 7260 },
-	/* 223 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 44, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, 7346 },
-	/* 224 */ { EMU_HL_POINTER, 0, 225, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7363 },
-	/* 225 */ { EMU_HL_STRUCT, 0, 0, 201, 4, { 16, 24, 16 }, { 4, 8, 4 }, 7398 },
-	/* 226 */ { EMU_HL_UNION, EMU_HL_F_SAME, 0, 199, 2, { 4, 4, 4 }, { 4, 4, 4 }, 7431 },
-	/* 227 */ { EMU_HL_POINTER, 0, 228, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7522 },
-	/* 228 */ { EMU_HL_STRUCT, 0, 0, 205, 2, { 8, 16, 8 }, { 4, 8, 4 }, 7549 },
-	/* 229 */ { EMU_HL_POINTER, 0, 230, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7574 },
-	/* 230 */ { EMU_HL_POINTER, 0, 231, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7603 },
-	/* 231 */ { EMU_HL_STRUCT, 0, 0, 215, 2, { 8, 16, 8 }, { 4, 8, 4 }, 7631 },
-	/* 232 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 7657 },
-	/* 233 */ { EMU_HL_UNION, 0, 0, 213, 2, { 4, 8, 4 }, { 4, 8, 4 }, 7685 },
-	/* 234 */ { EMU_HL_POINTER, 0, 235, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7769 },
-	/* 235 */ { EMU_HL_POINTER, 0, 236, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7789 },
-	/* 236 */ { EMU_HL_STRUCT, 0, 0, 231, 5, { 36, 40, 40 }, { 4, 8, 8 }, 7808 },
-	/* 237 */ { EMU_HL_POINTER, 0, 238, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7825 },
-	/* 238 */ { EMU_HL_POINTER, 0, 239, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7845 },
-	/* 239 */ { EMU_HL_STRUCT, 0, 0, 236, 14, { 68, 88, 68 }, { 4, 8, 4 }, 7864 },
-	/* 240 */ { EMU_HL_STRUCT, 0, 0, 250, 2, { 8, 16, 8 }, { 4, 8, 4 }, 7881 },
-	/* 241 */ { EMU_HL_POINTER, 0, 242, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7904 },
-	/* 242 */ { EMU_HL_FUNCTION, 0, 1, 181, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7920 },
-	/* 243 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 7933 },
-	/* 244 */ { EMU_HL_POINTER, 0, 245, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7965 },
-	/* 245 */ { EMU_HL_FUNCTION, 0, 1, 182, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8027 },
-	/* 246 */ { EMU_HL_POINTER, 0, 247, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8086 },
-	/* 247 */ { EMU_HL_FUNCTION, 0, 1, 186, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8186 },
-	/* 248 */ { EMU_HL_POINTER, 0, 77, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8283 },
-	/* 249 */ { EMU_HL_POINTER, 0, 250, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8305 },
-	/* 250 */ { EMU_HL_FUNCTION, 0, 1, 191, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8361 },
-	/* 251 */ { EMU_HL_FUNCTION, 0, 10, 197, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8414 },
-	/* 252 */ { EMU_HL_FUNCTION, 0, 11, 201, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8475 },
-	/* 253 */ { EMU_HL_FUNCTION, 0, 1, 204, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8504 },
-	/* 254 */ { EMU_HL_FUNCTION, 0, 11, 207, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8532 },
-	/* 255 */ { EMU_HL_FUNCTION, 0, 10, 210, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8577 },
-	/* 256 */ { EMU_HL_FUNCTION, 0, 257, 213, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8623 },
-	/* 257 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 8715 },
-	/* 258 */ { EMU_HL_FUNCTION, 0, 1, 218, 6, { 0, 0, 0 }, { 0, 0, 0 }, 8734 },
-	/* 259 */ { EMU_HL_POINTER, 0, 163, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8823 },
-	/* 260 */ { EMU_HL_FUNCTION, 0, 1, 224, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8847 },
-	/* 261 */ { EMU_HL_FUNCTION, 0, 186, 225, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8878 },
-	/* 262 */ { EMU_HL_FUNCTION, 0, 1, 226, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8921 },
-	/* 263 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8972 },
-	/* 264 */ { EMU_HL_FUNCTION, 0, 238, 228, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8998 },
-	/* 265 */ { EMU_HL_FUNCTION, 0, 126, 231, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9068 },
-	/* 266 */ { EMU_HL_FUNCTION, 0, 267, 233, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9097 },
-	/* 267 */ { EMU_HL_POINTER, 0, 268, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9120 },
-	/* 268 */ { EMU_HL_STRUCT, 0, 0, 333, 40, { 284, 424, 284 }, { 4, 8, 4 }, 9137 },
-	/* 269 */ { EMU_HL_ARRAY, 0, 43, 0, 8, { 32, 64, 32 }, { 4, 8, 4 }, 9152 },
-	/* 270 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 1, 0, 8, { 32, 32, 32 }, { 4, 4, 4 }, 9171 },
-	/* 271 */ { EMU_HL_POINTER, 0, 43, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9178 },
-	/* 272 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 9195 },
-	/* 273 */ { EMU_HL_ARRAY, 0, 68, 0, 8, { 32, 64, 32 }, { 4, 8, 4 }, 9214 },
-	/* 274 */ { EMU_HL_POINTER, 0, 275, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9238 },
-	/* 275 */ { EMU_HL_POINTER, 0, 276, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9264 },
-	/* 276 */ { EMU_HL_STRUCT, 0, 0, 328, 5, { 20, 40, 20 }, { 4, 8, 4 }, 9289 },
-	/* 277 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 9312 },
-	/* 278 */ { EMU_HL_FUNCTION, 0, 1, 233, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9337 },
-	/* 279 */ { EMU_HL_FUNCTION, 0, 267, 235, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9365 },
-	/* 280 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 268, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9406 },
-	/* 281 */ { EMU_HL_FUNCTION, 0, 1, 236, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9429 },
-	/* 282 */ { EMU_HL_FUNCTION, 0, 11, 238, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9476 },
-	/* 283 */ { EMU_HL_POINTER, 0, 267, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9501 },
-	/* 284 */ { EMU_HL_FUNCTION, 0, 68, 239, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9519 },
-	/* 285 */ { EMU_HL_FUNCTION, 0, 275, 241, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9569 },
-	/* 286 */ { EMU_HL_FUNCTION, 0, 1, 243, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9644 },
-	/* 287 */ { EMU_HL_FUNCTION, 0, 11, 244, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9667 },
-	/* 288 */ { EMU_HL_FUNCTION, 0, 275, 246, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9709 },
-	/* 289 */ { EMU_HL_FUNCTION, 0, 275, 249, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9793 },
-	/* 290 */ { EMU_HL_FUNCTION, 0, 11, 252, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9884 },
-	/* 291 */ { EMU_HL_FUNCTION, 0, 275, 254, 5, { 0, 0, 0 }, { 0, 0, 0 }, 9934 },
-	/* 292 */ { EMU_HL_POINTER, 0, 274, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10057 },
-	/* 293 */ { EMU_HL_FUNCTION, 0, 1, 259, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10084 },
-	/* 294 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 276, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10170 },
-	/* 295 */ { EMU_HL_FUNCTION, 0, 296, 263, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10201 },
-	/* 296 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 297, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10263 },
-	/* 297 */ { EMU_HL_STRUCT, 0, 0, 373, 2, { 8, 16, 8 }, { 4, 8, 4 }, 10299 },
-	/* 298 */ { EMU_HL_FUNCTION, 0, 11, 264, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10333 },
-	/* 299 */ { EMU_HL_FUNCTION, 0, 294, 266, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10374 },
-	/* 300 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 301, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10475 },
-	/* 301 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 276, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10513 },
-	/* 302 */ { EMU_HL_FUNCTION, 0, 6, 269, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10549 },
-	/* 303 */ { EMU_HL_FUNCTION, 0, 275, 270, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10588 },
-	/* 304 */ { EMU_HL_FUNCTION, 0, 11, 275, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10703 },
-	/* 305 */ { EMU_HL_FUNCTION, 0, 11, 278, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10770 },
-	/* 306 */ { EMU_HL_FUNCTION, 0, 11, 281, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10816 },
-	/* 307 */ { EMU_HL_FUNCTION, 0, 16, 282, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10840 },
-	/* 308 */ { EMU_HL_FUNCTION, 0, 18, 284, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10858 },
-	/* 309 */ { EMU_HL_FUNCTION, 0, 310, 288, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10939 },
-	/* 310 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 10986 },
-	/* 311 */ { EMU_HL_FUNCTION, 0, 1, 321, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11006 },
-	/* 312 */ { EMU_HL_POINTER, 0, 313, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11041 },
-	/* 313 */ { EMU_HL_STRUCT, 0, 0, 391, 152, { 724, 872, 724 }, { 4, 8, 4 }, 11065 },
-	/* 314 */ { EMU_HL_POINTER, 0, 315, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11087 },
-	/* 315 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 11112 },
-	/* 316 */ { EMU_HL_POINTER, 0, 317, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11135 },
-	/* 317 */ { EMU_HL_FUNCTION, 0, 11, 290, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11215 },
-	/* 318 */ { EMU_HL_POINTER, 0, 319, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11292 },
-	/* 319 */ { EMU_HL_FUNCTION, 0, 257, 296, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11368 },
-	/* 320 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 321, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11441 },
-	/* 321 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11468 },
-	/* 322 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11493 },
-	/* 323 */ { EMU_HL_POINTER, 0, 324, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11499 },
-	/* 324 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 11516 },
-	/* 325 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11531 },
-	/* 326 */ { EMU_HL_POINTER, 0, 327, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11555 },
-	/* 327 */ { EMU_HL_FUNCTION, 0, 1, 298, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11611 },
-	/* 328 */ { EMU_HL_POINTER, 0, 329, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11664 },
-	/* 329 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 375, 4, { 16, 16, 16 }, { 4, 4, 4 }, 11684 },
-	/* 330 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 331, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11702 },
-	/* 331 */ { EMU_HL_STRUCT, 0, 0, 379, 5, { 20, 24, 20 }, { 4, 8, 4 }, 11727 },
-	/* 332 */ { EMU_HL_ARRAY, 0, 58, 0, 8, { 64, 64, 64 }, { 4, 8, 8 }, 11750 },
-	/* 333 */ { EMU_HL_POINTER, 0, 334, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11767 },
-	/* 334 */ { EMU_HL_FUNCTION, 0, 1, 303, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11867 },
-	/* 335 */ { EMU_HL_POINTER, 0, 336, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11964 },
-	/* 336 */ { EMU_HL_FUNCTION, 0, 1, 301, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12005 },
-	/* 337 */ { EMU_HL_POINTER, 0, 338, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12043 },
-	/* 338 */ { EMU_HL_FUNCTION, 0, 1, 313, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12148 },
-	/* 339 */ { EMU_HL_POINTER, 0, 340, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12250 },
-	/* 340 */ { EMU_HL_FUNCTION, 0, 1, 309, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12301 },
-	/* 341 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 342, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12349 },
-	/* 342 */ { EMU_HL_STRUCT, 0, 0, 384, 7, { 28, 48, 28 }, { 4, 8, 4 }, 12382 },
-	/* 343 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 344, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12413 },
-	/* 344 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12433 },
-	/* 345 */ { EMU_HL_POINTER, 0, 346, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12451 },
-	/* 346 */ { EMU_HL_FUNCTION, 0, 1, 318, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12508 },
-	/* 347 */ { EMU_HL_FUNCTION, 0, 1, 323, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12562 },
-	/* 348 */ { EMU_HL_FUNCTION, 0, 1, 325, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12600 },
-	/* 349 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 350, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12640 },
-	/* 350 */ { EMU_HL_STRUCT, 0, 0, 548, 7, { 100, 112, 100 }, { 4, 8, 4 }, 12674 },
-	/* 351 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 352, 0, 4, { 80, 80, 80 }, { 4, 4, 4 }, 12706 },
-	/* 352 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 543, 5, { 20, 20, 20 }, { 4, 4, 4 }, 12738 },
-	/* 353 */ { EMU_HL_FUNCTION, 0, 1, 326, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12767 },
-	/* 354 */ { EMU_HL_FUNCTION, 0, 1, 327, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12788 },
-	/* 355 */ { EMU_HL_FUNCTION, 0, 1, 328, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12814 },
-	/* 356 */ { EMU_HL_FUNCTION, 0, 1, 332, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12851 },
-	/* 357 */ { EMU_HL_FUNCTION, 0, 6, 337, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12893 },
-	/* 358 */ { EMU_HL_FUNCTION, 0, 1, 338, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12924 },
-	/* 359 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12976 },
-	/* 360 */ { EMU_HL_FUNCTION, 0, 310, 342, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12983 },
-	/* 361 */ { EMU_HL_FUNCTION, 0, 42, 343, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13025 },
-	/* 362 */ { EMU_HL_FUNCTION, 0, 22, 345, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13067 },
-	/* 363 */ { EMU_HL_FUNCTION, 0, 257, 346, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13093 },
-	/* 364 */ { EMU_HL_FUNCTION, 0, 1, 347, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13127 },
-	/* 365 */ { EMU_HL_FUNCTION, 0, 6, 350, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13177 },
-	/* 366 */ { EMU_HL_FUNCTION, 0, 126, 351, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13210 },
-	/* 367 */ { EMU_HL_FUNCTION, 0, 6, 354, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13250 },
-	/* 368 */ { EMU_HL_FUNCTION, 0, 310, 356, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13292 },
-	/* 369 */ { EMU_HL_FUNCTION, 0, 6, 357, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13327 },
-	/* 370 */ { EMU_HL_FUNCTION, 0, 126, 358, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13361 },
-	/* 371 */ { EMU_HL_FUNCTION, 0, 18, 361, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13402 },
-	/* 372 */ { EMU_HL_FUNCTION, 0, 1, 361, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13427 },
-	/* 373 */ { EMU_HL_FUNCTION, 0, 42, 363, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13456 },
-	/* 374 */ { EMU_HL_FUNCTION, 0, 207, 368, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13563 },
-	/* 375 */ { EMU_HL_FUNCTION, 0, 18, 371, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13635 },
-	/* 376 */ { EMU_HL_FUNCTION, 0, 11, 374, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13717 },
-	/* 377 */ { EMU_HL_POINTER, 0, 378, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13770 },
-	/* 378 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 555, 32, { 148, 216, 128 }, { 4, 8, 4 }, 13788 },
-	/* 379 */ { EMU_HL_POINTER, 0, 380, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13804 },
-	/* 380 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13824 },
-	/* 381 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 22, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, 13842 },
-	/* 382 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 342 },
-	/* 383 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 13850 },
-	/* 384 */ { EMU_HL_POINTER, 0, 385, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13862 },
-	/* 385 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13883 },
-	/* 386 */ { EMU_HL_POINTER, 0, 387, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13902 },
-	/* 387 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13925 },
-	/* 388 */ { EMU_HL_POINTER, 0, 377, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13946 },
-	/* 389 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, 51 },
-	/* 390 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1067 },
-	/* 391 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 22, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, 13965 },
-	/* 392 */ { EMU_HL_FUNCTION, 0, 11, 377, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13973 },
-	/* 393 */ { EMU_HL_FUNCTION, 0, 68, 381, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14020 },
-	/* 394 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 14062 },
-	/* 395 */ { EMU_HL_FUNCTION, 0, 1, 382, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14082 },
-	/* 396 */ { EMU_HL_FUNCTION, 0, 1, 387, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14173 },
-	/* 397 */ { EMU_HL_FUNCTION, 0, 1, 391, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14249 },
-	/* 398 */ { EMU_HL_FUNCTION, 0, 1, 396, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14348 },
-	/* 399 */ { EMU_HL_FUNCTION, 0, 394, 397, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14375 },
-	/* 400 */ { EMU_HL_FUNCTION, 0, 401, 398, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14410 },
-	/* 401 */ { EMU_HL_POINTER, 0, 402, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14477 },
-	/* 402 */ { EMU_HL_STRUCT, 0, 0, 587, 6, { 24, 32, 24 }, { 4, 8, 4 }, 14508 },
-	/* 403 */ { EMU_HL_POINTER, 0, 257, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14537 },
-	/* 404 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 405, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14558 },
-	/* 405 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 14571 },
-	/* 406 */ { EMU_HL_FUNCTION, 0, 6, 400, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14582 },
-	/* 407 */ { EMU_HL_FUNCTION, 0, 10, 401, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14616 },
-	/* 408 */ { EMU_HL_FUNCTION, 0, 394, 402, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14645 },
-	/* 409 */ { EMU_HL_FUNCTION, 0, 11, 403, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14687 },
-	/* 410 */ { EMU_HL_POINTER, 0, 401, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14726 },
-	/* 411 */ { EMU_HL_FUNCTION, 0, 68, 404, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14758 },
-	/* 412 */ { EMU_HL_FUNCTION, 0, 1, 405, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14801 },
-	/* 413 */ { EMU_HL_FUNCTION, 0, 1, 410, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14898 },
-	/* 414 */ { EMU_HL_FUNCTION, 0, 1, 413, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14948 },
-	/* 415 */ { EMU_HL_FUNCTION, 0, 1, 415, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14993 },
-	/* 416 */ { EMU_HL_FUNCTION, 0, 1, 418, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15045 },
-	/* 417 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 15133 },
-	/* 418 */ { EMU_HL_POINTER, 0, 403, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15165 },
-	/* 419 */ { EMU_HL_FUNCTION, 0, 1, 422, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15187 },
-	/* 420 */ { EMU_HL_FUNCTION, 0, 1, 428, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15252 },
-	/* 421 */ { EMU_HL_FUNCTION, 0, 1, 431, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15304 },
-	/* 422 */ { EMU_HL_FUNCTION, 0, 1, 435, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15350 },
-	/* 423 */ { EMU_HL_FUNCTION, 0, 11, 441, 7, { 0, 0, 0 }, { 0, 0, 0 }, 15422 },
-	/* 424 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 425, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15538 },
-	/* 425 */ { EMU_HL_POINTER, 0, 44, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15561 },
-	/* 426 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 427, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15582 },
-	/* 427 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 15594 },
-	/* 428 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 429, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15604 },
-	/* 429 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 84, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15633 },
-	/* 430 */ { EMU_HL_FUNCTION, 0, 11, 448, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15660 },
-	/* 431 */ { EMU_HL_FUNCTION, 0, 11, 454, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15726 },
-	/* 432 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 342 },
-	/* 433 */ { EMU_HL_FUNCTION, 0, 1, 460, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15795 },
-	/* 434 */ { EMU_HL_FUNCTION, 0, 11, 468, 7, { 0, 0, 0 }, { 0, 0, 0 }, 15900 },
-	/* 435 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 436, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16018 },
-	/* 436 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16031 },
-	/* 437 */ { EMU_HL_FUNCTION, 0, 1, 475, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16042 },
-	/* 438 */ { EMU_HL_FUNCTION, 0, 1, 482, 6, { 0, 0, 0 }, { 0, 0, 0 }, 16130 },
-	/* 439 */ { EMU_HL_FUNCTION, 0, 1, 488, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16222 },
-	/* 440 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 441, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16322 },
-	/* 441 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 16343 },
-	/* 442 */ { EMU_HL_FUNCTION, 0, 1, 495, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16362 },
-	/* 443 */ { EMU_HL_FUNCTION, 0, 11, 498, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16399 },
-	/* 444 */ { EMU_HL_FUNCTION, 0, 1, 501, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16454 },
-	/* 445 */ { EMU_HL_FUNCTION, 0, 1, 505, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16515 },
-	/* 446 */ { EMU_HL_FUNCTION, 0, 1, 510, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16593 },
-	/* 447 */ { EMU_HL_FUNCTION, 0, 1, 514, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16633 },
-	/* 448 */ { EMU_HL_FUNCTION, 0, 1, 517, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16668 },
-	/* 449 */ { EMU_HL_FUNCTION, 0, 11, 520, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16703 },
-	/* 450 */ { EMU_HL_FUNCTION, 0, 1, 521, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16728 },
-	/* 451 */ { EMU_HL_FUNCTION, 0, 1, 523, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16778 },
-	/* 452 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 11, 526, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16832 },
-	/* 453 */ { EMU_HL_FUNCTION, 0, 1, 529, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16870 },
-	/* 454 */ { EMU_HL_FUNCTION, 0, 11, 530, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16889 },
-	/* 455 */ { EMU_HL_POINTER, 0, 456, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16946 },
-	/* 456 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 16969 },
-	/* 457 */ { EMU_HL_FUNCTION, 0, 11, 534, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16990 },
-	/* 458 */ { EMU_HL_FUNCTION, 0, 1, 541, 7, { 0, 0, 0 }, { 0, 0, 0 }, 17067 },
-	/* 459 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 11, 548, 5, { 0, 0, 0 }, { 0, 0, 0 }, 17143 },
-	/* 460 */ { EMU_HL_FUNCTION, 0, 11, 553, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17193 },
-	/* 461 */ { EMU_HL_POINTER, 0, 454, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17260 },
-	/* 462 */ { EMU_HL_FUNCTION, 0, 10, 554, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17320 },
-	/* 463 */ { EMU_HL_FUNCTION, 0, 1, 555, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17342 },
-	/* 464 */ { EMU_HL_FUNCTION, 0, 11, 557, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17375 },
-	/* 465 */ { EMU_HL_FUNCTION, 0, 11, 558, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17396 },
-	/* 466 */ { EMU_HL_FUNCTION, 0, 10, 561, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17429 },
-	/* 467 */ { EMU_HL_FUNCTION, 0, 1, 563, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17465 },
-	/* 468 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17542 },
-	/* 469 */ { EMU_HL_FUNCTION, 0, 207, 566, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17575 },
-	/* 470 */ { EMU_HL_FUNCTION, 0, 1, 567, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17614 },
-	/* 471 */ { EMU_HL_FUNCTION, 0, 238, 570, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17676 },
-	/* 472 */ { EMU_HL_FUNCTION, 0, 4, 572, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17726 },
-	/* 473 */ { EMU_HL_FUNCTION, 0, 1, 574, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17782 },
-	/* 474 */ { EMU_HL_FUNCTION, 0, 1, 576, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17809 },
-	/* 475 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17871 },
-	/* 476 */ { EMU_HL_FUNCTION, 0, 1, 580, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17880 },
-	/* 477 */ { EMU_HL_FUNCTION, 0, 1, 584, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17939 },
-	/* 478 */ { EMU_HL_POINTER, 0, 322, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 18000 },
-	/* 479 */ { EMU_HL_FUNCTION, 0, 1, 588, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18008 },
-	/* 480 */ { EMU_HL_FUNCTION, 0, 1, 592, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18068 },
-	/* 481 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 18141 },
-	/* 482 */ { EMU_HL_FUNCTION, 0, 1, 596, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18161 },
-	/* 483 */ { EMU_HL_FUNCTION, 0, 12, 600, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18229 },
-	/* 484 */ { EMU_HL_FUNCTION, 0, 12, 605, 6, { 0, 0, 0 }, { 0, 0, 0 }, 18299 },
-	/* 485 */ { EMU_HL_FUNCTION, 0, 1, 611, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18378 },
-	/* 486 */ { EMU_HL_FUNCTION, 0, 11, 614, 1, { 0, 0, 0 }, { 0, 0, 0 }, 18419 },
-	/* 487 */ { EMU_HL_FUNCTION, 0, 1, 615, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18451 },
-	/* 488 */ { EMU_HL_FUNCTION, 0, 1, 619, 7, { 0, 0, 0 }, { 0, 0, 0 }, 18501 },
-	/* 489 */ { EMU_HL_FUNCTION, 0, 1, 626, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18588 },
-	/* 490 */ { EMU_HL_FUNCTION, 0, 1, 630, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18636 },
-	/* 491 */ { EMU_HL_FUNCTION, 0, 1, 634, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18694 },
-	/* 492 */ { EMU_HL_FUNCTION, 0, 1, 638, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18750 },
-	/* 493 */ { EMU_HL_FUNCTION, 0, 1, 642, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18792 },
-	/* 494 */ { EMU_HL_FUNCTION, 0, 1, 647, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18838 },
-	/* 495 */ { EMU_HL_FUNCTION, 0, 1, 651, 6, { 0, 0, 0 }, { 0, 0, 0 }, 18878 },
-	/* 496 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 18958 },
-	/* 497 */ { EMU_HL_FUNCTION, 0, 1, 657, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18972 },
-	/* 498 */ { EMU_HL_FUNCTION, 0, 1, 661, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19026 },
-	/* 499 */ { EMU_HL_FUNCTION, 0, 1, 665, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19079 },
-	/* 500 */ { EMU_HL_POINTER, 0, 310, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 19134 },
-	/* 501 */ { EMU_HL_FUNCTION, 0, 1, 669, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19156 },
-	/* 502 */ { EMU_HL_FUNCTION, 0, 1, 671, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19194 },
-	/* 503 */ { EMU_HL_FUNCTION, 0, 12, 674, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19226 },
-	/* 504 */ { EMU_HL_FUNCTION, 0, 1, 676, 6, { 0, 0, 0 }, { 0, 0, 0 }, 19289 },
-	/* 505 */ { EMU_HL_FUNCTION, 0, 1, 682, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19333 },
-	/* 506 */ { EMU_HL_FUNCTION, 0, 1, 686, 7, { 0, 0, 0 }, { 0, 0, 0 }, 19379 },
-	/* 507 */ { EMU_HL_FUNCTION, 0, 1, 693, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19472 },
-	/* 508 */ { EMU_HL_FUNCTION, 0, 1, 698, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19532 },
-	/* 509 */ { EMU_HL_FUNCTION, 0, 11, 702, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19596 },
-	/* 510 */ { EMU_HL_FUNCTION, 0, 1, 705, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19620 },
-	/* 511 */ { EMU_HL_FUNCTION, 0, 1, 707, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19657 },
-	/* 512 */ { EMU_HL_FUNCTION, 0, 1, 710, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19699 },
-	/* 513 */ { EMU_HL_FUNCTION, 0, 1, 714, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19760 },
-	/* 514 */ { EMU_HL_FUNCTION, 0, 1, 718, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19800 },
-	/* 515 */ { EMU_HL_FUNCTION, 0, 1, 723, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19876 },
-	/* 516 */ { EMU_HL_FUNCTION, 0, 1, 728, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19918 },
-	/* 517 */ { EMU_HL_FUNCTION, 0, 1, 732, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19956 },
-	/* 518 */ { EMU_HL_FUNCTION, 0, 1, 736, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20008 },
-	/* 519 */ { EMU_HL_FUNCTION, 0, 1, 740, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20059 },
-	/* 520 */ { EMU_HL_FUNCTION, 0, 1, 744, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20112 },
-	/* 521 */ { EMU_HL_FUNCTION, 0, 1, 748, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20143 },
-	/* 522 */ { EMU_HL_FUNCTION, 0, 97, 752, 0, { 0, 0, 0 }, { 0, 0, 0 }, 20226 },
-	/* 523 */ { EMU_HL_FUNCTION, 0, 97, 752, 1, { 0, 0, 0 }, { 0, 0, 0 }, 20250 },
-	/* 524 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20293 },
-	/* 525 */ { EMU_HL_FUNCTION, 0, 1, 753, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20317 },
-	/* 526 */ { EMU_HL_FUNCTION, 0, 11, 755, 1, { 0, 0, 0 }, { 0, 0, 0 }, 20366 },
-	/* 527 */ { EMU_HL_POINTER, 0, 97, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20392 },
-	/* 528 */ { EMU_HL_FUNCTION, 0, 1, 756, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20411 },
-	/* 529 */ { EMU_HL_FUNCTION, 0, 43, 759, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20457 },
-	/* 530 */ { EMU_HL_FUNCTION, 0, 1, 762, 1, { 0, 0, 0 }, { 0, 0, 0 }, 20542 },
-	/* 531 */ { EMU_HL_FUNCTION, 0, 11, 763, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20566 },
-	/* 532 */ { EMU_HL_FUNCTION, 0, 43, 765, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20610 },
-	/* 533 */ { EMU_HL_FUNCTION, 0, 43, 768, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20687 },
-	/* 534 */ { EMU_HL_FUNCTION, 0, 11, 770, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20749 },
-	/* 535 */ { EMU_HL_FUNCTION, 0, 1, 773, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20812 },
-	/* 536 */ { EMU_HL_FUNCTION, 0, 45, 776, 6, { 0, 0, 0 }, { 0, 0, 0 }, 20878 },
-	/* 537 */ { EMU_HL_POINTER, 0, 45, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20994 },
-	/* 538 */ { EMU_HL_FUNCTION, 0, 11, 782, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21021 },
-	/* 539 */ { EMU_HL_FUNCTION, 0, 1, 784, 4, { 0, 0, 0 }, { 0, 0, 0 }, 21062 },
-	/* 540 */ { EMU_HL_FUNCTION, 0, 541, 788, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21148 },
-	/* 541 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 46, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21245 },
-	/* 542 */ { EMU_HL_FUNCTION, 0, 6, 791, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21277 },
-	/* 543 */ { EMU_HL_FUNCTION, 0, 45, 792, 5, { 0, 0, 0 }, { 0, 0, 0 }, 21317 },
-	/* 544 */ { EMU_HL_FUNCTION, 0, 11, 797, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21425 },
-	/* 545 */ { EMU_HL_FUNCTION, 0, 1, 800, 4, { 0, 0, 0 }, { 0, 0, 0 }, 21492 },
-	/* 546 */ { EMU_HL_FUNCTION, 0, 1, 804, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21579 },
-	/* 547 */ { EMU_HL_FUNCTION, 0, 1, 807, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21646 },
-	/* 548 */ { EMU_HL_FUNCTION, 0, 11, 809, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21681 },
-	/* 549 */ { EMU_HL_POINTER, 0, 550, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21718 },
-	/* 550 */ { EMU_HL_STRUCT, 0, 0, 594, 35, { 320, 336, 320 }, { 4, 8, 4 }, 21748 },
-	/* 551 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 552, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21776 },
-	/* 552 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 593, 1, { 28, 28, 28 }, { 4, 4, 4 }, 21805 },
-	/* 553 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 42, 0, 7, { 28, 28, 28 }, { 4, 4, 4 }, 21832 },
-	/* 554 */ { EMU_HL_ARRAY, 0, 16, 0, 4, { 32, 32, 32 }, { 4, 8, 8 }, 21850 },
-	/* 555 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 21858 },
-	/* 556 */ { EMU_HL_FUNCTION, 0, 549, 810, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21882 },
-	/* 557 */ { EMU_HL_FUNCTION, 0, 551, 811, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21928 },
-	/* 558 */ { EMU_HL_FUNCTION, 0, 1, 812, 9, { 0, 0, 0 }, { 0, 0, 0 }, 21966 },
-	/* 559 */ { EMU_HL_FUNCTION, 0, 1, 821, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22098 },
-	/* 560 */ { EMU_HL_FUNCTION, 0, 349, 822, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22123 },
-	/* 561 */ { EMU_HL_FUNCTION, 0, 257, 823, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22177 },
-	/* 562 */ { EMU_HL_FUNCTION, 0, 349, 824, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22232 },
-	/* 563 */ { EMU_HL_FUNCTION, 0, 1, 825, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22301 },
-	/* 564 */ { EMU_HL_FUNCTION, 0, 257, 828, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22340 },
-	/* 565 */ { EMU_HL_FUNCTION, 0, 11, 829, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22380 },
-	/* 566 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22460 },
-	/* 567 */ { EMU_HL_FUNCTION, 0, 11, 833, 5, { 0, 0, 0 }, { 0, 0, 0 }, 22484 },
-	/* 568 */ { EMU_HL_FUNCTION, 0, 1, 838, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22558 },
-	/* 569 */ { EMU_HL_POINTER, 0, 186, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22666 },
-	/* 570 */ { EMU_HL_FUNCTION, 0, 186, 844, 2, { 0, 0, 0 }, { 0, 0, 0 }, 22696 },
-	/* 571 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 572, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22758 },
-	/* 572 */ { EMU_HL_STRUCT, 0, 0, 629, 4, { 16, 32, 16 }, { 4, 8, 4 }, 22785 },
-	/* 573 */ { EMU_HL_FUNCTION, 0, 186, 846, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22810 },
-	/* 574 */ { EMU_HL_FUNCTION, 0, 11, 849, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22879 },
-	/* 575 */ { EMU_HL_FUNCTION, 0, 1, 852, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22930 },
-	/* 576 */ { EMU_HL_FUNCTION, 0, 1, 855, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22980 },
-	/* 577 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23053 },
-	/* 578 */ { EMU_HL_FUNCTION, 0, 21, 859, 1, { 0, 0, 0 }, { 0, 0, 0 }, 23084 },
-	/* 579 */ { EMU_HL_FUNCTION, 0, 11, 860, 9, { 0, 0, 0 }, { 0, 0, 0 }, 23117 },
-	/* 580 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23238 },
-	/* 581 */ { EMU_HL_FUNCTION, 0, 11, 869, 10, { 0, 0, 0 }, { 0, 0, 0 }, 23261 },
-	/* 582 */ { EMU_HL_FUNCTION, 0, 10, 879, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23377 },
-	/* 583 */ { EMU_HL_FUNCTION, 0, 10, 881, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23407 },
-	/* 584 */ { EMU_HL_FUNCTION, 0, 1, 884, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23452 },
-	/* 585 */ { EMU_HL_FUNCTION, 0, 1, 886, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23480 },
-	/* 586 */ { EMU_HL_FUNCTION, 0, 1, 889, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23523 },
-	/* 587 */ { EMU_HL_FUNCTION, 0, 16, 894, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23560 },
-	/* 588 */ { EMU_HL_FUNCTION, 0, 16, 897, 6, { 0, 0, 0 }, { 0, 0, 0 }, 23584 },
-	/* 589 */ { EMU_HL_FUNCTION, 0, 16, 903, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23666 },
-	/* 590 */ { EMU_HL_FUNCTION, 0, 16, 906, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23716 },
-	/* 591 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 23783 },
-	/* 592 */ { EMU_HL_FUNCTION, 0, 16, 910, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23799 },
-	/* 593 */ { EMU_HL_FUNCTION, 0, 1, 914, 6, { 0, 0, 0 }, { 0, 0, 0 }, 23840 },
-	/* 594 */ { EMU_HL_FUNCTION, 0, 1, 920, 6, { 0, 0, 0 }, { 0, 0, 0 }, 23906 },
-	/* 595 */ { EMU_HL_POINTER, 0, 271, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23973 },
-	/* 596 */ { EMU_HL_FUNCTION, 0, 1, 926, 7, { 0, 0, 0 }, { 0, 0, 0 }, 23991 },
-	/* 597 */ { EMU_HL_FUNCTION, 0, 1, 933, 7, { 0, 0, 0 }, { 0, 0, 0 }, 24085 },
-	/* 598 */ { EMU_HL_FUNCTION, 0, 1, 940, 5, { 0, 0, 0 }, { 0, 0, 0 }, 24174 },
-	/* 599 */ { EMU_HL_FUNCTION, 0, 1, 945, 5, { 0, 0, 0 }, { 0, 0, 0 }, 24222 },
-	/* 600 */ { EMU_HL_FUNCTION, 0, 1, 950, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24287 },
-	/* 601 */ { EMU_HL_POINTER, 0, 205, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24337 },
-	/* 602 */ { EMU_HL_FUNCTION, 0, 1, 954, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24363 },
-	/* 603 */ { EMU_HL_FUNCTION, 0, 1, 958, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24410 },
-	/* 604 */ { EMU_HL_FUNCTION, 0, 11, 962, 2, { 0, 0, 0 }, { 0, 0, 0 }, 24465 },
-	/* 605 */ { EMU_HL_FUNCTION, 0, 1, 964, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24495 },
-	/* 606 */ { EMU_HL_FUNCTION, 0, 126, 967, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24547 },
-	/* 607 */ { EMU_HL_FUNCTION, 0, 4, 968, 0, { 0, 0, 0 }, { 0, 0, 0 }, 24568 },
-	/* 608 */ { EMU_HL_FUNCTION, 0, 16, 968, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24597 },
-	/* 609 */ { EMU_HL_FUNCTION, 0, 549, 969, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24628 },
-	/* 610 */ { EMU_HL_FUNCTION, 0, 1, 970, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24683 },
-	/* 611 */ { EMU_HL_FUNCTION, 0, 126, 973, 2, { 0, 0, 0 }, { 0, 0, 0 }, 24716 },
-	/* 612 */ { EMU_HL_FUNCTION, 0, 11, 975, 10, { 0, 0, 0 }, { 0, 0, 0 }, 24752 },
-	/* 613 */ { EMU_HL_FUNCTION, 0, 6, 985, 0, { 0, 0, 0 }, { 0, 0, 0 }, 24831 },
-	/* 614 */ { EMU_HL_FUNCTION, 0, 11, 985, 8, { 0, 0, 0 }, { 0, 0, 0 }, 24850 },
-	/* 615 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 616, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24966 },
-	/* 616 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 24989 },
-	/* 617 */ { EMU_HL_FUNCTION, 0, 11, 993, 9, { 0, 0, 0 }, { 0, 0, 0 }, 25010 },
-	/* 618 */ { EMU_HL_FUNCTION, 0, 1, 1002, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25121 },
-	/* 619 */ { EMU_HL_FUNCTION, 0, 21, 1004, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25157 },
-	/* 620 */ { EMU_HL_FUNCTION, 0, 11, 1006, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25202 },
-	/* 621 */ { EMU_HL_FUNCTION, 0, 11, 1009, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25247 },
-	/* 622 */ { EMU_HL_FUNCTION, 0, 312, 1013, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25299 },
-	/* 623 */ { EMU_HL_FUNCTION, 0, 1, 1014, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25347 },
-	/* 624 */ { EMU_HL_POINTER, 0, 625, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25430 },
-	/* 625 */ { EMU_HL_STRUCT, 0, 0, 644, 6, { 28, 32, 28 }, { 4, 8, 4 }, 25450 },
-	/* 626 */ { EMU_HL_POINTER, 0, 627, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25468 },
-	/* 627 */ { EMU_HL_POINTER, 0, 628, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25493 },
-	/* 628 */ { EMU_HL_STRUCT, 0, 0, 633, 11, { 68, 96, 68 }, { 4, 8, 4 }, 25517 },
-	/* 629 */ { EMU_HL_ARRAY, 0, 43, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 25539 },
-	/* 630 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 1, 0, 4, { 16, 16, 16 }, { 4, 4, 4 }, 25558 },
-	/* 631 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 25565 },
-	/* 632 */ { EMU_HL_FUNCTION, 0, 341, 1018, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25585 },
-	/* 633 */ { EMU_HL_FUNCTION, 0, 341, 1019, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25634 },
-	/* 634 */ { EMU_HL_FUNCTION, 0, 341, 1020, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25681 },
-	/* 635 */ { EMU_HL_FUNCTION, 0, 1, 1021, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25748 },
-	/* 636 */ { EMU_HL_FUNCTION, 0, 1, 1023, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25802 },
-	/* 637 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 625, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25881 },
-	/* 638 */ { EMU_HL_FUNCTION, 0, 1, 1027, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25907 },
-	/* 639 */ { EMU_HL_FUNCTION, 0, 257, 1033, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25989 },
-	/* 640 */ { EMU_HL_FUNCTION, 0, 163, 1037, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26069 },
-	/* 641 */ { EMU_HL_FUNCTION, 0, 163, 1038, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26108 },
-	/* 642 */ { EMU_HL_FUNCTION, 0, 11, 1039, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26145 },
-	/* 643 */ { EMU_HL_FUNCTION, 0, 11, 1040, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26176 },
-	/* 644 */ { EMU_HL_POINTER, 0, 312, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26208 },
-	/* 645 */ { EMU_HL_FUNCTION, 0, 646, 1041, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26233 },
-	/* 646 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 647, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26293 },
-	/* 647 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 650, 3, { 12, 12, 12 }, { 4, 4, 4 }, 26324 },
-	/* 648 */ { EMU_HL_FUNCTION, 0, 1, 1043, 4, { 0, 0, 0 }, { 0, 0, 0 }, 26353 },
-	/* 649 */ { EMU_HL_FUNCTION, 0, 6, 1047, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26448 },
-	/* 650 */ { EMU_HL_FUNCTION, 0, 1, 1048, 6, { 0, 0, 0 }, { 0, 0, 0 }, 26477 },
-	/* 651 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 313, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26593 },
-	/* 652 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 26623 },
-	/* 653 */ { EMU_HL_POINTER, 0, 404, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26642 },
-	/* 654 */ { EMU_HL_FUNCTION, 0, 41, 1054, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26656 },
-	/* 655 */ { EMU_HL_FUNCTION, 0, 1, 1055, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26690 },
-	/* 656 */ { EMU_HL_FUNCTION, 0, 1, 1056, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26720 },
-	/* 657 */ { EMU_HL_FUNCTION, 0, 39, 1059, 0, { 0, 0, 0 }, { 0, 0, 0 }, 26798 },
-	/* 658 */ { EMU_HL_FUNCTION, 0, 1, 1059, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26831 },
-	/* 659 */ { EMU_HL_FUNCTION, 0, 11, 1061, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26898 },
-	/* 660 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26933 },
-	/* 661 */ { EMU_HL_FUNCTION, 0, 1, 1062, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26961 },
-	/* 662 */ { EMU_HL_FUNCTION, 0, 1, 1064, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27025 },
-	/* 663 */ { EMU_HL_FUNCTION, 0, 21, 1066, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27089 },
-	/* 664 */ { EMU_HL_FUNCTION, 0, 6, 1067, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27123 },
-	/* 665 */ { EMU_HL_FUNCTION, 0, 1, 1069, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27157 },
-	/* 666 */ { EMU_HL_FUNCTION, 0, 1, 1071, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27205 },
-	/* 667 */ { EMU_HL_FUNCTION, 0, 1, 1074, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27267 },
-	/* 668 */ { EMU_HL_FUNCTION, 0, 1, 1076, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27316 },
-	/* 669 */ { EMU_HL_FUNCTION, 0, 1, 1078, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27370 },
-	/* 670 */ { EMU_HL_FUNCTION, 0, 11, 1080, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27425 },
-	/* 671 */ { EMU_HL_FUNCTION, 0, 21, 1084, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27474 },
-	/* 672 */ { EMU_HL_FUNCTION, 0, 205, 1084, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27494 },
-	/* 673 */ { EMU_HL_FUNCTION, 0, 1, 1084, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27525 },
-	/* 674 */ { EMU_HL_FUNCTION, 0, 11, 1088, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27616 },
-	/* 675 */ { EMU_HL_FUNCTION, 0, 1, 1089, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27649 },
-	/* 676 */ { EMU_HL_FUNCTION, 0, 11, 1091, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27704 },
-	/* 677 */ { EMU_HL_FUNCTION, 0, 678, 1092, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27736 },
-	/* 678 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 27768 },
-	/* 679 */ { EMU_HL_FUNCTION, 0, 1, 1092, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27794 },
-	/* 680 */ { EMU_HL_FUNCTION, 0, 681, 1093, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27824 },
-	/* 681 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 682, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 27876 },
-	/* 682 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 653, 5, { 24, 24, 24 }, { 4, 8, 8 }, 27904 },
-	/* 683 */ { EMU_HL_FUNCTION, 0, 681, 1095, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27930 },
-	/* 684 */ { EMU_HL_FUNCTION, 0, 1, 1098, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27988 },
-	/* 685 */ { EMU_HL_FUNCTION, 0, 2, 1101, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28052 },
-	/* 686 */ { EMU_HL_FUNCTION, 0, 1, 1103, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28120 },
-	/* 687 */ { EMU_HL_FUNCTION, 0, 1, 1107, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28220 },
-	/* 688 */ { EMU_HL_FUNCTION, 0, 1, 1110, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28277 },
-	/* 689 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 28341 },
-	/* 690 */ { EMU_HL_FUNCTION, 0, 1, 1113, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28364 },
-	/* 691 */ { EMU_HL_FUNCTION, 0, 1, 1119, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28423 },
-	/* 692 */ { EMU_HL_FUNCTION, 0, 1, 1122, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28486 },
-	/* 693 */ { EMU_HL_FUNCTION, 0, 1, 1124, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28534 },
-	/* 694 */ { EMU_HL_FUNCTION, 0, 211, 1126, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28587 },
-	/* 695 */ { EMU_HL_FUNCTION, 0, 6, 1129, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28690 },
-	/* 696 */ { EMU_HL_FUNCTION, 0, 1, 1130, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28733 },
-	/* 697 */ { EMU_HL_FUNCTION, 0, 77, 1132, 7, { 0, 0, 0 }, { 0, 0, 0 }, 28783 },
-	/* 698 */ { EMU_HL_FUNCTION, 0, 1, 1139, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28952 },
-	/* 699 */ { EMU_HL_FUNCTION, 0, 1, 1141, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28976 },
-	/* 700 */ { EMU_HL_FUNCTION, 0, 1, 1142, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29003 },
-	/* 701 */ { EMU_HL_POINTER, 0, 702, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29034 },
-	/* 702 */ { EMU_HL_POINTER, 0, 703, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29059 },
-	/* 703 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 29083 },
-	/* 704 */ { EMU_HL_FUNCTION, 0, 1, 1143, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29105 },
-	/* 705 */ { EMU_HL_FUNCTION, 0, 1, 1145, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29150 },
-	/* 706 */ { EMU_HL_FUNCTION, 0, 11, 1146, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29178 },
-	/* 707 */ { EMU_HL_FUNCTION, 0, 6, 1147, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29207 },
-	/* 708 */ { EMU_HL_FUNCTION, 0, 6, 1149, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29234 },
-	/* 709 */ { EMU_HL_FUNCTION, 0, 11, 1150, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29261 },
-	/* 710 */ { EMU_HL_FUNCTION, 0, 11, 1151, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29289 },
-	/* 711 */ { EMU_HL_POINTER, 0, 712, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29319 },
-	/* 712 */ { EMU_HL_POINTER, 0, 713, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29342 },
-	/* 713 */ { EMU_HL_STRUCT, 0, 0, 658, 10, { 68, 72, 68 }, { 4, 8, 4 }, 29364 },
-	/* 714 */ { EMU_HL_FUNCTION, 0, 1, 1152, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29384 },
-	/* 715 */ { EMU_HL_FUNCTION, 0, 1, 1156, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29429 },
-	/* 716 */ { EMU_HL_FUNCTION, 0, 1, 1159, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29476 },
-	/* 717 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 240, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29579 },
-	/* 718 */ { EMU_HL_FUNCTION, 0, 1, 1164, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29610 },
-	/* 719 */ { EMU_HL_FUNCTION, 0, 1, 1167, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29679 },
-	/* 720 */ { EMU_HL_FUNCTION, 0, 1, 1171, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29780 },
-	/* 721 */ { EMU_HL_FUNCTION, 0, 11, 1173, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29812 },
-	/* 722 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 1, 1175, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29861 },
-	/* 723 */ { EMU_HL_FUNCTION, 0, 4, 1177, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29907 },
-	/* 724 */ { EMU_HL_FUNCTION, 0, 1, 1178, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29944 },
-	/* 725 */ { EMU_HL_FUNCTION, 0, 21, 1180, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29985 },
-	/* 726 */ { EMU_HL_FUNCTION, 0, 58, 1181, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30021 },
-	/* 727 */ { EMU_HL_FUNCTION, 0, 1, 1182, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30058 },
-	/* 728 */ { EMU_HL_FUNCTION, 0, 1, 1185, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30107 },
-	/* 729 */ { EMU_HL_FUNCTION, 0, 1, 1187, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30161 },
-	/* 730 */ { EMU_HL_FUNCTION, 0, 16, 1190, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30222 },
-	/* 731 */ { EMU_HL_FUNCTION, 0, 16, 1193, 4, { 0, 0, 0 }, { 0, 0, 0 }, 30261 },
-	/* 732 */ { EMU_HL_FUNCTION, 0, 16, 1197, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30305 },
-	/* 733 */ { EMU_HL_FUNCTION, 0, 16, 1198, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30333 },
-	/* 734 */ { EMU_HL_FUNCTION, 0, 1, 1200, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30367 },
-	/* 735 */ { EMU_HL_FUNCTION, 0, 11, 1203, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30432 },
-	/* 736 */ { EMU_HL_FUNCTION, 0, 11, 1205, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30465 },
-	/* 737 */ { EMU_HL_FUNCTION, 0, 11, 1207, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30507 },
-	/* 738 */ { EMU_HL_FUNCTION, 0, 11, 1209, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30550 },
-	/* 739 */ { EMU_HL_FUNCTION, 0, 11, 1212, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30606 },
-	/* 740 */ { EMU_HL_FUNCTION, 0, 11, 1215, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30665 },
-	/* 741 */ { EMU_HL_FUNCTION, 0, 742, 1216, 0, { 0, 0, 0 }, { 0, 0, 0 }, 30692 },
-	/* 742 */ { EMU_HL_POINTER, 0, 743, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30718 },
-	/* 743 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 30738 },
-	/* 744 */ { EMU_HL_FUNCTION, 0, 1, 1216, 9, { 0, 0, 0 }, { 0, 0, 0 }, 30756 },
-	/* 745 */ { EMU_HL_POINTER, 0, 742, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30912 },
-	/* 746 */ { EMU_HL_FUNCTION, 0, 1, 1225, 11, { 0, 0, 0 }, { 0, 0, 0 }, 30933 },
-	/* 747 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31089 },
-	/* 748 */ { EMU_HL_FUNCTION, 0, 11, 1236, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31111 },
-	/* 749 */ { EMU_HL_FUNCTION, 0, 1, 1237, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31138 },
-	/* 750 */ { EMU_HL_FUNCTION, 0, 1, 1240, 5, { 0, 0, 0 }, { 0, 0, 0 }, 31212 },
-	/* 751 */ { EMU_HL_FUNCTION, 0, 1, 1245, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31302 },
-	/* 752 */ { EMU_HL_FUNCTION, 0, 1, 1248, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31370 },
-	/* 753 */ { EMU_HL_FUNCTION, 0, 11, 1250, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31401 },
-	/* 754 */ { EMU_HL_FUNCTION, 0, 16, 1251, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31429 },
-	/* 755 */ { EMU_HL_FUNCTION, 0, 1, 1253, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31462 },
-	/* 756 */ { EMU_HL_FUNCTION, 0, 1, 1254, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31488 },
-	/* 757 */ { EMU_HL_FUNCTION, 0, 1, 1256, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31527 },
-	/* 758 */ { EMU_HL_FUNCTION, 0, 1, 1259, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31563 },
-	/* 759 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 760, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31610 },
-	/* 760 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 31625 },
-	/* 761 */ { EMU_HL_FUNCTION, 0, 762, 1262, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31638 },
-	/* 762 */ { EMU_HL_POINTER, 0, 763, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31662 },
-	/* 763 */ { EMU_HL_STRUCT, 0, 0, 668, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31681 },
-	/* 764 */ { EMU_HL_FUNCTION, 0, 765, 1263, 0, { 0, 0, 0 }, { 0, 0, 0 }, 31698 },
-	/* 765 */ { EMU_HL_POINTER, 0, 766, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31724 },
-	/* 766 */ { EMU_HL_STRUCT, 0, 0, 670, 24, { 108, 120, 108 }, { 4, 8, 4 }, 31744 },
-	/* 767 */ { EMU_HL_ARRAY, 0, 17, 0, 2, { 16, 16, 16 }, { 4, 8, 8 }, 31762 },
-	/* 768 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31772 },
-	/* 769 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31787 },
-	/* 770 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31806 },
-	/* 771 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31821 },
-	/* 772 */ { EMU_HL_FUNCTION, 0, 11, 1263, 4, { 0, 0, 0 }, { 0, 0, 0 }, 31837 },
-	/* 773 */ { EMU_HL_FUNCTION, 0, 11, 1267, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31911 },
-	/* 774 */ { EMU_HL_FUNCTION, 0, 1, 1268, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31938 },
-	/* 775 */ { EMU_HL_FUNCTION, 0, 1, 1271, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32012 },
-	/* 776 */ { EMU_HL_FUNCTION, 0, 11, 1274, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32080 },
-	/* 777 */ { EMU_HL_POINTER, 0, 778, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32106 },
-	/* 778 */ { EMU_HL_STRUCT, 0, 0, 694, 4, { 16, 32, 16 }, { 4, 8, 4 }, 32125 },
-	/* 779 */ { EMU_HL_FUNCTION, 0, 11, 1275, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32142 },
-	/* 780 */ { EMU_HL_FUNCTION, 0, 11, 1276, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32168 },
-	/* 781 */ { EMU_HL_POINTER, 0, 765, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32196 },
-	/* 782 */ { EMU_HL_FUNCTION, 0, 765, 1277, 11, { 0, 0, 0 }, { 0, 0, 0 }, 32217 },
-	/* 783 */ { EMU_HL_FUNCTION, 0, 426, 1288, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32379 },
-	/* 784 */ { EMU_HL_FUNCTION, 0, 1, 1289, 8, { 0, 0, 0 }, { 0, 0, 0 }, 32396 },
-	/* 785 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32473 },
-	/* 786 */ { EMU_HL_FUNCTION, 0, 765, 1297, 10, { 0, 0, 0 }, { 0, 0, 0 }, 32480 },
-	/* 787 */ { EMU_HL_FUNCTION, 0, 777, 1307, 7, { 0, 0, 0 }, { 0, 0, 0 }, 32621 },
-	/* 788 */ { EMU_HL_FUNCTION, 0, 762, 1314, 2, { 0, 0, 0 }, { 0, 0, 0 }, 32687 },
-	/* 789 */ { EMU_HL_FUNCTION, 0, 1, 1316, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32722 },
-	/* 790 */ { EMU_HL_FUNCTION, 0, 1, 1319, 2, { 0, 0, 0 }, { 0, 0, 0 }, 32788 },
-	/* 791 */ { EMU_HL_FUNCTION, 0, 11, 1321, 2, { 0, 0, 0 }, { 0, 0, 0 }, 32841 },
-	/* 792 */ { EMU_HL_FUNCTION, 0, 1, 1323, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32875 },
-	/* 793 */ { EMU_HL_FUNCTION, 0, 21, 1326, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32929 },
-	/* 794 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 766, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32970 },
-	/* 795 */ { EMU_HL_FUNCTION, 0, 1, 1327, 7, { 0, 0, 0 }, { 0, 0, 0 }, 32996 },
-	/* 796 */ { EMU_HL_FUNCTION, 0, 1, 1334, 8, { 0, 0, 0 }, { 0, 0, 0 }, 33112 },
-	/* 797 */ { EMU_HL_FUNCTION, 0, 1, 1342, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33189 },
-	/* 798 */ { EMU_HL_FUNCTION, 0, 1, 1344, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33218 },
-	/* 799 */ { EMU_HL_FUNCTION, 0, 1, 1346, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33248 },
-	/* 800 */ { EMU_HL_FUNCTION, 0, 1, 1348, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33282 },
-	/* 801 */ { EMU_HL_FUNCTION, 0, 1, 1350, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33315 },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 9, 6, { 0, 0, 0 }, { 0, 0, 0 }, 1 /* int (struct AVStream *, long, long, int, int, int) */ },
+	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 52 /* int */ },
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 56 /* struct AVStream * */ },
+	/* 3 */ { EMU_HL_STRUCT, 0, 0, 102, 18, { 172, 216, 172 }, { 4, 8, 4 }, 74 /* struct AVStream */ },
+	/* 4 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 90 /* const struct AVClass * */ },
+	/* 5 */ { EMU_HL_STRUCT, 0, 0, 29, 12, { 48, 80, 48 }, { 4, 8, 4 }, 113 /* const struct AVClass */ },
+	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 134 /* const char * */ },
+	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 147 /* const char */ },
+	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 158 /* const char *(*)(void *) */ },
+	/* 9 */ { EMU_HL_FUNCTION, 0, 6, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 182 /* const char *(void *) */ },
+	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 203 /* void * */ },
+	/* 11 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 210 /* void */ },
+	/* 12 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 215 /* const struct AVOption * */ },
+	/* 13 */ { EMU_HL_STRUCT, 0, 0, 11, 9, { 48, 64, 48 }, { 4, 8, 4 }, 239 /* const struct AVOption */ },
+	/* 14 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 261 /* enum AVOptionType */ },
+	/* 15 */ { EMU_HL_UNION, 0, 0, 6, 5, { 8, 8, 8 }, { 4, 8, 8 }, 279 /* union AVOption::(unnamed at /usr/include/libavutil/opt.h:450:5) */ },
+	/* 16 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 343 /* long */ },
+	/* 17 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 348 /* double */ },
+	/* 18 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 0, 2, { 8, 8, 8 }, { 4, 4, 4 }, 355 /* struct AVRational */ },
+	/* 19 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 373 /* const struct AVOptionArrayDef * */ },
+	/* 20 */ { EMU_HL_STRUCT, 0, 0, 2, 4, { 16, 24, 16 }, { 4, 8, 4 }, 405 /* const struct AVOptionArrayDef */ },
+	/* 21 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 435 /* unsigned int */ },
+	/* 22 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 448 /* char */ },
+	/* 23 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 453 /* AVClassCategory */ },
+	/* 24 */ { EMU_HL_POINTER, 0, 25, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 469 /* AVClassCategory (*)(void *) */ },
+	/* 25 */ { EMU_HL_FUNCTION, 0, 23, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, 497 /* AVClassCategory (void *) */ },
+	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 522 /* int (*)(struct AVOptionRanges **, void *, const char *, int) */ },
+	/* 27 */ { EMU_HL_FUNCTION, 0, 1, 2, 4, { 0, 0, 0 }, { 0, 0, 0 }, 583 /* int (struct AVOptionRanges **, void *, const char *, int) */ },
+	/* 28 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 641 /* struct AVOptionRanges ** */ },
+	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 666 /* struct AVOptionRanges * */ },
+	/* 30 */ { EMU_HL_STRUCT, 0, 0, 26, 3, { 12, 16, 12 }, { 4, 8, 4 }, 690 /* struct AVOptionRanges */ },
+	/* 31 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 712 /* struct AVOptionRange ** */ },
+	/* 32 */ { EMU_HL_POINTER, 0, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 736 /* struct AVOptionRange * */ },
+	/* 33 */ { EMU_HL_STRUCT, 0, 0, 20, 6, { 40, 48, 40 }, { 4, 8, 4 }, 759 /* struct AVOptionRange */ },
+	/* 34 */ { EMU_HL_POINTER, 0, 35, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 780 /* void *(*)(void *, void *) */ },
+	/* 35 */ { EMU_HL_FUNCTION, 0, 10, 6, 2, { 0, 0, 0 }, { 0, 0, 0 }, 806 /* void *(void *, void *) */ },
+	/* 36 */ { EMU_HL_POINTER, 0, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 829 /* const struct AVClass *(*)(void **) */ },
+	/* 37 */ { EMU_HL_FUNCTION, 0, 4, 8, 1, { 0, 0, 0 }, { 0, 0, 0 }, 864 /* const struct AVClass *(void **) */ },
+	/* 38 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 896 /* void ** */ },
+	/* 39 */ { EMU_HL_POINTER, 0, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 904 /* struct AVCodecParameters * */ },
+	/* 40 */ { EMU_HL_STRUCT, 0, 0, 53, 32, { 156, 184, 156 }, { 4, 8, 4 }, 931 /* struct AVCodecParameters */ },
+	/* 41 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 956 /* enum AVMediaType */ },
+	/* 42 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 973 /* enum AVCodecID */ },
+	/* 43 */ { EMU_HL_POINTER, 0, 44, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 988 /* unsigned char * */ },
+	/* 44 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1004 /* unsigned char */ },
+	/* 45 */ { EMU_HL_POINTER, 0, 46, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1018 /* struct AVPacketSideData * */ },
+	/* 46 */ { EMU_HL_STRUCT, 0, 0, 41, 3, { 12, 24, 12 }, { 4, 8, 4 }, 1044 /* struct AVPacketSideData */ },
+	/* 47 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1068 /* unsigned long */ },
+	/* 48 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1082 /* enum AVPacketSideDataType */ },
+	/* 49 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1108 /* enum AVFieldOrder */ },
+	/* 50 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1126 /* enum AVColorRange */ },
+	/* 51 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1144 /* enum AVColorPrimaries */ },
+	/* 52 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1166 /* enum AVColorTransferCharacteristic */ },
+	/* 53 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1201 /* enum AVColorSpace */ },
+	/* 54 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1219 /* enum AVChromaLocation */ },
+	/* 55 */ { EMU_HL_STRUCT, 0, 0, 49, 4, { 20, 24, 20 }, { 4, 8, 4 }, 1241 /* struct AVChannelLayout */ },
+	/* 56 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1264 /* enum AVChannelOrder */ },
+	/* 57 */ { EMU_HL_UNION, 0, 0, 47, 2, { 8, 8, 8 }, { 4, 8, 8 }, 1284 /* union AVChannelLayout::(unnamed at /usr/include/libavutil/channel_layout.h:347:5) */ },
+	/* 58 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 1068 /* unsigned long */ },
+	/* 59 */ { EMU_HL_POINTER, 0, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1366 /* struct AVChannelCustom * */ },
+	/* 60 */ { EMU_HL_STRUCT, 0, 0, 44, 3, { 24, 32, 24 }, { 4, 8, 4 }, 1391 /* struct AVChannelCustom */ },
+	/* 61 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1414 /* enum AVChannel */ },
+	/* 62 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 22, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, 1429 /* char[16] */ },
+	/* 63 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1438 /* enum AVAlphaMode */ },
+	/* 64 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1455 /* enum AVDiscard */ },
+	/* 65 */ { EMU_HL_POINTER, 0, 66, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1470 /* struct AVDictionary * */ },
+	/* 66 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1492 /* struct AVDictionary */ },
+	/* 67 */ { EMU_HL_STRUCT, 0, 0, 88, 14, { 76, 104, 76 }, { 4, 8, 4 }, 1512 /* struct AVPacket */ },
+	/* 68 */ { EMU_HL_POINTER, 0, 69, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1528 /* struct AVBufferRef * */ },
+	/* 69 */ { EMU_HL_STRUCT, 0, 0, 85, 3, { 12, 24, 12 }, { 4, 8, 4 }, 1549 /* struct AVBufferRef */ },
+	/* 70 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1568 /* struct AVBuffer * */ },
+	/* 71 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1586 /* struct AVBuffer */ },
+	/* 72 */ { EMU_HL_FUNCTION, 0, 18, 15, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1602 /* struct AVRational (struct AVRational, struct AVRational) */ },
+	/* 73 */ { EMU_HL_FUNCTION, 0, 16, 17, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1659 /* long (struct AVRational, long, struct AVRational, long) */ },
+	/* 74 */ { EMU_HL_FUNCTION, 0, 63, 21, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1715 /* enum AVAlphaMode (const char *) */ },
+	/* 75 */ { EMU_HL_FUNCTION, 0, 6, 22, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1747 /* const char *(enum AVAlphaMode) */ },
+	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 46, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1778 /* int (struct AVIOContext *, struct AVPacket *, int) */ },
+	/* 77 */ { EMU_HL_POINTER, 0, 78, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1829 /* struct AVIOContext * */ },
+	/* 78 */ { EMU_HL_STRUCT, 0, 0, 120, 29, { 128, 208, 128 }, { 4, 8, 4 }, 1850 /* struct AVIOContext */ },
+	/* 79 */ { EMU_HL_POINTER, 0, 80, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1869 /* int (*)(void *, unsigned char *, int) */ },
+	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 23, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1907 /* int (void *, unsigned char *, int) */ },
+	/* 81 */ { EMU_HL_POINTER, 0, 82, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1942 /* int (*)(void *, const unsigned char *, int) */ },
+	/* 82 */ { EMU_HL_FUNCTION, 0, 1, 26, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1986 /* int (void *, const unsigned char *, int) */ },
+	/* 83 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 84, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2027 /* const unsigned char * */ },
+	/* 84 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2049 /* const unsigned char */ },
+	/* 85 */ { EMU_HL_POINTER, 0, 86, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2069 /* long (*)(void *, long, int) */ },
+	/* 86 */ { EMU_HL_FUNCTION, 0, 16, 29, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2097 /* long (void *, long, int) */ },
+	/* 87 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1068 /* unsigned long */ },
+	/* 88 */ { EMU_HL_POINTER, 0, 89, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2122 /* unsigned long (*)(unsigned long, const unsigned char *, unsigned int) */ },
+	/* 89 */ { EMU_HL_FUNCTION, 0, 87, 32, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2192 /* unsigned long (unsigned long, const unsigned char *, unsigned int) */ },
+	/* 90 */ { EMU_HL_POINTER, 0, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2259 /* int (*)(void *, int) */ },
+	/* 91 */ { EMU_HL_FUNCTION, 0, 1, 35, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2280 /* int (void *, int) */ },
+	/* 92 */ { EMU_HL_POINTER, 0, 93, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2298 /* long (*)(void *, int, long, int) */ },
+	/* 93 */ { EMU_HL_FUNCTION, 0, 16, 37, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2331 /* long (void *, int, long, int) */ },
+	/* 94 */ { EMU_HL_POINTER, 0, 95, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2361 /* int (*)(void *, const unsigned char *, int, enum AVIODataMarkerType, long) */ },
+	/* 95 */ { EMU_HL_FUNCTION, 0, 1, 41, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2436 /* int (void *, const unsigned char *, int, enum AVIODataMarkerType, long) */ },
+	/* 96 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2508 /* enum AVIODataMarkerType */ },
+	/* 97 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2532 /* struct AVPacket * */ },
+	/* 98 */ { EMU_HL_FUNCTION, 0, 17, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2550 /* double (double) */ },
+	/* 99 */ { EMU_HL_FUNCTION, 0, 68, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2566 /* struct AVBufferRef *(unsigned long) */ },
+	/* 100 */ { EMU_HL_FUNCTION, 0, 68, 53, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2602 /* struct AVBufferRef *(unsigned char *, unsigned long, void (*)(void *, unsigned char *), void *, int) */ },
+	/* 101 */ { EMU_HL_POINTER, 0, 102, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2703 /* void (*)(void *, unsigned char *) */ },
+	/* 102 */ { EMU_HL_FUNCTION, 0, 11, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2737 /* void (void *, unsigned char *) */ },
+	/* 103 */ { EMU_HL_FUNCTION, 0, 10, 58, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2768 /* void *(const struct AVBufferRef *) */ },
+	/* 104 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 69, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2803 /* const struct AVBufferRef * */ },
+	/* 105 */ { EMU_HL_FUNCTION, 0, 1, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2830 /* int (const struct AVBufferRef *) */ },
+	/* 106 */ { EMU_HL_FUNCTION, 0, 1, 60, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2863 /* int (struct AVBufferRef **) */ },
+	/* 107 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2891 /* struct AVBufferRef ** */ },
+	/* 108 */ { EMU_HL_FUNCTION, 0, 68, 61, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2913 /* struct AVBufferRef *(struct AVBufferPool *) */ },
+	/* 109 */ { EMU_HL_POINTER, 0, 110, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2957 /* struct AVBufferPool * */ },
+	/* 110 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2979 /* struct AVBufferPool */ },
+	/* 111 */ { EMU_HL_FUNCTION, 0, 109, 62, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2999 /* struct AVBufferPool *(unsigned long, struct AVBufferRef *(*)(unsigned long)) */ },
+	/* 112 */ { EMU_HL_POINTER, 0, 99, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3076 /* struct AVBufferRef *(*)(unsigned long) */ },
+	/* 113 */ { EMU_HL_FUNCTION, 0, 109, 67, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3115 /* struct AVBufferPool *(unsigned long, void *, struct AVBufferRef *(*)(void *, unsigned long), void (*)(void *)) */ },
+	/* 114 */ { EMU_HL_POINTER, 0, 115, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3226 /* struct AVBufferRef *(*)(void *, unsigned long) */ },
+	/* 115 */ { EMU_HL_FUNCTION, 0, 68, 64, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3273 /* struct AVBufferRef *(void *, unsigned long) */ },
+	/* 116 */ { EMU_HL_POINTER, 0, 117, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3317 /* void (*)(void *) */ },
+	/* 117 */ { EMU_HL_FUNCTION, 0, 11, 66, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3334 /* void (void *) */ },
+	/* 118 */ { EMU_HL_FUNCTION, 0, 11, 71, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3348 /* void (struct AVBufferPool **) */ },
+	/* 119 */ { EMU_HL_POINTER, 0, 109, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3378 /* struct AVBufferPool ** */ },
+	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 72, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3401 /* int (struct AVBufferRef **, unsigned long) */ },
+	/* 121 */ { EMU_HL_FUNCTION, 0, 68, 74, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3444 /* struct AVBufferRef *(const struct AVBufferRef *) */ },
+	/* 122 */ { EMU_HL_FUNCTION, 0, 1, 75, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3493 /* int (struct AVBufferRef **, const struct AVBufferRef *) */ },
+	/* 123 */ { EMU_HL_FUNCTION, 0, 11, 77, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3549 /* void (struct AVBufferRef **) */ },
+	/* 124 */ { EMU_HL_FUNCTION, 0, 10, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3578 /* void *(unsigned long, unsigned long) */ },
+	/* 125 */ { EMU_HL_FUNCTION, 0, 1, 80, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3615 /* int (char *, unsigned long, enum AVChannel) */ },
+	/* 126 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3659 /* char * */ },
+	/* 127 */ { EMU_HL_FUNCTION, 0, 11, 83, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3666 /* void (struct AVBPrint *, enum AVChannel) */ },
+	/* 128 */ { EMU_HL_POINTER, 0, 129, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3707 /* struct AVBPrint * */ },
+	/* 129 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3725 /* struct AVBPrint */ },
+	/* 130 */ { EMU_HL_FUNCTION, 0, 61, 85, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3741 /* enum AVChannel (const char *) */ },
+	/* 131 */ { EMU_HL_FUNCTION, 0, 1, 86, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3771 /* int (const struct AVChannelLayout *) */ },
+	/* 132 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3808 /* const struct AVChannelLayout * */ },
+	/* 133 */ { EMU_HL_FUNCTION, 0, 61, 87, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3839 /* enum AVChannel (const struct AVChannelLayout *, unsigned int) */ },
+	/* 134 */ { EMU_HL_FUNCTION, 0, 61, 89, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3901 /* enum AVChannel (const struct AVChannelLayout *, const char *) */ },
+	/* 135 */ { EMU_HL_FUNCTION, 0, 1, 91, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3963 /* int (const struct AVChannelLayout *, const struct AVChannelLayout *) */ },
+	/* 136 */ { EMU_HL_FUNCTION, 0, 1, 93, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4032 /* int (struct AVChannelLayout *, const struct AVChannelLayout *) */ },
+	/* 137 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4095 /* struct AVChannelLayout * */ },
+	/* 138 */ { EMU_HL_FUNCTION, 0, 1, 95, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4120 /* int (struct AVChannelLayout *, int) */ },
+	/* 139 */ { EMU_HL_FUNCTION, 0, 11, 97, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4156 /* void (struct AVChannelLayout *, int) */ },
+	/* 140 */ { EMU_HL_FUNCTION, 0, 1, 99, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4193 /* int (const struct AVChannelLayout *, char *, unsigned long) */ },
+	/* 141 */ { EMU_HL_FUNCTION, 0, 1, 102, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4253 /* int (const struct AVChannelLayout *, struct AVBPrint *) */ },
+	/* 142 */ { EMU_HL_FUNCTION, 0, 1, 104, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4309 /* int (struct AVChannelLayout *, unsigned long) */ },
+	/* 143 */ { EMU_HL_FUNCTION, 0, 1, 106, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4355 /* int (struct AVChannelLayout *, const char *) */ },
+	/* 144 */ { EMU_HL_FUNCTION, 0, 1, 108, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4400 /* int (const struct AVChannelLayout *, enum AVChannel) */ },
+	/* 145 */ { EMU_HL_FUNCTION, 0, 1, 110, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4453 /* int (const struct AVChannelLayout *, const char *) */ },
+	/* 146 */ { EMU_HL_FUNCTION, 0, 1, 112, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4504 /* int (struct AVChannelLayout *, enum AVChannelOrder, int) */ },
+	/* 147 */ { EMU_HL_FUNCTION, 0, 132, 115, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4561 /* const struct AVChannelLayout *(void **) */ },
+	/* 148 */ { EMU_HL_FUNCTION, 0, 58, 116, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4601 /* unsigned long (const struct AVChannelLayout *, unsigned long) */ },
+	/* 149 */ { EMU_HL_FUNCTION, 0, 11, 118, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4663 /* void (struct AVChannelLayout *) */ },
+	/* 150 */ { EMU_HL_FUNCTION, 0, 1, 119, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4695 /* int (int *, int *, enum AVChromaLocation) */ },
+	/* 151 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4737 /* int * */ },
+	/* 152 */ { EMU_HL_FUNCTION, 0, 1, 122, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4743 /* int (const char *) */ },
+	/* 153 */ { EMU_HL_FUNCTION, 0, 6, 123, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4762 /* const char *(enum AVChromaLocation) */ },
+	/* 154 */ { EMU_HL_FUNCTION, 0, 54, 124, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4798 /* enum AVChromaLocation (int, int) */ },
+	/* 155 */ { EMU_HL_FUNCTION, 0, 42, 126, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4831 /* enum AVCodecID (const struct AVCodecTag *const *, unsigned int) */ },
+	/* 156 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 157, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4895 /* const struct AVCodecTag *const * */ },
+	/* 157 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4928 /* const struct AVCodecTag *const */ },
+	/* 158 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4959 /* const struct AVCodecTag */ },
+	/* 159 */ { EMU_HL_FUNCTION, 0, 21, 128, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4983 /* unsigned int (const struct AVCodecTag *const *, enum AVCodecID) */ },
+	/* 160 */ { EMU_HL_FUNCTION, 0, 1, 130, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5047 /* int (const struct AVCodecTag *const *, enum AVCodecID, unsigned int *) */ },
+	/* 161 */ { EMU_HL_POINTER, 0, 21, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5118 /* unsigned int * */ },
+	/* 162 */ { EMU_HL_FUNCTION, 0, 1, 133, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5133 /* int (const struct AVCodec *) */ },
+	/* 163 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 164, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5162 /* const struct AVCodec * */ },
+	/* 164 */ { EMU_HL_STRUCT, 0, 0, 151, 9, { 36, 56, 36 }, { 4, 8, 4 }, 5185 /* const struct AVCodec */ },
+	/* 165 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 166, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5206 /* const struct AVProfile * */ },
+	/* 166 */ { EMU_HL_STRUCT, 0, 0, 149, 2, { 8, 16, 8 }, { 4, 8, 4 }, 5231 /* const struct AVProfile */ },
+	/* 167 */ { EMU_HL_FUNCTION, 0, 163, 134, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5254 /* const struct AVCodec *(void **) */ },
+	/* 168 */ { EMU_HL_FUNCTION, 0, 6, 135, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5286 /* const char *(enum AVColorPrimaries) */ },
+	/* 169 */ { EMU_HL_FUNCTION, 0, 6, 136, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5322 /* const char *(enum AVColorRange) */ },
+	/* 170 */ { EMU_HL_FUNCTION, 0, 6, 137, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5354 /* const char *(enum AVColorSpace) */ },
+	/* 171 */ { EMU_HL_FUNCTION, 0, 6, 138, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5386 /* const char *(enum AVColorTransferCharacteristic) */ },
+	/* 172 */ { EMU_HL_FUNCTION, 0, 16, 139, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5435 /* long (unsigned long, unsigned long, unsigned long) */ },
+	/* 173 */ { EMU_HL_FUNCTION, 0, 1, 142, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5486 /* int (long, struct AVRational, long, struct AVRational) */ },
+	/* 174 */ { EMU_HL_FUNCTION, 0, 175, 146, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5541 /* struct AVContainerFifo *(unsigned int) */ },
+	/* 175 */ { EMU_HL_POINTER, 0, 176, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5580 /* struct AVContainerFifo * */ },
+	/* 176 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5605 /* struct AVContainerFifo */ },
+	/* 177 */ { EMU_HL_FUNCTION, 0, 178, 147, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5628 /* struct AVCPBProperties *(unsigned long *) */ },
+	/* 178 */ { EMU_HL_POINTER, 0, 179, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5670 /* struct AVCPBProperties * */ },
+	/* 179 */ { EMU_HL_STRUCT, 0, 0, 160, 5, { 40, 40, 40 }, { 4, 8, 8 }, 5695 /* struct AVCPBProperties */ },
+	/* 180 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5718 /* unsigned long * */ },
+	/* 181 */ { EMU_HL_FUNCTION, 0, 1, 148, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5734 /* int (void) */ },
+	/* 182 */ { EMU_HL_FUNCTION, 0, 11, 148, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5745 /* void (int) */ },
+	/* 183 */ { EMU_HL_FUNCTION, 0, 47, 149, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5756 /* unsigned long (void) */ },
+	/* 184 */ { EMU_HL_FUNCTION, 0, 18, 149, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5777 /* struct AVRational (double, int) */ },
+	/* 185 */ { EMU_HL_FUNCTION, 0, 186, 151, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5809 /* const struct AVInputFormat *(void **) */ },
+	/* 186 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 187, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5847 /* const struct AVInputFormat * */ },
+	/* 187 */ { EMU_HL_STRUCT, 0, 0, 165, 7, { 28, 56, 28 }, { 4, 8, 4 }, 5876 /* const struct AVInputFormat */ },
+	/* 188 */ { EMU_HL_FUNCTION, 0, 1, 152, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5903 /* int (struct AVDictionary **, const struct AVDictionary *, int) */ },
+	/* 189 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5966 /* struct AVDictionary ** */ },
+	/* 190 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 66, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5989 /* const struct AVDictionary * */ },
+	/* 191 */ { EMU_HL_FUNCTION, 0, 1, 155, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6017 /* int (const struct AVDictionary *) */ },
+	/* 192 */ { EMU_HL_FUNCTION, 0, 11, 156, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6051 /* void (struct AVDictionary **) */ },
+	/* 193 */ { EMU_HL_FUNCTION, 0, 194, 157, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6081 /* struct AVDictionaryEntry *(const struct AVDictionary *, const char *, const struct AVDictionaryEntry *, int) */ },
+	/* 194 */ { EMU_HL_POINTER, 0, 195, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6190 /* struct AVDictionaryEntry * */ },
+	/* 195 */ { EMU_HL_STRUCT, 0, 0, 172, 2, { 8, 16, 8 }, { 4, 8, 4 }, 6217 /* struct AVDictionaryEntry */ },
+	/* 196 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 195, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6242 /* const struct AVDictionaryEntry * */ },
+	/* 197 */ { EMU_HL_FUNCTION, 0, 1, 161, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6275 /* int (const struct AVDictionary *, char **, char, char) */ },
+	/* 198 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6330 /* char ** */ },
+	/* 199 */ { EMU_HL_FUNCTION, 0, 196, 165, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6338 /* const struct AVDictionaryEntry *(const struct AVDictionary *, const struct AVDictionaryEntry *) */ },
+	/* 200 */ { EMU_HL_FUNCTION, 0, 1, 167, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6434 /* int (struct AVDictionary **, const char *, const char *, const char *, int) */ },
+	/* 201 */ { EMU_HL_FUNCTION, 0, 1, 172, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6510 /* int (struct AVDictionary **, const char *, const char *, int) */ },
+	/* 202 */ { EMU_HL_FUNCTION, 0, 1, 176, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6572 /* int (struct AVDictionary **, const char *, long, int) */ },
+	/* 203 */ { EMU_HL_FUNCTION, 0, 6, 180, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6626 /* const char *(int) */ },
+	/* 204 */ { EMU_HL_FUNCTION, 0, 11, 193, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6644 /* void (struct AVFormatContext *, int, const char *, int) */ },
+	/* 205 */ { EMU_HL_POINTER, 0, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6700 /* struct AVFormatContext * */ },
+	/* 206 */ { EMU_HL_STRUCT, 0, 0, 252, 76, { 348, 488, 348 }, { 4, 8, 4 }, 6725 /* struct AVFormatContext */ },
+	/* 207 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 208, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6748 /* const struct AVOutputFormat * */ },
+	/* 208 */ { EMU_HL_STRUCT, 0, 0, 174, 10, { 40, 64, 40 }, { 4, 8, 4 }, 6778 /* const struct AVOutputFormat */ },
+	/* 209 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6806 /* struct AVStream ** */ },
+	/* 210 */ { EMU_HL_POINTER, 0, 211, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6825 /* struct AVStreamGroup ** */ },
+	/* 211 */ { EMU_HL_POINTER, 0, 212, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6849 /* struct AVStreamGroup * */ },
+	/* 212 */ { EMU_HL_STRUCT, 0, 0, 217, 14, { 60, 104, 60 }, { 4, 8, 4 }, 6872 /* struct AVStreamGroup */ },
+	/* 213 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6893 /* enum AVStreamGroupParamsType */ },
+	/* 214 */ { EMU_HL_UNION, 0, 0, 207, 6, { 4, 8, 4 }, { 4, 8, 4 }, 6922 /* union AVStreamGroup::(unnamed at /usr/include/libavformat/avformat.h:1219:5) */ },
+	/* 215 */ { EMU_HL_POINTER, 0, 216, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6999 /* struct AVIAMFAudioElement * */ },
+	/* 216 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7027 /* struct AVIAMFAudioElement */ },
+	/* 217 */ { EMU_HL_POINTER, 0, 218, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7053 /* struct AVIAMFMixPresentation * */ },
+	/* 218 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 7084 /* struct AVIAMFMixPresentation */ },
+	/* 219 */ { EMU_HL_POINTER, 0, 220, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7113 /* struct AVStreamGroupTileGrid * */ },
+	/* 220 */ { EMU_HL_STRUCT, 0, 0, 187, 12, { 48, 72, 48 }, { 4, 8, 4 }, 7144 /* struct AVStreamGroupTileGrid */ },
+	/* 221 */ { EMU_HL_POINTER, 0, 222, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7173 /* struct AVStreamGroupTileGrid::(unnamed at /usr/include/libavformat/avformat.h:1010:5) * */ },
+	/* 222 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 184, 3, { 12, 12, 12 }, { 4, 4, 4 }, 7261 /* struct AVStreamGroupTileGrid::(unnamed at /usr/include/libavformat/avformat.h:1010:5) */ },
+	/* 223 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 44, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, 7347 /* unsigned char[4] */ },
+	/* 224 */ { EMU_HL_POINTER, 0, 225, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7364 /* struct AVStreamGroupLayeredVideo * */ },
+	/* 225 */ { EMU_HL_STRUCT, 0, 0, 201, 4, { 16, 24, 16 }, { 4, 8, 4 }, 7399 /* struct AVStreamGroupLayeredVideo */ },
+	/* 226 */ { EMU_HL_UNION, EMU_HL_F_SAME, 0, 199, 2, { 4, 4, 4 }, { 4, 4, 4 }, 7432 /* union AVStreamGroupLayeredVideo::(anonymous at /usr/include/libavformat/avformat.h:1113:5) */ },
+	/* 227 */ { EMU_HL_POINTER, 0, 228, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7523 /* struct AVStreamGroupTREF * */ },
+	/* 228 */ { EMU_HL_STRUCT, 0, 0, 205, 2, { 8, 16, 8 }, { 4, 8, 4 }, 7550 /* struct AVStreamGroupTREF */ },
+	/* 229 */ { EMU_HL_POINTER, 0, 230, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7575 /* struct AVStreamGroupEntry ** */ },
+	/* 230 */ { EMU_HL_POINTER, 0, 231, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7604 /* struct AVStreamGroupEntry * */ },
+	/* 231 */ { EMU_HL_STRUCT, 0, 0, 215, 2, { 8, 16, 8 }, { 4, 8, 4 }, 7632 /* struct AVStreamGroupEntry */ },
+	/* 232 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 7658 /* enum AVStreamGroupEntryType */ },
+	/* 233 */ { EMU_HL_UNION, 0, 0, 213, 2, { 4, 8, 4 }, { 4, 8, 4 }, 7686 /* union AVStreamGroupEntry::(anonymous at /usr/include/libavformat/avformat.h:1181:5) */ },
+	/* 234 */ { EMU_HL_POINTER, 0, 235, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7770 /* struct AVChapter ** */ },
+	/* 235 */ { EMU_HL_POINTER, 0, 236, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7790 /* struct AVChapter * */ },
+	/* 236 */ { EMU_HL_STRUCT, 0, 0, 231, 5, { 36, 40, 40 }, { 4, 8, 8 }, 7809 /* struct AVChapter */ },
+	/* 237 */ { EMU_HL_POINTER, 0, 238, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7826 /* struct AVProgram ** */ },
+	/* 238 */ { EMU_HL_POINTER, 0, 239, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7846 /* struct AVProgram * */ },
+	/* 239 */ { EMU_HL_STRUCT, 0, 0, 236, 14, { 68, 88, 68 }, { 4, 8, 4 }, 7865 /* struct AVProgram */ },
+	/* 240 */ { EMU_HL_STRUCT, 0, 0, 250, 2, { 8, 16, 8 }, { 4, 8, 4 }, 7882 /* struct AVIOInterruptCB */ },
+	/* 241 */ { EMU_HL_POINTER, 0, 242, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7905 /* int (*)(void *) */ },
+	/* 242 */ { EMU_HL_FUNCTION, 0, 1, 181, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7921 /* int (void *) */ },
+	/* 243 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 7934 /* enum AVDurationEstimationMethod */ },
+	/* 244 */ { EMU_HL_POINTER, 0, 245, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7966 /* int (*)(struct AVFormatContext *, int, void *, unsigned long) */ },
+	/* 245 */ { EMU_HL_FUNCTION, 0, 1, 182, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8028 /* int (struct AVFormatContext *, int, void *, unsigned long) */ },
+	/* 246 */ { EMU_HL_POINTER, 0, 247, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8087 /* int (*)(struct AVFormatContext *, struct AVIOContext **, const char *, int, struct AVDictionary **) */ },
+	/* 247 */ { EMU_HL_FUNCTION, 0, 1, 186, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8187 /* int (struct AVFormatContext *, struct AVIOContext **, const char *, int, struct AVDictionary **) */ },
+	/* 248 */ { EMU_HL_POINTER, 0, 77, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8284 /* struct AVIOContext ** */ },
+	/* 249 */ { EMU_HL_POINTER, 0, 250, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8306 /* int (*)(struct AVFormatContext *, struct AVIOContext *) */ },
+	/* 250 */ { EMU_HL_FUNCTION, 0, 1, 191, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8362 /* int (struct AVFormatContext *, struct AVIOContext *) */ },
+	/* 251 */ { EMU_HL_FUNCTION, 0, 10, 197, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8415 /* void *(void **, int *, unsigned long, const unsigned char *) */ },
+	/* 252 */ { EMU_HL_FUNCTION, 0, 11, 201, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8476 /* void (void *, int *, void *) */ },
+	/* 253 */ { EMU_HL_FUNCTION, 0, 1, 204, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8505 /* int (void *, int *, void *) */ },
+	/* 254 */ { EMU_HL_FUNCTION, 0, 11, 207, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8533 /* void (void *, unsigned int *, unsigned long) */ },
+	/* 255 */ { EMU_HL_FUNCTION, 0, 10, 210, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8578 /* void *(void *, unsigned int *, unsigned long) */ },
+	/* 256 */ { EMU_HL_FUNCTION, 0, 257, 213, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8624 /* enum AVPixelFormat (enum AVPixelFormat, enum AVPixelFormat, enum AVPixelFormat, int, int *) */ },
+	/* 257 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 8716 /* enum AVPixelFormat */ },
+	/* 258 */ { EMU_HL_FUNCTION, 0, 1, 218, 6, { 0, 0, 0 }, { 0, 0, 0 }, 8735 /* int (struct AVFormatContext *, enum AVMediaType, int, int, const struct AVCodec **, int) */ },
+	/* 259 */ { EMU_HL_POINTER, 0, 163, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8824 /* const struct AVCodec ** */ },
+	/* 260 */ { EMU_HL_FUNCTION, 0, 1, 224, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8848 /* int (struct AVFormatContext *) */ },
+	/* 261 */ { EMU_HL_FUNCTION, 0, 186, 225, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8879 /* const struct AVInputFormat *(const char *) */ },
+	/* 262 */ { EMU_HL_FUNCTION, 0, 1, 226, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8922 /* int (struct AVRational, const struct AVRational *) */ },
+	/* 263 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8973 /* const struct AVRational * */ },
+	/* 264 */ { EMU_HL_FUNCTION, 0, 238, 228, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8999 /* struct AVProgram *(struct AVFormatContext *, struct AVProgram *, int) */ },
+	/* 265 */ { EMU_HL_FUNCTION, 0, 126, 231, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9069 /* char *(char *, unsigned int) */ },
+	/* 266 */ { EMU_HL_FUNCTION, 0, 267, 233, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9098 /* struct AVFrame *(void) */ },
+	/* 267 */ { EMU_HL_POINTER, 0, 268, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9121 /* struct AVFrame * */ },
+	/* 268 */ { EMU_HL_STRUCT, 0, 0, 333, 40, { 284, 424, 284 }, { 4, 8, 4 }, 9138 /* struct AVFrame */ },
+	/* 269 */ { EMU_HL_ARRAY, 0, 43, 0, 8, { 32, 64, 32 }, { 4, 8, 4 }, 9153 /* unsigned char *[8] */ },
+	/* 270 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 1, 0, 8, { 32, 32, 32 }, { 4, 4, 4 }, 9172 /* int[8] */ },
+	/* 271 */ { EMU_HL_POINTER, 0, 43, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9179 /* unsigned char ** */ },
+	/* 272 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 9196 /* enum AVPictureType */ },
+	/* 273 */ { EMU_HL_ARRAY, 0, 68, 0, 8, { 32, 64, 32 }, { 4, 8, 4 }, 9215 /* struct AVBufferRef *[8] */ },
+	/* 274 */ { EMU_HL_POINTER, 0, 275, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9239 /* struct AVFrameSideData ** */ },
+	/* 275 */ { EMU_HL_POINTER, 0, 276, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9265 /* struct AVFrameSideData * */ },
+	/* 276 */ { EMU_HL_STRUCT, 0, 0, 328, 5, { 20, 40, 20 }, { 4, 8, 4 }, 9290 /* struct AVFrameSideData */ },
+	/* 277 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 9313 /* enum AVFrameSideDataType */ },
+	/* 278 */ { EMU_HL_FUNCTION, 0, 1, 233, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9338 /* int (struct AVFrame *, int) */ },
+	/* 279 */ { EMU_HL_FUNCTION, 0, 267, 235, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9366 /* struct AVFrame *(const struct AVFrame *) */ },
+	/* 280 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 268, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9407 /* const struct AVFrame * */ },
+	/* 281 */ { EMU_HL_FUNCTION, 0, 1, 236, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9430 /* int (struct AVFrame *, const struct AVFrame *) */ },
+	/* 282 */ { EMU_HL_FUNCTION, 0, 11, 238, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9477 /* void (struct AVFrame **) */ },
+	/* 283 */ { EMU_HL_POINTER, 0, 267, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9502 /* struct AVFrame ** */ },
+	/* 284 */ { EMU_HL_FUNCTION, 0, 68, 239, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9520 /* struct AVBufferRef *(const struct AVFrame *, int) */ },
+	/* 285 */ { EMU_HL_FUNCTION, 0, 275, 241, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9570 /* struct AVFrameSideData *(const struct AVFrame *, enum AVFrameSideDataType) */ },
+	/* 286 */ { EMU_HL_FUNCTION, 0, 1, 243, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9645 /* int (struct AVFrame *) */ },
+	/* 287 */ { EMU_HL_FUNCTION, 0, 11, 244, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9668 /* void (struct AVFrame *, struct AVFrame *) */ },
+	/* 288 */ { EMU_HL_FUNCTION, 0, 275, 246, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9710 /* struct AVFrameSideData *(struct AVFrame *, enum AVFrameSideDataType, unsigned long) */ },
+	/* 289 */ { EMU_HL_FUNCTION, 0, 275, 249, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9794 /* struct AVFrameSideData *(struct AVFrame *, enum AVFrameSideDataType, struct AVBufferRef *) */ },
+	/* 290 */ { EMU_HL_FUNCTION, 0, 11, 252, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9885 /* void (struct AVFrame *, enum AVFrameSideDataType) */ },
+	/* 291 */ { EMU_HL_FUNCTION, 0, 275, 254, 5, { 0, 0, 0 }, { 0, 0, 0 }, 9935 /* struct AVFrameSideData *(struct AVFrameSideData ***, int *, enum AVFrameSideDataType, struct AVBufferRef **, unsigned int) */ },
+	/* 292 */ { EMU_HL_POINTER, 0, 274, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10058 /* struct AVFrameSideData *** */ },
+	/* 293 */ { EMU_HL_FUNCTION, 0, 1, 259, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10085 /* int (struct AVFrameSideData ***, int *, const struct AVFrameSideData *, unsigned int) */ },
+	/* 294 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 276, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10171 /* const struct AVFrameSideData * */ },
+	/* 295 */ { EMU_HL_FUNCTION, 0, 296, 263, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10202 /* const struct AVSideDataDescriptor *(enum AVFrameSideDataType) */ },
+	/* 296 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 297, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10264 /* const struct AVSideDataDescriptor * */ },
+	/* 297 */ { EMU_HL_STRUCT, 0, 0, 373, 2, { 8, 16, 8 }, { 4, 8, 4 }, 10300 /* const struct AVSideDataDescriptor */ },
+	/* 298 */ { EMU_HL_FUNCTION, 0, 11, 264, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10334 /* void (struct AVFrameSideData ***, int *) */ },
+	/* 299 */ { EMU_HL_FUNCTION, 0, 294, 266, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10375 /* const struct AVFrameSideData *(const struct AVFrameSideData *const *, int, enum AVFrameSideDataType) */ },
+	/* 300 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 301, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10476 /* const struct AVFrameSideData *const * */ },
+	/* 301 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 276, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10514 /* const struct AVFrameSideData *const */ },
+	/* 302 */ { EMU_HL_FUNCTION, 0, 6, 269, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10550 /* const char *(enum AVFrameSideDataType) */ },
+	/* 303 */ { EMU_HL_FUNCTION, 0, 275, 270, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10589 /* struct AVFrameSideData *(struct AVFrameSideData ***, int *, enum AVFrameSideDataType, unsigned long, unsigned int) */ },
+	/* 304 */ { EMU_HL_FUNCTION, 0, 11, 275, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10704 /* void (struct AVFrameSideData ***, int *, enum AVFrameSideDataType) */ },
+	/* 305 */ { EMU_HL_FUNCTION, 0, 11, 278, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10771 /* void (struct AVFrameSideData ***, int *, int) */ },
+	/* 306 */ { EMU_HL_FUNCTION, 0, 11, 281, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10817 /* void (struct AVFrame *) */ },
+	/* 307 */ { EMU_HL_FUNCTION, 0, 16, 282, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10841 /* long (long, long) */ },
+	/* 308 */ { EMU_HL_FUNCTION, 0, 18, 284, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10859 /* struct AVRational (struct AVRational, struct AVRational, int, struct AVRational) */ },
+	/* 309 */ { EMU_HL_FUNCTION, 0, 310, 288, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10940 /* enum AVSampleFormat (enum AVSampleFormat, int) */ },
+	/* 310 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 10987 /* enum AVSampleFormat */ },
+	/* 311 */ { EMU_HL_FUNCTION, 0, 1, 321, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11007 /* int (struct AVCodecContext *, int) */ },
+	/* 312 */ { EMU_HL_POINTER, 0, 313, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11042 /* struct AVCodecContext * */ },
+	/* 313 */ { EMU_HL_STRUCT, 0, 0, 391, 152, { 724, 872, 724 }, { 4, 8, 4 }, 11066 /* struct AVCodecContext */ },
+	/* 314 */ { EMU_HL_POINTER, 0, 315, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11088 /* struct AVCodecInternal * */ },
+	/* 315 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 11113 /* struct AVCodecInternal */ },
+	/* 316 */ { EMU_HL_POINTER, 0, 317, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11136 /* void (*)(struct AVCodecContext *, const struct AVFrame *, int *, int, int, int) */ },
+	/* 317 */ { EMU_HL_FUNCTION, 0, 11, 290, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11216 /* void (struct AVCodecContext *, const struct AVFrame *, int *, int, int, int) */ },
+	/* 318 */ { EMU_HL_POINTER, 0, 319, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11293 /* enum AVPixelFormat (*)(struct AVCodecContext *, const enum AVPixelFormat *) */ },
+	/* 319 */ { EMU_HL_FUNCTION, 0, 257, 296, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11369 /* enum AVPixelFormat (struct AVCodecContext *, const enum AVPixelFormat *) */ },
+	/* 320 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 321, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11442 /* const enum AVPixelFormat * */ },
+	/* 321 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11469 /* const enum AVPixelFormat */ },
+	/* 322 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11494 /* float */ },
+	/* 323 */ { EMU_HL_POINTER, 0, 324, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11500 /* unsigned short * */ },
+	/* 324 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 11517 /* unsigned short */ },
+	/* 325 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11532 /* enum AVAudioServiceType */ },
+	/* 326 */ { EMU_HL_POINTER, 0, 327, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11556 /* int (*)(struct AVCodecContext *, struct AVFrame *, int) */ },
+	/* 327 */ { EMU_HL_FUNCTION, 0, 1, 298, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11612 /* int (struct AVCodecContext *, struct AVFrame *, int) */ },
+	/* 328 */ { EMU_HL_POINTER, 0, 329, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11665 /* struct RcOverride * */ },
+	/* 329 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 375, 4, { 16, 16, 16 }, { 4, 4, 4 }, 11685 /* struct RcOverride */ },
+	/* 330 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 331, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11703 /* const struct AVHWAccel * */ },
+	/* 331 */ { EMU_HL_STRUCT, 0, 0, 379, 5, { 20, 24, 20 }, { 4, 8, 4 }, 11728 /* const struct AVHWAccel */ },
+	/* 332 */ { EMU_HL_ARRAY, 0, 58, 0, 8, { 64, 64, 64 }, { 4, 8, 8 }, 11751 /* unsigned long[8] */ },
+	/* 333 */ { EMU_HL_POINTER, 0, 334, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11768 /* int (*)(struct AVCodecContext *, int (*)(struct AVCodecContext *, void *), void *, int *, int, int) */ },
+	/* 334 */ { EMU_HL_FUNCTION, 0, 1, 303, 6, { 0, 0, 0 }, { 0, 0, 0 }, 11868 /* int (struct AVCodecContext *, int (*)(struct AVCodecContext *, void *), void *, int *, int, int) */ },
+	/* 335 */ { EMU_HL_POINTER, 0, 336, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11965 /* int (*)(struct AVCodecContext *, void *) */ },
+	/* 336 */ { EMU_HL_FUNCTION, 0, 1, 301, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12006 /* int (struct AVCodecContext *, void *) */ },
+	/* 337 */ { EMU_HL_POINTER, 0, 338, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12044 /* int (*)(struct AVCodecContext *, int (*)(struct AVCodecContext *, void *, int, int), void *, int *, int) */ },
+	/* 338 */ { EMU_HL_FUNCTION, 0, 1, 313, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12149 /* int (struct AVCodecContext *, int (*)(struct AVCodecContext *, void *, int, int), void *, int *, int) */ },
+	/* 339 */ { EMU_HL_POINTER, 0, 340, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12251 /* int (*)(struct AVCodecContext *, void *, int, int) */ },
+	/* 340 */ { EMU_HL_FUNCTION, 0, 1, 309, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12302 /* int (struct AVCodecContext *, void *, int, int) */ },
+	/* 341 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 342, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12350 /* const struct AVCodecDescriptor * */ },
+	/* 342 */ { EMU_HL_STRUCT, 0, 0, 384, 7, { 28, 48, 28 }, { 4, 8, 4 }, 12383 /* const struct AVCodecDescriptor */ },
+	/* 343 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 344, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12414 /* const char *const * */ },
+	/* 344 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12434 /* const char *const */ },
+	/* 345 */ { EMU_HL_POINTER, 0, 346, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12452 /* int (*)(struct AVCodecContext *, struct AVPacket *, int) */ },
+	/* 346 */ { EMU_HL_FUNCTION, 0, 1, 318, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12509 /* int (struct AVCodecContext *, struct AVPacket *, int) */ },
+	/* 347 */ { EMU_HL_FUNCTION, 0, 1, 323, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12563 /* int (struct AVCodecParameters *, int) */ },
+	/* 348 */ { EMU_HL_FUNCTION, 0, 1, 325, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12601 /* int (const struct AVPixFmtDescriptor *) */ },
+	/* 349 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 350, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12641 /* const struct AVPixFmtDescriptor * */ },
+	/* 350 */ { EMU_HL_STRUCT, 0, 0, 548, 7, { 100, 112, 100 }, { 4, 8, 4 }, 12675 /* const struct AVPixFmtDescriptor */ },
+	/* 351 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 352, 0, 4, { 80, 80, 80 }, { 4, 4, 4 }, 12707 /* struct AVComponentDescriptor[4] */ },
+	/* 352 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 543, 5, { 20, 20, 20 }, { 4, 4, 4 }, 12739 /* struct AVComponentDescriptor */ },
+	/* 353 */ { EMU_HL_FUNCTION, 0, 1, 326, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12768 /* int (enum AVCodecID) */ },
+	/* 354 */ { EMU_HL_FUNCTION, 0, 1, 327, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12789 /* int (enum AVSampleFormat) */ },
+	/* 355 */ { EMU_HL_FUNCTION, 0, 1, 328, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12815 /* int (char *, int, const char *, int) */ },
+	/* 356 */ { EMU_HL_FUNCTION, 0, 1, 332, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12852 /* int (char *, int, const char *, int, int) */ },
+	/* 357 */ { EMU_HL_FUNCTION, 0, 6, 337, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12894 /* const char *(enum AVMediaType) */ },
+	/* 358 */ { EMU_HL_FUNCTION, 0, 1, 338, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12925 /* int (struct AVFormatContext *, int, long *, long *) */ },
+	/* 359 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12977 /* long * */ },
+	/* 360 */ { EMU_HL_FUNCTION, 0, 310, 342, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12984 /* enum AVSampleFormat (enum AVSampleFormat) */ },
+	/* 361 */ { EMU_HL_FUNCTION, 0, 42, 343, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13026 /* enum AVCodecID (enum AVSampleFormat, int) */ },
+	/* 362 */ { EMU_HL_FUNCTION, 0, 22, 345, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13068 /* char (enum AVPictureType) */ },
+	/* 363 */ { EMU_HL_FUNCTION, 0, 257, 346, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13094 /* enum AVPixelFormat (const char *) */ },
+	/* 364 */ { EMU_HL_FUNCTION, 0, 1, 347, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13128 /* int (enum AVPixelFormat, enum AVPixelFormat, int) */ },
+	/* 365 */ { EMU_HL_FUNCTION, 0, 6, 350, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13178 /* const char *(enum AVPixelFormat) */ },
+	/* 366 */ { EMU_HL_FUNCTION, 0, 126, 351, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13211 /* char *(char *, int, enum AVPixelFormat) */ },
+	/* 367 */ { EMU_HL_FUNCTION, 0, 6, 354, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13251 /* const char *(const struct AVCodec *, int) */ },
+	/* 368 */ { EMU_HL_FUNCTION, 0, 310, 356, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13293 /* enum AVSampleFormat (const char *) */ },
+	/* 369 */ { EMU_HL_FUNCTION, 0, 6, 357, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13328 /* const char *(enum AVSampleFormat) */ },
+	/* 370 */ { EMU_HL_FUNCTION, 0, 126, 358, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13362 /* char *(char *, int, enum AVSampleFormat) */ },
+	/* 371 */ { EMU_HL_FUNCTION, 0, 18, 361, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13403 /* struct AVRational (void) */ },
+	/* 372 */ { EMU_HL_FUNCTION, 0, 1, 361, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13428 /* int (struct AVPacket *, int) */ },
+	/* 373 */ { EMU_HL_FUNCTION, 0, 42, 363, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13457 /* enum AVCodecID (const struct AVOutputFormat *, const char *, const char *, const char *, enum AVMediaType) */ },
+	/* 374 */ { EMU_HL_FUNCTION, 0, 207, 368, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13564 /* const struct AVOutputFormat *(const char *, const char *, const char *) */ },
+	/* 375 */ { EMU_HL_FUNCTION, 0, 18, 371, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13636 /* struct AVRational (struct AVFormatContext *, struct AVStream *, struct AVFrame *) */ },
+	/* 376 */ { EMU_HL_FUNCTION, 0, 11, 374, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13718 /* void (struct _IO_FILE *, const unsigned char *, int) */ },
+	/* 377 */ { EMU_HL_POINTER, 0, 378, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13771 /* struct _IO_FILE * */ },
+	/* 378 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 555, 32, { 148, 216, 128 }, { 4, 8, 4 }, 13789 /* struct _IO_FILE */ },
+	/* 379 */ { EMU_HL_POINTER, 0, 380, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13805 /* struct _IO_marker * */ },
+	/* 380 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13825 /* struct _IO_marker */ },
+	/* 381 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 22, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, 13843 /* char[1] */ },
+	/* 382 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 343 /* long */ },
+	/* 383 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 13851 /* signed char */ },
+	/* 384 */ { EMU_HL_POINTER, 0, 385, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13863 /* struct _IO_codecvt * */ },
+	/* 385 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13884 /* struct _IO_codecvt */ },
+	/* 386 */ { EMU_HL_POINTER, 0, 387, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13903 /* struct _IO_wide_data * */ },
+	/* 387 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 13926 /* struct _IO_wide_data */ },
+	/* 388 */ { EMU_HL_POINTER, 0, 377, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13947 /* struct _IO_FILE ** */ },
+	/* 389 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, 52 /* int */ },
+	/* 390 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1068 /* unsigned long */ },
+	/* 391 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 22, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, 13966 /* char[8] */ },
+	/* 392 */ { EMU_HL_FUNCTION, 0, 11, 377, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13974 /* void (void *, int, const unsigned char *, int) */ },
+	/* 393 */ { EMU_HL_FUNCTION, 0, 68, 381, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14021 /* struct AVBufferRef *(enum AVHWDeviceType) */ },
+	/* 394 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 14063 /* enum AVHWDeviceType */ },
+	/* 395 */ { EMU_HL_FUNCTION, 0, 1, 382, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14083 /* int (struct AVBufferRef **, enum AVHWDeviceType, const char *, struct AVDictionary *, int) */ },
+	/* 396 */ { EMU_HL_FUNCTION, 0, 1, 387, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14174 /* int (struct AVBufferRef **, enum AVHWDeviceType, struct AVBufferRef *, int) */ },
+	/* 397 */ { EMU_HL_FUNCTION, 0, 1, 391, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14250 /* int (struct AVBufferRef **, enum AVHWDeviceType, struct AVBufferRef *, struct AVDictionary *, int) */ },
+	/* 398 */ { EMU_HL_FUNCTION, 0, 1, 396, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14349 /* int (struct AVBufferRef *) */ },
+	/* 399 */ { EMU_HL_FUNCTION, 0, 394, 397, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14376 /* enum AVHWDeviceType (const char *) */ },
+	/* 400 */ { EMU_HL_FUNCTION, 0, 401, 398, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14411 /* struct AVHWFramesConstraints *(struct AVBufferRef *, const void *) */ },
+	/* 401 */ { EMU_HL_POINTER, 0, 402, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14478 /* struct AVHWFramesConstraints * */ },
+	/* 402 */ { EMU_HL_STRUCT, 0, 0, 587, 6, { 24, 32, 24 }, { 4, 8, 4 }, 14509 /* struct AVHWFramesConstraints */ },
+	/* 403 */ { EMU_HL_POINTER, 0, 257, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14538 /* enum AVPixelFormat * */ },
+	/* 404 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 405, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14559 /* const void * */ },
+	/* 405 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 14572 /* const void */ },
+	/* 406 */ { EMU_HL_FUNCTION, 0, 6, 400, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14583 /* const char *(enum AVHWDeviceType) */ },
+	/* 407 */ { EMU_HL_FUNCTION, 0, 10, 401, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14617 /* void *(struct AVBufferRef *) */ },
+	/* 408 */ { EMU_HL_FUNCTION, 0, 394, 402, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14646 /* enum AVHWDeviceType (enum AVHWDeviceType) */ },
+	/* 409 */ { EMU_HL_FUNCTION, 0, 11, 403, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14688 /* void (struct AVHWFramesConstraints **) */ },
+	/* 410 */ { EMU_HL_POINTER, 0, 401, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14727 /* struct AVHWFramesConstraints ** */ },
+	/* 411 */ { EMU_HL_FUNCTION, 0, 68, 404, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14759 /* struct AVBufferRef *(struct AVBufferRef *) */ },
+	/* 412 */ { EMU_HL_FUNCTION, 0, 1, 405, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14802 /* int (struct AVBufferRef **, enum AVPixelFormat, struct AVBufferRef *, struct AVBufferRef *, int) */ },
+	/* 413 */ { EMU_HL_FUNCTION, 0, 1, 410, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14899 /* int (struct AVBufferRef *, struct AVFrame *, int) */ },
+	/* 414 */ { EMU_HL_FUNCTION, 0, 1, 413, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14949 /* int (struct AVBufferRef *, struct AVFrame *) */ },
+	/* 415 */ { EMU_HL_FUNCTION, 0, 1, 415, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14994 /* int (struct AVFrame *, const struct AVFrame *, int) */ },
+	/* 416 */ { EMU_HL_FUNCTION, 0, 1, 418, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15046 /* int (struct AVBufferRef *, enum AVHWFrameTransferDirection, enum AVPixelFormat **, int) */ },
+	/* 417 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 15134 /* enum AVHWFrameTransferDirection */ },
+	/* 418 */ { EMU_HL_POINTER, 0, 403, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15166 /* enum AVPixelFormat ** */ },
+	/* 419 */ { EMU_HL_FUNCTION, 0, 1, 422, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15188 /* int (unsigned char **, int *, int, int, enum AVPixelFormat, int) */ },
+	/* 420 */ { EMU_HL_FUNCTION, 0, 1, 428, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15253 /* int (unsigned int, unsigned int, struct AVRational) */ },
+	/* 421 */ { EMU_HL_FUNCTION, 0, 1, 431, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15305 /* int (unsigned int, unsigned int, int, void *) */ },
+	/* 422 */ { EMU_HL_FUNCTION, 0, 1, 435, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15351 /* int (unsigned int, unsigned int, long, enum AVPixelFormat, int, void *) */ },
+	/* 423 */ { EMU_HL_FUNCTION, 0, 11, 441, 7, { 0, 0, 0 }, { 0, 0, 0 }, 15423 /* void (unsigned char *const *, const int *, const unsigned char *const *, const int *, enum AVPixelFormat, int, int) */ },
+	/* 424 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 425, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15539 /* unsigned char *const * */ },
+	/* 425 */ { EMU_HL_POINTER, 0, 44, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15562 /* unsigned char *const */ },
+	/* 426 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 427, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15583 /* const int * */ },
+	/* 427 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 15595 /* const int */ },
+	/* 428 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 429, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15605 /* const unsigned char *const * */ },
+	/* 429 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 84, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15634 /* const unsigned char *const */ },
+	/* 430 */ { EMU_HL_FUNCTION, 0, 11, 448, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15661 /* void (unsigned char *, int, const unsigned char *, int, int, int) */ },
+	/* 431 */ { EMU_HL_FUNCTION, 0, 11, 454, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15727 /* void (unsigned char *, long, const unsigned char *, long, long, int) */ },
+	/* 432 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 343 /* long */ },
+	/* 433 */ { EMU_HL_FUNCTION, 0, 1, 460, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15796 /* int (unsigned char *, int, const unsigned char *const *, const int *, enum AVPixelFormat, int, int, int) */ },
+	/* 434 */ { EMU_HL_FUNCTION, 0, 11, 468, 7, { 0, 0, 0 }, { 0, 0, 0 }, 15901 /* void (unsigned char *const *, const long *, const unsigned char *const *, const long *, enum AVPixelFormat, int, int) */ },
+	/* 435 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 436, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16019 /* const long * */ },
+	/* 436 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16032 /* const long */ },
+	/* 437 */ { EMU_HL_FUNCTION, 0, 1, 475, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16043 /* int (unsigned char **, int *, const unsigned char *, enum AVPixelFormat, int, int, int) */ },
+	/* 438 */ { EMU_HL_FUNCTION, 0, 1, 482, 6, { 0, 0, 0 }, { 0, 0, 0 }, 16131 /* int (unsigned char *const *, const long *, enum AVPixelFormat, enum AVColorRange, int, int) */ },
+	/* 439 */ { EMU_HL_FUNCTION, 0, 1, 488, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16223 /* int (unsigned char *const *, const long *, enum AVPixelFormat, const unsigned int *, int, int, int) */ },
+	/* 440 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 441, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16323 /* const unsigned int * */ },
+	/* 441 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 16344 /* const unsigned int */ },
+	/* 442 */ { EMU_HL_FUNCTION, 0, 1, 495, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16363 /* int (int *, enum AVPixelFormat, int) */ },
+	/* 443 */ { EMU_HL_FUNCTION, 0, 11, 498, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16400 /* void (int *, int *, const struct AVPixFmtDescriptor *) */ },
+	/* 444 */ { EMU_HL_FUNCTION, 0, 1, 501, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16455 /* int (unsigned long *, enum AVPixelFormat, int, const long *) */ },
+	/* 445 */ { EMU_HL_FUNCTION, 0, 1, 505, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16516 /* int (unsigned char **, enum AVPixelFormat, int, unsigned char *, const int *) */ },
+	/* 446 */ { EMU_HL_FUNCTION, 0, 1, 510, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16594 /* int (enum AVPixelFormat, int, int, int) */ },
+	/* 447 */ { EMU_HL_FUNCTION, 0, 1, 514, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16634 /* int (enum AVPixelFormat, int, int) */ },
+	/* 448 */ { EMU_HL_FUNCTION, 0, 1, 517, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16669 /* int (struct AVStream *, long, int) */ },
+	/* 449 */ { EMU_HL_FUNCTION, 0, 11, 520, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16704 /* void (struct AVPacket *) */ },
+	/* 450 */ { EMU_HL_FUNCTION, 0, 1, 521, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16729 /* int (struct AVFormatContext *, struct AVPacket *) */ },
+	/* 451 */ { EMU_HL_FUNCTION, 0, 1, 523, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16779 /* int (struct AVFormatContext *, int, struct AVFrame *) */ },
+	/* 452 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 11, 526, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16833 /* void (void *, int, const char *, ...) */ },
+	/* 453 */ { EMU_HL_FUNCTION, 0, 1, 529, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16871 /* int (unsigned int) */ },
+	/* 454 */ { EMU_HL_FUNCTION, 0, 11, 530, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16890 /* void (void *, int, const char *, struct __va_list_tag *) */ },
+	/* 455 */ { EMU_HL_POINTER, 0, 456, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16947 /* struct __va_list_tag * */ },
+	/* 456 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 16970 /* struct __va_list_tag */ },
+	/* 457 */ { EMU_HL_FUNCTION, 0, 11, 534, 7, { 0, 0, 0 }, { 0, 0, 0 }, 16991 /* void (void *, int, const char *, struct __va_list_tag *, char *, int, int *) */ },
+	/* 458 */ { EMU_HL_FUNCTION, 0, 1, 541, 7, { 0, 0, 0 }, { 0, 0, 0 }, 17068 /* int (void *, int, const char *, struct __va_list_tag *, char *, int, int *) */ },
+	/* 459 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 11, 548, 5, { 0, 0, 0 }, { 0, 0, 0 }, 17144 /* void (void *, int, int, int *, const char *, ...) */ },
+	/* 460 */ { EMU_HL_FUNCTION, 0, 11, 553, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17194 /* void (void (*)(void *, int, const char *, struct __va_list_tag *)) */ },
+	/* 461 */ { EMU_HL_POINTER, 0, 454, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17261 /* void (*)(void *, int, const char *, struct __va_list_tag *) */ },
+	/* 462 */ { EMU_HL_FUNCTION, 0, 10, 554, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17321 /* void *(unsigned long) */ },
+	/* 463 */ { EMU_HL_FUNCTION, 0, 1, 555, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17343 /* int (const char *, const char *) */ },
+	/* 464 */ { EMU_HL_FUNCTION, 0, 11, 557, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17376 /* void (unsigned long) */ },
+	/* 465 */ { EMU_HL_FUNCTION, 0, 11, 558, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17397 /* void (unsigned char *, int, int) */ },
+	/* 466 */ { EMU_HL_FUNCTION, 0, 10, 561, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17430 /* void *(const void *, unsigned long) */ },
+	/* 467 */ { EMU_HL_FUNCTION, 0, 1, 563, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17466 /* int (const struct AVCodecParameters *, struct AVRational, struct AVBPrint *) */ },
+	/* 468 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17543 /* const struct AVCodecParameters * */ },
+	/* 469 */ { EMU_HL_FUNCTION, 0, 207, 566, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17576 /* const struct AVOutputFormat *(void **) */ },
+	/* 470 */ { EMU_HL_FUNCTION, 0, 1, 567, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17615 /* int (struct AVRational, struct AVRational, struct AVRational) */ },
+	/* 471 */ { EMU_HL_FUNCTION, 0, 238, 570, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17677 /* struct AVProgram *(struct AVFormatContext *, int) */ },
+	/* 472 */ { EMU_HL_FUNCTION, 0, 4, 572, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17727 /* const struct AVClass *(const struct AVClass *, void **) */ },
+	/* 473 */ { EMU_HL_FUNCTION, 0, 1, 574, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17783 /* int (void *, const void *) */ },
+	/* 474 */ { EMU_HL_FUNCTION, 0, 1, 576, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17810 /* int (void *, const struct AVOption *, const char *, double *) */ },
+	/* 475 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17872 /* double * */ },
+	/* 476 */ { EMU_HL_FUNCTION, 0, 1, 580, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17881 /* int (void *, const struct AVOption *, const char *, int *) */ },
+	/* 477 */ { EMU_HL_FUNCTION, 0, 1, 584, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17940 /* int (void *, const struct AVOption *, const char *, float *) */ },
+	/* 478 */ { EMU_HL_POINTER, 0, 322, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 18001 /* float * */ },
+	/* 479 */ { EMU_HL_FUNCTION, 0, 1, 588, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18009 /* int (void *, const struct AVOption *, const char *, long *) */ },
+	/* 480 */ { EMU_HL_FUNCTION, 0, 1, 592, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18069 /* int (void *, const struct AVOption *, const char *, struct AVRational *) */ },
+	/* 481 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 18142 /* struct AVRational * */ },
+	/* 482 */ { EMU_HL_FUNCTION, 0, 1, 596, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18162 /* int (void *, const struct AVOption *, const char *, unsigned int *) */ },
+	/* 483 */ { EMU_HL_FUNCTION, 0, 12, 600, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18230 /* const struct AVOption *(void *, const char *, const char *, int, int) */ },
+	/* 484 */ { EMU_HL_FUNCTION, 0, 12, 605, 6, { 0, 0, 0 }, { 0, 0, 0 }, 18300 /* const struct AVOption *(void *, const char *, const char *, int, int, void **) */ },
+	/* 485 */ { EMU_HL_FUNCTION, 0, 1, 611, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18379 /* int (void *, const char *, const char *) */ },
+	/* 486 */ { EMU_HL_FUNCTION, 0, 11, 614, 1, { 0, 0, 0 }, { 0, 0, 0 }, 18420 /* void (struct AVOptionRanges **) */ },
+	/* 487 */ { EMU_HL_FUNCTION, 0, 1, 615, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18452 /* int (void *, const char *, int, unsigned char **) */ },
+	/* 488 */ { EMU_HL_FUNCTION, 0, 1, 619, 7, { 0, 0, 0 }, { 0, 0, 0 }, 18502 /* int (void *, const char *, int, unsigned int, unsigned int, enum AVOptionType, void *) */ },
+	/* 489 */ { EMU_HL_FUNCTION, 0, 1, 626, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18589 /* int (void *, const char *, int, unsigned int *) */ },
+	/* 490 */ { EMU_HL_FUNCTION, 0, 1, 630, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18637 /* int (void *, const char *, int, struct AVChannelLayout *) */ },
+	/* 491 */ { EMU_HL_FUNCTION, 0, 1, 634, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18695 /* int (void *, const char *, int, struct AVDictionary **) */ },
+	/* 492 */ { EMU_HL_FUNCTION, 0, 1, 638, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18751 /* int (void *, const char *, int, double *) */ },
+	/* 493 */ { EMU_HL_FUNCTION, 0, 1, 642, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18793 /* int (void *, const char *, int, int *, int *) */ },
+	/* 494 */ { EMU_HL_FUNCTION, 0, 1, 647, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18839 /* int (void *, const char *, int, long *) */ },
+	/* 495 */ { EMU_HL_FUNCTION, 0, 1, 651, 6, { 0, 0, 0 }, { 0, 0, 0 }, 18879 /* int (const char **, const char *, const char *, unsigned int, char **, char **) */ },
+	/* 496 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 18959 /* const char ** */ },
+	/* 497 */ { EMU_HL_FUNCTION, 0, 1, 657, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18973 /* int (void *, const char *, int, enum AVPixelFormat *) */ },
+	/* 498 */ { EMU_HL_FUNCTION, 0, 1, 661, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19027 /* int (void *, const char *, int, struct AVRational *) */ },
+	/* 499 */ { EMU_HL_FUNCTION, 0, 1, 665, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19080 /* int (void *, const char *, int, enum AVSampleFormat *) */ },
+	/* 500 */ { EMU_HL_POINTER, 0, 310, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 19135 /* enum AVSampleFormat * */ },
+	/* 501 */ { EMU_HL_FUNCTION, 0, 1, 669, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19157 /* int (void *, const struct AVOption *) */ },
+	/* 502 */ { EMU_HL_FUNCTION, 0, 1, 671, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19195 /* int (void *, const char *, int) */ },
+	/* 503 */ { EMU_HL_FUNCTION, 0, 12, 674, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19227 /* const struct AVOption *(const void *, const struct AVOption *) */ },
+	/* 504 */ { EMU_HL_FUNCTION, 0, 1, 676, 6, { 0, 0, 0 }, { 0, 0, 0 }, 19290 /* int (void *, int, int, char **, char, char) */ },
+	/* 505 */ { EMU_HL_FUNCTION, 0, 1, 682, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19334 /* int (void *, const char *, const char *, int) */ },
+	/* 506 */ { EMU_HL_FUNCTION, 0, 1, 686, 7, { 0, 0, 0 }, { 0, 0, 0 }, 19380 /* int (void *, const char *, int, unsigned int, unsigned int, enum AVOptionType, const void *) */ },
+	/* 507 */ { EMU_HL_FUNCTION, 0, 1, 693, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19473 /* int (void *, const char *, const unsigned char *, int, int) */ },
+	/* 508 */ { EMU_HL_FUNCTION, 0, 1, 698, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19533 /* int (void *, const char *, const struct AVChannelLayout *, int) */ },
+	/* 509 */ { EMU_HL_FUNCTION, 0, 11, 702, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19597 /* void (void *, int, int) */ },
+	/* 510 */ { EMU_HL_FUNCTION, 0, 1, 705, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19621 /* int (void *, struct AVDictionary **) */ },
+	/* 511 */ { EMU_HL_FUNCTION, 0, 1, 707, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19658 /* int (void *, struct AVDictionary **, int) */ },
+	/* 512 */ { EMU_HL_FUNCTION, 0, 1, 710, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19700 /* int (void *, const char *, const struct AVDictionary *, int) */ },
+	/* 513 */ { EMU_HL_FUNCTION, 0, 1, 714, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19761 /* int (void *, const char *, double, int) */ },
+	/* 514 */ { EMU_HL_FUNCTION, 0, 1, 718, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19801 /* int (void *, const char *, const char *const *, const char *, const char *) */ },
+	/* 515 */ { EMU_HL_FUNCTION, 0, 1, 723, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19877 /* int (void *, const char *, int, int, int) */ },
+	/* 516 */ { EMU_HL_FUNCTION, 0, 1, 728, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19919 /* int (void *, const char *, long, int) */ },
+	/* 517 */ { EMU_HL_FUNCTION, 0, 1, 732, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19957 /* int (void *, const char *, enum AVPixelFormat, int) */ },
+	/* 518 */ { EMU_HL_FUNCTION, 0, 1, 736, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20009 /* int (void *, const char *, struct AVRational, int) */ },
+	/* 519 */ { EMU_HL_FUNCTION, 0, 1, 740, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20060 /* int (void *, const char *, enum AVSampleFormat, int) */ },
+	/* 520 */ { EMU_HL_FUNCTION, 0, 1, 744, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20113 /* int (void *, void *, int, int) */ },
+	/* 521 */ { EMU_HL_FUNCTION, 0, 1, 748, 4, { 0, 0, 0 }, { 0, 0, 0 }, 20144 /* int (struct AVPacket *, enum AVPacketSideDataType, unsigned char *, unsigned long) */ },
+	/* 522 */ { EMU_HL_FUNCTION, 0, 97, 752, 0, { 0, 0, 0 }, { 0, 0, 0 }, 20227 /* struct AVPacket *(void) */ },
+	/* 523 */ { EMU_HL_FUNCTION, 0, 97, 752, 1, { 0, 0, 0 }, { 0, 0, 0 }, 20251 /* struct AVPacket *(const struct AVPacket *) */ },
+	/* 524 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20294 /* const struct AVPacket * */ },
+	/* 525 */ { EMU_HL_FUNCTION, 0, 1, 753, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20318 /* int (struct AVPacket *, const struct AVPacket *) */ },
+	/* 526 */ { EMU_HL_FUNCTION, 0, 11, 755, 1, { 0, 0, 0 }, { 0, 0, 0 }, 20367 /* void (struct AVPacket **) */ },
+	/* 527 */ { EMU_HL_POINTER, 0, 97, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20393 /* struct AVPacket ** */ },
+	/* 528 */ { EMU_HL_FUNCTION, 0, 1, 756, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20412 /* int (struct AVPacket *, unsigned char *, int) */ },
+	/* 529 */ { EMU_HL_FUNCTION, 0, 43, 759, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20458 /* unsigned char *(const struct AVPacket *, enum AVPacketSideDataType, unsigned long *) */ },
+	/* 530 */ { EMU_HL_FUNCTION, 0, 1, 762, 1, { 0, 0, 0 }, { 0, 0, 0 }, 20543 /* int (struct AVPacket *) */ },
+	/* 531 */ { EMU_HL_FUNCTION, 0, 11, 763, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20567 /* void (struct AVPacket *, struct AVPacket *) */ },
+	/* 532 */ { EMU_HL_FUNCTION, 0, 43, 765, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20611 /* unsigned char *(struct AVPacket *, enum AVPacketSideDataType, unsigned long) */ },
+	/* 533 */ { EMU_HL_FUNCTION, 0, 43, 768, 2, { 0, 0, 0 }, { 0, 0, 0 }, 20688 /* unsigned char *(const struct AVDictionary *, unsigned long *) */ },
+	/* 534 */ { EMU_HL_FUNCTION, 0, 11, 770, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20750 /* void (struct AVPacket *, struct AVRational, struct AVRational) */ },
+	/* 535 */ { EMU_HL_FUNCTION, 0, 1, 773, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20813 /* int (struct AVPacket *, enum AVPacketSideDataType, unsigned long) */ },
+	/* 536 */ { EMU_HL_FUNCTION, 0, 45, 776, 6, { 0, 0, 0 }, { 0, 0, 0 }, 20879 /* struct AVPacketSideData *(struct AVPacketSideData **, int *, enum AVPacketSideDataType, void *, unsigned long, int) */ },
+	/* 537 */ { EMU_HL_POINTER, 0, 45, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20995 /* struct AVPacketSideData ** */ },
+	/* 538 */ { EMU_HL_FUNCTION, 0, 11, 782, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21022 /* void (struct AVPacketSideData **, int *) */ },
+	/* 539 */ { EMU_HL_FUNCTION, 0, 1, 784, 4, { 0, 0, 0 }, { 0, 0, 0 }, 21063 /* int (struct AVPacketSideData **, int *, const struct AVFrameSideData *, unsigned int) */ },
+	/* 540 */ { EMU_HL_FUNCTION, 0, 541, 788, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21149 /* const struct AVPacketSideData *(const struct AVPacketSideData *, int, enum AVPacketSideDataType) */ },
+	/* 541 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 46, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21246 /* const struct AVPacketSideData * */ },
+	/* 542 */ { EMU_HL_FUNCTION, 0, 6, 791, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21278 /* const char *(enum AVPacketSideDataType) */ },
+	/* 543 */ { EMU_HL_FUNCTION, 0, 45, 792, 5, { 0, 0, 0 }, { 0, 0, 0 }, 21318 /* struct AVPacketSideData *(struct AVPacketSideData **, int *, enum AVPacketSideDataType, unsigned long, int) */ },
+	/* 544 */ { EMU_HL_FUNCTION, 0, 11, 797, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21426 /* void (struct AVPacketSideData *, int *, enum AVPacketSideDataType) */ },
+	/* 545 */ { EMU_HL_FUNCTION, 0, 1, 800, 4, { 0, 0, 0 }, { 0, 0, 0 }, 21493 /* int (struct AVFrameSideData ***, int *, const struct AVPacketSideData *, unsigned int) */ },
+	/* 546 */ { EMU_HL_FUNCTION, 0, 1, 804, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21580 /* int (const unsigned char *, unsigned long, struct AVDictionary **) */ },
+	/* 547 */ { EMU_HL_FUNCTION, 0, 1, 807, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21647 /* int (unsigned int *, const char *) */ },
+	/* 548 */ { EMU_HL_FUNCTION, 0, 11, 809, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21682 /* void (struct AVCodecParserContext *) */ },
+	/* 549 */ { EMU_HL_POINTER, 0, 550, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21719 /* struct AVCodecParserContext * */ },
+	/* 550 */ { EMU_HL_STRUCT, 0, 0, 594, 35, { 320, 336, 320 }, { 4, 8, 4 }, 21749 /* struct AVCodecParserContext */ },
+	/* 551 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 552, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21777 /* const struct AVCodecParser * */ },
+	/* 552 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 593, 1, { 28, 28, 28 }, { 4, 4, 4 }, 21806 /* const struct AVCodecParser */ },
+	/* 553 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 42, 0, 7, { 28, 28, 28 }, { 4, 4, 4 }, 21833 /* enum AVCodecID[7] */ },
+	/* 554 */ { EMU_HL_ARRAY, 0, 16, 0, 4, { 32, 32, 32 }, { 4, 8, 8 }, 21851 /* long[4] */ },
+	/* 555 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 21859 /* enum AVPictureStructure */ },
+	/* 556 */ { EMU_HL_FUNCTION, 0, 549, 810, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21883 /* struct AVCodecParserContext *(enum AVCodecID) */ },
+	/* 557 */ { EMU_HL_FUNCTION, 0, 551, 811, 1, { 0, 0, 0 }, { 0, 0, 0 }, 21929 /* const struct AVCodecParser *(void **) */ },
+	/* 558 */ { EMU_HL_FUNCTION, 0, 1, 812, 9, { 0, 0, 0 }, { 0, 0, 0 }, 21967 /* int (struct AVCodecParserContext *, struct AVCodecContext *, unsigned char **, int *, const unsigned char *, int, long, long, long) */ },
+	/* 559 */ { EMU_HL_FUNCTION, 0, 1, 821, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22099 /* int (enum AVPixelFormat) */ },
+	/* 560 */ { EMU_HL_FUNCTION, 0, 349, 822, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22124 /* const struct AVPixFmtDescriptor *(enum AVPixelFormat) */ },
+	/* 561 */ { EMU_HL_FUNCTION, 0, 257, 823, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22178 /* enum AVPixelFormat (const struct AVPixFmtDescriptor *) */ },
+	/* 562 */ { EMU_HL_FUNCTION, 0, 349, 824, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22233 /* const struct AVPixFmtDescriptor *(const struct AVPixFmtDescriptor *) */ },
+	/* 563 */ { EMU_HL_FUNCTION, 0, 1, 825, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22302 /* int (enum AVPixelFormat, int *, int *) */ },
+	/* 564 */ { EMU_HL_FUNCTION, 0, 257, 828, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22341 /* enum AVPixelFormat (enum AVPixelFormat) */ },
+	/* 565 */ { EMU_HL_FUNCTION, 0, 11, 829, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22381 /* void (struct _IO_FILE *, const struct AVPacket *, int, const struct AVStream *) */ },
+	/* 566 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22461 /* const struct AVStream * */ },
+	/* 567 */ { EMU_HL_FUNCTION, 0, 11, 833, 5, { 0, 0, 0 }, { 0, 0, 0 }, 22485 /* void (void *, int, const struct AVPacket *, int, const struct AVStream *) */ },
+	/* 568 */ { EMU_HL_FUNCTION, 0, 1, 838, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22559 /* int (struct AVIOContext *, const struct AVInputFormat **, const char *, void *, unsigned int, unsigned int) */ },
+	/* 569 */ { EMU_HL_POINTER, 0, 186, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22667 /* const struct AVInputFormat ** */ },
+	/* 570 */ { EMU_HL_FUNCTION, 0, 186, 844, 2, { 0, 0, 0 }, { 0, 0, 0 }, 22697 /* const struct AVInputFormat *(const struct AVProbeData *, int) */ },
+	/* 571 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 572, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22759 /* const struct AVProbeData * */ },
+	/* 572 */ { EMU_HL_STRUCT, 0, 0, 629, 4, { 16, 32, 16 }, { 4, 8, 4 }, 22786 /* const struct AVProbeData */ },
+	/* 573 */ { EMU_HL_FUNCTION, 0, 186, 846, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22811 /* const struct AVInputFormat *(const struct AVProbeData *, int, int *) */ },
+	/* 574 */ { EMU_HL_FUNCTION, 0, 11, 849, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22880 /* void (struct AVFormatContext *, int, unsigned int) */ },
+	/* 575 */ { EMU_HL_FUNCTION, 0, 1, 852, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22931 /* int (struct AVFormatContext *, int, unsigned int) */ },
+	/* 576 */ { EMU_HL_FUNCTION, 0, 1, 855, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22981 /* int (struct AVFormatContext *, const struct AVFormatContext *, int, int) */ },
+	/* 577 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 206, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23054 /* const struct AVFormatContext * */ },
+	/* 578 */ { EMU_HL_FUNCTION, 0, 21, 859, 1, { 0, 0, 0 }, { 0, 0, 0 }, 23085 /* unsigned int (struct AVRational) */ },
+	/* 579 */ { EMU_HL_FUNCTION, 0, 11, 860, 9, { 0, 0, 0 }, { 0, 0, 0 }, 23118 /* void (unsigned short *, const unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int) */ },
+	/* 580 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23239 /* const unsigned char ** */ },
+	/* 581 */ { EMU_HL_FUNCTION, 0, 11, 869, 10, { 0, 0, 0 }, { 0, 0, 0 }, 23262 /* void (void *, const unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int, int) */ },
+	/* 582 */ { EMU_HL_FUNCTION, 0, 10, 879, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23378 /* void *(void *, unsigned long) */ },
+	/* 583 */ { EMU_HL_FUNCTION, 0, 10, 881, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23408 /* void *(void *, unsigned long, unsigned long) */ },
+	/* 584 */ { EMU_HL_FUNCTION, 0, 1, 884, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23453 /* int (void *, unsigned long) */ },
+	/* 585 */ { EMU_HL_FUNCTION, 0, 1, 886, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23481 /* int (void *, unsigned long, unsigned long) */ },
+	/* 586 */ { EMU_HL_FUNCTION, 0, 1, 889, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23524 /* int (int *, int *, long, long, long) */ },
+	/* 587 */ { EMU_HL_FUNCTION, 0, 16, 894, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23561 /* long (long, long, long) */ },
+	/* 588 */ { EMU_HL_FUNCTION, 0, 16, 897, 6, { 0, 0, 0 }, { 0, 0, 0 }, 23585 /* long (struct AVRational, long, struct AVRational, int, long *, struct AVRational) */ },
+	/* 589 */ { EMU_HL_FUNCTION, 0, 16, 903, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23667 /* long (long, struct AVRational, struct AVRational) */ },
+	/* 590 */ { EMU_HL_FUNCTION, 0, 16, 906, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23717 /* long (long, struct AVRational, struct AVRational, enum AVRounding) */ },
+	/* 591 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 23784 /* enum AVRounding */ },
+	/* 592 */ { EMU_HL_FUNCTION, 0, 16, 910, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23800 /* long (long, long, long, enum AVRounding) */ },
+	/* 593 */ { EMU_HL_FUNCTION, 0, 1, 914, 6, { 0, 0, 0 }, { 0, 0, 0 }, 23841 /* int (unsigned char **, int *, int, int, enum AVSampleFormat, int) */ },
+	/* 594 */ { EMU_HL_FUNCTION, 0, 1, 920, 6, { 0, 0, 0 }, { 0, 0, 0 }, 23907 /* int (unsigned char ***, int *, int, int, enum AVSampleFormat, int) */ },
+	/* 595 */ { EMU_HL_POINTER, 0, 271, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23974 /* unsigned char *** */ },
+	/* 596 */ { EMU_HL_FUNCTION, 0, 1, 926, 7, { 0, 0, 0 }, { 0, 0, 0 }, 23992 /* int (unsigned char *const *, unsigned char *const *, int, int, int, int, enum AVSampleFormat) */ },
+	/* 597 */ { EMU_HL_FUNCTION, 0, 1, 933, 7, { 0, 0, 0 }, { 0, 0, 0 }, 24086 /* int (unsigned char **, int *, const unsigned char *, int, int, enum AVSampleFormat, int) */ },
+	/* 598 */ { EMU_HL_FUNCTION, 0, 1, 940, 5, { 0, 0, 0 }, { 0, 0, 0 }, 24175 /* int (int *, int, int, enum AVSampleFormat, int) */ },
+	/* 599 */ { EMU_HL_FUNCTION, 0, 1, 945, 5, { 0, 0, 0 }, { 0, 0, 0 }, 24223 /* int (unsigned char *const *, int, int, int, enum AVSampleFormat) */ },
+	/* 600 */ { EMU_HL_FUNCTION, 0, 1, 950, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24288 /* int (struct AVFormatContext **, int, char *, int) */ },
+	/* 601 */ { EMU_HL_POINTER, 0, 205, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24338 /* struct AVFormatContext ** */ },
+	/* 602 */ { EMU_HL_FUNCTION, 0, 1, 954, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24364 /* int (struct AVFormatContext *, int, long, int) */ },
+	/* 603 */ { EMU_HL_FUNCTION, 0, 1, 958, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24411 /* int (void *, const char *, const char *, const char *) */ },
+	/* 604 */ { EMU_HL_FUNCTION, 0, 11, 962, 2, { 0, 0, 0 }, { 0, 0, 0 }, 24466 /* void (struct AVPacket *, int) */ },
+	/* 605 */ { EMU_HL_FUNCTION, 0, 1, 964, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24496 /* int (unsigned long, unsigned long, unsigned long *) */ },
+	/* 606 */ { EMU_HL_FUNCTION, 0, 126, 967, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24548 /* char *(const char *) */ },
+	/* 607 */ { EMU_HL_FUNCTION, 0, 4, 968, 0, { 0, 0, 0 }, { 0, 0, 0 }, 24569 /* const struct AVClass *(void) */ },
+	/* 608 */ { EMU_HL_FUNCTION, 0, 16, 968, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24598 /* long (const struct AVStream *) */ },
+	/* 609 */ { EMU_HL_FUNCTION, 0, 549, 969, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24629 /* struct AVCodecParserContext *(const struct AVStream *) */ },
+	/* 610 */ { EMU_HL_FUNCTION, 0, 1, 970, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24684 /* int (int, char *, unsigned long) */ },
+	/* 611 */ { EMU_HL_FUNCTION, 0, 126, 973, 2, { 0, 0, 0 }, { 0, 0, 0 }, 24717 /* char *(const char *, unsigned long) */ },
+	/* 612 */ { EMU_HL_FUNCTION, 0, 11, 975, 10, { 0, 0, 0 }, { 0, 0, 0 }, 24753 /* void (char *, int, char *, int, char *, int, int *, char *, int, const char *) */ },
+	/* 613 */ { EMU_HL_FUNCTION, 0, 6, 985, 0, { 0, 0, 0 }, { 0, 0, 0 }, 24832 /* const char *(void) */ },
+	/* 614 */ { EMU_HL_FUNCTION, 0, 11, 985, 8, { 0, 0, 0 }, { 0, 0, 0 }, 24851 /* void (const unsigned short *, unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int) */ },
+	/* 615 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 616, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24967 /* const unsigned short * */ },
+	/* 616 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 24990 /* const unsigned short */ },
+	/* 617 */ { EMU_HL_FUNCTION, 0, 11, 993, 9, { 0, 0, 0 }, { 0, 0, 0 }, 25011 /* void (const void *, unsigned char **, const int *, const struct AVPixFmtDescriptor *, int, int, int, int, int) */ },
+	/* 618 */ { EMU_HL_FUNCTION, 0, 1, 1002, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25122 /* int (struct AVFormatContext *, int) */ },
+	/* 619 */ { EMU_HL_FUNCTION, 0, 21, 1004, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25158 /* unsigned int (unsigned char *, unsigned int) */ },
+	/* 620 */ { EMU_HL_FUNCTION, 0, 11, 1006, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25203 /* void (struct AVCodecContext *, int *, int *) */ },
+	/* 621 */ { EMU_HL_FUNCTION, 0, 11, 1009, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25248 /* void (struct AVCodecContext *, int *, int *, int *) */ },
+	/* 622 */ { EMU_HL_FUNCTION, 0, 312, 1013, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25300 /* struct AVCodecContext *(const struct AVCodec *) */ },
+	/* 623 */ { EMU_HL_FUNCTION, 0, 1, 1014, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25348 /* int (struct AVCodecContext *, struct AVSubtitle *, int *, const struct AVPacket *) */ },
+	/* 624 */ { EMU_HL_POINTER, 0, 625, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25431 /* struct AVSubtitle * */ },
+	/* 625 */ { EMU_HL_STRUCT, 0, 0, 644, 6, { 28, 32, 28 }, { 4, 8, 4 }, 25451 /* struct AVSubtitle */ },
+	/* 626 */ { EMU_HL_POINTER, 0, 627, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25469 /* struct AVSubtitleRect ** */ },
+	/* 627 */ { EMU_HL_POINTER, 0, 628, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25494 /* struct AVSubtitleRect * */ },
+	/* 628 */ { EMU_HL_STRUCT, 0, 0, 633, 11, { 68, 96, 68 }, { 4, 8, 4 }, 25518 /* struct AVSubtitleRect */ },
+	/* 629 */ { EMU_HL_ARRAY, 0, 43, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 25540 /* unsigned char *[4] */ },
+	/* 630 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 1, 0, 4, { 16, 16, 16 }, { 4, 4, 4 }, 25559 /* int[4] */ },
+	/* 631 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 25566 /* enum AVSubtitleType */ },
+	/* 632 */ { EMU_HL_FUNCTION, 0, 341, 1018, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25586 /* const struct AVCodecDescriptor *(enum AVCodecID) */ },
+	/* 633 */ { EMU_HL_FUNCTION, 0, 341, 1019, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25635 /* const struct AVCodecDescriptor *(const char *) */ },
+	/* 634 */ { EMU_HL_FUNCTION, 0, 341, 1020, 1, { 0, 0, 0 }, { 0, 0, 0 }, 25682 /* const struct AVCodecDescriptor *(const struct AVCodecDescriptor *) */ },
+	/* 635 */ { EMU_HL_FUNCTION, 0, 1, 1021, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25749 /* int (struct AVCodecContext *, struct AVDictionary **) */ },
+	/* 636 */ { EMU_HL_FUNCTION, 0, 1, 1023, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25803 /* int (struct AVCodecContext *, unsigned char *, int, const struct AVSubtitle *) */ },
+	/* 637 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 625, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25882 /* const struct AVSubtitle * */ },
+	/* 638 */ { EMU_HL_FUNCTION, 0, 1, 1027, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25908 /* int (struct AVFrame *, int, enum AVSampleFormat, const unsigned char *, int, int) */ },
+	/* 639 */ { EMU_HL_FUNCTION, 0, 257, 1033, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25990 /* enum AVPixelFormat (const enum AVPixelFormat *, enum AVPixelFormat, int, int *) */ },
+	/* 640 */ { EMU_HL_FUNCTION, 0, 163, 1037, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26070 /* const struct AVCodec *(enum AVCodecID) */ },
+	/* 641 */ { EMU_HL_FUNCTION, 0, 163, 1038, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26109 /* const struct AVCodec *(const char *) */ },
+	/* 642 */ { EMU_HL_FUNCTION, 0, 11, 1039, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26146 /* void (struct AVCodecContext *) */ },
+	/* 643 */ { EMU_HL_FUNCTION, 0, 11, 1040, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26177 /* void (struct AVCodecContext **) */ },
+	/* 644 */ { EMU_HL_POINTER, 0, 312, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26209 /* struct AVCodecContext ** */ },
+	/* 645 */ { EMU_HL_FUNCTION, 0, 646, 1041, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26234 /* const struct AVCodecHWConfig *(const struct AVCodec *, int) */ },
+	/* 646 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 647, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26294 /* const struct AVCodecHWConfig * */ },
+	/* 647 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 650, 3, { 12, 12, 12 }, { 4, 4, 4 }, 26325 /* const struct AVCodecHWConfig */ },
+	/* 648 */ { EMU_HL_FUNCTION, 0, 1, 1043, 4, { 0, 0, 0 }, { 0, 0, 0 }, 26354 /* int (struct AVCodecContext *, struct AVBufferRef *, enum AVPixelFormat, struct AVBufferRef **) */ },
+	/* 649 */ { EMU_HL_FUNCTION, 0, 6, 1047, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26449 /* const char *(enum AVCodecID) */ },
+	/* 650 */ { EMU_HL_FUNCTION, 0, 1, 1048, 6, { 0, 0, 0 }, { 0, 0, 0 }, 26478 /* int (const struct AVCodecContext *, const struct AVCodec *, enum AVCodecConfig, unsigned int, const void **, int *) */ },
+	/* 651 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 313, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26594 /* const struct AVCodecContext * */ },
+	/* 652 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 26624 /* enum AVCodecConfig */ },
+	/* 653 */ { EMU_HL_POINTER, 0, 404, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26643 /* const void ** */ },
+	/* 654 */ { EMU_HL_FUNCTION, 0, 41, 1054, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26657 /* enum AVMediaType (enum AVCodecID) */ },
+	/* 655 */ { EMU_HL_FUNCTION, 0, 1, 1055, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26691 /* int (struct AVCodecContext *) */ },
+	/* 656 */ { EMU_HL_FUNCTION, 0, 1, 1056, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26721 /* int (struct AVCodecContext *, const struct AVCodec *, struct AVDictionary **) */ },
+	/* 657 */ { EMU_HL_FUNCTION, 0, 39, 1059, 0, { 0, 0, 0 }, { 0, 0, 0 }, 26799 /* struct AVCodecParameters *(void) */ },
+	/* 658 */ { EMU_HL_FUNCTION, 0, 1, 1059, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26832 /* int (struct AVCodecParameters *, const struct AVCodecParameters *) */ },
+	/* 659 */ { EMU_HL_FUNCTION, 0, 11, 1061, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26899 /* void (struct AVCodecParameters **) */ },
+	/* 660 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26934 /* struct AVCodecParameters ** */ },
+	/* 661 */ { EMU_HL_FUNCTION, 0, 1, 1062, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26962 /* int (struct AVCodecParameters *, const struct AVCodecContext *) */ },
+	/* 662 */ { EMU_HL_FUNCTION, 0, 1, 1064, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27026 /* int (struct AVCodecContext *, const struct AVCodecParameters *) */ },
+	/* 663 */ { EMU_HL_FUNCTION, 0, 21, 1066, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27090 /* unsigned int (enum AVPixelFormat) */ },
+	/* 664 */ { EMU_HL_FUNCTION, 0, 6, 1067, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27124 /* const char *(enum AVCodecID, int) */ },
+	/* 665 */ { EMU_HL_FUNCTION, 0, 1, 1069, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27158 /* int (struct AVCodecContext *, struct AVFrame *) */ },
+	/* 666 */ { EMU_HL_FUNCTION, 0, 1, 1071, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27206 /* int (struct AVCodecContext *, struct AVFrame *, unsigned int) */ },
+	/* 667 */ { EMU_HL_FUNCTION, 0, 1, 1074, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27268 /* int (struct AVCodecContext *, struct AVPacket *) */ },
+	/* 668 */ { EMU_HL_FUNCTION, 0, 1, 1076, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27317 /* int (struct AVCodecContext *, const struct AVFrame *) */ },
+	/* 669 */ { EMU_HL_FUNCTION, 0, 1, 1078, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27371 /* int (struct AVCodecContext *, const struct AVPacket *) */ },
+	/* 670 */ { EMU_HL_FUNCTION, 0, 11, 1080, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27426 /* void (char *, int, struct AVCodecContext *, int) */ },
+	/* 671 */ { EMU_HL_FUNCTION, 0, 21, 1084, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27475 /* unsigned int (void) */ },
+	/* 672 */ { EMU_HL_FUNCTION, 0, 205, 1084, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27495 /* struct AVFormatContext *(void) */ },
+	/* 673 */ { EMU_HL_FUNCTION, 0, 1, 1084, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27526 /* int (struct AVFormatContext **, const struct AVOutputFormat *, const char *, const char *) */ },
+	/* 674 */ { EMU_HL_FUNCTION, 0, 11, 1088, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27617 /* void (struct AVFormatContext **) */ },
+	/* 675 */ { EMU_HL_FUNCTION, 0, 1, 1089, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27650 /* int (struct AVFormatContext *, struct AVDictionary **) */ },
+	/* 676 */ { EMU_HL_FUNCTION, 0, 11, 1091, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27705 /* void (struct AVFormatContext *) */ },
+	/* 677 */ { EMU_HL_FUNCTION, 0, 678, 1092, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27737 /* const struct AVCodecTag *(void) */ },
+	/* 678 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 27769 /* const struct AVCodecTag * */ },
+	/* 679 */ { EMU_HL_FUNCTION, 0, 1, 1092, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27795 /* int (const struct AVStream *) */ },
+	/* 680 */ { EMU_HL_FUNCTION, 0, 681, 1093, 2, { 0, 0, 0 }, { 0, 0, 0 }, 27825 /* const struct AVIndexEntry *(struct AVStream *, int) */ },
+	/* 681 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 682, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 27877 /* const struct AVIndexEntry * */ },
+	/* 682 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 653, 5, { 24, 24, 24 }, { 4, 8, 8 }, 27905 /* const struct AVIndexEntry */ },
+	/* 683 */ { EMU_HL_FUNCTION, 0, 681, 1095, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27931 /* const struct AVIndexEntry *(struct AVStream *, long, int) */ },
+	/* 684 */ { EMU_HL_FUNCTION, 0, 1, 1098, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27989 /* int (struct AVFormatContext *, struct AVStream *, const char *) */ },
+	/* 685 */ { EMU_HL_FUNCTION, 0, 2, 1101, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28053 /* struct AVStream *(struct AVFormatContext *, const struct AVCodec *) */ },
+	/* 686 */ { EMU_HL_FUNCTION, 0, 1, 1103, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28121 /* int (struct AVFormatContext **, const char *, const struct AVInputFormat *, struct AVDictionary **) */ },
+	/* 687 */ { EMU_HL_FUNCTION, 0, 1, 1107, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28221 /* int (const struct AVOutputFormat *, enum AVCodecID, int) */ },
+	/* 688 */ { EMU_HL_FUNCTION, 0, 1, 1110, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28278 /* int (struct AVFormatContext *, enum AVFormatCommandID, void **) */ },
+	/* 689 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 28342 /* enum AVFormatCommandID */ },
+	/* 690 */ { EMU_HL_FUNCTION, 0, 1, 1113, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28365 /* int (struct AVFormatContext *, int, long, long, long, int) */ },
+	/* 691 */ { EMU_HL_FUNCTION, 0, 1, 1119, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28424 /* int (struct AVFormatContext *, enum AVFormatCommandID, void *) */ },
+	/* 692 */ { EMU_HL_FUNCTION, 0, 1, 1122, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28487 /* int (struct AVStreamGroup *, struct AVStream *) */ },
+	/* 693 */ { EMU_HL_FUNCTION, 0, 1, 1124, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28535 /* int (struct AVStreamGroup *, struct AVStreamGroup *) */ },
+	/* 694 */ { EMU_HL_FUNCTION, 0, 211, 1126, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28588 /* struct AVStreamGroup *(struct AVFormatContext *, enum AVStreamGroupParamsType, struct AVDictionary **) */ },
+	/* 695 */ { EMU_HL_FUNCTION, 0, 6, 1129, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28691 /* const char *(enum AVStreamGroupParamsType) */ },
+	/* 696 */ { EMU_HL_FUNCTION, 0, 1, 1130, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28734 /* int (struct AVIOContext *, struct AVIOContext **) */ },
+	/* 697 */ { EMU_HL_FUNCTION, 0, 77, 1132, 7, { 0, 0, 0 }, { 0, 0, 0 }, 28784 /* struct AVIOContext *(unsigned char *, int, int, void *, int (*)(void *, unsigned char *, int), int (*)(void *, const unsigned char *, int), long (*)(void *, long, int)) */ },
+	/* 698 */ { EMU_HL_FUNCTION, 0, 1, 1139, 2, { 0, 0, 0 }, { 0, 0, 0 }, 28953 /* int (const char *, int) */ },
+	/* 699 */ { EMU_HL_FUNCTION, 0, 1, 1141, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28977 /* int (struct AVIOContext *) */ },
+	/* 700 */ { EMU_HL_FUNCTION, 0, 1, 1142, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29004 /* int (struct AVIODirContext **) */ },
+	/* 701 */ { EMU_HL_POINTER, 0, 702, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29035 /* struct AVIODirContext ** */ },
+	/* 702 */ { EMU_HL_POINTER, 0, 703, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29060 /* struct AVIODirContext * */ },
+	/* 703 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 29084 /* struct AVIODirContext */ },
+	/* 704 */ { EMU_HL_FUNCTION, 0, 1, 1143, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29106 /* int (struct AVIOContext *, unsigned char **) */ },
+	/* 705 */ { EMU_HL_FUNCTION, 0, 1, 1145, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29151 /* int (struct AVIOContext **) */ },
+	/* 706 */ { EMU_HL_FUNCTION, 0, 11, 1146, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29179 /* void (struct AVIOContext **) */ },
+	/* 707 */ { EMU_HL_FUNCTION, 0, 6, 1147, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29208 /* const char *(void **, int) */ },
+	/* 708 */ { EMU_HL_FUNCTION, 0, 6, 1149, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29235 /* const char *(const char *) */ },
+	/* 709 */ { EMU_HL_FUNCTION, 0, 11, 1150, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29262 /* void (struct AVIOContext *) */ },
+	/* 710 */ { EMU_HL_FUNCTION, 0, 11, 1151, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29290 /* void (struct AVIODirEntry **) */ },
+	/* 711 */ { EMU_HL_POINTER, 0, 712, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29320 /* struct AVIODirEntry ** */ },
+	/* 712 */ { EMU_HL_POINTER, 0, 713, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29343 /* struct AVIODirEntry * */ },
+	/* 713 */ { EMU_HL_STRUCT, 0, 0, 658, 10, { 68, 72, 68 }, { 4, 8, 4 }, 29365 /* struct AVIODirEntry */ },
+	/* 714 */ { EMU_HL_FUNCTION, 0, 1, 1152, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29385 /* int (struct AVIOContext *, int, char *, int) */ },
+	/* 715 */ { EMU_HL_FUNCTION, 0, 1, 1156, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29430 /* int (struct AVIOContext **, const char *, int) */ },
+	/* 716 */ { EMU_HL_FUNCTION, 0, 1, 1159, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29477 /* int (struct AVIOContext **, const char *, int, const struct AVIOInterruptCB *, struct AVDictionary **) */ },
+	/* 717 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 240, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29580 /* const struct AVIOInterruptCB * */ },
+	/* 718 */ { EMU_HL_FUNCTION, 0, 1, 1164, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29611 /* int (struct AVIODirContext **, const char *, struct AVDictionary **) */ },
+	/* 719 */ { EMU_HL_FUNCTION, 0, 1, 1167, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29680 /* int (struct AVIODirContext **, const char *, const struct AVIOInterruptCB *, struct AVDictionary **) */ },
+	/* 720 */ { EMU_HL_FUNCTION, 0, 1, 1171, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29781 /* int (struct AVIOContext *, int) */ },
+	/* 721 */ { EMU_HL_FUNCTION, 0, 11, 1173, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29813 /* void (struct AVIOContext *, const char *const *) */ },
+	/* 722 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 1, 1175, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29862 /* int (struct AVIOContext *, const char *, ...) */ },
+	/* 723 */ { EMU_HL_FUNCTION, 0, 4, 1177, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29908 /* const struct AVClass *(const char *) */ },
+	/* 724 */ { EMU_HL_FUNCTION, 0, 1, 1178, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29945 /* int (struct AVIOContext *, const char *) */ },
+	/* 725 */ { EMU_HL_FUNCTION, 0, 21, 1180, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29986 /* unsigned int (struct AVIOContext *) */ },
+	/* 726 */ { EMU_HL_FUNCTION, 0, 58, 1181, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30022 /* unsigned long (struct AVIOContext *) */ },
+	/* 727 */ { EMU_HL_FUNCTION, 0, 1, 1182, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30059 /* int (struct AVIOContext *, unsigned char *, int) */ },
+	/* 728 */ { EMU_HL_FUNCTION, 0, 1, 1185, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30108 /* int (struct AVIODirContext *, struct AVIODirEntry **) */ },
+	/* 729 */ { EMU_HL_FUNCTION, 0, 1, 1187, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30162 /* int (struct AVIOContext *, struct AVBPrint *, unsigned long) */ },
+	/* 730 */ { EMU_HL_FUNCTION, 0, 16, 1190, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30223 /* long (struct AVIOContext *, long, int) */ },
+	/* 731 */ { EMU_HL_FUNCTION, 0, 16, 1193, 4, { 0, 0, 0 }, { 0, 0, 0 }, 30262 /* long (struct AVIOContext *, int, long, int) */ },
+	/* 732 */ { EMU_HL_FUNCTION, 0, 16, 1197, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30306 /* long (struct AVIOContext *) */ },
+	/* 733 */ { EMU_HL_FUNCTION, 0, 16, 1198, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30334 /* long (struct AVIOContext *, long) */ },
+	/* 734 */ { EMU_HL_FUNCTION, 0, 1, 1200, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30368 /* int (struct AVIOContext *, const char *, struct __va_list_tag *) */ },
+	/* 735 */ { EMU_HL_FUNCTION, 0, 11, 1203, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30433 /* void (struct AVIOContext *, int) */ },
+	/* 736 */ { EMU_HL_FUNCTION, 0, 11, 1205, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30466 /* void (struct AVIOContext *, unsigned int) */ },
+	/* 737 */ { EMU_HL_FUNCTION, 0, 11, 1207, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30508 /* void (struct AVIOContext *, unsigned long) */ },
+	/* 738 */ { EMU_HL_FUNCTION, 0, 11, 1209, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30551 /* void (struct AVIOContext *, const unsigned char *, int) */ },
+	/* 739 */ { EMU_HL_FUNCTION, 0, 11, 1212, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30607 /* void (struct AVIOContext *, long, enum AVIODataMarkerType) */ },
+	/* 740 */ { EMU_HL_FUNCTION, 0, 11, 1215, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30666 /* void (struct AVSubtitle *) */ },
+	/* 741 */ { EMU_HL_FUNCTION, 0, 742, 1216, 0, { 0, 0, 0 }, { 0, 0, 0 }, 30693 /* struct SwrContext *(void) */ },
+	/* 742 */ { EMU_HL_POINTER, 0, 743, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30719 /* struct SwrContext * */ },
+	/* 743 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 30739 /* struct SwrContext */ },
+	/* 744 */ { EMU_HL_FUNCTION, 0, 1, 1216, 9, { 0, 0, 0 }, { 0, 0, 0 }, 30757 /* int (struct SwrContext **, const struct AVChannelLayout *, enum AVSampleFormat, int, const struct AVChannelLayout *, enum AVSampleFormat, int, int, void *) */ },
+	/* 745 */ { EMU_HL_POINTER, 0, 742, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30913 /* struct SwrContext ** */ },
+	/* 746 */ { EMU_HL_FUNCTION, 0, 1, 1225, 11, { 0, 0, 0 }, { 0, 0, 0 }, 30934 /* int (const struct AVChannelLayout *, const struct AVChannelLayout *, double, double, double, double, double, double *, long, enum AVMatrixEncoding, void *) */ },
+	/* 747 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31090 /* enum AVMatrixEncoding */ },
+	/* 748 */ { EMU_HL_FUNCTION, 0, 11, 1236, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31112 /* void (struct SwrContext *) */ },
+	/* 749 */ { EMU_HL_FUNCTION, 0, 1, 1237, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31139 /* int (struct SwrContext *, const struct AVFrame *, const struct AVFrame *) */ },
+	/* 750 */ { EMU_HL_FUNCTION, 0, 1, 1240, 5, { 0, 0, 0 }, { 0, 0, 0 }, 31213 /* int (struct SwrContext *, unsigned char *const *, int, const unsigned char *const *, int) */ },
+	/* 751 */ { EMU_HL_FUNCTION, 0, 1, 1245, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31303 /* int (struct SwrContext *, struct AVFrame *, const struct AVFrame *) */ },
+	/* 752 */ { EMU_HL_FUNCTION, 0, 1, 1248, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31371 /* int (struct SwrContext *, int) */ },
+	/* 753 */ { EMU_HL_FUNCTION, 0, 11, 1250, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31402 /* void (struct SwrContext **) */ },
+	/* 754 */ { EMU_HL_FUNCTION, 0, 16, 1251, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31430 /* long (struct SwrContext *, long) */ },
+	/* 755 */ { EMU_HL_FUNCTION, 0, 1, 1253, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31463 /* int (struct SwrContext *) */ },
+	/* 756 */ { EMU_HL_FUNCTION, 0, 1, 1254, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31489 /* int (struct SwrContext *, const int *) */ },
+	/* 757 */ { EMU_HL_FUNCTION, 0, 1, 1256, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31528 /* int (struct SwrContext *, int, int) */ },
+	/* 758 */ { EMU_HL_FUNCTION, 0, 1, 1259, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31564 /* int (struct SwrContext *, const double *, int) */ },
+	/* 759 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 760, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31611 /* const double * */ },
+	/* 760 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 31626 /* const double */ },
+	/* 761 */ { EMU_HL_FUNCTION, 0, 762, 1262, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31639 /* struct SwsVector *(int) */ },
+	/* 762 */ { EMU_HL_POINTER, 0, 763, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31663 /* struct SwsVector * */ },
+	/* 763 */ { EMU_HL_STRUCT, 0, 0, 668, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31682 /* struct SwsVector */ },
+	/* 764 */ { EMU_HL_FUNCTION, 0, 765, 1263, 0, { 0, 0, 0 }, { 0, 0, 0 }, 31699 /* struct SwsContext *(void) */ },
+	/* 765 */ { EMU_HL_POINTER, 0, 766, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31725 /* struct SwsContext * */ },
+	/* 766 */ { EMU_HL_STRUCT, 0, 0, 670, 24, { 108, 120, 108 }, { 4, 8, 4 }, 31745 /* struct SwsContext */ },
+	/* 767 */ { EMU_HL_ARRAY, 0, 17, 0, 2, { 16, 16, 16 }, { 4, 8, 8 }, 31763 /* double[2] */ },
+	/* 768 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31773 /* enum SwsDither */ },
+	/* 769 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31788 /* enum SwsAlphaBlend */ },
+	/* 770 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31807 /* enum SwsScaler */ },
+	/* 771 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 31822 /* enum SwsBackend */ },
+	/* 772 */ { EMU_HL_FUNCTION, 0, 11, 1263, 4, { 0, 0, 0 }, { 0, 0, 0 }, 31838 /* void (const unsigned char *, unsigned char *, int, const unsigned char *) */ },
+	/* 773 */ { EMU_HL_FUNCTION, 0, 11, 1267, 1, { 0, 0, 0 }, { 0, 0, 0 }, 31912 /* void (struct SwsContext *) */ },
+	/* 774 */ { EMU_HL_FUNCTION, 0, 1, 1268, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31939 /* int (struct SwsContext *, const struct AVFrame *, const struct AVFrame *) */ },
+	/* 775 */ { EMU_HL_FUNCTION, 0, 1, 1271, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32013 /* int (struct SwsContext *, struct AVFrame *, const struct AVFrame *) */ },
+	/* 776 */ { EMU_HL_FUNCTION, 0, 11, 1274, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32081 /* void (struct SwsFilter *) */ },
+	/* 777 */ { EMU_HL_POINTER, 0, 778, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32107 /* struct SwsFilter * */ },
+	/* 778 */ { EMU_HL_STRUCT, 0, 0, 694, 4, { 16, 32, 16 }, { 4, 8, 4 }, 32126 /* struct SwsFilter */ },
+	/* 779 */ { EMU_HL_FUNCTION, 0, 11, 1275, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32143 /* void (struct SwsVector *) */ },
+	/* 780 */ { EMU_HL_FUNCTION, 0, 11, 1276, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32169 /* void (struct SwsContext **) */ },
+	/* 781 */ { EMU_HL_POINTER, 0, 765, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32197 /* struct SwsContext ** */ },
+	/* 782 */ { EMU_HL_FUNCTION, 0, 765, 1277, 11, { 0, 0, 0 }, { 0, 0, 0 }, 32218 /* struct SwsContext *(struct SwsContext *, int, int, enum AVPixelFormat, int, int, enum AVPixelFormat, int, struct SwsFilter *, struct SwsFilter *, const double *) */ },
+	/* 783 */ { EMU_HL_FUNCTION, 0, 426, 1288, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32380 /* const int *(int) */ },
+	/* 784 */ { EMU_HL_FUNCTION, 0, 1, 1289, 8, { 0, 0, 0 }, { 0, 0, 0 }, 32397 /* int (struct SwsContext *, int **, int *, int **, int *, int *, int *, int *) */ },
+	/* 785 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32474 /* int ** */ },
+	/* 786 */ { EMU_HL_FUNCTION, 0, 765, 1297, 10, { 0, 0, 0 }, { 0, 0, 0 }, 32481 /* struct SwsContext *(int, int, enum AVPixelFormat, int, int, enum AVPixelFormat, int, struct SwsFilter *, struct SwsFilter *, const double *) */ },
+	/* 787 */ { EMU_HL_FUNCTION, 0, 777, 1307, 7, { 0, 0, 0 }, { 0, 0, 0 }, 32622 /* struct SwsFilter *(float, float, float, float, float, float, int) */ },
+	/* 788 */ { EMU_HL_FUNCTION, 0, 762, 1314, 2, { 0, 0, 0 }, { 0, 0, 0 }, 32688 /* struct SwsVector *(double, double) */ },
+	/* 789 */ { EMU_HL_FUNCTION, 0, 1, 1316, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32723 /* int (struct SwsContext *, struct SwsFilter *, struct SwsFilter *) */ },
+	/* 790 */ { EMU_HL_FUNCTION, 0, 1, 1319, 2, { 0, 0, 0 }, { 0, 0, 0 }, 32789 /* int (const struct AVFrame *, const struct AVFrame *) */ },
+	/* 791 */ { EMU_HL_FUNCTION, 0, 11, 1321, 2, { 0, 0, 0 }, { 0, 0, 0 }, 32842 /* void (struct SwsVector *, double) */ },
+	/* 792 */ { EMU_HL_FUNCTION, 0, 1, 1323, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32876 /* int (struct SwsContext *, unsigned int, unsigned int) */ },
+	/* 793 */ { EMU_HL_FUNCTION, 0, 21, 1326, 1, { 0, 0, 0 }, { 0, 0, 0 }, 32930 /* unsigned int (const struct SwsContext *) */ },
+	/* 794 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 766, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32971 /* const struct SwsContext * */ },
+	/* 795 */ { EMU_HL_FUNCTION, 0, 1, 1327, 7, { 0, 0, 0 }, { 0, 0, 0 }, 32997 /* int (struct SwsContext *, const unsigned char *const *, const int *, int, int, unsigned char *const *, const int *) */ },
+	/* 796 */ { EMU_HL_FUNCTION, 0, 1, 1334, 8, { 0, 0, 0 }, { 0, 0, 0 }, 33113 /* int (struct SwsContext *, const int *, int, const int *, int, int, int, int) */ },
+	/* 797 */ { EMU_HL_FUNCTION, 0, 1, 1342, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33190 /* int (enum AVColorSpace, int) */ },
+	/* 798 */ { EMU_HL_FUNCTION, 0, 1, 1344, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33219 /* int (enum AVPixelFormat, int) */ },
+	/* 799 */ { EMU_HL_FUNCTION, 0, 1, 1346, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33249 /* int (const struct AVFrame *, int) */ },
+	/* 800 */ { EMU_HL_FUNCTION, 0, 1, 1348, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33283 /* int (enum AVColorPrimaries, int) */ },
+	/* 801 */ { EMU_HL_FUNCTION, 0, 1, 1350, 2, { 0, 0, 0 }, { 0, 0, 0 }, 33316 /* int (enum AVColorTransferCharacteristic, int) */ },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33361 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33365 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33369 },
-	{ 21, 0, 0, 0, { 32, 64, 32 }, 33373 },
-	{ 21, 0, 0, 0, { 64, 96, 64 }, 33382 },
-	{ 22, 0, 0, 0, { 96, 128, 96 }, 33391 },
-	{ 16, 0, 0, 0, { 0, 0, 0 }, 33395 },
-	{ 17, 0, 0, 0, { 0, 0, 0 }, 33399 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33403 },
-	{ 18, 0, 0, 0, { 0, 0, 0 }, 33407 },
-	{ 19, 0, 0, 0, { 0, 0, 0 }, 33409 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, 33418 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 33423 },
-	{ 14, 0, 0, 0, { 96, 160, 96 }, 33430 },
-	{ 15, 0, 0, 0, { 128, 192, 128 }, 33435 },
-	{ 17, 0, 0, 0, { 192, 256, 192 }, 33447 },
-	{ 17, 0, 0, 0, { 256, 320, 256 }, 33451 },
-	{ 1, 0, 0, 0, { 320, 384, 320 }, 33455 },
-	{ 6, 0, 0, 0, { 352, 448, 352 }, 33461 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33403 },
-	{ 17, 0, 0, 0, { 32, 64, 32 }, 33466 },
-	{ 17, 0, 0, 0, { 96, 128, 96 }, 33476 },
-	{ 17, 0, 0, 0, { 160, 192, 160 }, 33486 },
-	{ 17, 0, 0, 0, { 224, 256, 224 }, 33500 },
-	{ 1, 0, 0, 0, { 288, 320, 288 }, 33514 },
-	{ 31, 0, 0, 0, { 0, 0, 0 }, 33523 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 33529 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 33539 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33553 },
-	{ 8, 0, 0, 0, { 32, 64, 32 }, 33564 },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, 33574 },
-	{ 1, 0, 0, 0, { 96, 192, 96 }, 33581 },
-	{ 1, 0, 0, 0, { 128, 224, 128 }, 33589 },
-	{ 1, 0, 0, 0, { 160, 256, 160 }, 33613 },
-	{ 23, 0, 0, 0, { 192, 288, 192 }, 33639 },
-	{ 24, 0, 0, 0, { 224, 320, 224 }, 33648 },
-	{ 26, 0, 0, 0, { 256, 384, 256 }, 33661 },
-	{ 34, 0, 0, 0, { 288, 448, 288 }, 33674 },
-	{ 36, 0, 0, 0, { 320, 512, 320 }, 33685 },
-	{ 1, 0, 0, 0, { 352, 576, 352 }, 33705 },
-	{ 43, 0, EMU_HL_FA_COUNT_FIELD, 1, { 0, 0, 0 }, 33724 },
-	{ 47, 0, 0, 0, { 32, 64, 32 }, 33729 },
-	{ 48, 0, 0, 0, { 64, 128, 64 }, 33430 },
-	{ 61, 0, 0, 0, { 0, 0, 0 }, 33734 },
-	{ 62, 0, 0, 0, { 32, 32, 32 }, 33413 },
-	{ 10, 0, 0, 0, { 160, 192, 160 }, 33737 },
-	{ 58, 0, 0, 0, { 0, 0, 0 }, 33744 },
-	{ 59, 0, 0, 0, { 0, 0, 0 }, 33749 },
-	{ 56, 0, 0, 0, { 0, 0, 0 }, 33753 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33759 },
-	{ 57, 0, 0, 0, { 64, 64, 64 }, 33771 },
-	{ 10, 0, 0, 0, { 128, 128, 128 }, 33737 },
-	{ 41, 0, 0, 0, { 0, 0, 0 }, 33773 },
-	{ 42, 0, 0, 0, { 32, 32, 32 }, 33784 },
-	{ 21, 0, 0, 0, { 64, 64, 64 }, 33793 },
-	{ 43, 0, 0, 0, { 96, 128, 96 }, 33803 },
-	{ 1, 0, 0, 0, { 128, 192, 128 }, 33813 },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 6, { 160, 256, 160 }, 33828 },
-	{ 1, 0, 0, 0, { 192, 320, 192 }, 33844 },
-	{ 1, 0, 0, 0, { 224, 352, 224 }, 33863 },
-	{ 16, 0, 0, 0, { 256, 384, 256 }, 33870 },
-	{ 1, 0, 0, 0, { 320, 448, 320 }, 33879 },
-	{ 1, 0, 0, 0, { 352, 480, 352 }, 33901 },
-	{ 1, 0, 0, 0, { 384, 512, 384 }, 33921 },
-	{ 1, 0, 0, 0, { 416, 544, 416 }, 33929 },
-	{ 1, 0, 0, 0, { 448, 576, 448 }, 33935 },
-	{ 1, 0, 0, 0, { 480, 608, 480 }, 33941 },
-	{ 18, 0, 0, 0, { 512, 640, 512 }, 33948 },
-	{ 18, 0, 0, 0, { 576, 704, 576 }, 33968 },
-	{ 49, 0, 0, 0, { 640, 768, 640 }, 33978 },
-	{ 50, 0, 0, 0, { 672, 800, 672 }, 33990 },
-	{ 51, 0, 0, 0, { 704, 832, 704 }, 34002 },
-	{ 52, 0, 0, 0, { 736, 864, 736 }, 34018 },
-	{ 53, 0, 0, 0, { 768, 896, 768 }, 34028 },
-	{ 54, 0, 0, 0, { 800, 928, 800 }, 34040 },
-	{ 1, 0, 0, 0, { 832, 960, 832 }, 34056 },
-	{ 55, 0, 0, 0, { 864, 1024, 864 }, 34068 },
-	{ 1, 0, 0, 0, { 1024, 1216, 1024 }, 34078 },
-	{ 1, 0, 0, 0, { 1056, 1248, 1056 }, 34090 },
-	{ 1, 0, 0, 0, { 1088, 1280, 1088 }, 34102 },
-	{ 1, 0, 0, 0, { 1120, 1312, 1120 }, 34113 },
-	{ 1, 0, 0, 0, { 1152, 1344, 1152 }, 34129 },
-	{ 1, 0, 0, 0, { 1184, 1376, 1184 }, 34146 },
-	{ 63, 0, 0, 0, { 1216, 1408, 1216 }, 34159 },
-	{ 70, 0, 0, 0, { 0, 0, 0 }, 34170 },
-	{ 43, 0, 0, 0, { 32, 64, 32 }, 33724 },
-	{ 47, 0, 0, 0, { 64, 128, 64 }, 33729 },
-	{ 68, 0, 0, 0, { 0, 0, 0 }, 34177 },
-	{ 16, 0, 0, 0, { 32, 64, 32 }, 34181 },
-	{ 16, 0, 0, 0, { 96, 128, 96 }, 34185 },
-	{ 43, 0, 0, 0, { 160, 192, 160 }, 33724 },
-	{ 1, 0, 0, 0, { 192, 256, 192 }, 33729 },
-	{ 1, 0, 0, 0, { 224, 288, 224 }, 34189 },
-	{ 1, 0, 0, 0, { 256, 320, 256 }, 33455 },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 384, 288 }, 34202 },
-	{ 1, 0, 0, 0, { 320, 448, 320 }, 34212 },
-	{ 16, 0, 0, 0, { 352, 512, 352 }, 34228 },
-	{ 16, 0, 0, 0, { 416, 576, 416 }, 34237 },
-	{ 10, 0, 0, 0, { 480, 640, 480 }, 33737 },
-	{ 68, 0, 0, 0, { 512, 704, 512 }, 34241 },
-	{ 18, 0, 0, 0, { 544, 768, 544 }, 34252 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 34271 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 33734 },
-	{ 39, 0, 0, 0, { 96, 128, 96 }, 34277 },
-	{ 10, 0, 0, 0, { 128, 192, 128 }, 34286 },
-	{ 18, 0, 0, 0, { 160, 256, 160 }, 34252 },
-	{ 16, 0, 0, 0, { 224, 320, 224 }, 34296 },
-	{ 16, 0, 0, 0, { 288, 384, 288 }, 34228 },
-	{ 16, 0, 0, 0, { 352, 448, 352 }, 34307 },
-	{ 1, 0, 0, 0, { 416, 512, 416 }, 34317 },
-	{ 64, 0, 0, 0, { 448, 544, 448 }, 34329 },
-	{ 18, 0, 0, 0, { 480, 576, 480 }, 33948 },
-	{ 65, 0, 0, 0, { 544, 640, 544 }, 34337 },
-	{ 18, 0, 0, 0, { 576, 704, 576 }, 34346 },
-	{ 67, 0, 0, 0, { 640, 768, 640 }, 34361 },
-	{ 1, 0, 0, 0, { 1248, 1600, 1248 }, 34374 },
-	{ 18, 0, 0, 0, { 1280, 1632, 1280 }, 34386 },
-	{ 1, 0, 0, 0, { 1344, 1696, 1344 }, 34399 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 43, 0, 0, 0, { 32, 64, 32 }, 34170 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34413 },
-	{ 43, 0, 0, 0, { 96, 192, 96 }, 34425 },
-	{ 43, 0, 0, 0, { 128, 256, 128 }, 34433 },
-	{ 10, 0, 0, 0, { 160, 320, 160 }, 33737 },
-	{ 79, 0, 0, 0, { 192, 384, 192 }, 34441 },
-	{ 81, 0, 0, 0, { 224, 448, 224 }, 34453 },
-	{ 85, 0, 0, 0, { 256, 512, 256 }, 34466 },
-	{ 16, 0, 0, 0, { 288, 576, 288 }, 34237 },
-	{ 1, 0, 0, 0, { 352, 640, 352 }, 34471 },
-	{ 1, 0, 0, 0, { 384, 672, 384 }, 34483 },
-	{ 1, 0, 0, 0, { 416, 704, 416 }, 34489 },
-	{ 1, 0, 0, 0, { 448, 736, 448 }, 34500 },
-	{ 1, 0, 0, 0, { 480, 768, 480 }, 34516 },
-	{ 87, 0, 0, 0, { 512, 832, 512 }, 34532 },
-	{ 43, 0, 0, 0, { 544, 896, 544 }, 34541 },
-	{ 88, 0, 0, 0, { 576, 960, 576 }, 34554 },
-	{ 90, 0, 0, 0, { 608, 1024, 608 }, 34570 },
-	{ 92, 0, 0, 0, { 640, 1088, 640 }, 34581 },
-	{ 1, 0, 0, 0, { 672, 1152, 672 }, 34591 },
-	{ 1, 0, 0, 0, { 704, 1184, 704 }, 34600 },
-	{ 6, 0, 0, 0, { 736, 1216, 736 }, 34607 },
-	{ 6, 0, 0, 0, { 768, 1280, 768 }, 34626 },
-	{ 94, 0, 0, 0, { 800, 1344, 800 }, 34645 },
-	{ 1, 0, 0, 0, { 832, 1408, 832 }, 34661 },
-	{ 43, 0, 0, 0, { 864, 1472, 864 }, 34683 },
-	{ 16, 0, 0, 0, { 896, 1536, 896 }, 34695 },
-	{ 16, 0, 0, 0, { 960, 1600, 960 }, 34706 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33921 },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, 33413 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, 34720 },
-	{ 41, 0, 0, 0, { 64, 128, 64 }, 33430 },
-	{ 42, 0, 0, 0, { 96, 160, 96 }, 33734 },
-	{ 1, 0, 0, 0, { 128, 192, 128 }, 34730 },
-	{ 44, 0, 0, 0, { 160, 224, 160 }, 34743 },
-	{ 4, 0, 0, 0, { 192, 256, 192 }, 34754 },
-	{ 165, 0, 0, 0, { 224, 320, 224 }, 34765 },
-	{ 6, 0, 0, 0, { 256, 384, 256 }, 34774 },
-	{ 16, 0, 0, 0, { 0, 0, 0 }, 34787 },
-	{ 16, 0, 0, 0, { 64, 64, 64 }, 34799 },
-	{ 16, 0, 0, 0, { 128, 128, 128 }, 34811 },
-	{ 16, 0, 0, 0, { 192, 192, 192 }, 34413 },
-	{ 58, 0, 0, 0, { 256, 256, 256 }, 34823 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, 34720 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 33455 },
-	{ 6, 0, 0, 0, { 96, 192, 96 }, 34833 },
-	{ 156, 0, 0, 0, { 128, 256, 128 }, 33793 },
-	{ 4, 0, 0, 0, { 160, 320, 160 }, 34754 },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, 34844 },
-	{ 126, 0, 0, 0, { 0, 0, 0 }, 34854 },
-	{ 126, 0, 0, 0, { 32, 64, 32 }, 34858 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, 34720 },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, 34844 },
-	{ 6, 0, 0, 0, { 96, 192, 96 }, 34833 },
-	{ 42, 0, 0, 0, { 128, 256, 128 }, 34864 },
-	{ 42, 0, 0, 0, { 160, 288, 160 }, 34876 },
-	{ 42, 0, 0, 0, { 192, 320, 192 }, 34888 },
-	{ 1, 0, 0, 0, { 224, 352, 224 }, 33455 },
-	{ 156, 0, 0, 0, { 256, 384, 256 }, 33793 },
-	{ 4, 0, 0, 0, { 288, 448, 288 }, 34754 },
-	{ 21, 0, 0, 0, { 0, 0, 0 }, 34903 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 34907 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 34918 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 21, 0, 0, 0, { 32, 64, 32 }, 34927 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 34936 },
-	{ 1, 0, 0, 0, { 96, 128, 96 }, 34948 },
-	{ 221, 0, 0, 0, { 128, 192, 128 }, 34961 },
-	{ 223, 0, 0, 0, { 160, 256, 160 }, 34969 },
-	{ 1, 0, 0, 0, { 192, 288, 192 }, 34980 },
-	{ 1, 0, 0, 0, { 224, 320, 224 }, 34998 },
-	{ 1, 0, 0, 0, { 256, 352, 256 }, 33935 },
-	{ 1, 0, 0, 0, { 288, 384, 288 }, 33941 },
-	{ 45, 0, 0, 0, { 320, 448, 320 }, 33828 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 33844 },
-	{ 21, 0, 0, 0, { 0, 0, 0 }, 35014 },
-	{ 21, 0, 0, 0, { 0, 0, 0 }, 35023 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 226, 0, 0, 0, { 32, 64, 32 }, 7431 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 33935 },
-	{ 1, 0, 0, 0, { 96, 128, 96 }, 33941 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 21, 0, 0, 0, { 32, 64, 32 }, 35035 },
-	{ 215, 0, 0, 0, { 0, 0, 0 }, 35050 },
-	{ 217, 0, 0, 0, { 0, 0, 0 }, 35069 },
-	{ 219, 0, 0, 0, { 0, 0, 0 }, 35091 },
-	{ 224, 0, 0, 0, { 0, 0, 0 }, 35101 },
-	{ 224, 0, 0, 0, { 0, 0, 0 }, 35115 },
-	{ 227, 0, 0, 0, { 0, 0, 0 }, 35121 },
-	{ 2, 0, 0, 0, { 0, 0, 0 }, 35126 },
-	{ 211, 0, 0, 0, { 0, 0, 0 }, 35133 },
-	{ 232, 0, 0, 0, { 0, 0, 0 }, 33430 },
-	{ 233, 0, 0, 0, { 32, 64, 32 }, 7685 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 10, 0, 0, 0, { 32, 64, 32 }, 34286 },
-	{ 21, 0, 0, 0, { 64, 128, 64 }, 34271 },
-	{ 16, 0, 0, 0, { 96, 192, 96 }, 33734 },
-	{ 213, 0, 0, 0, { 160, 256, 160 }, 33430 },
-	{ 214, 0, 0, 0, { 192, 320, 192 }, 35146 },
-	{ 65, 0, 0, 0, { 224, 384, 224 }, 34337 },
-	{ 21, 0, 0, 0, { 256, 448, 256 }, 35153 },
-	{ 209, 0, 0, 0, { 288, 512, 288 }, 35164 },
-	{ 1, 0, 0, 0, { 320, 576, 320 }, 34317 },
-	{ 21, 0, 0, 0, { 352, 608, 352 }, 35172 },
-	{ 229, 0, 0, 0, { 384, 640, 384 }, 35183 },
-	{ 45, 0, 0, 0, { 416, 704, 416 }, 33828 },
-	{ 1, 0, 0, 0, { 448, 768, 448 }, 33844 },
-	{ 16, 0, 0, 0, { 0, 0, 0 }, 33734 },
-	{ 18, 0, 0, 0, { 64, 64, 64 }, 34252 },
-	{ 16, 0, 0, 0, { 128, 128, 128 }, 35191 },
-	{ 16, 0, 0, 0, { 192, 192, 192 }, 35197 },
-	{ 65, 0, 0, 0, { 256, 256, 256 }, 34337 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33734 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33455 },
-	{ 64, 0, 0, 0, { 64, 64, 64 }, 34329 },
-	{ 161, 0, EMU_HL_FA_COUNT_FIELD, 4, { 96, 128, 96 }, 34189 },
-	{ 21, 0, 0, 0, { 128, 192, 128 }, 35201 },
-	{ 65, 0, 0, 0, { 160, 256, 160 }, 34337 },
-	{ 1, 0, 0, 0, { 192, 320, 192 }, 35219 },
-	{ 1, 0, 0, 0, { 224, 352, 224 }, 35231 },
-	{ 1, 0, 0, 0, { 256, 384, 256 }, 35239 },
-	{ 1, 0, 0, 0, { 288, 416, 288 }, 35247 },
-	{ 16, 0, 0, 0, { 320, 448, 320 }, 34296 },
-	{ 16, 0, 0, 0, { 384, 512, 384 }, 35259 },
-	{ 16, 0, 0, 0, { 448, 576, 448 }, 35268 },
-	{ 1, 0, 0, 0, { 512, 640, 512 }, 35287 },
-	{ 241, 0, 0, 0, { 0, 0, 0 }, 35305 },
-	{ 10, 0, 0, 0, { 32, 64, 32 }, 33737 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 186, 0, 0, 0, { 32, 64, 32 }, 35314 },
-	{ 207, 0, 0, 0, { 64, 128, 64 }, 35322 },
-	{ 10, 0, 0, 0, { 96, 192, 96 }, 34286 },
-	{ 77, 0, 0, 0, { 128, 256, 128 }, 35330 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 35333 },
-	{ 21, 0, 0, 0, { 192, 352, 192 }, 35153 },
-	{ 209, 0, EMU_HL_FA_COUNT_FIELD, 6, { 224, 384, 224 }, 35164 },
-	{ 21, 0, 0, 0, { 256, 448, 256 }, 35343 },
-	{ 210, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 512, 288 }, 35360 },
-	{ 21, 0, 0, 0, { 320, 576, 320 }, 35374 },
-	{ 234, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 640, 352 }, 35386 },
-	{ 126, 0, 0, 0, { 384, 704, 384 }, 35395 },
-	{ 16, 0, 0, 0, { 416, 768, 416 }, 34296 },
-	{ 16, 0, 0, 0, { 480, 832, 480 }, 34228 },
-	{ 16, 0, 0, 0, { 544, 896, 544 }, 33870 },
-	{ 21, 0, 0, 0, { 608, 960, 608 }, 35399 },
-	{ 1, 0, 0, 0, { 640, 992, 640 }, 35411 },
-	{ 1, 0, 0, 0, { 672, 1024, 672 }, 33455 },
-	{ 16, 0, 0, 0, { 704, 1088, 704 }, 35421 },
-	{ 16, 0, 0, 0, { 768, 1152, 768 }, 35431 },
-	{ 83, 0, 0, 0, { 832, 1216, 832 }, 34854 },
-	{ 1, 0, 0, 0, { 864, 1280, 864 }, 35452 },
-	{ 21, 0, 0, 0, { 896, 1312, 896 }, 35459 },
-	{ 237, 0, EMU_HL_FA_COUNT_FIELD, 23, { 928, 1344, 928 }, 35471 },
-	{ 42, 0, 0, 0, { 960, 1408, 960 }, 35480 },
-	{ 42, 0, 0, 0, { 992, 1440, 992 }, 35495 },
-	{ 42, 0, 0, 0, { 1024, 1472, 1024 }, 35510 },
-	{ 42, 0, 0, 0, { 1056, 1504, 1056 }, 35528 },
-	{ 65, 0, 0, 0, { 1088, 1536, 1088 }, 34337 },
-	{ 16, 0, 0, 0, { 1120, 1600, 1120 }, 35542 },
-	{ 1, 0, 0, 0, { 1184, 1664, 1184 }, 35562 },
-	{ 1, 0, 0, 0, { 1216, 1696, 1216 }, 35577 },
-	{ 240, 0, 0, 0, { 1248, 1728, 1248 }, 35595 },
-	{ 1, 0, 0, 0, { 1312, 1856, 1312 }, 35614 },
-	{ 1, 0, 0, 0, { 1344, 1888, 1344 }, 35620 },
-	{ 21, 0, 0, 0, { 1376, 1920, 1376 }, 35632 },
-	{ 21, 0, 0, 0, { 1408, 1952, 1408 }, 35647 },
-	{ 16, 0, 0, 0, { 1440, 1984, 1440 }, 35666 },
-	{ 1, 0, 0, 0, { 1504, 2048, 1504 }, 35687 },
-	{ 1, 0, 0, 0, { 1536, 2080, 1536 }, 35700 },
-	{ 1, 0, 0, 0, { 1568, 2112, 1568 }, 35719 },
-	{ 1, 0, 0, 0, { 1600, 2144, 1600 }, 35734 },
-	{ 1, 0, 0, 0, { 1632, 2176, 1632 }, 35752 },
-	{ 1, 0, 0, 0, { 1664, 2208, 1664 }, 34374 },
-	{ 1, 0, 0, 0, { 1696, 2240, 1696 }, 35774 },
-	{ 1, 0, 0, 0, { 1728, 2272, 1728 }, 35792 },
-	{ 1, 0, 0, 0, { 1760, 2304, 1760 }, 35806 },
-	{ 1, 0, 0, 0, { 1792, 2336, 1792 }, 35834 },
-	{ 1, 0, 0, 0, { 1824, 2368, 1824 }, 35866 },
-	{ 243, 0, 0, 0, { 1856, 2400, 1856 }, 35877 },
-	{ 16, 0, 0, 0, { 1888, 2432, 1888 }, 35904 },
-	{ 21, 0, 0, 0, { 1952, 2496, 1952 }, 35923 },
-	{ 1, 0, 0, 0, { 1984, 2528, 1984 }, 35943 },
-	{ 1, 0, 0, 0, { 2016, 2560, 2016 }, 35952 },
-	{ 1, 0, 0, 0, { 2048, 2592, 2048 }, 35966 },
-	{ 1, 0, 0, 0, { 2080, 2624, 2080 }, 35978 },
-	{ 126, 0, 0, 0, { 2112, 2688, 2112 }, 35995 },
-	{ 126, 0, 0, 0, { 2144, 2752, 2144 }, 36011 },
-	{ 126, 0, 0, 0, { 2176, 2816, 2176 }, 34607 },
-	{ 126, 0, 0, 0, { 2208, 2880, 2208 }, 34626 },
-	{ 1, 0, 0, 0, { 2240, 2944, 2240 }, 36028 },
-	{ 163, 0, 0, 0, { 2272, 3008, 2272 }, 34876 },
-	{ 163, 0, 0, 0, { 2304, 3072, 2304 }, 34864 },
-	{ 163, 0, 0, 0, { 2336, 3136, 2336 }, 34888 },
-	{ 163, 0, 0, 0, { 2368, 3200, 2368 }, 36044 },
-	{ 1, 0, 0, 0, { 2400, 3264, 2400 }, 36055 },
-	{ 10, 0, 0, 0, { 2432, 3328, 2432 }, 33737 },
-	{ 244, 0, 0, 0, { 2464, 3392, 2464 }, 36079 },
-	{ 16, 0, 0, 0, { 2496, 3456, 2496 }, 36098 },
-	{ 43, 0, 0, 0, { 2560, 3520, 2560 }, 36115 },
-	{ 246, 0, 0, 0, { 2592, 3584, 2592 }, 36130 },
-	{ 249, 0, 0, 0, { 2624, 3648, 2624 }, 36138 },
-	{ 16, 0, 0, 0, { 2656, 3712, 2656 }, 36148 },
-	{ 126, 0, 0, 0, { 2720, 3776, 2720 }, 33413 },
-	{ 1, 0, 0, 0, { 2752, 3840, 2752 }, 36167 },
-	{ 277, 0, 0, 0, { 0, 0, 0 }, 33430 },
-	{ 43, 0, EMU_HL_FA_COUNT_FIELD, 2, { 32, 64, 32 }, 33724 },
-	{ 47, 0, 0, 0, { 64, 128, 64 }, 33729 },
-	{ 65, 0, 0, 0, { 96, 192, 96 }, 34337 },
-	{ 68, 0, 0, 0, { 128, 256, 128 }, 34177 },
-	{ 269, 0, 0, 0, { 0, 0, 0 }, 33724 },
-	{ 270, 0, 0, 0, { 256, 512, 256 }, 36183 },
-	{ 271, 0, 0, 0, { 512, 768, 512 }, 36192 },
-	{ 1, 0, 0, 0, { 544, 832, 544 }, 33935 },
-	{ 1, 0, 0, 0, { 576, 864, 576 }, 33941 },
-	{ 1, 0, 0, 0, { 608, 896, 608 }, 36206 },
-	{ 1, 0, 0, 0, { 640, 928, 640 }, 33863 },
-	{ 272, 0, 0, 0, { 672, 960, 672 }, 36217 },
-	{ 18, 0, 0, 0, { 704, 992, 704 }, 33948 },
-	{ 16, 0, 0, 0, { 768, 1088, 768 }, 34181 },
-	{ 16, 0, 0, 0, { 832, 1152, 832 }, 36227 },
-	{ 18, 0, 0, 0, { 896, 1216, 896 }, 34252 },
-	{ 1, 0, 0, 0, { 960, 1280, 960 }, 36235 },
-	{ 10, 0, 0, 0, { 992, 1344, 992 }, 33737 },
-	{ 1, 0, 0, 0, { 1024, 1408, 1024 }, 36243 },
-	{ 1, 0, 0, 0, { 1056, 1440, 1056 }, 34078 },
-	{ 273, 0, 0, 0, { 1088, 1472, 1088 }, 34177 },
-	{ 107, 0, 0, 0, { 1344, 1984, 1344 }, 36255 },
-	{ 1, 0, 0, 0, { 1376, 2048, 1376 }, 36268 },
-	{ 274, 0, EMU_HL_FA_COUNT_FIELD, 20, { 1408, 2112, 1408 }, 34202 },
-	{ 1, 0, 0, 0, { 1440, 2176, 1440 }, 36284 },
-	{ 1, 0, 0, 0, { 1472, 2208, 1472 }, 33455 },
-	{ 50, 0, 0, 0, { 1504, 2240, 1504 }, 33990 },
-	{ 51, 0, 0, 0, { 1536, 2272, 1536 }, 34002 },
-	{ 52, 0, 0, 0, { 1568, 2304, 1568 }, 34018 },
-	{ 53, 0, 0, 0, { 1600, 2336, 1600 }, 36297 },
-	{ 54, 0, 0, 0, { 1632, 2368, 1632 }, 34040 },
-	{ 16, 0, 0, 0, { 1664, 2432, 1664 }, 36308 },
-	{ 65, 0, 0, 0, { 1728, 2496, 1728 }, 34337 },
-	{ 1, 0, 0, 0, { 1760, 2560, 1760 }, 36330 },
-	{ 68, 0, 0, 0, { 1792, 2624, 1792 }, 36349 },
-	{ 68, 0, 0, 0, { 1824, 2688, 1824 }, 34241 },
-	{ 47, 0, 0, 0, { 1856, 2752, 1856 }, 36363 },
-	{ 47, 0, 0, 0, { 1888, 2816, 1888 }, 36372 },
-	{ 47, 0, 0, 0, { 1920, 2880, 1920 }, 36384 },
-	{ 47, 0, 0, 0, { 1952, 2944, 1952 }, 36394 },
-	{ 10, 0, 0, 0, { 1984, 3008, 1984 }, 36405 },
-	{ 55, 0, 0, 0, { 2016, 3072, 2016 }, 34068 },
-	{ 16, 0, 0, 0, { 2176, 3264, 2176 }, 34228 },
-	{ 63, 0, 0, 0, { 2240, 3328, 2240 }, 34159 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 21, 0, 0, 0, { 32, 64, 32 }, 36417 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 36423 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 36435 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 36445 },
-	{ 322, 0, 0, 0, { 96, 96, 96 }, 36452 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 41, 0, 0, 0, { 32, 64, 32 }, 33430 },
-	{ 42, 0, 0, 0, { 64, 96, 64 }, 33734 },
-	{ 257, 0, 0, 0, { 96, 128, 96 }, 36467 },
-	{ 1, 0, 0, 0, { 128, 160, 128 }, 34730 },
-	{ 42, 0, 0, 0, { 0, 0, 0 }, 33734 },
-	{ 41, 0, 0, 0, { 32, 32, 32 }, 33430 },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, 33413 },
-	{ 6, 0, 0, 0, { 96, 128, 96 }, 34720 },
-	{ 1, 0, 0, 0, { 128, 192, 128 }, 36417 },
-	{ 343, 0, 0, 0, { 160, 256, 160 }, 36475 },
-	{ 165, 0, 0, 0, { 192, 320, 192 }, 34765 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 36486 },
-	{ 41, 0, 0, 0, { 64, 96, 64 }, 33773 },
-	{ 163, 0, 0, 0, { 96, 128, 96 }, 36503 },
-	{ 42, 0, 0, 0, { 128, 192, 128 }, 33784 },
-	{ 21, 0, 0, 0, { 160, 224, 160 }, 33793 },
-	{ 10, 0, 0, 0, { 192, 256, 192 }, 34286 },
-	{ 314, 0, 0, 0, { 224, 320, 224 }, 36509 },
-	{ 10, 0, 0, 0, { 256, 384, 256 }, 33737 },
-	{ 16, 0, 0, 0, { 288, 448, 288 }, 33870 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 33455 },
-	{ 1, 0, 0, 0, { 384, 544, 384 }, 36518 },
-	{ 43, 0, 0, 0, { 416, 576, 416 }, 33803 },
-	{ 1, 0, 0, 0, { 448, 640, 448 }, 33813 },
-	{ 18, 0, 0, 0, { 480, 672, 480 }, 34252 },
-	{ 18, 0, 0, 0, { 544, 736, 544 }, 36525 },
-	{ 18, 0, 0, 0, { 608, 800, 608 }, 33968 },
-	{ 1, 0, 0, 0, { 672, 864, 672 }, 36538 },
-	{ 1, 0, 0, 0, { 704, 896, 704 }, 33935 },
-	{ 1, 0, 0, 0, { 736, 928, 736 }, 33941 },
-	{ 1, 0, 0, 0, { 768, 960, 768 }, 34936 },
-	{ 1, 0, 0, 0, { 800, 992, 800 }, 34948 },
-	{ 18, 0, 0, 0, { 832, 1024, 832 }, 33948 },
-	{ 257, 0, 0, 0, { 896, 1088, 896 }, 36467 },
-	{ 257, 0, 0, 0, { 928, 1120, 928 }, 36544 },
-	{ 51, 0, 0, 0, { 960, 1152, 960 }, 34002 },
-	{ 52, 0, 0, 0, { 992, 1184, 992 }, 34018 },
-	{ 53, 0, 0, 0, { 1024, 1216, 1024 }, 36297 },
-	{ 50, 0, 0, 0, { 1056, 1248, 1056 }, 33990 },
-	{ 54, 0, 0, 0, { 1088, 1280, 1088 }, 36555 },
-	{ 49, 0, 0, 0, { 1120, 1312, 1120 }, 33978 },
-	{ 1, 0, 0, 0, { 1152, 1344, 1152 }, 36578 },
-	{ 1, 0, 0, 0, { 1184, 1376, 1184 }, 36583 },
-	{ 1, 0, 0, 0, { 1216, 1408, 1216 }, 36596 },
-	{ 316, 0, 0, 0, { 1248, 1472, 1248 }, 36608 },
-	{ 318, 0, 0, 0, { 1280, 1536, 1280 }, 36624 },
-	{ 1, 0, 0, 0, { 1312, 1600, 1312 }, 36635 },
-	{ 322, 0, 0, 0, { 1344, 1632, 1344 }, 36648 },
-	{ 322, 0, 0, 0, { 1376, 1664, 1376 }, 36663 },
-	{ 322, 0, 0, 0, { 1408, 1696, 1408 }, 36678 },
-	{ 322, 0, 0, 0, { 1440, 1728, 1440 }, 36693 },
-	{ 322, 0, 0, 0, { 1472, 1760, 1472 }, 36708 },
-	{ 322, 0, 0, 0, { 1504, 1792, 1504 }, 36721 },
-	{ 322, 0, 0, 0, { 1536, 1824, 1536 }, 36743 },
-	{ 322, 0, 0, 0, { 1568, 1856, 1568 }, 36764 },
-	{ 322, 0, 0, 0, { 1600, 1888, 1600 }, 36774 },
-	{ 1, 0, 0, 0, { 1632, 1920, 1632 }, 36787 },
-	{ 1, 0, 0, 0, { 1664, 1952, 1664 }, 36799 },
-	{ 1, 0, 0, 0, { 1696, 1984, 1696 }, 36806 },
-	{ 1, 0, 0, 0, { 1728, 2016, 1728 }, 36817 },
-	{ 1, 0, 0, 0, { 1760, 2048, 1760 }, 36824 },
-	{ 1, 0, 0, 0, { 1792, 2080, 1792 }, 36834 },
-	{ 1, 0, 0, 0, { 1824, 2112, 1824 }, 36843 },
-	{ 1, 0, 0, 0, { 1856, 2144, 1856 }, 36864 },
-	{ 1, 0, 0, 0, { 1888, 2176, 1888 }, 36875 },
-	{ 1, 0, 0, 0, { 1920, 2208, 1920 }, 36888 },
-	{ 1, 0, 0, 0, { 1952, 2240, 1952 }, 36906 },
-	{ 1, 0, 0, 0, { 1984, 2272, 1984 }, 36915 },
-	{ 323, 0, 0, 0, { 2016, 2304, 2016 }, 36927 },
-	{ 323, 0, 0, 0, { 2048, 2368, 2048 }, 36940 },
-	{ 323, 0, 0, 0, { 2080, 2432, 2080 }, 36953 },
-	{ 1, 0, 0, 0, { 2112, 2496, 2112 }, 36973 },
-	{ 1, 0, 0, 0, { 2144, 2528, 2144 }, 36992 },
-	{ 1, 0, 0, 0, { 2176, 2560, 2176 }, 37000 },
-	{ 1, 0, 0, 0, { 2208, 2592, 2208 }, 37008 },
-	{ 1, 0, 0, 0, { 2240, 2624, 2240 }, 37021 },
-	{ 1, 0, 0, 0, { 2272, 2656, 2272 }, 37032 },
-	{ 1, 0, 0, 0, { 2304, 2688, 2304 }, 37041 },
-	{ 1, 0, 0, 0, { 2336, 2720, 2336 }, 37055 },
-	{ 1, 0, 0, 0, { 2368, 2752, 2368 }, 34078 },
-	{ 310, 0, 0, 0, { 2400, 2784, 2400 }, 37062 },
-	{ 55, 0, 0, 0, { 2432, 2816, 2432 }, 34068 },
-	{ 1, 0, 0, 0, { 2592, 3008, 2592 }, 34102 },
-	{ 1, 0, 0, 0, { 2624, 3040, 2624 }, 34090 },
-	{ 1, 0, 0, 0, { 2656, 3072, 2656 }, 37073 },
-	{ 325, 0, 0, 0, { 2688, 3104, 2688 }, 37080 },
-	{ 310, 0, 0, 0, { 2720, 3136, 2720 }, 37099 },
-	{ 1, 0, 0, 0, { 2752, 3168, 2752 }, 34113 },
-	{ 1, 0, 0, 0, { 2784, 3200, 2784 }, 34129 },
-	{ 1, 0, 0, 0, { 2816, 3232, 2816 }, 34146 },
-	{ 326, 0, 0, 0, { 2848, 3264, 2848 }, 37118 },
-	{ 1, 0, 0, 0, { 2880, 3328, 2880 }, 37130 },
-	{ 1, 0, 0, 0, { 2912, 3360, 2912 }, 37149 },
-	{ 1, 0, 0, 0, { 2944, 3392, 2944 }, 37164 },
-	{ 322, 0, 0, 0, { 2976, 3424, 2976 }, 37182 },
-	{ 322, 0, 0, 0, { 3008, 3456, 3008 }, 37192 },
-	{ 1, 0, 0, 0, { 3040, 3488, 3040 }, 37198 },
-	{ 1, 0, 0, 0, { 3072, 3520, 3072 }, 37203 },
-	{ 1, 0, 0, 0, { 3104, 3552, 3104 }, 37208 },
-	{ 1, 0, 0, 0, { 3136, 3584, 3136 }, 37218 },
-	{ 1, 0, 0, 0, { 3168, 3616, 3168 }, 37233 },
-	{ 328, 0, 0, 0, { 3200, 3648, 3200 }, 37251 },
-	{ 16, 0, 0, 0, { 3232, 3712, 3232 }, 37263 },
-	{ 16, 0, 0, 0, { 3296, 3776, 3296 }, 37275 },
-	{ 322, 0, 0, 0, { 3360, 3840, 3360 }, 37287 },
-	{ 322, 0, 0, 0, { 3392, 3872, 3392 }, 37312 },
-	{ 1, 0, 0, 0, { 3424, 3904, 3424 }, 37336 },
-	{ 1, 0, 0, 0, { 3456, 3936, 3456 }, 37364 },
-	{ 126, 0, 0, 0, { 3488, 3968, 3488 }, 37372 },
-	{ 126, 0, 0, 0, { 3520, 4032, 3520 }, 37382 },
-	{ 1, 0, 0, 0, { 3552, 4096, 3552 }, 37391 },
-	{ 1, 0, 0, 0, { 3584, 4128, 3584 }, 35752 },
-	{ 1, 0, 0, 0, { 3616, 4160, 3616 }, 37407 },
-	{ 1, 0, 0, 0, { 3648, 4192, 3648 }, 35614 },
-	{ 1, 0, 0, 0, { 3680, 4224, 3680 }, 37425 },
-	{ 330, 0, 0, 0, { 3712, 4288, 3712 }, 37441 },
-	{ 10, 0, 0, 0, { 3744, 4352, 3744 }, 37449 },
-	{ 68, 0, 0, 0, { 3776, 4416, 3776 }, 36349 },
-	{ 68, 0, 0, 0, { 3808, 4480, 3808 }, 37465 },
-	{ 1, 0, 0, 0, { 3840, 4544, 3840 }, 37479 },
-	{ 1, 0, 0, 0, { 3872, 4576, 3872 }, 37493 },
-	{ 332, 0, 0, 0, { 3904, 4608, 3904 }, 34483 },
-	{ 1, 0, 0, 0, { 4416, 5120, 4416 }, 37509 },
-	{ 1, 0, 0, 0, { 4448, 5152, 4448 }, 37518 },
-	{ 1, 0, 0, 0, { 4480, 5184, 4480 }, 33879 },
-	{ 1, 0, 0, 0, { 4512, 5216, 4512 }, 33901 },
-	{ 1, 0, 0, 0, { 4544, 5248, 4544 }, 37528 },
-	{ 1, 0, 0, 0, { 4576, 5280, 4576 }, 37541 },
-	{ 1, 0, 0, 0, { 4608, 5312, 4608 }, 37553 },
-	{ 333, 0, 0, 0, { 4640, 5376, 4640 }, 37572 },
-	{ 337, 0, 0, 0, { 4672, 5440, 4672 }, 37580 },
-	{ 1, 0, 0, 0, { 4704, 5504, 4704 }, 33921 },
-	{ 1, 0, 0, 0, { 4736, 5536, 4736 }, 33929 },
-	{ 64, 0, 0, 0, { 4768, 5568, 4768 }, 37589 },
-	{ 64, 0, 0, 0, { 4800, 5600, 4800 }, 37606 },
-	{ 64, 0, 0, 0, { 4832, 5632, 4832 }, 37616 },
-	{ 1, 0, 0, 0, { 4864, 5664, 4864 }, 37627 },
-	{ 1, 0, 0, 0, { 4896, 5696, 4896 }, 37638 },
-	{ 1, 0, 0, 0, { 4928, 5728, 4928 }, 37647 },
-	{ 1, 0, 0, 0, { 4960, 5760, 4960 }, 37659 },
-	{ 341, 0, 0, 0, { 4992, 5824, 4992 }, 37666 },
-	{ 126, 0, 0, 0, { 5024, 5888, 5024 }, 37683 },
-	{ 1, 0, 0, 0, { 5056, 5952, 5056 }, 37695 },
-	{ 1, 0, 0, 0, { 5088, 5984, 5088 }, 37712 },
-	{ 43, 0, 0, 0, { 5120, 6016, 5120 }, 37733 },
-	{ 43, 0, 0, 0, { 5152, 6080, 5152 }, 36115 },
-	{ 126, 0, 0, 0, { 5184, 6144, 5184 }, 35995 },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 138, { 5216, 6208, 5216 }, 33828 },
-	{ 1, 0, 0, 0, { 5248, 6272, 5248 }, 33844 },
-	{ 1, 0, 0, 0, { 5280, 6304, 5280 }, 37749 },
-	{ 16, 0, 0, 0, { 5312, 6336, 5312 }, 37766 },
-	{ 1, 0, 0, 0, { 5376, 6400, 5376 }, 37777 },
-	{ 1, 0, 0, 0, { 5408, 6432, 5408 }, 37792 },
-	{ 16, 0, 0, 0, { 5440, 6464, 5440 }, 37819 },
-	{ 345, 0, 0, 0, { 5504, 6528, 5504 }, 37831 },
-	{ 16, 0, 0, 0, { 5536, 6592, 5536 }, 37849 },
-	{ 151, 0, 0, 0, { 5600, 6656, 5600 }, 37859 },
-	{ 21, 0, 0, 0, { 5632, 6720, 5632 }, 37883 },
-	{ 274, 0, EMU_HL_FA_COUNT_FIELD, 149, { 5664, 6784, 5664 }, 37910 },
-	{ 1, 0, 0, 0, { 5696, 6848, 5696 }, 37928 },
-	{ 63, 0, 0, 0, { 5728, 6880, 5728 }, 34159 },
-	{ 64, 0, 0, 0, { 5760, 6912, 5760 }, 37949 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 37959 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 37965 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 33423 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 37970 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 37976 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 44, 0, 0, 0, { 32, 64, 32 }, 33539 },
-	{ 44, 0, 0, 0, { 40, 72, 40 }, 37982 },
-	{ 44, 0, 0, 0, { 48, 80, 48 }, 37996 },
-	{ 58, 0, 0, 0, { 64, 128, 64 }, 33455 },
-	{ 351, 0, 0, 0, { 128, 192, 128 }, 38010 },
-	{ 6, 0, 0, 0, { 768, 832, 768 }, 38015 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38021 },
-	{ 126, 0, 0, 0, { 32, 64, 32 }, 38028 },
-	{ 126, 0, 0, 0, { 64, 128, 64 }, 38041 },
-	{ 126, 0, 0, 0, { 96, 192, 96 }, 38054 },
-	{ 126, 0, 0, 0, { 128, 256, 128 }, 38068 },
-	{ 126, 0, 0, 0, { 160, 320, 160 }, 38083 },
-	{ 126, 0, 0, 0, { 192, 384, 192 }, 38097 },
-	{ 126, 0, 0, 0, { 224, 448, 224 }, 38111 },
-	{ 126, 0, 0, 0, { 256, 512, 256 }, 38124 },
-	{ 126, 0, 0, 0, { 288, 576, 288 }, 38136 },
-	{ 126, 0, 0, 0, { 320, 640, 320 }, 38150 },
-	{ 126, 0, 0, 0, { 352, 704, 352 }, 38166 },
-	{ 379, 0, 0, 0, { 384, 768, 384 }, 38179 },
-	{ 377, 0, 0, 0, { 416, 832, 416 }, 38188 },
-	{ 1, 0, 0, 0, { 448, 896, 448 }, 38195 },
-	{ 1, 24, 0, 0, { 480, 928, 480 }, 38203 },
-	{ 381, 0, 0, 0, { 504, 952, 504 }, 38211 },
-	{ 382, 0, 0, 0, { 512, 960, 512 }, 38228 },
-	{ 324, 0, 0, 0, { 544, 1024, 544 }, 38240 },
-	{ 383, 0, 0, 0, { 560, 1040, 560 }, 38252 },
-	{ 381, 0, 0, 0, { 568, 1048, 568 }, 38267 },
-	{ 10, 0, 0, 0, { 576, 1088, 576 }, 38277 },
-	{ 16, 0, 0, 0, { 608, 1152, 608 }, 38283 },
-	{ 384, 0, 0, 0, { 672, 1216, 672 }, 38291 },
-	{ 386, 0, 0, 0, { 704, 1280, 704 }, 38300 },
-	{ 377, 0, 0, 0, { 736, 1344, 736 }, 38311 },
-	{ 10, 0, 0, 0, { 768, 1408, 768 }, 38325 },
-	{ 388, 0, 0, 0, { 800, 1472, 800 }, 38338 },
-	{ 1, 0, 0, 0, { 832, 1536, 832 }, 38349 },
-	{ 389, 0, 0, 0, { 864, 1568, 864 }, 38355 },
-	{ 390, 0, 0, 0, { 928, 1600, 928 }, 38364 },
-	{ 391, 0, 0, 0, { 960, 1664, 960 }, 38379 },
-	{ 403, 0, 0, 0, { 0, 0, 0 }, 38388 },
-	{ 403, 0, 0, 0, { 32, 64, 32 }, 38405 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 38422 },
-	{ 1, 0, 0, 0, { 96, 160, 96 }, 38432 },
-	{ 1, 0, 0, 0, { 128, 192, 128 }, 38443 },
-	{ 1, 0, 0, 0, { 160, 224, 160 }, 38453 },
-	{ 553, 0, 0, 0, { 0, 0, 0 }, 38464 },
-	{ 10, 0, 0, 0, { 0, 0, 0 }, 34286 },
-	{ 551, 0, 0, 0, { 32, 64, 32 }, 38474 },
-	{ 16, 0, 0, 0, { 64, 128, 64 }, 38481 },
-	{ 16, 0, 0, 0, { 128, 192, 128 }, 38494 },
-	{ 16, 0, 0, 0, { 192, 256, 192 }, 38505 },
-	{ 1, 0, 0, 0, { 256, 320, 256 }, 36217 },
-	{ 1, 0, 0, 0, { 288, 352, 288 }, 36243 },
-	{ 16, 0, 0, 0, { 320, 384, 320 }, 34181 },
-	{ 16, 0, 0, 0, { 384, 448, 384 }, 34185 },
-	{ 16, 0, 0, 0, { 448, 512, 448 }, 38523 },
-	{ 16, 0, 0, 0, { 512, 576, 512 }, 38532 },
-	{ 1, 0, 0, 0, { 576, 640, 576 }, 38541 },
-	{ 1, 0, 0, 0, { 608, 672, 608 }, 38557 },
-	{ 554, 0, 0, 0, { 640, 704, 640 }, 38579 },
-	{ 554, 0, 0, 0, { 896, 960, 896 }, 38596 },
-	{ 554, 0, 0, 0, { 1152, 1216, 1152 }, 38610 },
-	{ 1, 0, 0, 0, { 1408, 1472, 1408 }, 33455 },
-	{ 16, 0, 0, 0, { 1440, 1536, 1440 }, 33423 },
-	{ 554, 0, 0, 0, { 1504, 1600, 1504 }, 38624 },
-	{ 1, 0, 0, 0, { 1760, 1856, 1760 }, 38638 },
-	{ 1, 0, 0, 0, { 1792, 1888, 1792 }, 38648 },
-	{ 1, 0, 0, 0, { 1824, 1920, 1824 }, 38663 },
-	{ 1, 0, 0, 0, { 1856, 1952, 1856 }, 38681 },
-	{ 554, 0, 0, 0, { 1888, 1984, 1888 }, 38695 },
-	{ 16, 0, 0, 0, { 2144, 2240, 2144 }, 34237 },
-	{ 16, 0, 0, 0, { 2208, 2304, 2208 }, 38709 },
-	{ 1, 0, 0, 0, { 2272, 2368, 2272 }, 34228 },
-	{ 49, 0, 0, 0, { 2304, 2400, 2304 }, 33978 },
-	{ 555, 0, 0, 0, { 2336, 2432, 2336 }, 38718 },
-	{ 1, 0, 0, 0, { 2368, 2464, 2368 }, 38736 },
-	{ 1, 0, 0, 0, { 2400, 2496, 2400 }, 33935 },
-	{ 1, 0, 0, 0, { 2432, 2528, 2432 }, 33941 },
-	{ 1, 0, 0, 0, { 2464, 2560, 2464 }, 34936 },
-	{ 1, 0, 0, 0, { 2496, 2592, 2496 }, 34948 },
-	{ 1, 0, 0, 0, { 2528, 2624, 2528 }, 33863 },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 38758 },
-	{ 43, 0, 0, 0, { 32, 64, 32 }, 34177 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 38767 },
-	{ 6, 0, 0, 0, { 96, 192, 96 }, 34844 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38776 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38778 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 38780 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 38782 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 38784 },
-	{ 629, 0, 0, 0, { 160, 192, 160 }, 33724 },
-	{ 630, 0, 0, 0, { 288, 448, 288 }, 36183 },
-	{ 1, 0, 0, 0, { 416, 576, 416 }, 33455 },
-	{ 631, 0, 0, 0, { 448, 608, 448 }, 33430 },
-	{ 126, 0, 0, 0, { 480, 640, 480 }, 38794 },
-	{ 126, 0, 0, 0, { 512, 704, 512 }, 38799 },
-	{ 324, 0, 0, 0, { 0, 0, 0 }, 33863 },
-	{ 21, 0, 0, 0, { 32, 32, 32 }, 38803 },
-	{ 21, 0, 0, 0, { 64, 64, 64 }, 38822 },
-	{ 21, 0, 0, 0, { 96, 96, 96 }, 38839 },
-	{ 626, 0, 0, 0, { 128, 128, 128 }, 38849 },
-	{ 16, 0, 0, 0, { 160, 192, 160 }, 34181 },
-	{ 257, 0, 0, 0, { 0, 0, 0 }, 36467 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38855 },
-	{ 394, 0, 0, 0, { 64, 64, 64 }, 38863 },
-	{ 16, 0, 0, 0, { 0, 0, 0 }, 34237 },
-	{ 16, 0, 0, 0, { 64, 64, 64 }, 38875 },
-	{ 1, 2, 0, 0, { 128, 128, 128 }, 33455 },
-	{ 1, 30, 0, 0, { 130, 130, 130 }, 33729 },
-	{ 1, 0, 0, 0, { 160, 160, 160 }, 38885 },
-	{ 126, 0, 0, 0, { 0, 0, 0 }, 33413 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 33430 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 38898 },
-	{ 16, 0, 0, 0, { 96, 128, 96 }, 33729 },
-	{ 16, 0, 0, 0, { 160, 192, 160 }, 38903 },
-	{ 16, 0, 0, 0, { 224, 256, 224 }, 38926 },
-	{ 16, 0, 0, 0, { 288, 320, 288 }, 38943 },
-	{ 16, 0, 0, 0, { 352, 384, 352 }, 38967 },
-	{ 16, 0, 0, 0, { 416, 448, 416 }, 38975 },
-	{ 16, 0, 0, 0, { 480, 512, 480 }, 38984 },
-	{ 475, 0, 0, 0, { 0, 0, 0 }, 38993 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 38999 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 34262 },
-	{ 10, 0, 0, 0, { 32, 64, 32 }, 33737 },
-	{ 21, 0, 0, 0, { 64, 128, 64 }, 33455 },
-	{ 767, 0, 0, 0, { 96, 192, 96 }, 39006 },
-	{ 1, 0, 0, 0, { 224, 320, 224 }, 39020 },
-	{ 768, 0, 0, 0, { 256, 352, 256 }, 39028 },
-	{ 769, 0, 0, 0, { 288, 384, 288 }, 39035 },
-	{ 1, 0, 0, 0, { 320, 416, 320 }, 39047 },
-	{ 1, 0, 0, 0, { 352, 448, 352 }, 39058 },
-	{ 1, 0, 0, 0, { 384, 480, 384 }, 39064 },
-	{ 1, 0, 0, 0, { 416, 512, 416 }, 39070 },
-	{ 1, 0, 0, 0, { 448, 544, 448 }, 39076 },
-	{ 1, 0, 0, 0, { 480, 576, 480 }, 39082 },
-	{ 1, 0, 0, 0, { 512, 608, 512 }, 39093 },
-	{ 1, 0, 0, 0, { 544, 640, 544 }, 39104 },
-	{ 1, 0, 0, 0, { 576, 672, 576 }, 39114 },
-	{ 1, 0, 0, 0, { 608, 704, 608 }, 39124 },
-	{ 1, 0, 0, 0, { 640, 736, 640 }, 39138 },
-	{ 1, 0, 0, 0, { 672, 768, 672 }, 39152 },
-	{ 1, 0, 0, 0, { 704, 800, 704 }, 39166 },
-	{ 1, 0, 0, 0, { 736, 832, 736 }, 39180 },
-	{ 770, 0, 0, 0, { 768, 864, 768 }, 39187 },
-	{ 770, 0, 0, 0, { 800, 896, 800 }, 39194 },
-	{ 771, 0, 0, 0, { 832, 928, 832 }, 39205 },
-	{ 762, 0, 0, 0, { 0, 0, 0 }, 39214 },
-	{ 762, 0, 0, 0, { 32, 64, 32 }, 39219 },
-	{ 762, 0, 0, 0, { 64, 128, 64 }, 39224 },
-	{ 762, 0, 0, 0, { 96, 192, 96 }, 39229 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33362 /* num */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33366 /* den */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33370 /* def */ },
+	{ 21, 0, 0, 0, { 32, 64, 32 }, 33374 /* size_min */ },
+	{ 21, 0, 0, 0, { 64, 96, 64 }, 33383 /* size_max */ },
+	{ 22, 0, 0, 0, { 96, 128, 96 }, 33392 /* sep */ },
+	{ 16, 0, 0, 0, { 0, 0, 0 }, 33396 /* i64 */ },
+	{ 17, 0, 0, 0, { 0, 0, 0 }, 33400 /* dbl */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33404 /* str */ },
+	{ 18, 0, 0, 0, { 0, 0, 0 }, 33408 /* q */ },
+	{ 19, 0, 0, 0, { 0, 0, 0 }, 33410 /* arr */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 33419 /* help */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 33424 /* offset */ },
+	{ 14, 0, 0, 0, { 96, 160, 96 }, 33431 /* type */ },
+	{ 15, 0, 0, 0, { 128, 192, 128 }, 33436 /* default_val */ },
+	{ 17, 0, 0, 0, { 192, 256, 192 }, 33448 /* min */ },
+	{ 17, 0, 0, 0, { 256, 320, 256 }, 33452 /* max */ },
+	{ 1, 0, 0, 0, { 320, 384, 320 }, 33456 /* flags */ },
+	{ 6, 0, 0, 0, { 352, 448, 352 }, 33462 /* unit */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33404 /* str */ },
+	{ 17, 0, 0, 0, { 32, 64, 32 }, 33467 /* value_min */ },
+	{ 17, 0, 0, 0, { 96, 128, 96 }, 33477 /* value_max */ },
+	{ 17, 0, 0, 0, { 160, 192, 160 }, 33487 /* component_min */ },
+	{ 17, 0, 0, 0, { 224, 256, 224 }, 33501 /* component_max */ },
+	{ 1, 0, 0, 0, { 288, 320, 288 }, 33515 /* is_range */ },
+	{ 31, 0, 0, 0, { 0, 0, 0 }, 33524 /* range */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 33530 /* nb_ranges */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 33540 /* nb_components */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33554 /* class_name */ },
+	{ 8, 0, 0, 0, { 32, 64, 32 }, 33565 /* item_name */ },
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 33575 /* option */ },
+	{ 1, 0, 0, 0, { 96, 192, 96 }, 33582 /* version */ },
+	{ 1, 0, 0, 0, { 128, 224, 128 }, 33590 /* log_level_offset_offset */ },
+	{ 1, 0, 0, 0, { 160, 256, 160 }, 33614 /* parent_log_context_offset */ },
+	{ 23, 0, 0, 0, { 192, 288, 192 }, 33640 /* category */ },
+	{ 24, 0, 0, 0, { 224, 320, 224 }, 33649 /* get_category */ },
+	{ 26, 0, 0, 0, { 256, 384, 256 }, 33662 /* query_ranges */ },
+	{ 34, 0, 0, 0, { 288, 448, 288 }, 33675 /* child_next */ },
+	{ 36, 0, 0, 0, { 320, 512, 320 }, 33686 /* child_class_iterate */ },
+	{ 1, 0, 0, 0, { 352, 576, 352 }, 33706 /* state_flags_offset */ },
+	{ 43, 0, EMU_HL_FA_COUNT_FIELD, 1, { 0, 0, 0 }, 33725 /* data */ },
+	{ 47, 0, 0, 0, { 32, 64, 32 }, 33730 /* size */ },
+	{ 48, 0, 0, 0, { 64, 128, 64 }, 33431 /* type */ },
+	{ 61, 0, 0, 0, { 0, 0, 0 }, 33735 /* id */ },
+	{ 62, 0, 0, 0, { 32, 32, 32 }, 33414 /* name */ },
+	{ 10, 0, 0, 0, { 160, 192, 160 }, 33738 /* opaque */ },
+	{ 58, 0, 0, 0, { 0, 0, 0 }, 33745 /* mask */ },
+	{ 59, 0, 0, 0, { 0, 0, 0 }, 33750 /* map */ },
+	{ 56, 0, 0, 0, { 0, 0, 0 }, 33754 /* order */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33760 /* nb_channels */ },
+	{ 57, 0, 0, 0, { 64, 64, 64 }, 33772 /* u */ },
+	{ 10, 0, 0, 0, { 128, 128, 128 }, 33738 /* opaque */ },
+	{ 41, 0, 0, 0, { 0, 0, 0 }, 33774 /* codec_type */ },
+	{ 42, 0, 0, 0, { 32, 32, 32 }, 33785 /* codec_id */ },
+	{ 21, 0, 0, 0, { 64, 64, 64 }, 33794 /* codec_tag */ },
+	{ 43, 0, 0, 0, { 96, 128, 96 }, 33804 /* extradata */ },
+	{ 1, 0, 0, 0, { 128, 192, 128 }, 33814 /* extradata_size */ },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 6, { 160, 256, 160 }, 33829 /* coded_side_data */ },
+	{ 1, 0, 0, 0, { 192, 320, 192 }, 33845 /* nb_coded_side_data */ },
+	{ 1, 0, 0, 0, { 224, 352, 224 }, 33864 /* format */ },
+	{ 16, 0, 0, 0, { 256, 384, 256 }, 33871 /* bit_rate */ },
+	{ 1, 0, 0, 0, { 320, 448, 320 }, 33880 /* bits_per_coded_sample */ },
+	{ 1, 0, 0, 0, { 352, 480, 352 }, 33902 /* bits_per_raw_sample */ },
+	{ 1, 0, 0, 0, { 384, 512, 384 }, 33922 /* profile */ },
+	{ 1, 0, 0, 0, { 416, 544, 416 }, 33930 /* level */ },
+	{ 1, 0, 0, 0, { 448, 576, 448 }, 33936 /* width */ },
+	{ 1, 0, 0, 0, { 480, 608, 480 }, 33942 /* height */ },
+	{ 18, 0, 0, 0, { 512, 640, 512 }, 33949 /* sample_aspect_ratio */ },
+	{ 18, 0, 0, 0, { 576, 704, 576 }, 33969 /* framerate */ },
+	{ 49, 0, 0, 0, { 640, 768, 640 }, 33979 /* field_order */ },
+	{ 50, 0, 0, 0, { 672, 800, 672 }, 33991 /* color_range */ },
+	{ 51, 0, 0, 0, { 704, 832, 704 }, 34003 /* color_primaries */ },
+	{ 52, 0, 0, 0, { 736, 864, 736 }, 34019 /* color_trc */ },
+	{ 53, 0, 0, 0, { 768, 896, 768 }, 34029 /* color_space */ },
+	{ 54, 0, 0, 0, { 800, 928, 800 }, 34041 /* chroma_location */ },
+	{ 1, 0, 0, 0, { 832, 960, 832 }, 34057 /* video_delay */ },
+	{ 55, 0, 0, 0, { 864, 1024, 864 }, 34069 /* ch_layout */ },
+	{ 1, 0, 0, 0, { 1024, 1216, 1024 }, 34079 /* sample_rate */ },
+	{ 1, 0, 0, 0, { 1056, 1248, 1056 }, 34091 /* block_align */ },
+	{ 1, 0, 0, 0, { 1088, 1280, 1088 }, 34103 /* frame_size */ },
+	{ 1, 0, 0, 0, { 1120, 1312, 1120 }, 34114 /* initial_padding */ },
+	{ 1, 0, 0, 0, { 1152, 1344, 1152 }, 34130 /* trailing_padding */ },
+	{ 1, 0, 0, 0, { 1184, 1376, 1184 }, 34147 /* seek_preroll */ },
+	{ 63, 0, 0, 0, { 1216, 1408, 1216 }, 34160 /* alpha_mode */ },
+	{ 70, 0, 0, 0, { 0, 0, 0 }, 34171 /* buffer */ },
+	{ 43, 0, 0, 0, { 32, 64, 32 }, 33725 /* data */ },
+	{ 47, 0, 0, 0, { 64, 128, 64 }, 33730 /* size */ },
+	{ 68, 0, 0, 0, { 0, 0, 0 }, 34178 /* buf */ },
+	{ 16, 0, 0, 0, { 32, 64, 32 }, 34182 /* pts */ },
+	{ 16, 0, 0, 0, { 96, 128, 96 }, 34186 /* dts */ },
+	{ 43, 0, 0, 0, { 160, 192, 160 }, 33725 /* data */ },
+	{ 1, 0, 0, 0, { 192, 256, 192 }, 33730 /* size */ },
+	{ 1, 0, 0, 0, { 224, 288, 224 }, 34190 /* stream_index */ },
+	{ 1, 0, 0, 0, { 256, 320, 256 }, 33456 /* flags */ },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 384, 288 }, 34203 /* side_data */ },
+	{ 1, 0, 0, 0, { 320, 448, 320 }, 34213 /* side_data_elems */ },
+	{ 16, 0, 0, 0, { 352, 512, 352 }, 34229 /* duration */ },
+	{ 16, 0, 0, 0, { 416, 576, 416 }, 34238 /* pos */ },
+	{ 10, 0, 0, 0, { 480, 640, 480 }, 33738 /* opaque */ },
+	{ 68, 0, 0, 0, { 512, 704, 512 }, 34242 /* opaque_ref */ },
+	{ 18, 0, 0, 0, { 544, 768, 544 }, 34253 /* time_base */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 34272 /* index */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 33735 /* id */ },
+	{ 39, 0, 0, 0, { 96, 128, 96 }, 34278 /* codecpar */ },
+	{ 10, 0, 0, 0, { 128, 192, 128 }, 34287 /* priv_data */ },
+	{ 18, 0, 0, 0, { 160, 256, 160 }, 34253 /* time_base */ },
+	{ 16, 0, 0, 0, { 224, 320, 224 }, 34297 /* start_time */ },
+	{ 16, 0, 0, 0, { 288, 384, 288 }, 34229 /* duration */ },
+	{ 16, 0, 0, 0, { 352, 448, 352 }, 34308 /* nb_frames */ },
+	{ 1, 0, 0, 0, { 416, 512, 416 }, 34318 /* disposition */ },
+	{ 64, 0, 0, 0, { 448, 544, 448 }, 34330 /* discard */ },
+	{ 18, 0, 0, 0, { 480, 576, 480 }, 33949 /* sample_aspect_ratio */ },
+	{ 65, 0, 0, 0, { 544, 640, 544 }, 34338 /* metadata */ },
+	{ 18, 0, 0, 0, { 576, 704, 576 }, 34347 /* avg_frame_rate */ },
+	{ 67, 0, 0, 0, { 640, 768, 640 }, 34362 /* attached_pic */ },
+	{ 1, 0, 0, 0, { 1248, 1600, 1248 }, 34375 /* event_flags */ },
+	{ 18, 0, 0, 0, { 1280, 1632, 1280 }, 34387 /* r_frame_rate */ },
+	{ 1, 0, 0, 0, { 1344, 1696, 1344 }, 34400 /* pts_wrap_bits */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 43, 0, 0, 0, { 32, 64, 32 }, 34171 /* buffer */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34414 /* buffer_size */ },
+	{ 43, 0, 0, 0, { 96, 192, 96 }, 34426 /* buf_ptr */ },
+	{ 43, 0, 0, 0, { 128, 256, 128 }, 34434 /* buf_end */ },
+	{ 10, 0, 0, 0, { 160, 320, 160 }, 33738 /* opaque */ },
+	{ 79, 0, 0, 0, { 192, 384, 192 }, 34442 /* read_packet */ },
+	{ 81, 0, 0, 0, { 224, 448, 224 }, 34454 /* write_packet */ },
+	{ 85, 0, 0, 0, { 256, 512, 256 }, 34467 /* seek */ },
+	{ 16, 0, 0, 0, { 288, 576, 288 }, 34238 /* pos */ },
+	{ 1, 0, 0, 0, { 352, 640, 352 }, 34472 /* eof_reached */ },
+	{ 1, 0, 0, 0, { 384, 672, 384 }, 34484 /* error */ },
+	{ 1, 0, 0, 0, { 416, 704, 416 }, 34490 /* write_flag */ },
+	{ 1, 0, 0, 0, { 448, 736, 448 }, 34501 /* max_packet_size */ },
+	{ 1, 0, 0, 0, { 480, 768, 480 }, 34517 /* min_packet_size */ },
+	{ 87, 0, 0, 0, { 512, 832, 512 }, 34533 /* checksum */ },
+	{ 43, 0, 0, 0, { 544, 896, 544 }, 34542 /* checksum_ptr */ },
+	{ 88, 0, 0, 0, { 576, 960, 576 }, 34555 /* update_checksum */ },
+	{ 90, 0, 0, 0, { 608, 1024, 608 }, 34571 /* read_pause */ },
+	{ 92, 0, 0, 0, { 640, 1088, 640 }, 34582 /* read_seek */ },
+	{ 1, 0, 0, 0, { 672, 1152, 672 }, 34592 /* seekable */ },
+	{ 1, 0, 0, 0, { 704, 1184, 704 }, 34601 /* direct */ },
+	{ 6, 0, 0, 0, { 736, 1216, 736 }, 34608 /* protocol_whitelist */ },
+	{ 6, 0, 0, 0, { 768, 1280, 768 }, 34627 /* protocol_blacklist */ },
+	{ 94, 0, 0, 0, { 800, 1344, 800 }, 34646 /* write_data_type */ },
+	{ 1, 0, 0, 0, { 832, 1408, 832 }, 34662 /* ignore_boundary_point */ },
+	{ 43, 0, 0, 0, { 864, 1472, 864 }, 34684 /* buf_ptr_max */ },
+	{ 16, 0, 0, 0, { 896, 1536, 896 }, 34696 /* bytes_read */ },
+	{ 16, 0, 0, 0, { 960, 1600, 960 }, 34707 /* bytes_written */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33922 /* profile */ },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 33414 /* name */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 34721 /* long_name */ },
+	{ 41, 0, 0, 0, { 64, 128, 64 }, 33431 /* type */ },
+	{ 42, 0, 0, 0, { 96, 160, 96 }, 33735 /* id */ },
+	{ 1, 0, 0, 0, { 128, 192, 128 }, 34731 /* capabilities */ },
+	{ 44, 0, 0, 0, { 160, 224, 160 }, 34744 /* max_lowres */ },
+	{ 4, 0, 0, 0, { 192, 256, 192 }, 34755 /* priv_class */ },
+	{ 165, 0, 0, 0, { 224, 320, 224 }, 34766 /* profiles */ },
+	{ 6, 0, 0, 0, { 256, 384, 256 }, 34775 /* wrapper_name */ },
+	{ 16, 0, 0, 0, { 0, 0, 0 }, 34788 /* max_bitrate */ },
+	{ 16, 0, 0, 0, { 64, 64, 64 }, 34800 /* min_bitrate */ },
+	{ 16, 0, 0, 0, { 128, 128, 128 }, 34812 /* avg_bitrate */ },
+	{ 16, 0, 0, 0, { 192, 192, 192 }, 34414 /* buffer_size */ },
+	{ 58, 0, 0, 0, { 256, 256, 256 }, 34824 /* vbv_delay */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 34721 /* long_name */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 33456 /* flags */ },
+	{ 6, 0, 0, 0, { 96, 192, 96 }, 34834 /* extensions */ },
+	{ 156, 0, 0, 0, { 128, 256, 128 }, 33794 /* codec_tag */ },
+	{ 4, 0, 0, 0, { 160, 320, 160 }, 34755 /* priv_class */ },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 34845 /* mime_type */ },
+	{ 126, 0, 0, 0, { 0, 0, 0 }, 34855 /* key */ },
+	{ 126, 0, 0, 0, { 32, 64, 32 }, 34859 /* value */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 34721 /* long_name */ },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 34845 /* mime_type */ },
+	{ 6, 0, 0, 0, { 96, 192, 96 }, 34834 /* extensions */ },
+	{ 42, 0, 0, 0, { 128, 256, 128 }, 34865 /* audio_codec */ },
+	{ 42, 0, 0, 0, { 160, 288, 160 }, 34877 /* video_codec */ },
+	{ 42, 0, 0, 0, { 192, 320, 192 }, 34889 /* subtitle_codec */ },
+	{ 1, 0, 0, 0, { 224, 352, 224 }, 33456 /* flags */ },
+	{ 156, 0, 0, 0, { 256, 384, 256 }, 33794 /* codec_tag */ },
+	{ 4, 0, 0, 0, { 288, 448, 288 }, 34755 /* priv_class */ },
+	{ 21, 0, 0, 0, { 0, 0, 0 }, 34904 /* idx */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 34908 /* horizontal */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 34919 /* vertical */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 21, 0, 0, 0, { 32, 64, 32 }, 34928 /* nb_tiles */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 34937 /* coded_width */ },
+	{ 1, 0, 0, 0, { 96, 128, 96 }, 34949 /* coded_height */ },
+	{ 221, 0, 0, 0, { 128, 192, 128 }, 34962 /* offsets */ },
+	{ 223, 0, 0, 0, { 160, 256, 160 }, 34970 /* background */ },
+	{ 1, 0, 0, 0, { 192, 288, 192 }, 34981 /* horizontal_offset */ },
+	{ 1, 0, 0, 0, { 224, 320, 224 }, 34999 /* vertical_offset */ },
+	{ 1, 0, 0, 0, { 256, 352, 256 }, 33936 /* width */ },
+	{ 1, 0, 0, 0, { 288, 384, 288 }, 33942 /* height */ },
+	{ 45, 0, 0, 0, { 320, 448, 320 }, 33829 /* coded_side_data */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 33845 /* nb_coded_side_data */ },
+	{ 21, 0, 0, 0, { 0, 0, 0 }, 35015 /* el_index */ },
+	{ 21, 0, 0, 0, { 0, 0, 0 }, 35024 /* lcevc_index */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 226, 0, 0, 0, { 32, 64, 32 }, 7432 /* union AVStreamGroupLayeredVideo::(anonymous at /usr/include/libavformat/avformat.h:1113:5) */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 33936 /* width */ },
+	{ 1, 0, 0, 0, { 96, 128, 96 }, 33942 /* height */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 21, 0, 0, 0, { 32, 64, 32 }, 35036 /* metadata_index */ },
+	{ 215, 0, 0, 0, { 0, 0, 0 }, 35051 /* iamf_audio_element */ },
+	{ 217, 0, 0, 0, { 0, 0, 0 }, 35070 /* iamf_mix_presentation */ },
+	{ 219, 0, 0, 0, { 0, 0, 0 }, 35092 /* tile_grid */ },
+	{ 224, 0, 0, 0, { 0, 0, 0 }, 35102 /* layered_video */ },
+	{ 224, 0, 0, 0, { 0, 0, 0 }, 35116 /* lcevc */ },
+	{ 227, 0, 0, 0, { 0, 0, 0 }, 35122 /* tref */ },
+	{ 2, 0, 0, 0, { 0, 0, 0 }, 35127 /* stream */ },
+	{ 211, 0, 0, 0, { 0, 0, 0 }, 35134 /* stream_group */ },
+	{ 232, 0, 0, 0, { 0, 0, 0 }, 33431 /* type */ },
+	{ 233, 0, 0, 0, { 32, 64, 32 }, 7686 /* union AVStreamGroupEntry::(anonymous at /usr/include/libavformat/avformat.h:1181:5) */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 10, 0, 0, 0, { 32, 64, 32 }, 34287 /* priv_data */ },
+	{ 21, 0, 0, 0, { 64, 128, 64 }, 34272 /* index */ },
+	{ 16, 0, 0, 0, { 96, 192, 96 }, 33735 /* id */ },
+	{ 213, 0, 0, 0, { 160, 256, 160 }, 33431 /* type */ },
+	{ 214, 0, 0, 0, { 192, 320, 192 }, 35147 /* params */ },
+	{ 65, 0, 0, 0, { 224, 384, 224 }, 34338 /* metadata */ },
+	{ 21, 0, 0, 0, { 256, 448, 256 }, 35154 /* nb_streams */ },
+	{ 209, 0, 0, 0, { 288, 512, 288 }, 35165 /* streams */ },
+	{ 1, 0, 0, 0, { 320, 576, 320 }, 34318 /* disposition */ },
+	{ 21, 0, 0, 0, { 352, 608, 352 }, 35173 /* nb_entries */ },
+	{ 229, 0, 0, 0, { 384, 640, 384 }, 35184 /* entries */ },
+	{ 45, 0, 0, 0, { 416, 704, 416 }, 33829 /* coded_side_data */ },
+	{ 1, 0, 0, 0, { 448, 768, 448 }, 33845 /* nb_coded_side_data */ },
+	{ 16, 0, 0, 0, { 0, 0, 0 }, 33735 /* id */ },
+	{ 18, 0, 0, 0, { 64, 64, 64 }, 34253 /* time_base */ },
+	{ 16, 0, 0, 0, { 128, 128, 128 }, 35192 /* start */ },
+	{ 16, 0, 0, 0, { 192, 192, 192 }, 35198 /* end */ },
+	{ 65, 0, 0, 0, { 256, 256, 256 }, 34338 /* metadata */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33735 /* id */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33456 /* flags */ },
+	{ 64, 0, 0, 0, { 64, 64, 64 }, 34330 /* discard */ },
+	{ 161, 0, EMU_HL_FA_COUNT_FIELD, 4, { 96, 128, 96 }, 34190 /* stream_index */ },
+	{ 21, 0, 0, 0, { 128, 192, 128 }, 35202 /* nb_stream_indexes */ },
+	{ 65, 0, 0, 0, { 160, 256, 160 }, 34338 /* metadata */ },
+	{ 1, 0, 0, 0, { 192, 320, 192 }, 35220 /* program_num */ },
+	{ 1, 0, 0, 0, { 224, 352, 224 }, 35232 /* pmt_pid */ },
+	{ 1, 0, 0, 0, { 256, 384, 256 }, 35240 /* pcr_pid */ },
+	{ 1, 0, 0, 0, { 288, 416, 288 }, 35248 /* pmt_version */ },
+	{ 16, 0, 0, 0, { 320, 448, 320 }, 34297 /* start_time */ },
+	{ 16, 0, 0, 0, { 384, 512, 384 }, 35260 /* end_time */ },
+	{ 16, 0, 0, 0, { 448, 576, 448 }, 35269 /* pts_wrap_reference */ },
+	{ 1, 0, 0, 0, { 512, 640, 512 }, 35288 /* pts_wrap_behavior */ },
+	{ 241, 0, 0, 0, { 0, 0, 0 }, 35306 /* callback */ },
+	{ 10, 0, 0, 0, { 32, 64, 32 }, 33738 /* opaque */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 186, 0, 0, 0, { 32, 64, 32 }, 35315 /* iformat */ },
+	{ 207, 0, 0, 0, { 64, 128, 64 }, 35323 /* oformat */ },
+	{ 10, 0, 0, 0, { 96, 192, 96 }, 34287 /* priv_data */ },
+	{ 77, 0, 0, 0, { 128, 256, 128 }, 35331 /* pb */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 35334 /* ctx_flags */ },
+	{ 21, 0, 0, 0, { 192, 352, 192 }, 35154 /* nb_streams */ },
+	{ 209, 0, EMU_HL_FA_COUNT_FIELD, 6, { 224, 384, 224 }, 35165 /* streams */ },
+	{ 21, 0, 0, 0, { 256, 448, 256 }, 35344 /* nb_stream_groups */ },
+	{ 210, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 512, 288 }, 35361 /* stream_groups */ },
+	{ 21, 0, 0, 0, { 320, 576, 320 }, 35375 /* nb_chapters */ },
+	{ 234, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 640, 352 }, 35387 /* chapters */ },
+	{ 126, 0, 0, 0, { 384, 704, 384 }, 35396 /* url */ },
+	{ 16, 0, 0, 0, { 416, 768, 416 }, 34297 /* start_time */ },
+	{ 16, 0, 0, 0, { 480, 832, 480 }, 34229 /* duration */ },
+	{ 16, 0, 0, 0, { 544, 896, 544 }, 33871 /* bit_rate */ },
+	{ 21, 0, 0, 0, { 608, 960, 608 }, 35400 /* packet_size */ },
+	{ 1, 0, 0, 0, { 640, 992, 640 }, 35412 /* max_delay */ },
+	{ 1, 0, 0, 0, { 672, 1024, 672 }, 33456 /* flags */ },
+	{ 16, 0, 0, 0, { 704, 1088, 704 }, 35422 /* probesize */ },
+	{ 16, 0, 0, 0, { 768, 1152, 768 }, 35432 /* max_analyze_duration */ },
+	{ 83, 0, 0, 0, { 832, 1216, 832 }, 34855 /* key */ },
+	{ 1, 0, 0, 0, { 864, 1280, 864 }, 35453 /* keylen */ },
+	{ 21, 0, 0, 0, { 896, 1312, 896 }, 35460 /* nb_programs */ },
+	{ 237, 0, EMU_HL_FA_COUNT_FIELD, 23, { 928, 1344, 928 }, 35472 /* programs */ },
+	{ 42, 0, 0, 0, { 960, 1408, 960 }, 35481 /* video_codec_id */ },
+	{ 42, 0, 0, 0, { 992, 1440, 992 }, 35496 /* audio_codec_id */ },
+	{ 42, 0, 0, 0, { 1024, 1472, 1024 }, 35511 /* subtitle_codec_id */ },
+	{ 42, 0, 0, 0, { 1056, 1504, 1056 }, 35529 /* data_codec_id */ },
+	{ 65, 0, 0, 0, { 1088, 1536, 1088 }, 34338 /* metadata */ },
+	{ 16, 0, 0, 0, { 1120, 1600, 1120 }, 35543 /* start_time_realtime */ },
+	{ 1, 0, 0, 0, { 1184, 1664, 1184 }, 35563 /* fps_probe_size */ },
+	{ 1, 0, 0, 0, { 1216, 1696, 1216 }, 35578 /* error_recognition */ },
+	{ 240, 0, 0, 0, { 1248, 1728, 1248 }, 35596 /* interrupt_callback */ },
+	{ 1, 0, 0, 0, { 1312, 1856, 1312 }, 35615 /* debug */ },
+	{ 1, 0, 0, 0, { 1344, 1888, 1344 }, 35621 /* max_streams */ },
+	{ 21, 0, 0, 0, { 1376, 1920, 1376 }, 35633 /* max_index_size */ },
+	{ 21, 0, 0, 0, { 1408, 1952, 1408 }, 35648 /* max_picture_buffer */ },
+	{ 16, 0, 0, 0, { 1440, 1984, 1440 }, 35667 /* max_interleave_delta */ },
+	{ 1, 0, 0, 0, { 1504, 2048, 1504 }, 35688 /* max_ts_probe */ },
+	{ 1, 0, 0, 0, { 1536, 2080, 1536 }, 35701 /* max_chunk_duration */ },
+	{ 1, 0, 0, 0, { 1568, 2112, 1568 }, 35720 /* max_chunk_size */ },
+	{ 1, 0, 0, 0, { 1600, 2144, 1600 }, 35735 /* max_probe_packets */ },
+	{ 1, 0, 0, 0, { 1632, 2176, 1632 }, 35753 /* strict_std_compliance */ },
+	{ 1, 0, 0, 0, { 1664, 2208, 1664 }, 34375 /* event_flags */ },
+	{ 1, 0, 0, 0, { 1696, 2240, 1696 }, 35775 /* avoid_negative_ts */ },
+	{ 1, 0, 0, 0, { 1728, 2272, 1728 }, 35793 /* audio_preload */ },
+	{ 1, 0, 0, 0, { 1760, 2304, 1760 }, 35807 /* use_wallclock_as_timestamps */ },
+	{ 1, 0, 0, 0, { 1792, 2336, 1792 }, 35835 /* skip_estimate_duration_from_pts */ },
+	{ 1, 0, 0, 0, { 1824, 2368, 1824 }, 35867 /* avio_flags */ },
+	{ 243, 0, 0, 0, { 1856, 2400, 1856 }, 35878 /* duration_estimation_method */ },
+	{ 16, 0, 0, 0, { 1888, 2432, 1888 }, 35905 /* skip_initial_bytes */ },
+	{ 21, 0, 0, 0, { 1952, 2496, 1952 }, 35924 /* correct_ts_overflow */ },
+	{ 1, 0, 0, 0, { 1984, 2528, 1984 }, 35944 /* seek2any */ },
+	{ 1, 0, 0, 0, { 2016, 2560, 2016 }, 35953 /* flush_packets */ },
+	{ 1, 0, 0, 0, { 2048, 2592, 2048 }, 35967 /* probe_score */ },
+	{ 1, 0, 0, 0, { 2080, 2624, 2080 }, 35979 /* format_probesize */ },
+	{ 126, 0, 0, 0, { 2112, 2688, 2112 }, 35996 /* codec_whitelist */ },
+	{ 126, 0, 0, 0, { 2144, 2752, 2144 }, 36012 /* format_whitelist */ },
+	{ 126, 0, 0, 0, { 2176, 2816, 2176 }, 34608 /* protocol_whitelist */ },
+	{ 126, 0, 0, 0, { 2208, 2880, 2208 }, 34627 /* protocol_blacklist */ },
+	{ 1, 0, 0, 0, { 2240, 2944, 2240 }, 36029 /* io_repositioned */ },
+	{ 163, 0, 0, 0, { 2272, 3008, 2272 }, 34877 /* video_codec */ },
+	{ 163, 0, 0, 0, { 2304, 3072, 2304 }, 34865 /* audio_codec */ },
+	{ 163, 0, 0, 0, { 2336, 3136, 2336 }, 34889 /* subtitle_codec */ },
+	{ 163, 0, 0, 0, { 2368, 3200, 2368 }, 36045 /* data_codec */ },
+	{ 1, 0, 0, 0, { 2400, 3264, 2400 }, 36056 /* metadata_header_padding */ },
+	{ 10, 0, 0, 0, { 2432, 3328, 2432 }, 33738 /* opaque */ },
+	{ 244, 0, 0, 0, { 2464, 3392, 2464 }, 36080 /* control_message_cb */ },
+	{ 16, 0, 0, 0, { 2496, 3456, 2496 }, 36099 /* output_ts_offset */ },
+	{ 43, 0, 0, 0, { 2560, 3520, 2560 }, 36116 /* dump_separator */ },
+	{ 246, 0, 0, 0, { 2592, 3584, 2592 }, 36131 /* io_open */ },
+	{ 249, 0, 0, 0, { 2624, 3648, 2624 }, 36139 /* io_close2 */ },
+	{ 16, 0, 0, 0, { 2656, 3712, 2656 }, 36149 /* duration_probesize */ },
+	{ 126, 0, 0, 0, { 2720, 3776, 2720 }, 33414 /* name */ },
+	{ 1, 0, 0, 0, { 2752, 3840, 2752 }, 36168 /* recursion_limit */ },
+	{ 277, 0, 0, 0, { 0, 0, 0 }, 33431 /* type */ },
+	{ 43, 0, EMU_HL_FA_COUNT_FIELD, 2, { 32, 64, 32 }, 33725 /* data */ },
+	{ 47, 0, 0, 0, { 64, 128, 64 }, 33730 /* size */ },
+	{ 65, 0, 0, 0, { 96, 192, 96 }, 34338 /* metadata */ },
+	{ 68, 0, 0, 0, { 128, 256, 128 }, 34178 /* buf */ },
+	{ 269, 0, 0, 0, { 0, 0, 0 }, 33725 /* data */ },
+	{ 270, 0, 0, 0, { 256, 512, 256 }, 36184 /* linesize */ },
+	{ 271, 0, 0, 0, { 512, 768, 512 }, 36193 /* extended_data */ },
+	{ 1, 0, 0, 0, { 544, 832, 544 }, 33936 /* width */ },
+	{ 1, 0, 0, 0, { 576, 864, 576 }, 33942 /* height */ },
+	{ 1, 0, 0, 0, { 608, 896, 608 }, 36207 /* nb_samples */ },
+	{ 1, 0, 0, 0, { 640, 928, 640 }, 33864 /* format */ },
+	{ 272, 0, 0, 0, { 672, 960, 672 }, 36218 /* pict_type */ },
+	{ 18, 0, 0, 0, { 704, 992, 704 }, 33949 /* sample_aspect_ratio */ },
+	{ 16, 0, 0, 0, { 768, 1088, 768 }, 34182 /* pts */ },
+	{ 16, 0, 0, 0, { 832, 1152, 832 }, 36228 /* pkt_dts */ },
+	{ 18, 0, 0, 0, { 896, 1216, 896 }, 34253 /* time_base */ },
+	{ 1, 0, 0, 0, { 960, 1280, 960 }, 36236 /* quality */ },
+	{ 10, 0, 0, 0, { 992, 1344, 992 }, 33738 /* opaque */ },
+	{ 1, 0, 0, 0, { 1024, 1408, 1024 }, 36244 /* repeat_pict */ },
+	{ 1, 0, 0, 0, { 1056, 1440, 1056 }, 34079 /* sample_rate */ },
+	{ 273, 0, 0, 0, { 1088, 1472, 1088 }, 34178 /* buf */ },
+	{ 107, 0, 0, 0, { 1344, 1984, 1344 }, 36256 /* extended_buf */ },
+	{ 1, 0, 0, 0, { 1376, 2048, 1376 }, 36269 /* nb_extended_buf */ },
+	{ 274, 0, EMU_HL_FA_COUNT_FIELD, 20, { 1408, 2112, 1408 }, 34203 /* side_data */ },
+	{ 1, 0, 0, 0, { 1440, 2176, 1440 }, 36285 /* nb_side_data */ },
+	{ 1, 0, 0, 0, { 1472, 2208, 1472 }, 33456 /* flags */ },
+	{ 50, 0, 0, 0, { 1504, 2240, 1504 }, 33991 /* color_range */ },
+	{ 51, 0, 0, 0, { 1536, 2272, 1536 }, 34003 /* color_primaries */ },
+	{ 52, 0, 0, 0, { 1568, 2304, 1568 }, 34019 /* color_trc */ },
+	{ 53, 0, 0, 0, { 1600, 2336, 1600 }, 36298 /* colorspace */ },
+	{ 54, 0, 0, 0, { 1632, 2368, 1632 }, 34041 /* chroma_location */ },
+	{ 16, 0, 0, 0, { 1664, 2432, 1664 }, 36309 /* best_effort_timestamp */ },
+	{ 65, 0, 0, 0, { 1728, 2496, 1728 }, 34338 /* metadata */ },
+	{ 1, 0, 0, 0, { 1760, 2560, 1760 }, 36331 /* decode_error_flags */ },
+	{ 68, 0, 0, 0, { 1792, 2624, 1792 }, 36350 /* hw_frames_ctx */ },
+	{ 68, 0, 0, 0, { 1824, 2688, 1824 }, 34242 /* opaque_ref */ },
+	{ 47, 0, 0, 0, { 1856, 2752, 1856 }, 36364 /* crop_top */ },
+	{ 47, 0, 0, 0, { 1888, 2816, 1888 }, 36373 /* crop_bottom */ },
+	{ 47, 0, 0, 0, { 1920, 2880, 1920 }, 36385 /* crop_left */ },
+	{ 47, 0, 0, 0, { 1952, 2944, 1952 }, 36395 /* crop_right */ },
+	{ 10, 0, 0, 0, { 1984, 3008, 1984 }, 36406 /* private_ref */ },
+	{ 55, 0, 0, 0, { 2016, 3072, 2016 }, 34069 /* ch_layout */ },
+	{ 16, 0, 0, 0, { 2176, 3264, 2176 }, 34229 /* duration */ },
+	{ 63, 0, 0, 0, { 2240, 3328, 2240 }, 34160 /* alpha_mode */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 21, 0, 0, 0, { 32, 64, 32 }, 36418 /* props */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 36424 /* start_frame */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 36436 /* end_frame */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 36446 /* qscale */ },
+	{ 322, 0, 0, 0, { 96, 96, 96 }, 36453 /* quality_factor */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 41, 0, 0, 0, { 32, 64, 32 }, 33431 /* type */ },
+	{ 42, 0, 0, 0, { 64, 96, 64 }, 33735 /* id */ },
+	{ 257, 0, 0, 0, { 96, 128, 96 }, 36468 /* pix_fmt */ },
+	{ 1, 0, 0, 0, { 128, 160, 128 }, 34731 /* capabilities */ },
+	{ 42, 0, 0, 0, { 0, 0, 0 }, 33735 /* id */ },
+	{ 41, 0, 0, 0, { 32, 32, 32 }, 33431 /* type */ },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 33414 /* name */ },
+	{ 6, 0, 0, 0, { 96, 128, 96 }, 34721 /* long_name */ },
+	{ 1, 0, 0, 0, { 128, 192, 128 }, 36418 /* props */ },
+	{ 343, 0, 0, 0, { 160, 256, 160 }, 36476 /* mime_types */ },
+	{ 165, 0, 0, 0, { 192, 320, 192 }, 34766 /* profiles */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 36487 /* log_level_offset */ },
+	{ 41, 0, 0, 0, { 64, 96, 64 }, 33774 /* codec_type */ },
+	{ 163, 0, 0, 0, { 96, 128, 96 }, 36504 /* codec */ },
+	{ 42, 0, 0, 0, { 128, 192, 128 }, 33785 /* codec_id */ },
+	{ 21, 0, 0, 0, { 160, 224, 160 }, 33794 /* codec_tag */ },
+	{ 10, 0, 0, 0, { 192, 256, 192 }, 34287 /* priv_data */ },
+	{ 314, 0, 0, 0, { 224, 320, 224 }, 36510 /* internal */ },
+	{ 10, 0, 0, 0, { 256, 384, 256 }, 33738 /* opaque */ },
+	{ 16, 0, 0, 0, { 288, 448, 288 }, 33871 /* bit_rate */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 33456 /* flags */ },
+	{ 1, 0, 0, 0, { 384, 544, 384 }, 36519 /* flags2 */ },
+	{ 43, 0, 0, 0, { 416, 576, 416 }, 33804 /* extradata */ },
+	{ 1, 0, 0, 0, { 448, 640, 448 }, 33814 /* extradata_size */ },
+	{ 18, 0, 0, 0, { 480, 672, 480 }, 34253 /* time_base */ },
+	{ 18, 0, 0, 0, { 544, 736, 544 }, 36526 /* pkt_timebase */ },
+	{ 18, 0, 0, 0, { 608, 800, 608 }, 33969 /* framerate */ },
+	{ 1, 0, 0, 0, { 672, 864, 672 }, 36539 /* delay */ },
+	{ 1, 0, 0, 0, { 704, 896, 704 }, 33936 /* width */ },
+	{ 1, 0, 0, 0, { 736, 928, 736 }, 33942 /* height */ },
+	{ 1, 0, 0, 0, { 768, 960, 768 }, 34937 /* coded_width */ },
+	{ 1, 0, 0, 0, { 800, 992, 800 }, 34949 /* coded_height */ },
+	{ 18, 0, 0, 0, { 832, 1024, 832 }, 33949 /* sample_aspect_ratio */ },
+	{ 257, 0, 0, 0, { 896, 1088, 896 }, 36468 /* pix_fmt */ },
+	{ 257, 0, 0, 0, { 928, 1120, 928 }, 36545 /* sw_pix_fmt */ },
+	{ 51, 0, 0, 0, { 960, 1152, 960 }, 34003 /* color_primaries */ },
+	{ 52, 0, 0, 0, { 992, 1184, 992 }, 34019 /* color_trc */ },
+	{ 53, 0, 0, 0, { 1024, 1216, 1024 }, 36298 /* colorspace */ },
+	{ 50, 0, 0, 0, { 1056, 1248, 1056 }, 33991 /* color_range */ },
+	{ 54, 0, 0, 0, { 1088, 1280, 1088 }, 36556 /* chroma_sample_location */ },
+	{ 49, 0, 0, 0, { 1120, 1312, 1120 }, 33979 /* field_order */ },
+	{ 1, 0, 0, 0, { 1152, 1344, 1152 }, 36579 /* refs */ },
+	{ 1, 0, 0, 0, { 1184, 1376, 1184 }, 36584 /* has_b_frames */ },
+	{ 1, 0, 0, 0, { 1216, 1408, 1216 }, 36597 /* slice_flags */ },
+	{ 316, 0, 0, 0, { 1248, 1472, 1248 }, 36609 /* draw_horiz_band */ },
+	{ 318, 0, 0, 0, { 1280, 1536, 1280 }, 36625 /* get_format */ },
+	{ 1, 0, 0, 0, { 1312, 1600, 1312 }, 36636 /* max_b_frames */ },
+	{ 322, 0, 0, 0, { 1344, 1632, 1344 }, 36649 /* b_quant_factor */ },
+	{ 322, 0, 0, 0, { 1376, 1664, 1376 }, 36664 /* b_quant_offset */ },
+	{ 322, 0, 0, 0, { 1408, 1696, 1408 }, 36679 /* i_quant_factor */ },
+	{ 322, 0, 0, 0, { 1440, 1728, 1440 }, 36694 /* i_quant_offset */ },
+	{ 322, 0, 0, 0, { 1472, 1760, 1472 }, 36709 /* lumi_masking */ },
+	{ 322, 0, 0, 0, { 1504, 1792, 1504 }, 36722 /* temporal_cplx_masking */ },
+	{ 322, 0, 0, 0, { 1536, 1824, 1536 }, 36744 /* spatial_cplx_masking */ },
+	{ 322, 0, 0, 0, { 1568, 1856, 1568 }, 36765 /* p_masking */ },
+	{ 322, 0, 0, 0, { 1600, 1888, 1600 }, 36775 /* dark_masking */ },
+	{ 1, 0, 0, 0, { 1632, 1920, 1632 }, 36788 /* nsse_weight */ },
+	{ 1, 0, 0, 0, { 1664, 1952, 1664 }, 36800 /* me_cmp */ },
+	{ 1, 0, 0, 0, { 1696, 1984, 1696 }, 36807 /* me_sub_cmp */ },
+	{ 1, 0, 0, 0, { 1728, 2016, 1728 }, 36818 /* mb_cmp */ },
+	{ 1, 0, 0, 0, { 1760, 2048, 1760 }, 36825 /* ildct_cmp */ },
+	{ 1, 0, 0, 0, { 1792, 2080, 1792 }, 36835 /* dia_size */ },
+	{ 1, 0, 0, 0, { 1824, 2112, 1824 }, 36844 /* last_predictor_count */ },
+	{ 1, 0, 0, 0, { 1856, 2144, 1856 }, 36865 /* me_pre_cmp */ },
+	{ 1, 0, 0, 0, { 1888, 2176, 1888 }, 36876 /* pre_dia_size */ },
+	{ 1, 0, 0, 0, { 1920, 2208, 1920 }, 36889 /* me_subpel_quality */ },
+	{ 1, 0, 0, 0, { 1952, 2240, 1952 }, 36907 /* me_range */ },
+	{ 1, 0, 0, 0, { 1984, 2272, 1984 }, 36916 /* mb_decision */ },
+	{ 323, 0, 0, 0, { 2016, 2304, 2016 }, 36928 /* intra_matrix */ },
+	{ 323, 0, 0, 0, { 2048, 2368, 2048 }, 36941 /* inter_matrix */ },
+	{ 323, 0, 0, 0, { 2080, 2432, 2080 }, 36954 /* chroma_intra_matrix */ },
+	{ 1, 0, 0, 0, { 2112, 2496, 2112 }, 36974 /* intra_dc_precision */ },
+	{ 1, 0, 0, 0, { 2144, 2528, 2144 }, 36993 /* mb_lmin */ },
+	{ 1, 0, 0, 0, { 2176, 2560, 2176 }, 37001 /* mb_lmax */ },
+	{ 1, 0, 0, 0, { 2208, 2592, 2208 }, 37009 /* bidir_refine */ },
+	{ 1, 0, 0, 0, { 2240, 2624, 2240 }, 37022 /* keyint_min */ },
+	{ 1, 0, 0, 0, { 2272, 2656, 2272 }, 37033 /* gop_size */ },
+	{ 1, 0, 0, 0, { 2304, 2688, 2304 }, 37042 /* mv0_threshold */ },
+	{ 1, 0, 0, 0, { 2336, 2720, 2336 }, 37056 /* slices */ },
+	{ 1, 0, 0, 0, { 2368, 2752, 2368 }, 34079 /* sample_rate */ },
+	{ 310, 0, 0, 0, { 2400, 2784, 2400 }, 37063 /* sample_fmt */ },
+	{ 55, 0, 0, 0, { 2432, 2816, 2432 }, 34069 /* ch_layout */ },
+	{ 1, 0, 0, 0, { 2592, 3008, 2592 }, 34103 /* frame_size */ },
+	{ 1, 0, 0, 0, { 2624, 3040, 2624 }, 34091 /* block_align */ },
+	{ 1, 0, 0, 0, { 2656, 3072, 2656 }, 37074 /* cutoff */ },
+	{ 325, 0, 0, 0, { 2688, 3104, 2688 }, 37081 /* audio_service_type */ },
+	{ 310, 0, 0, 0, { 2720, 3136, 2720 }, 37100 /* request_sample_fmt */ },
+	{ 1, 0, 0, 0, { 2752, 3168, 2752 }, 34114 /* initial_padding */ },
+	{ 1, 0, 0, 0, { 2784, 3200, 2784 }, 34130 /* trailing_padding */ },
+	{ 1, 0, 0, 0, { 2816, 3232, 2816 }, 34147 /* seek_preroll */ },
+	{ 326, 0, 0, 0, { 2848, 3264, 2848 }, 37119 /* get_buffer2 */ },
+	{ 1, 0, 0, 0, { 2880, 3328, 2880 }, 37131 /* bit_rate_tolerance */ },
+	{ 1, 0, 0, 0, { 2912, 3360, 2912 }, 37150 /* global_quality */ },
+	{ 1, 0, 0, 0, { 2944, 3392, 2944 }, 37165 /* compression_level */ },
+	{ 322, 0, 0, 0, { 2976, 3424, 2976 }, 37183 /* qcompress */ },
+	{ 322, 0, 0, 0, { 3008, 3456, 3008 }, 37193 /* qblur */ },
+	{ 1, 0, 0, 0, { 3040, 3488, 3040 }, 37199 /* qmin */ },
+	{ 1, 0, 0, 0, { 3072, 3520, 3072 }, 37204 /* qmax */ },
+	{ 1, 0, 0, 0, { 3104, 3552, 3104 }, 37209 /* max_qdiff */ },
+	{ 1, 0, 0, 0, { 3136, 3584, 3136 }, 37219 /* rc_buffer_size */ },
+	{ 1, 0, 0, 0, { 3168, 3616, 3168 }, 37234 /* rc_override_count */ },
+	{ 328, 0, 0, 0, { 3200, 3648, 3200 }, 37252 /* rc_override */ },
+	{ 16, 0, 0, 0, { 3232, 3712, 3232 }, 37264 /* rc_max_rate */ },
+	{ 16, 0, 0, 0, { 3296, 3776, 3296 }, 37276 /* rc_min_rate */ },
+	{ 322, 0, 0, 0, { 3360, 3840, 3360 }, 37288 /* rc_max_available_vbv_use */ },
+	{ 322, 0, 0, 0, { 3392, 3872, 3392 }, 37313 /* rc_min_vbv_overflow_use */ },
+	{ 1, 0, 0, 0, { 3424, 3904, 3424 }, 37337 /* rc_initial_buffer_occupancy */ },
+	{ 1, 0, 0, 0, { 3456, 3936, 3456 }, 37365 /* trellis */ },
+	{ 126, 0, 0, 0, { 3488, 3968, 3488 }, 37373 /* stats_out */ },
+	{ 126, 0, 0, 0, { 3520, 4032, 3520 }, 37383 /* stats_in */ },
+	{ 1, 0, 0, 0, { 3552, 4096, 3552 }, 37392 /* workaround_bugs */ },
+	{ 1, 0, 0, 0, { 3584, 4128, 3584 }, 35753 /* strict_std_compliance */ },
+	{ 1, 0, 0, 0, { 3616, 4160, 3616 }, 37408 /* error_concealment */ },
+	{ 1, 0, 0, 0, { 3648, 4192, 3648 }, 35615 /* debug */ },
+	{ 1, 0, 0, 0, { 3680, 4224, 3680 }, 37426 /* err_recognition */ },
+	{ 330, 0, 0, 0, { 3712, 4288, 3712 }, 37442 /* hwaccel */ },
+	{ 10, 0, 0, 0, { 3744, 4352, 3744 }, 37450 /* hwaccel_context */ },
+	{ 68, 0, 0, 0, { 3776, 4416, 3776 }, 36350 /* hw_frames_ctx */ },
+	{ 68, 0, 0, 0, { 3808, 4480, 3808 }, 37466 /* hw_device_ctx */ },
+	{ 1, 0, 0, 0, { 3840, 4544, 3840 }, 37480 /* hwaccel_flags */ },
+	{ 1, 0, 0, 0, { 3872, 4576, 3872 }, 37494 /* extra_hw_frames */ },
+	{ 332, 0, 0, 0, { 3904, 4608, 3904 }, 34484 /* error */ },
+	{ 1, 0, 0, 0, { 4416, 5120, 4416 }, 37510 /* dct_algo */ },
+	{ 1, 0, 0, 0, { 4448, 5152, 4448 }, 37519 /* idct_algo */ },
+	{ 1, 0, 0, 0, { 4480, 5184, 4480 }, 33880 /* bits_per_coded_sample */ },
+	{ 1, 0, 0, 0, { 4512, 5216, 4512 }, 33902 /* bits_per_raw_sample */ },
+	{ 1, 0, 0, 0, { 4544, 5248, 4544 }, 37529 /* thread_count */ },
+	{ 1, 0, 0, 0, { 4576, 5280, 4576 }, 37542 /* thread_type */ },
+	{ 1, 0, 0, 0, { 4608, 5312, 4608 }, 37554 /* active_thread_type */ },
+	{ 333, 0, 0, 0, { 4640, 5376, 4640 }, 37573 /* execute */ },
+	{ 337, 0, 0, 0, { 4672, 5440, 4672 }, 37581 /* execute2 */ },
+	{ 1, 0, 0, 0, { 4704, 5504, 4704 }, 33922 /* profile */ },
+	{ 1, 0, 0, 0, { 4736, 5536, 4736 }, 33930 /* level */ },
+	{ 64, 0, 0, 0, { 4768, 5568, 4768 }, 37590 /* skip_loop_filter */ },
+	{ 64, 0, 0, 0, { 4800, 5600, 4800 }, 37607 /* skip_idct */ },
+	{ 64, 0, 0, 0, { 4832, 5632, 4832 }, 37617 /* skip_frame */ },
+	{ 1, 0, 0, 0, { 4864, 5664, 4864 }, 37628 /* skip_alpha */ },
+	{ 1, 0, 0, 0, { 4896, 5696, 4896 }, 37639 /* skip_top */ },
+	{ 1, 0, 0, 0, { 4928, 5728, 4928 }, 37648 /* skip_bottom */ },
+	{ 1, 0, 0, 0, { 4960, 5760, 4960 }, 37660 /* lowres */ },
+	{ 341, 0, 0, 0, { 4992, 5824, 4992 }, 37667 /* codec_descriptor */ },
+	{ 126, 0, 0, 0, { 5024, 5888, 5024 }, 37684 /* sub_charenc */ },
+	{ 1, 0, 0, 0, { 5056, 5952, 5056 }, 37696 /* sub_charenc_mode */ },
+	{ 1, 0, 0, 0, { 5088, 5984, 5088 }, 37713 /* subtitle_header_size */ },
+	{ 43, 0, 0, 0, { 5120, 6016, 5120 }, 37734 /* subtitle_header */ },
+	{ 43, 0, 0, 0, { 5152, 6080, 5152 }, 36116 /* dump_separator */ },
+	{ 126, 0, 0, 0, { 5184, 6144, 5184 }, 35996 /* codec_whitelist */ },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 138, { 5216, 6208, 5216 }, 33829 /* coded_side_data */ },
+	{ 1, 0, 0, 0, { 5248, 6272, 5248 }, 33845 /* nb_coded_side_data */ },
+	{ 1, 0, 0, 0, { 5280, 6304, 5280 }, 37750 /* export_side_data */ },
+	{ 16, 0, 0, 0, { 5312, 6336, 5312 }, 37767 /* max_pixels */ },
+	{ 1, 0, 0, 0, { 5376, 6400, 5376 }, 37778 /* apply_cropping */ },
+	{ 1, 0, 0, 0, { 5408, 6432, 5408 }, 37793 /* discard_damaged_percentage */ },
+	{ 16, 0, 0, 0, { 5440, 6464, 5440 }, 37820 /* max_samples */ },
+	{ 345, 0, 0, 0, { 5504, 6528, 5504 }, 37832 /* get_encode_buffer */ },
+	{ 16, 0, 0, 0, { 5536, 6592, 5536 }, 37850 /* frame_num */ },
+	{ 151, 0, 0, 0, { 5600, 6656, 5600 }, 37860 /* side_data_prefer_packet */ },
+	{ 21, 0, 0, 0, { 5632, 6720, 5632 }, 37884 /* nb_side_data_prefer_packet */ },
+	{ 274, 0, EMU_HL_FA_COUNT_FIELD, 149, { 5664, 6784, 5664 }, 37911 /* decoded_side_data */ },
+	{ 1, 0, 0, 0, { 5696, 6848, 5696 }, 37929 /* nb_decoded_side_data */ },
+	{ 63, 0, 0, 0, { 5728, 6880, 5728 }, 34160 /* alpha_mode */ },
+	{ 64, 0, 0, 0, { 5760, 6912, 5760 }, 37950 /* skip_pred */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 37960 /* plane */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 37966 /* step */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 33424 /* offset */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 37971 /* shift */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 37977 /* depth */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 44, 0, 0, 0, { 32, 64, 32 }, 33540 /* nb_components */ },
+	{ 44, 0, 0, 0, { 40, 72, 40 }, 37983 /* log2_chroma_w */ },
+	{ 44, 0, 0, 0, { 48, 80, 48 }, 37997 /* log2_chroma_h */ },
+	{ 58, 0, 0, 0, { 64, 128, 64 }, 33456 /* flags */ },
+	{ 351, 0, 0, 0, { 128, 192, 128 }, 38011 /* comp */ },
+	{ 6, 0, 0, 0, { 768, 832, 768 }, 38016 /* alias */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38022 /* _flags */ },
+	{ 126, 0, 0, 0, { 32, 64, 32 }, 38029 /* _IO_read_ptr */ },
+	{ 126, 0, 0, 0, { 64, 128, 64 }, 38042 /* _IO_read_end */ },
+	{ 126, 0, 0, 0, { 96, 192, 96 }, 38055 /* _IO_read_base */ },
+	{ 126, 0, 0, 0, { 128, 256, 128 }, 38069 /* _IO_write_base */ },
+	{ 126, 0, 0, 0, { 160, 320, 160 }, 38084 /* _IO_write_ptr */ },
+	{ 126, 0, 0, 0, { 192, 384, 192 }, 38098 /* _IO_write_end */ },
+	{ 126, 0, 0, 0, { 224, 448, 224 }, 38112 /* _IO_buf_base */ },
+	{ 126, 0, 0, 0, { 256, 512, 256 }, 38125 /* _IO_buf_end */ },
+	{ 126, 0, 0, 0, { 288, 576, 288 }, 38137 /* _IO_save_base */ },
+	{ 126, 0, 0, 0, { 320, 640, 320 }, 38151 /* _IO_backup_base */ },
+	{ 126, 0, 0, 0, { 352, 704, 352 }, 38167 /* _IO_save_end */ },
+	{ 379, 0, 0, 0, { 384, 768, 384 }, 38180 /* _markers */ },
+	{ 377, 0, 0, 0, { 416, 832, 416 }, 38189 /* _chain */ },
+	{ 1, 0, 0, 0, { 448, 896, 448 }, 38196 /* _fileno */ },
+	{ 1, 24, 0, 0, { 480, 928, 480 }, 38204 /* _flags2 */ },
+	{ 381, 0, 0, 0, { 504, 952, 504 }, 38212 /* _short_backupbuf */ },
+	{ 382, 0, 0, 0, { 512, 960, 512 }, 38229 /* _old_offset */ },
+	{ 324, 0, 0, 0, { 544, 1024, 544 }, 38241 /* _cur_column */ },
+	{ 383, 0, 0, 0, { 560, 1040, 560 }, 38253 /* _vtable_offset */ },
+	{ 381, 0, 0, 0, { 568, 1048, 568 }, 38268 /* _shortbuf */ },
+	{ 10, 0, 0, 0, { 576, 1088, 576 }, 38278 /* _lock */ },
+	{ 16, 0, 0, 0, { 608, 1152, 608 }, 38284 /* _offset */ },
+	{ 384, 0, 0, 0, { 672, 1216, 672 }, 38292 /* _codecvt */ },
+	{ 386, 0, 0, 0, { 704, 1280, 704 }, 38301 /* _wide_data */ },
+	{ 377, 0, 0, 0, { 736, 1344, 736 }, 38312 /* _freeres_list */ },
+	{ 10, 0, 0, 0, { 768, 1408, 768 }, 38326 /* _freeres_buf */ },
+	{ 388, 0, 0, 0, { 800, 1472, 800 }, 38339 /* _prevchain */ },
+	{ 1, 0, 0, 0, { 832, 1536, 832 }, 38350 /* _mode */ },
+	{ 389, 0, 0, 0, { 864, 1568, 864 }, 38356 /* _unused3 */ },
+	{ 390, 0, 0, 0, { 928, 1600, 928 }, 38365 /* _total_written */ },
+	{ 391, 0, 0, 0, { 960, 1664, 960 }, 38380 /* _unused2 */ },
+	{ 403, 0, 0, 0, { 0, 0, 0 }, 38389 /* valid_hw_formats */ },
+	{ 403, 0, 0, 0, { 32, 64, 32 }, 38406 /* valid_sw_formats */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 38423 /* min_width */ },
+	{ 1, 0, 0, 0, { 96, 160, 96 }, 38433 /* min_height */ },
+	{ 1, 0, 0, 0, { 128, 192, 128 }, 38444 /* max_width */ },
+	{ 1, 0, 0, 0, { 160, 224, 160 }, 38454 /* max_height */ },
+	{ 553, 0, 0, 0, { 0, 0, 0 }, 38465 /* codec_ids */ },
+	{ 10, 0, 0, 0, { 0, 0, 0 }, 34287 /* priv_data */ },
+	{ 551, 0, 0, 0, { 32, 64, 32 }, 38475 /* parser */ },
+	{ 16, 0, 0, 0, { 64, 128, 64 }, 38482 /* frame_offset */ },
+	{ 16, 0, 0, 0, { 128, 192, 128 }, 38495 /* cur_offset */ },
+	{ 16, 0, 0, 0, { 192, 256, 192 }, 38506 /* next_frame_offset */ },
+	{ 1, 0, 0, 0, { 256, 320, 256 }, 36218 /* pict_type */ },
+	{ 1, 0, 0, 0, { 288, 352, 288 }, 36244 /* repeat_pict */ },
+	{ 16, 0, 0, 0, { 320, 384, 320 }, 34182 /* pts */ },
+	{ 16, 0, 0, 0, { 384, 448, 384 }, 34186 /* dts */ },
+	{ 16, 0, 0, 0, { 448, 512, 448 }, 38524 /* last_pts */ },
+	{ 16, 0, 0, 0, { 512, 576, 512 }, 38533 /* last_dts */ },
+	{ 1, 0, 0, 0, { 576, 640, 576 }, 38542 /* fetch_timestamp */ },
+	{ 1, 0, 0, 0, { 608, 672, 608 }, 38558 /* cur_frame_start_index */ },
+	{ 554, 0, 0, 0, { 640, 704, 640 }, 38580 /* cur_frame_offset */ },
+	{ 554, 0, 0, 0, { 896, 960, 896 }, 38597 /* cur_frame_pts */ },
+	{ 554, 0, 0, 0, { 1152, 1216, 1152 }, 38611 /* cur_frame_dts */ },
+	{ 1, 0, 0, 0, { 1408, 1472, 1408 }, 33456 /* flags */ },
+	{ 16, 0, 0, 0, { 1440, 1536, 1440 }, 33424 /* offset */ },
+	{ 554, 0, 0, 0, { 1504, 1600, 1504 }, 38625 /* cur_frame_end */ },
+	{ 1, 0, 0, 0, { 1760, 1856, 1760 }, 38639 /* key_frame */ },
+	{ 1, 0, 0, 0, { 1792, 1888, 1792 }, 38649 /* dts_sync_point */ },
+	{ 1, 0, 0, 0, { 1824, 1920, 1824 }, 38664 /* dts_ref_dts_delta */ },
+	{ 1, 0, 0, 0, { 1856, 1952, 1856 }, 38682 /* pts_dts_delta */ },
+	{ 554, 0, 0, 0, { 1888, 1984, 1888 }, 38696 /* cur_frame_pos */ },
+	{ 16, 0, 0, 0, { 2144, 2240, 2144 }, 34238 /* pos */ },
+	{ 16, 0, 0, 0, { 2208, 2304, 2208 }, 38710 /* last_pos */ },
+	{ 1, 0, 0, 0, { 2272, 2368, 2272 }, 34229 /* duration */ },
+	{ 49, 0, 0, 0, { 2304, 2400, 2304 }, 33979 /* field_order */ },
+	{ 555, 0, 0, 0, { 2336, 2432, 2336 }, 38719 /* picture_structure */ },
+	{ 1, 0, 0, 0, { 2368, 2464, 2368 }, 38737 /* output_picture_number */ },
+	{ 1, 0, 0, 0, { 2400, 2496, 2400 }, 33936 /* width */ },
+	{ 1, 0, 0, 0, { 2432, 2528, 2432 }, 33942 /* height */ },
+	{ 1, 0, 0, 0, { 2464, 2560, 2464 }, 34937 /* coded_width */ },
+	{ 1, 0, 0, 0, { 2496, 2592, 2496 }, 34949 /* coded_height */ },
+	{ 1, 0, 0, 0, { 2528, 2624, 2528 }, 33864 /* format */ },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 38759 /* filename */ },
+	{ 43, 0, 0, 0, { 32, 64, 32 }, 34178 /* buf */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 38768 /* buf_size */ },
+	{ 6, 0, 0, 0, { 96, 192, 96 }, 34845 /* mime_type */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38777 /* x */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38779 /* y */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 38781 /* w */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 38783 /* h */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 38785 /* nb_colors */ },
+	{ 629, 0, 0, 0, { 160, 192, 160 }, 33725 /* data */ },
+	{ 630, 0, 0, 0, { 288, 448, 288 }, 36184 /* linesize */ },
+	{ 1, 0, 0, 0, { 416, 576, 416 }, 33456 /* flags */ },
+	{ 631, 0, 0, 0, { 448, 608, 448 }, 33431 /* type */ },
+	{ 126, 0, 0, 0, { 480, 640, 480 }, 38795 /* text */ },
+	{ 126, 0, 0, 0, { 512, 704, 512 }, 38800 /* ass */ },
+	{ 324, 0, 0, 0, { 0, 0, 0 }, 33864 /* format */ },
+	{ 21, 0, 0, 0, { 32, 32, 32 }, 38804 /* start_display_time */ },
+	{ 21, 0, 0, 0, { 64, 64, 64 }, 38823 /* end_display_time */ },
+	{ 21, 0, 0, 0, { 96, 96, 96 }, 38840 /* num_rects */ },
+	{ 626, 0, 0, 0, { 128, 128, 128 }, 38850 /* rects */ },
+	{ 16, 0, 0, 0, { 160, 192, 160 }, 34182 /* pts */ },
+	{ 257, 0, 0, 0, { 0, 0, 0 }, 36468 /* pix_fmt */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38856 /* methods */ },
+	{ 394, 0, 0, 0, { 64, 64, 64 }, 38864 /* device_type */ },
+	{ 16, 0, 0, 0, { 0, 0, 0 }, 34238 /* pos */ },
+	{ 16, 0, 0, 0, { 64, 64, 64 }, 38876 /* timestamp */ },
+	{ 1, 2, 0, 0, { 128, 128, 128 }, 33456 /* flags */ },
+	{ 1, 30, 0, 0, { 130, 130, 130 }, 33730 /* size */ },
+	{ 1, 0, 0, 0, { 160, 160, 160 }, 38886 /* min_distance */ },
+	{ 126, 0, 0, 0, { 0, 0, 0 }, 33414 /* name */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 33431 /* type */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 38899 /* utf8 */ },
+	{ 16, 0, 0, 0, { 96, 128, 96 }, 33730 /* size */ },
+	{ 16, 0, 0, 0, { 160, 192, 160 }, 38904 /* modification_timestamp */ },
+	{ 16, 0, 0, 0, { 224, 256, 224 }, 38927 /* access_timestamp */ },
+	{ 16, 0, 0, 0, { 288, 320, 288 }, 38944 /* status_change_timestamp */ },
+	{ 16, 0, 0, 0, { 352, 384, 352 }, 38968 /* user_id */ },
+	{ 16, 0, 0, 0, { 416, 448, 416 }, 38976 /* group_id */ },
+	{ 16, 0, 0, 0, { 480, 512, 480 }, 38985 /* filemode */ },
+	{ 475, 0, 0, 0, { 0, 0, 0 }, 38994 /* coeff */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 39000 /* length */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 34263 /* av_class */ },
+	{ 10, 0, 0, 0, { 32, 64, 32 }, 33738 /* opaque */ },
+	{ 21, 0, 0, 0, { 64, 128, 64 }, 33456 /* flags */ },
+	{ 767, 0, 0, 0, { 96, 192, 96 }, 39007 /* scaler_params */ },
+	{ 1, 0, 0, 0, { 224, 320, 224 }, 39021 /* threads */ },
+	{ 768, 0, 0, 0, { 256, 352, 256 }, 39029 /* dither */ },
+	{ 769, 0, 0, 0, { 288, 384, 288 }, 39036 /* alpha_blend */ },
+	{ 1, 0, 0, 0, { 320, 416, 320 }, 39048 /* gamma_flag */ },
+	{ 1, 0, 0, 0, { 352, 448, 352 }, 39059 /* src_w */ },
+	{ 1, 0, 0, 0, { 384, 480, 384 }, 39065 /* src_h */ },
+	{ 1, 0, 0, 0, { 416, 512, 416 }, 39071 /* dst_w */ },
+	{ 1, 0, 0, 0, { 448, 544, 448 }, 39077 /* dst_h */ },
+	{ 1, 0, 0, 0, { 480, 576, 480 }, 39083 /* src_format */ },
+	{ 1, 0, 0, 0, { 512, 608, 512 }, 39094 /* dst_format */ },
+	{ 1, 0, 0, 0, { 544, 640, 544 }, 39105 /* src_range */ },
+	{ 1, 0, 0, 0, { 576, 672, 576 }, 39115 /* dst_range */ },
+	{ 1, 0, 0, 0, { 608, 704, 608 }, 39125 /* src_v_chr_pos */ },
+	{ 1, 0, 0, 0, { 640, 736, 640 }, 39139 /* src_h_chr_pos */ },
+	{ 1, 0, 0, 0, { 672, 768, 672 }, 39153 /* dst_v_chr_pos */ },
+	{ 1, 0, 0, 0, { 704, 800, 704 }, 39167 /* dst_h_chr_pos */ },
+	{ 1, 0, 0, 0, { 736, 832, 736 }, 39181 /* intent */ },
+	{ 770, 0, 0, 0, { 768, 864, 768 }, 39188 /* scaler */ },
+	{ 770, 0, 0, 0, { 800, 896, 800 }, 39195 /* scaler_sub */ },
+	{ 771, 0, 0, 0, { 832, 928, 832 }, 39206 /* backends */ },
+	{ 762, 0, 0, 0, { 0, 0, 0 }, 39215 /* lumH */ },
+	{ 762, 0, 0, 0, { 32, 64, 32 }, 39220 /* lumV */ },
+	{ 762, 0, 0, 0, { 64, 128, 64 }, 39225 /* chrH */ },
+	{ 762, 0, 0, 0, { 96, 192, 96 }, 39230 /* chrV */ },
 };
 
 static const uint16_t params[] = {
@@ -3499,595 +3501,595 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ 39234, 0, 0, 0 },
-	{ 39253, 72, 0, 0 },
-	{ 39262, 73, 0, 0 },
-	{ 39276, 74, 0, 0 },
-	{ 39300, 75, 0, 0 },
-	{ 39319, 76, 0, 0 },
-	{ 39336, 98, 0, 0 },
-	{ 39349, 99, 0, 0 },
-	{ 39365, 99, 0, 0 },
-	{ 39382, 100, 0, 0 },
-	{ 39399, 102, 0, 0 },
-	{ 39422, 103, 0, 0 },
-	{ 39443, 105, 0, 0 },
-	{ 39467, 105, 0, 0 },
-	{ 39489, 106, 0, 0 },
-	{ 39513, 103, 0, 0 },
-	{ 39546, 108, 0, 0 },
-	{ 39565, 111, 0, 0 },
-	{ 39585, 113, 0, 0 },
-	{ 39606, 118, 0, 0 },
-	{ 39628, 120, 0, 0 },
-	{ 39646, 121, 0, 0 },
-	{ 39660, 122, 0, 0 },
-	{ 39678, 123, 0, 0 },
-	{ 39694, 124, 0, 0 },
-	{ 39704, 125, 0, 0 },
-	{ 39727, 127, 0, 0 },
-	{ 39757, 130, 0, 0 },
-	{ 39780, 131, 0, 0 },
-	{ 39814, 133, 0, 0 },
-	{ 39851, 134, 0, 0 },
-	{ 39889, 131, 0, 0 },
-	{ 39913, 135, 0, 0 },
-	{ 39939, 136, 0, 0 },
-	{ 39962, 138, 0, 0 },
-	{ 39992, 139, 0, 0 },
-	{ 40018, 140, 0, 0 },
-	{ 40045, 141, 0, 0 },
-	{ 40079, 142, 0, 0 },
-	{ 40107, 143, 0, 0 },
-	{ 40137, 144, 0, 0 },
-	{ 40174, 145, 0, 0 },
-	{ 40210, 146, 0, 0 },
-	{ 40235, 147, 0, 0 },
-	{ 40262, 148, 0, 0 },
-	{ 40287, 149, 0, 0 },
-	{ 40312, 125, 0, 0 },
-	{ 40328, 127, 0, 0 },
-	{ 40351, 150, 0, 0 },
-	{ 40382, 152, 0, 0 },
-	{ 40411, 153, 0, 0 },
-	{ 40435, 154, 0, 0 },
-	{ 40466, 155, 0, 0 },
-	{ 40482, 159, 0, 0 },
-	{ 40499, 160, 0, 0 },
-	{ 40517, 162, 0, 0 },
-	{ 40537, 162, 0, 0 },
-	{ 40557, 167, 0, 0 },
-	{ 40574, 152, 0, 0 },
-	{ 40603, 168, 0, 0 },
-	{ 40627, 152, 0, 0 },
-	{ 40652, 169, 0, 0 },
-	{ 40672, 152, 0, 0 },
-	{ 40697, 170, 0, 0 },
-	{ 40717, 152, 0, 0 },
-	{ 40745, 171, 0, 0 },
-	{ 40768, 172, 0, 0 },
-	{ 40783, 173, 0, 0 },
-	{ 40797, 174, 0, 0 },
-	{ 40830, 177, 0, 0 },
-	{ 40854, 181, 0, 0 },
-	{ 40867, 182, 0, 0 },
-	{ 40886, 183, 0, 0 },
-	{ 40903, 184, 0, 0 },
-	{ 40910, 25, 0, 0 },
-	{ 40934, 9, 0, 0 },
-	{ 40955, 185, 0, 0 },
-	{ 40974, 188, 0, 0 },
-	{ 40987, 191, 0, 0 },
-	{ 41001, 192, 0, 0 },
-	{ 41014, 193, 0, 0 },
-	{ 41026, 197, 0, 0 },
-	{ 41045, 199, 0, 0 },
-	{ 41061, 200, 0, 0 },
-	{ 41082, 201, 0, 0 },
-	{ 41094, 202, 0, 0 },
-	{ 41110, 152, 0, 0 },
-	{ 41137, 203, 0, 0 },
-	{ 41162, 72, 0, 0 },
-	{ 41171, 204, 0, 0 },
-	{ 41186, 251, 0, 0 },
-	{ 41203, 252, 0, 0 },
-	{ 41219, 253, 0, 0 },
-	{ 41242, 254, 0, 0 },
-	{ 41257, 254, 0, 0 },
-	{ 41273, 254, 0, 0 },
-	{ 41295, 254, 0, 0 },
-	{ 41318, 255, 0, 0 },
-	{ 41334, 152, 0, 0 },
-	{ 41358, 256, 0, 0 },
-	{ 41384, 258, 0, 0 },
-	{ 41404, 260, 0, 0 },
-	{ 41433, 261, 0, 0 },
-	{ 41454, 262, 0, 0 },
-	{ 41476, 264, 0, 0 },
-	{ 41504, 182, 0, 0 },
-	{ 41523, 265, 0, 0 },
-	{ 41545, 266, 0, 0 },
-	{ 41560, 278, 0, 0 },
-	{ 41584, 279, 0, 0 },
-	{ 41599, 281, 0, 0 },
-	{ 41613, 281, 0, 0 },
-	{ 41633, 282, 0, 0 },
-	{ 41647, 278, 0, 0 },
-	{ 41667, 284, 0, 0 },
-	{ 41693, 285, 0, 0 },
-	{ 41716, 286, 0, 0 },
-	{ 41737, 286, 0, 0 },
-	{ 41760, 287, 0, 0 },
-	{ 41778, 288, 0, 0 },
-	{ 41801, 289, 0, 0 },
-	{ 41833, 281, 0, 0 },
-	{ 41846, 290, 0, 0 },
-	{ 41872, 281, 0, 0 },
-	{ 41889, 291, 0, 0 },
-	{ 41912, 293, 0, 0 },
-	{ 41937, 295, 0, 0 },
-	{ 41961, 298, 0, 0 },
-	{ 41985, 299, 0, 0 },
-	{ 42010, 302, 0, 0 },
-	{ 42034, 303, 0, 0 },
-	{ 42057, 304, 0, 0 },
-	{ 42083, 305, 0, 0 },
-	{ 42118, 306, 0, 0 },
-	{ 42133, 117, 0, 0 },
-	{ 42141, 117, 0, 0 },
-	{ 42150, 307, 0, 0 },
-	{ 42157, 308, 0, 0 },
-	{ 42166, 309, 0, 0 },
-	{ 42188, 311, 0, 0 },
-	{ 42216, 347, 0, 0 },
-	{ 42245, 348, 0, 0 },
-	{ 42267, 353, 0, 0 },
-	{ 42290, 354, 0, 0 },
-	{ 42314, 181, 0, 0 },
-	{ 42331, 353, 0, 0 },
-	{ 42360, 355, 0, 0 },
-	{ 42382, 356, 0, 0 },
-	{ 42405, 357, 0, 1 },
-	{ 42430, 358, 1, 0 },
-	{ 42454, 360, 1, 0 },
-	{ 42479, 76, 1, 0 },
-	{ 42493, 348, 1, 0 },
-	{ 42522, 361, 1, 0 },
-	{ 42539, 362, 1, 0 },
-	{ 42564, 363, 1, 0 },
-	{ 42579, 364, 1, 0 },
-	{ 42599, 365, 1, 1 },
-	{ 42619, 366, 2, 0 },
-	{ 42641, 360, 2, 0 },
-	{ 42666, 367, 2, 0 },
-	{ 42686, 368, 2, 0 },
-	{ 42704, 369, 2, 1 },
-	{ 42727, 370, 3, 0 },
-	{ 42752, 371, 3, 0 },
-	{ 42771, 372, 3, 0 },
-	{ 42786, 373, 3, 0 },
-	{ 42801, 374, 3, 0 },
-	{ 42817, 375, 3, 0 },
-	{ 42837, 375, 3, 0 },
-	{ 42866, 376, 3, 0 },
-	{ 42878, 392, 3, 0 },
-	{ 42894, 393, 3, 0 },
-	{ 42916, 395, 3, 0 },
-	{ 42939, 396, 3, 0 },
-	{ 42970, 397, 3, 0 },
-	{ 43006, 398, 3, 0 },
-	{ 43027, 399, 3, 0 },
-	{ 43057, 400, 3, 0 },
-	{ 43093, 406, 3, 0 },
-	{ 43119, 407, 3, 0 },
-	{ 43146, 408, 3, 0 },
-	{ 43172, 409, 3, 0 },
-	{ 43200, 411, 3, 0 },
-	{ 43221, 412, 3, 0 },
-	{ 43251, 398, 3, 0 },
-	{ 43271, 413, 3, 0 },
-	{ 43293, 414, 3, 0 },
-	{ 43324, 415, 3, 0 },
-	{ 43339, 415, 3, 0 },
-	{ 43364, 416, 3, 0 },
-	{ 43396, 419, 3, 0 },
-	{ 43411, 420, 3, 0 },
-	{ 43430, 421, 3, 0 },
-	{ 43450, 422, 3, 0 },
-	{ 43471, 423, 3, 0 },
-	{ 43485, 430, 3, 0 },
-	{ 43505, 431, 3, 0 },
-	{ 43533, 433, 3, 0 },
-	{ 43557, 434, 3, 0 },
-	{ 43579, 437, 3, 0 },
-	{ 43600, 438, 3, 0 },
-	{ 43620, 439, 3, 0 },
-	{ 43640, 442, 3, 0 },
-	{ 43664, 443, 3, 0 },
-	{ 43691, 444, 3, 0 },
-	{ 43717, 445, 3, 0 },
-	{ 43740, 446, 3, 0 },
-	{ 43765, 447, 3, 0 },
-	{ 43787, 448, 3, 0 },
-	{ 43813, 449, 3, 0 },
-	{ 43828, 450, 3, 0 },
-	{ 43855, 451, 3, 0 },
-	{ 43890, 452, 3, 0 },
-	{ 43897, 453, 3, 0 },
-	{ 43905, 453, 3, 0 },
-	{ 43919, 454, 3, 0 },
-	{ 43943, 457, 3, 0 },
-	{ 43962, 458, 3, 0 },
-	{ 43982, 181, 3, 0 },
-	{ 43999, 181, 3, 0 },
-	{ 44016, 459, 3, 0 },
-	{ 44028, 460, 3, 0 },
-	{ 44048, 182, 3, 0 },
-	{ 44065, 182, 3, 0 },
-	{ 44082, 462, 3, 0 },
-	{ 44092, 124, 3, 0 },
-	{ 44108, 462, 3, 0 },
-	{ 44119, 463, 3, 0 },
-	{ 44132, 464, 3, 0 },
-	{ 44145, 465, 3, 0 },
-	{ 44163, 466, 3, 0 },
-	{ 44173, 467, 3, 0 },
-	{ 44191, 72, 3, 0 },
-	{ 44200, 469, 3, 0 },
-	{ 44217, 470, 3, 0 },
-	{ 44229, 372, 3, 0 },
-	{ 44243, 471, 3, 0 },
-	{ 44258, 472, 3, 0 },
-	{ 44285, 35, 3, 0 },
-	{ 44303, 473, 3, 0 },
-	{ 44315, 474, 3, 0 },
-	{ 44334, 476, 3, 0 },
-	{ 44352, 477, 3, 0 },
-	{ 44370, 476, 3, 0 },
-	{ 44386, 479, 3, 0 },
-	{ 44404, 480, 3, 0 },
-	{ 44418, 482, 3, 0 },
-	{ 44435, 483, 3, 0 },
-	{ 44447, 484, 3, 0 },
-	{ 44460, 485, 3, 0 },
-	{ 44479, 117, 3, 0 },
-	{ 44491, 486, 3, 0 },
-	{ 44511, 487, 3, 0 },
-	{ 44522, 488, 3, 0 },
-	{ 44539, 489, 3, 0 },
-	{ 44561, 490, 3, 0 },
-	{ 44581, 491, 3, 0 },
-	{ 44601, 492, 3, 0 },
-	{ 44619, 493, 3, 0 },
-	{ 44641, 494, 3, 0 },
-	{ 44656, 495, 3, 0 },
-	{ 44677, 497, 3, 0 },
-	{ 44698, 498, 3, 0 },
-	{ 44711, 499, 3, 0 },
-	{ 44733, 498, 3, 0 },
-	{ 44755, 501, 3, 0 },
-	{ 44780, 502, 3, 0 },
-	{ 44813, 503, 3, 0 },
-	{ 44825, 27, 3, 0 },
-	{ 44845, 27, 3, 0 },
-	{ 44873, 504, 3, 0 },
-	{ 44890, 505, 3, 0 },
-	{ 44901, 506, 3, 0 },
-	{ 44918, 507, 3, 0 },
-	{ 44933, 508, 3, 0 },
-	{ 44953, 117, 3, 0 },
-	{ 44973, 509, 3, 0 },
-	{ 44994, 510, 3, 0 },
-	{ 45010, 511, 3, 0 },
-	{ 45027, 512, 3, 0 },
-	{ 45047, 513, 3, 0 },
-	{ 45065, 514, 3, 0 },
-	{ 45088, 515, 3, 0 },
-	{ 45110, 516, 3, 0 },
-	{ 45125, 517, 3, 0 },
-	{ 45146, 518, 3, 0 },
-	{ 45159, 519, 3, 0 },
-	{ 45181, 518, 3, 0 },
-	{ 45203, 520, 3, 0 },
-	{ 45216, 521, 3, 0 },
-	{ 45240, 522, 3, 0 },
-	{ 45256, 523, 3, 0 },
-	{ 45272, 525, 3, 0 },
-	{ 45293, 526, 3, 0 },
-	{ 45308, 449, 3, 0 },
-	{ 45333, 528, 3, 0 },
-	{ 45353, 529, 3, 0 },
-	{ 45377, 530, 3, 0 },
-	{ 45403, 530, 3, 0 },
-	{ 45427, 531, 3, 0 },
-	{ 45446, 532, 3, 0 },
-	{ 45470, 533, 3, 0 },
-	{ 45496, 525, 3, 0 },
-	{ 45510, 534, 3, 0 },
-	{ 45531, 535, 3, 0 },
-	{ 45558, 536, 3, 0 },
-	{ 45582, 538, 3, 0 },
-	{ 45607, 539, 3, 0 },
-	{ 45638, 540, 3, 0 },
-	{ 45662, 542, 3, 0 },
-	{ 45687, 543, 3, 0 },
-	{ 45711, 544, 3, 0 },
-	{ 45738, 545, 3, 0 },
-	{ 45767, 546, 3, 0 },
-	{ 45795, 449, 3, 0 },
-	{ 45811, 547, 3, 0 },
-	{ 45829, 548, 3, 0 },
-	{ 45845, 556, 3, 0 },
-	{ 45860, 557, 3, 0 },
-	{ 45878, 558, 3, 0 },
-	{ 45895, 559, 3, 0 },
-	{ 45919, 560, 3, 0 },
-	{ 45939, 561, 3, 0 },
-	{ 45962, 562, 3, 0 },
-	{ 45983, 563, 3, 0 },
-	{ 46016, 564, 3, 0 },
-	{ 46043, 565, 3, 0 },
-	{ 46056, 567, 3, 0 },
-	{ 46073, 568, 3, 0 },
-	{ 46095, 568, 3, 0 },
-	{ 46118, 570, 3, 0 },
-	{ 46140, 573, 3, 0 },
-	{ 46163, 573, 3, 0 },
-	{ 46186, 574, 3, 0 },
-	{ 46214, 575, 3, 0 },
-	{ 46243, 576, 3, 0 },
-	{ 46259, 578, 3, 0 },
-	{ 46273, 450, 3, 0 },
-	{ 46287, 579, 3, 0 },
-	{ 46306, 581, 3, 0 },
-	{ 46326, 260, 3, 0 },
-	{ 46340, 260, 3, 0 },
-	{ 46353, 582, 3, 0 },
-	{ 46364, 583, 3, 0 },
-	{ 46381, 583, 3, 0 },
-	{ 46394, 584, 3, 0 },
-	{ 46406, 585, 3, 0 },
-	{ 46424, 586, 3, 0 },
-	{ 46434, 587, 3, 0 },
-	{ 46445, 588, 3, 0 },
-	{ 46462, 589, 3, 0 },
-	{ 46475, 590, 3, 0 },
-	{ 46492, 592, 3, 0 },
-	{ 46507, 354, 3, 0 },
-	{ 46531, 593, 3, 0 },
-	{ 46548, 594, 3, 0 },
-	{ 46583, 596, 3, 0 },
-	{ 46599, 597, 3, 0 },
-	{ 46622, 598, 3, 0 },
-	{ 46649, 599, 3, 0 },
-	{ 46672, 600, 3, 0 },
-	{ 46686, 602, 3, 0 },
-	{ 46700, 603, 3, 0 },
-	{ 46722, 604, 3, 0 },
-	{ 46739, 605, 3, 0 },
-	{ 46752, 606, 3, 0 },
-	{ 46762, 607, 3, 0 },
-	{ 46782, 608, 3, 0 },
-	{ 46806, 609, 3, 0 },
-	{ 46827, 607, 3, 0 },
-	{ 46853, 610, 3, 0 },
-	{ 46865, 611, 3, 0 },
-	{ 46876, 72, 3, 0 },
-	{ 46885, 612, 3, 0 },
-	{ 46898, 613, 3, 1 },
-	{ 46914, 454, 4, 0 },
-	{ 46922, 450, 4, 0 },
-	{ 46937, 614, 4, 0 },
-	{ 46957, 617, 4, 0 },
-	{ 46978, 260, 4, 0 },
-	{ 46995, 451, 4, 0 },
-	{ 47018, 618, 4, 0 },
-	{ 47047, 619, 4, 0 },
-	{ 47061, 620, 4, 0 },
-	{ 47086, 621, 4, 0 },
-	{ 47112, 622, 4, 0 },
-	{ 47135, 613, 4, 0 },
-	{ 47157, 623, 4, 0 },
-	{ 47182, 334, 4, 0 },
-	{ 47206, 338, 4, 0 },
-	{ 47231, 327, 4, 0 },
-	{ 47259, 346, 4, 0 },
-	{ 47293, 319, 4, 0 },
-	{ 47320, 632, 4, 0 },
-	{ 47343, 633, 4, 0 },
-	{ 47374, 634, 4, 0 },
-	{ 47398, 635, 4, 0 },
-	{ 47425, 636, 4, 0 },
-	{ 47449, 638, 4, 0 },
-	{ 47474, 639, 4, 0 },
-	{ 47508, 640, 4, 0 },
-	{ 47529, 641, 4, 0 },
-	{ 47558, 640, 4, 0 },
-	{ 47579, 641, 4, 0 },
-	{ 47608, 642, 4, 0 },
-	{ 47630, 643, 4, 0 },
-	{ 47651, 607, 4, 0 },
-	{ 47669, 645, 4, 0 },
-	{ 47691, 648, 4, 0 },
-	{ 47724, 649, 4, 0 },
-	{ 47741, 607, 4, 0 },
-	{ 47773, 650, 4, 0 },
-	{ 47802, 654, 4, 0 },
-	{ 47819, 655, 4, 0 },
-	{ 47835, 613, 4, 0 },
-	{ 47851, 656, 4, 0 },
-	{ 47865, 657, 4, 0 },
-	{ 47890, 658, 4, 0 },
-	{ 47914, 659, 4, 0 },
-	{ 47938, 661, 4, 0 },
-	{ 47970, 662, 4, 0 },
-	{ 48000, 663, 4, 0 },
-	{ 48029, 664, 4, 0 },
-	{ 48050, 665, 4, 0 },
-	{ 48072, 666, 4, 0 },
-	{ 48100, 667, 4, 0 },
-	{ 48123, 668, 4, 0 },
-	{ 48142, 669, 4, 0 },
-	{ 48162, 670, 4, 0 },
-	{ 48177, 671, 4, 0 },
-	{ 48193, 672, 4, 0 },
-	{ 48216, 673, 4, 0 },
-	{ 48247, 674, 4, 0 },
-	{ 48268, 613, 4, 0 },
-	{ 48291, 675, 4, 0 },
-	{ 48317, 260, 4, 0 },
-	{ 48332, 676, 4, 0 },
-	{ 48354, 607, 4, 0 },
-	{ 48373, 677, 4, 0 },
-	{ 48401, 677, 4, 0 },
-	{ 48429, 677, 4, 0 },
-	{ 48458, 677, 4, 0 },
-	{ 48487, 679, 4, 0 },
-	{ 48520, 680, 4, 0 },
-	{ 48545, 683, 4, 0 },
-	{ 48585, 675, 4, 0 },
-	{ 48606, 613, 4, 0 },
-	{ 48623, 684, 4, 0 },
-	{ 48655, 181, 4, 0 },
-	{ 48679, 181, 4, 0 },
-	{ 48701, 685, 4, 0 },
-	{ 48721, 686, 4, 0 },
-	{ 48741, 687, 4, 0 },
-	{ 48762, 260, 4, 0 },
-	{ 48795, 688, 4, 0 },
-	{ 48826, 690, 4, 0 },
-	{ 48845, 691, 4, 0 },
-	{ 48867, 692, 4, 0 },
-	{ 48900, 693, 4, 0 },
-	{ 48939, 694, 4, 0 },
-	{ 48968, 695, 4, 0 },
-	{ 48995, 671, 4, 0 },
-	{ 49012, 675, 4, 0 },
-	{ 49034, 696, 4, 0 },
-	{ 49046, 697, 4, 0 },
-	{ 49065, 698, 4, 0 },
-	{ 49076, 699, 4, 0 },
-	{ 49087, 700, 4, 0 },
-	{ 49102, 704, 4, 0 },
-	{ 49121, 705, 4, 0 },
-	{ 49133, 706, 4, 0 },
-	{ 49151, 707, 4, 0 },
-	{ 49171, 699, 4, 0 },
-	{ 49181, 708, 4, 0 },
-	{ 49205, 709, 4, 0 },
-	{ 49216, 710, 4, 0 },
-	{ 49242, 704, 4, 0 },
-	{ 49259, 714, 4, 0 },
-	{ 49272, 714, 4, 0 },
-	{ 49289, 714, 4, 0 },
-	{ 49306, 699, 4, 0 },
-	{ 49321, 715, 4, 0 },
-	{ 49331, 716, 4, 0 },
-	{ 49342, 718, 4, 0 },
-	{ 49356, 719, 4, 0 },
-	{ 49371, 705, 4, 0 },
-	{ 49389, 720, 4, 0 },
-	{ 49400, 721, 4, 0 },
-	{ 49424, 722, 4, 0 },
-	{ 49436, 723, 4, 0 },
-	{ 49460, 724, 4, 0 },
-	{ 49473, 724, 4, 0 },
-	{ 49490, 724, 4, 0 },
-	{ 49507, 699, 4, 0 },
-	{ 49515, 725, 4, 0 },
-	{ 49525, 725, 4, 0 },
-	{ 49535, 725, 4, 0 },
-	{ 49545, 726, 4, 0 },
-	{ 49555, 727, 4, 0 },
-	{ 49565, 728, 4, 0 },
-	{ 49579, 727, 4, 0 },
-	{ 49597, 729, 4, 0 },
-	{ 49617, 725, 4, 0 },
-	{ 49627, 725, 4, 0 },
-	{ 49637, 725, 4, 0 },
-	{ 49647, 726, 4, 0 },
-	{ 49657, 730, 4, 0 },
-	{ 49667, 731, 4, 0 },
-	{ 49682, 732, 4, 0 },
-	{ 49692, 733, 4, 0 },
-	{ 49702, 734, 4, 0 },
-	{ 49715, 735, 4, 0 },
-	{ 49723, 736, 4, 0 },
-	{ 49733, 736, 4, 0 },
-	{ 49743, 736, 4, 0 },
-	{ 49753, 737, 4, 0 },
-	{ 49763, 736, 4, 0 },
-	{ 49773, 736, 4, 0 },
-	{ 49783, 736, 4, 0 },
-	{ 49793, 737, 4, 0 },
-	{ 49803, 738, 4, 0 },
-	{ 49814, 739, 4, 0 },
-	{ 49832, 740, 4, 0 },
-	{ 49848, 613, 4, 1 },
-	{ 49869, 613, 5, 1 },
-	{ 49884, 671, 6, 0 },
-	{ 49899, 741, 6, 0 },
-	{ 49909, 744, 6, 0 },
-	{ 49929, 746, 6, 0 },
-	{ 49947, 748, 6, 0 },
-	{ 49957, 749, 6, 0 },
-	{ 49974, 750, 6, 2 },
-	{ 49986, 751, 8, 0 },
-	{ 50004, 752, 8, 0 },
-	{ 50020, 753, 8, 0 },
-	{ 50029, 607, 8, 0 },
-	{ 50043, 754, 8, 0 },
-	{ 50057, 752, 8, 0 },
-	{ 50077, 755, 8, 0 },
-	{ 50086, 752, 8, 0 },
-	{ 50105, 755, 8, 0 },
-	{ 50124, 754, 8, 0 },
-	{ 50137, 756, 8, 0 },
-	{ 50161, 757, 8, 0 },
-	{ 50182, 758, 8, 0 },
-	{ 50197, 613, 8, 0 },
-	{ 50222, 613, 8, 0 },
-	{ 50241, 671, 8, 0 },
-	{ 50260, 761, 8, 0 },
-	{ 50273, 764, 8, 0 },
-	{ 50291, 772, 8, 0 },
-	{ 50321, 772, 8, 0 },
-	{ 50351, 773, 8, 0 },
-	{ 50365, 774, 8, 0 },
-	{ 50381, 775, 8, 0 },
-	{ 50397, 773, 8, 0 },
-	{ 50413, 776, 8, 0 },
-	{ 50428, 779, 8, 0 },
-	{ 50440, 780, 8, 0 },
-	{ 50457, 782, 8, 0 },
-	{ 50478, 783, 8, 1 },
-	{ 50498, 784, 9, 0 },
-	{ 50523, 786, 9, 0 },
-	{ 50538, 787, 9, 0 },
-	{ 50559, 788, 9, 0 },
-	{ 50578, 607, 9, 0 },
-	{ 50592, 789, 9, 0 },
-	{ 50609, 559, 9, 0 },
-	{ 50645, 559, 9, 0 },
-	{ 50666, 559, 9, 0 },
-	{ 50688, 790, 9, 0 },
-	{ 50700, 791, 9, 0 },
-	{ 50717, 792, 9, 0 },
-	{ 50735, 793, 9, 0 },
-	{ 50763, 795, 9, 2 },
-	{ 50773, 791, 11, 0 },
-	{ 50786, 775, 11, 0 },
-	{ 50802, 792, 11, 0 },
-	{ 50817, 796, 11, 0 },
-	{ 50842, 797, 11, 0 },
-	{ 50862, 798, 11, 0 },
-	{ 50878, 799, 11, 0 },
-	{ 50893, 559, 11, 0 },
-	{ 50912, 800, 11, 0 },
-	{ 50931, 801, 11, 0 },
-	{ 50949, 613, 11, 0 },
-	{ 50971, 613, 11, 0 },
-	{ 50987, 671, 11, 0 },
+	{ 39235 /* av_add_index_entry */, 0, 0, 0 },
+	{ 39254 /* av_add_q */, 72, 0, 0 },
+	{ 39263 /* av_add_stable */, 73, 0, 0 },
+	{ 39277 /* av_alpha_mode_from_name */, 74, 0, 0 },
+	{ 39301 /* av_alpha_mode_name */, 75, 0, 0 },
+	{ 39320 /* av_append_packet */, 76, 0, 0 },
+	{ 39337 /* av_bessel_i0 */, 98, 0, 0 },
+	{ 39350 /* av_buffer_alloc */, 99, 0, 0 },
+	{ 39366 /* av_buffer_allocz */, 99, 0, 0 },
+	{ 39383 /* av_buffer_create */, 100, 0, 0 },
+	{ 39400 /* av_buffer_default_free */, 102, 0, 0 },
+	{ 39423 /* av_buffer_get_opaque */, 103, 0, 0 },
+	{ 39444 /* av_buffer_get_ref_count */, 105, 0, 0 },
+	{ 39468 /* av_buffer_is_writable */, 105, 0, 0 },
+	{ 39490 /* av_buffer_make_writable */, 106, 0, 0 },
+	{ 39514 /* av_buffer_pool_buffer_get_opaque */, 103, 0, 0 },
+	{ 39547 /* av_buffer_pool_get */, 108, 0, 0 },
+	{ 39566 /* av_buffer_pool_init */, 111, 0, 0 },
+	{ 39586 /* av_buffer_pool_init2 */, 113, 0, 0 },
+	{ 39607 /* av_buffer_pool_uninit */, 118, 0, 0 },
+	{ 39629 /* av_buffer_realloc */, 120, 0, 0 },
+	{ 39647 /* av_buffer_ref */, 121, 0, 0 },
+	{ 39661 /* av_buffer_replace */, 122, 0, 0 },
+	{ 39679 /* av_buffer_unref */, 123, 0, 0 },
+	{ 39695 /* av_calloc */, 124, 0, 0 },
+	{ 39705 /* av_channel_description */, 125, 0, 0 },
+	{ 39728 /* av_channel_description_bprint */, 127, 0, 0 },
+	{ 39758 /* av_channel_from_string */, 130, 0, 0 },
+	{ 39781 /* av_channel_layout_ambisonic_order */, 131, 0, 0 },
+	{ 39815 /* av_channel_layout_channel_from_index */, 133, 0, 0 },
+	{ 39852 /* av_channel_layout_channel_from_string */, 134, 0, 0 },
+	{ 39890 /* av_channel_layout_check */, 131, 0, 0 },
+	{ 39914 /* av_channel_layout_compare */, 135, 0, 0 },
+	{ 39940 /* av_channel_layout_copy */, 136, 0, 0 },
+	{ 39963 /* av_channel_layout_custom_init */, 138, 0, 0 },
+	{ 39993 /* av_channel_layout_default */, 139, 0, 0 },
+	{ 40019 /* av_channel_layout_describe */, 140, 0, 0 },
+	{ 40046 /* av_channel_layout_describe_bprint */, 141, 0, 0 },
+	{ 40080 /* av_channel_layout_from_mask */, 142, 0, 0 },
+	{ 40108 /* av_channel_layout_from_string */, 143, 0, 0 },
+	{ 40138 /* av_channel_layout_index_from_channel */, 144, 0, 0 },
+	{ 40175 /* av_channel_layout_index_from_string */, 145, 0, 0 },
+	{ 40211 /* av_channel_layout_retype */, 146, 0, 0 },
+	{ 40236 /* av_channel_layout_standard */, 147, 0, 0 },
+	{ 40263 /* av_channel_layout_subset */, 148, 0, 0 },
+	{ 40288 /* av_channel_layout_uninit */, 149, 0, 0 },
+	{ 40313 /* av_channel_name */, 125, 0, 0 },
+	{ 40329 /* av_channel_name_bprint */, 127, 0, 0 },
+	{ 40352 /* av_chroma_location_enum_to_pos */, 150, 0, 0 },
+	{ 40383 /* av_chroma_location_from_name */, 152, 0, 0 },
+	{ 40412 /* av_chroma_location_name */, 153, 0, 0 },
+	{ 40436 /* av_chroma_location_pos_to_enum */, 154, 0, 0 },
+	{ 40467 /* av_codec_get_id */, 155, 0, 0 },
+	{ 40483 /* av_codec_get_tag */, 159, 0, 0 },
+	{ 40500 /* av_codec_get_tag2 */, 160, 0, 0 },
+	{ 40518 /* av_codec_is_decoder */, 162, 0, 0 },
+	{ 40538 /* av_codec_is_encoder */, 162, 0, 0 },
+	{ 40558 /* av_codec_iterate */, 167, 0, 0 },
+	{ 40575 /* av_color_primaries_from_name */, 152, 0, 0 },
+	{ 40604 /* av_color_primaries_name */, 168, 0, 0 },
+	{ 40628 /* av_color_range_from_name */, 152, 0, 0 },
+	{ 40653 /* av_color_range_name */, 169, 0, 0 },
+	{ 40673 /* av_color_space_from_name */, 152, 0, 0 },
+	{ 40698 /* av_color_space_name */, 170, 0, 0 },
+	{ 40718 /* av_color_transfer_from_name */, 152, 0, 0 },
+	{ 40746 /* av_color_transfer_name */, 171, 0, 0 },
+	{ 40769 /* av_compare_mod */, 172, 0, 0 },
+	{ 40784 /* av_compare_ts */, 173, 0, 0 },
+	{ 40798 /* av_container_fifo_alloc_avpacket */, 174, 0, 0 },
+	{ 40831 /* av_cpb_properties_alloc */, 177, 0, 0 },
+	{ 40855 /* av_cpu_count */, 181, 0, 0 },
+	{ 40868 /* av_cpu_force_count */, 182, 0, 0 },
+	{ 40887 /* av_cpu_max_align */, 183, 0, 0 },
+	{ 40904 /* av_d2q */, 184, 0, 0 },
+	{ 40911 /* av_default_get_category */, 25, 0, 0 },
+	{ 40935 /* av_default_item_name */, 9, 0, 0 },
+	{ 40956 /* av_demuxer_iterate */, 185, 0, 0 },
+	{ 40975 /* av_dict_copy */, 188, 0, 0 },
+	{ 40988 /* av_dict_count */, 191, 0, 0 },
+	{ 41002 /* av_dict_free */, 192, 0, 0 },
+	{ 41015 /* av_dict_get */, 193, 0, 0 },
+	{ 41027 /* av_dict_get_string */, 197, 0, 0 },
+	{ 41046 /* av_dict_iterate */, 199, 0, 0 },
+	{ 41062 /* av_dict_parse_string */, 200, 0, 0 },
+	{ 41083 /* av_dict_set */, 201, 0, 0 },
+	{ 41095 /* av_dict_set_int */, 202, 0, 0 },
+	{ 41111 /* av_disposition_from_string */, 152, 0, 0 },
+	{ 41138 /* av_disposition_to_string */, 203, 0, 0 },
+	{ 41163 /* av_div_q */, 72, 0, 0 },
+	{ 41172 /* av_dump_format */, 204, 0, 0 },
+	{ 41187 /* av_dynarray2_add */, 251, 0, 0 },
+	{ 41204 /* av_dynarray_add */, 252, 0, 0 },
+	{ 41220 /* av_dynarray_add_nofree */, 253, 0, 0 },
+	{ 41243 /* av_fast_malloc */, 254, 0, 0 },
+	{ 41258 /* av_fast_mallocz */, 254, 0, 0 },
+	{ 41274 /* av_fast_padded_malloc */, 254, 0, 0 },
+	{ 41296 /* av_fast_padded_mallocz */, 254, 0, 0 },
+	{ 41319 /* av_fast_realloc */, 255, 0, 0 },
+	{ 41335 /* av_filename_number_test */, 152, 0, 0 },
+	{ 41359 /* av_find_best_pix_fmt_of_2 */, 256, 0, 0 },
+	{ 41385 /* av_find_best_stream */, 258, 0, 0 },
+	{ 41405 /* av_find_default_stream_index */, 260, 0, 0 },
+	{ 41434 /* av_find_input_format */, 261, 0, 0 },
+	{ 41455 /* av_find_nearest_q_idx */, 262, 0, 0 },
+	{ 41477 /* av_find_program_from_stream */, 264, 0, 0 },
+	{ 41505 /* av_force_cpu_flags */, 182, 0, 0 },
+	{ 41524 /* av_fourcc_make_string */, 265, 0, 0 },
+	{ 41546 /* av_frame_alloc */, 266, 0, 0 },
+	{ 41561 /* av_frame_apply_cropping */, 278, 0, 0 },
+	{ 41585 /* av_frame_clone */, 279, 0, 0 },
+	{ 41600 /* av_frame_copy */, 281, 0, 0 },
+	{ 41614 /* av_frame_copy_props */, 281, 0, 0 },
+	{ 41634 /* av_frame_free */, 282, 0, 0 },
+	{ 41648 /* av_frame_get_buffer */, 278, 0, 0 },
+	{ 41668 /* av_frame_get_plane_buffer */, 284, 0, 0 },
+	{ 41694 /* av_frame_get_side_data */, 285, 0, 0 },
+	{ 41717 /* av_frame_is_writable */, 286, 0, 0 },
+	{ 41738 /* av_frame_make_writable */, 286, 0, 0 },
+	{ 41761 /* av_frame_move_ref */, 287, 0, 0 },
+	{ 41779 /* av_frame_new_side_data */, 288, 0, 0 },
+	{ 41802 /* av_frame_new_side_data_from_buf */, 289, 0, 0 },
+	{ 41834 /* av_frame_ref */, 281, 0, 0 },
+	{ 41847 /* av_frame_remove_side_data */, 290, 0, 0 },
+	{ 41873 /* av_frame_replace */, 281, 0, 0 },
+	{ 41890 /* av_frame_side_data_add */, 291, 0, 0 },
+	{ 41913 /* av_frame_side_data_clone */, 293, 0, 0 },
+	{ 41938 /* av_frame_side_data_desc */, 295, 0, 0 },
+	{ 41962 /* av_frame_side_data_free */, 298, 0, 0 },
+	{ 41986 /* av_frame_side_data_get_c */, 299, 0, 0 },
+	{ 42011 /* av_frame_side_data_name */, 302, 0, 0 },
+	{ 42035 /* av_frame_side_data_new */, 303, 0, 0 },
+	{ 42058 /* av_frame_side_data_remove */, 304, 0, 0 },
+	{ 42084 /* av_frame_side_data_remove_by_props */, 305, 0, 0 },
+	{ 42119 /* av_frame_unref */, 306, 0, 0 },
+	{ 42134 /* av_free */, 117, 0, 0 },
+	{ 42142 /* av_freep */, 117, 0, 0 },
+	{ 42151 /* av_gcd */, 307, 0, 0 },
+	{ 42158 /* av_gcd_q */, 308, 0, 0 },
+	{ 42167 /* av_get_alt_sample_fmt */, 309, 0, 0 },
+	{ 42189 /* av_get_audio_frame_duration */, 311, 0, 0 },
+	{ 42217 /* av_get_audio_frame_duration2 */, 347, 0, 0 },
+	{ 42246 /* av_get_bits_per_pixel */, 348, 0, 0 },
+	{ 42268 /* av_get_bits_per_sample */, 353, 0, 0 },
+	{ 42291 /* av_get_bytes_per_sample */, 354, 0, 0 },
+	{ 42315 /* av_get_cpu_flags */, 181, 0, 0 },
+	{ 42332 /* av_get_exact_bits_per_sample */, 353, 0, 0 },
+	{ 42361 /* av_get_frame_filename */, 355, 0, 0 },
+	{ 42383 /* av_get_frame_filename2 */, 356, 0, 0 },
+	{ 42406 /* av_get_media_type_string */, 357, 0, 1 },
+	{ 42431 /* av_get_output_timestamp */, 358, 1, 0 },
+	{ 42455 /* av_get_packed_sample_fmt */, 360, 1, 0 },
+	{ 42480 /* av_get_packet */, 76, 1, 0 },
+	{ 42494 /* av_get_padded_bits_per_pixel */, 348, 1, 0 },
+	{ 42523 /* av_get_pcm_codec */, 361, 1, 0 },
+	{ 42540 /* av_get_picture_type_char */, 362, 1, 0 },
+	{ 42565 /* av_get_pix_fmt */, 363, 1, 0 },
+	{ 42580 /* av_get_pix_fmt_loss */, 364, 1, 0 },
+	{ 42600 /* av_get_pix_fmt_name */, 365, 1, 1 },
+	{ 42620 /* av_get_pix_fmt_string */, 366, 2, 0 },
+	{ 42642 /* av_get_planar_sample_fmt */, 360, 2, 0 },
+	{ 42667 /* av_get_profile_name */, 367, 2, 0 },
+	{ 42687 /* av_get_sample_fmt */, 368, 2, 0 },
+	{ 42705 /* av_get_sample_fmt_name */, 369, 2, 1 },
+	{ 42728 /* av_get_sample_fmt_string */, 370, 3, 0 },
+	{ 42753 /* av_get_time_base_q */, 371, 3, 0 },
+	{ 42772 /* av_grow_packet */, 372, 3, 0 },
+	{ 42787 /* av_guess_codec */, 373, 3, 0 },
+	{ 42802 /* av_guess_format */, 374, 3, 0 },
+	{ 42818 /* av_guess_frame_rate */, 375, 3, 0 },
+	{ 42838 /* av_guess_sample_aspect_ratio */, 375, 3, 0 },
+	{ 42867 /* av_hex_dump */, 376, 3, 0 },
+	{ 42879 /* av_hex_dump_log */, 392, 3, 0 },
+	{ 42895 /* av_hwdevice_ctx_alloc */, 393, 3, 0 },
+	{ 42917 /* av_hwdevice_ctx_create */, 395, 3, 0 },
+	{ 42940 /* av_hwdevice_ctx_create_derived */, 396, 3, 0 },
+	{ 42971 /* av_hwdevice_ctx_create_derived_opts */, 397, 3, 0 },
+	{ 43007 /* av_hwdevice_ctx_init */, 398, 3, 0 },
+	{ 43028 /* av_hwdevice_find_type_by_name */, 399, 3, 0 },
+	{ 43058 /* av_hwdevice_get_hwframe_constraints */, 400, 3, 0 },
+	{ 43094 /* av_hwdevice_get_type_name */, 406, 3, 0 },
+	{ 43120 /* av_hwdevice_hwconfig_alloc */, 407, 3, 0 },
+	{ 43147 /* av_hwdevice_iterate_types */, 408, 3, 0 },
+	{ 43173 /* av_hwframe_constraints_free */, 409, 3, 0 },
+	{ 43201 /* av_hwframe_ctx_alloc */, 411, 3, 0 },
+	{ 43222 /* av_hwframe_ctx_create_derived */, 412, 3, 0 },
+	{ 43252 /* av_hwframe_ctx_init */, 398, 3, 0 },
+	{ 43272 /* av_hwframe_get_buffer */, 413, 3, 0 },
+	{ 43294 /* av_hwframe_get_transfer_buffer */, 414, 3, 0 },
+	{ 43325 /* av_hwframe_map */, 415, 3, 0 },
+	{ 43340 /* av_hwframe_transfer_data */, 415, 3, 0 },
+	{ 43365 /* av_hwframe_transfer_get_formats */, 416, 3, 0 },
+	{ 43397 /* av_image_alloc */, 419, 3, 0 },
+	{ 43412 /* av_image_check_sar */, 420, 3, 0 },
+	{ 43431 /* av_image_check_size */, 421, 3, 0 },
+	{ 43451 /* av_image_check_size2 */, 422, 3, 0 },
+	{ 43472 /* av_image_copy */, 423, 3, 0 },
+	{ 43486 /* av_image_copy_plane */, 430, 3, 0 },
+	{ 43506 /* av_image_copy_plane_uc_from */, 431, 3, 0 },
+	{ 43534 /* av_image_copy_to_buffer */, 433, 3, 0 },
+	{ 43558 /* av_image_copy_uc_from */, 434, 3, 0 },
+	{ 43580 /* av_image_fill_arrays */, 437, 3, 0 },
+	{ 43601 /* av_image_fill_black */, 438, 3, 0 },
+	{ 43621 /* av_image_fill_color */, 439, 3, 0 },
+	{ 43641 /* av_image_fill_linesizes */, 442, 3, 0 },
+	{ 43665 /* av_image_fill_max_pixsteps */, 443, 3, 0 },
+	{ 43692 /* av_image_fill_plane_sizes */, 444, 3, 0 },
+	{ 43718 /* av_image_fill_pointers */, 445, 3, 0 },
+	{ 43741 /* av_image_get_buffer_size */, 446, 3, 0 },
+	{ 43766 /* av_image_get_linesize */, 447, 3, 0 },
+	{ 43788 /* av_index_search_timestamp */, 448, 3, 0 },
+	{ 43814 /* av_init_packet */, 449, 3, 0 },
+	{ 43829 /* av_interleaved_write_frame */, 450, 3, 0 },
+	{ 43856 /* av_interleaved_write_uncoded_frame */, 451, 3, 0 },
+	{ 43891 /* av_log */, 452, 3, 0 },
+	{ 43898 /* av_log2 */, 453, 3, 0 },
+	{ 43906 /* av_log2_16bit */, 453, 3, 0 },
+	{ 43920 /* av_log_default_callback */, 454, 3, 0 },
+	{ 43944 /* av_log_format_line */, 457, 3, 0 },
+	{ 43963 /* av_log_format_line2 */, 458, 3, 0 },
+	{ 43983 /* av_log_get_flags */, 181, 3, 0 },
+	{ 44000 /* av_log_get_level */, 181, 3, 0 },
+	{ 44017 /* av_log_once */, 459, 3, 0 },
+	{ 44029 /* av_log_set_callback */, 460, 3, 0 },
+	{ 44049 /* av_log_set_flags */, 182, 3, 0 },
+	{ 44066 /* av_log_set_level */, 182, 3, 0 },
+	{ 44083 /* av_malloc */, 462, 3, 0 },
+	{ 44093 /* av_malloc_array */, 124, 3, 0 },
+	{ 44109 /* av_mallocz */, 462, 3, 0 },
+	{ 44120 /* av_match_ext */, 463, 3, 0 },
+	{ 44133 /* av_max_alloc */, 464, 3, 0 },
+	{ 44146 /* av_memcpy_backptr */, 465, 3, 0 },
+	{ 44164 /* av_memdup */, 466, 3, 0 },
+	{ 44174 /* av_mime_codec_str */, 467, 3, 0 },
+	{ 44192 /* av_mul_q */, 72, 3, 0 },
+	{ 44201 /* av_muxer_iterate */, 469, 3, 0 },
+	{ 44218 /* av_nearer_q */, 470, 3, 0 },
+	{ 44230 /* av_new_packet */, 372, 3, 0 },
+	{ 44244 /* av_new_program */, 471, 3, 0 },
+	{ 44259 /* av_opt_child_class_iterate */, 472, 3, 0 },
+	{ 44286 /* av_opt_child_next */, 35, 3, 0 },
+	{ 44304 /* av_opt_copy */, 473, 3, 0 },
+	{ 44316 /* av_opt_eval_double */, 474, 3, 0 },
+	{ 44335 /* av_opt_eval_flags */, 476, 3, 0 },
+	{ 44353 /* av_opt_eval_float */, 477, 3, 0 },
+	{ 44371 /* av_opt_eval_int */, 476, 3, 0 },
+	{ 44387 /* av_opt_eval_int64 */, 479, 3, 0 },
+	{ 44405 /* av_opt_eval_q */, 480, 3, 0 },
+	{ 44419 /* av_opt_eval_uint */, 482, 3, 0 },
+	{ 44436 /* av_opt_find */, 483, 3, 0 },
+	{ 44448 /* av_opt_find2 */, 484, 3, 0 },
+	{ 44461 /* av_opt_flag_is_set */, 485, 3, 0 },
+	{ 44480 /* av_opt_free */, 117, 3, 0 },
+	{ 44492 /* av_opt_freep_ranges */, 486, 3, 0 },
+	{ 44512 /* av_opt_get */, 487, 3, 0 },
+	{ 44523 /* av_opt_get_array */, 488, 3, 0 },
+	{ 44540 /* av_opt_get_array_size */, 489, 3, 0 },
+	{ 44562 /* av_opt_get_chlayout */, 490, 3, 0 },
+	{ 44582 /* av_opt_get_dict_val */, 491, 3, 0 },
+	{ 44602 /* av_opt_get_double */, 492, 3, 0 },
+	{ 44620 /* av_opt_get_image_size */, 493, 3, 0 },
+	{ 44642 /* av_opt_get_int */, 494, 3, 0 },
+	{ 44657 /* av_opt_get_key_value */, 495, 3, 0 },
+	{ 44678 /* av_opt_get_pixel_fmt */, 497, 3, 0 },
+	{ 44699 /* av_opt_get_q */, 498, 3, 0 },
+	{ 44712 /* av_opt_get_sample_fmt */, 499, 3, 0 },
+	{ 44734 /* av_opt_get_video_rate */, 498, 3, 0 },
+	{ 44756 /* av_opt_is_set_to_default */, 501, 3, 0 },
+	{ 44781 /* av_opt_is_set_to_default_by_name */, 502, 3, 0 },
+	{ 44814 /* av_opt_next */, 503, 3, 0 },
+	{ 44826 /* av_opt_query_ranges */, 27, 3, 0 },
+	{ 44846 /* av_opt_query_ranges_default */, 27, 3, 0 },
+	{ 44874 /* av_opt_serialize */, 504, 3, 0 },
+	{ 44891 /* av_opt_set */, 505, 3, 0 },
+	{ 44902 /* av_opt_set_array */, 506, 3, 0 },
+	{ 44919 /* av_opt_set_bin */, 507, 3, 0 },
+	{ 44934 /* av_opt_set_chlayout */, 508, 3, 0 },
+	{ 44954 /* av_opt_set_defaults */, 117, 3, 0 },
+	{ 44974 /* av_opt_set_defaults2 */, 509, 3, 0 },
+	{ 44995 /* av_opt_set_dict */, 510, 3, 0 },
+	{ 45011 /* av_opt_set_dict2 */, 511, 3, 0 },
+	{ 45028 /* av_opt_set_dict_val */, 512, 3, 0 },
+	{ 45048 /* av_opt_set_double */, 513, 3, 0 },
+	{ 45066 /* av_opt_set_from_string */, 514, 3, 0 },
+	{ 45089 /* av_opt_set_image_size */, 515, 3, 0 },
+	{ 45111 /* av_opt_set_int */, 516, 3, 0 },
+	{ 45126 /* av_opt_set_pixel_fmt */, 517, 3, 0 },
+	{ 45147 /* av_opt_set_q */, 518, 3, 0 },
+	{ 45160 /* av_opt_set_sample_fmt */, 519, 3, 0 },
+	{ 45182 /* av_opt_set_video_rate */, 518, 3, 0 },
+	{ 45204 /* av_opt_show2 */, 520, 3, 0 },
+	{ 45217 /* av_packet_add_side_data */, 521, 3, 0 },
+	{ 45241 /* av_packet_alloc */, 522, 3, 0 },
+	{ 45257 /* av_packet_clone */, 523, 3, 0 },
+	{ 45273 /* av_packet_copy_props */, 525, 3, 0 },
+	{ 45294 /* av_packet_free */, 526, 3, 0 },
+	{ 45309 /* av_packet_free_side_data */, 449, 3, 0 },
+	{ 45334 /* av_packet_from_data */, 528, 3, 0 },
+	{ 45354 /* av_packet_get_side_data */, 529, 3, 0 },
+	{ 45378 /* av_packet_make_refcounted */, 530, 3, 0 },
+	{ 45404 /* av_packet_make_writable */, 530, 3, 0 },
+	{ 45428 /* av_packet_move_ref */, 531, 3, 0 },
+	{ 45447 /* av_packet_new_side_data */, 532, 3, 0 },
+	{ 45471 /* av_packet_pack_dictionary */, 533, 3, 0 },
+	{ 45497 /* av_packet_ref */, 525, 3, 0 },
+	{ 45511 /* av_packet_rescale_ts */, 534, 3, 0 },
+	{ 45532 /* av_packet_shrink_side_data */, 535, 3, 0 },
+	{ 45559 /* av_packet_side_data_add */, 536, 3, 0 },
+	{ 45583 /* av_packet_side_data_free */, 538, 3, 0 },
+	{ 45608 /* av_packet_side_data_from_frame */, 539, 3, 0 },
+	{ 45639 /* av_packet_side_data_get */, 540, 3, 0 },
+	{ 45663 /* av_packet_side_data_name */, 542, 3, 0 },
+	{ 45688 /* av_packet_side_data_new */, 543, 3, 0 },
+	{ 45712 /* av_packet_side_data_remove */, 544, 3, 0 },
+	{ 45739 /* av_packet_side_data_to_frame */, 545, 3, 0 },
+	{ 45768 /* av_packet_unpack_dictionary */, 546, 3, 0 },
+	{ 45796 /* av_packet_unref */, 449, 3, 0 },
+	{ 45812 /* av_parse_cpu_caps */, 547, 3, 0 },
+	{ 45830 /* av_parser_close */, 548, 3, 0 },
+	{ 45846 /* av_parser_init */, 556, 3, 0 },
+	{ 45861 /* av_parser_iterate */, 557, 3, 0 },
+	{ 45879 /* av_parser_parse2 */, 558, 3, 0 },
+	{ 45896 /* av_pix_fmt_count_planes */, 559, 3, 0 },
+	{ 45920 /* av_pix_fmt_desc_get */, 560, 3, 0 },
+	{ 45940 /* av_pix_fmt_desc_get_id */, 561, 3, 0 },
+	{ 45963 /* av_pix_fmt_desc_next */, 562, 3, 0 },
+	{ 45984 /* av_pix_fmt_get_chroma_sub_sample */, 563, 3, 0 },
+	{ 46017 /* av_pix_fmt_swap_endianness */, 564, 3, 0 },
+	{ 46044 /* av_pkt_dump2 */, 565, 3, 0 },
+	{ 46057 /* av_pkt_dump_log2 */, 567, 3, 0 },
+	{ 46074 /* av_probe_input_buffer */, 568, 3, 0 },
+	{ 46096 /* av_probe_input_buffer2 */, 568, 3, 0 },
+	{ 46119 /* av_probe_input_format */, 570, 3, 0 },
+	{ 46141 /* av_probe_input_format2 */, 573, 3, 0 },
+	{ 46164 /* av_probe_input_format3 */, 573, 3, 0 },
+	{ 46187 /* av_program_add_stream_index */, 574, 3, 0 },
+	{ 46215 /* av_program_add_stream_index2 */, 575, 3, 0 },
+	{ 46244 /* av_program_copy */, 576, 3, 0 },
+	{ 46260 /* av_q2intfloat */, 578, 3, 0 },
+	{ 46274 /* av_read_frame */, 450, 3, 0 },
+	{ 46288 /* av_read_image_line */, 579, 3, 0 },
+	{ 46307 /* av_read_image_line2 */, 581, 3, 0 },
+	{ 46327 /* av_read_pause */, 260, 3, 0 },
+	{ 46341 /* av_read_play */, 260, 3, 0 },
+	{ 46354 /* av_realloc */, 582, 3, 0 },
+	{ 46365 /* av_realloc_array */, 583, 3, 0 },
+	{ 46382 /* av_realloc_f */, 583, 3, 0 },
+	{ 46395 /* av_reallocp */, 584, 3, 0 },
+	{ 46407 /* av_reallocp_array */, 585, 3, 0 },
+	{ 46425 /* av_reduce */, 586, 3, 0 },
+	{ 46435 /* av_rescale */, 587, 3, 0 },
+	{ 46446 /* av_rescale_delta */, 588, 3, 0 },
+	{ 46463 /* av_rescale_q */, 589, 3, 0 },
+	{ 46476 /* av_rescale_q_rnd */, 590, 3, 0 },
+	{ 46493 /* av_rescale_rnd */, 592, 3, 0 },
+	{ 46508 /* av_sample_fmt_is_planar */, 354, 3, 0 },
+	{ 46532 /* av_samples_alloc */, 593, 3, 0 },
+	{ 46549 /* av_samples_alloc_array_and_samples */, 594, 3, 0 },
+	{ 46584 /* av_samples_copy */, 596, 3, 0 },
+	{ 46600 /* av_samples_fill_arrays */, 597, 3, 0 },
+	{ 46623 /* av_samples_get_buffer_size */, 598, 3, 0 },
+	{ 46650 /* av_samples_set_silence */, 599, 3, 0 },
+	{ 46673 /* av_sdp_create */, 600, 3, 0 },
+	{ 46687 /* av_seek_frame */, 602, 3, 0 },
+	{ 46701 /* av_set_options_string */, 603, 3, 0 },
+	{ 46723 /* av_shrink_packet */, 604, 3, 0 },
+	{ 46740 /* av_size_mult */, 605, 3, 0 },
+	{ 46753 /* av_strdup */, 606, 3, 0 },
+	{ 46763 /* av_stream_get_class */, 607, 3, 0 },
+	{ 46783 /* av_stream_get_first_dts */, 608, 3, 0 },
+	{ 46807 /* av_stream_get_parser */, 609, 3, 0 },
+	{ 46828 /* av_stream_group_get_class */, 607, 3, 0 },
+	{ 46854 /* av_strerror */, 610, 3, 0 },
+	{ 46866 /* av_strndup */, 611, 3, 0 },
+	{ 46877 /* av_sub_q */, 72, 3, 0 },
+	{ 46886 /* av_url_split */, 612, 3, 0 },
+	{ 46899 /* av_version_info */, 613, 3, 1 },
+	{ 46915 /* av_vlog */, 454, 4, 0 },
+	{ 46923 /* av_write_frame */, 450, 4, 0 },
+	{ 46938 /* av_write_image_line */, 614, 4, 0 },
+	{ 46958 /* av_write_image_line2 */, 617, 4, 0 },
+	{ 46979 /* av_write_trailer */, 260, 4, 0 },
+	{ 46996 /* av_write_uncoded_frame */, 451, 4, 0 },
+	{ 47019 /* av_write_uncoded_frame_query */, 618, 4, 0 },
+	{ 47048 /* av_xiphlacing */, 619, 4, 0 },
+	{ 47062 /* avcodec_align_dimensions */, 620, 4, 0 },
+	{ 47087 /* avcodec_align_dimensions2 */, 621, 4, 0 },
+	{ 47113 /* avcodec_alloc_context3 */, 622, 4, 0 },
+	{ 47136 /* avcodec_configuration */, 613, 4, 0 },
+	{ 47158 /* avcodec_decode_subtitle2 */, 623, 4, 0 },
+	{ 47183 /* avcodec_default_execute */, 334, 4, 0 },
+	{ 47207 /* avcodec_default_execute2 */, 338, 4, 0 },
+	{ 47232 /* avcodec_default_get_buffer2 */, 327, 4, 0 },
+	{ 47260 /* avcodec_default_get_encode_buffer */, 346, 4, 0 },
+	{ 47294 /* avcodec_default_get_format */, 319, 4, 0 },
+	{ 47321 /* avcodec_descriptor_get */, 632, 4, 0 },
+	{ 47344 /* avcodec_descriptor_get_by_name */, 633, 4, 0 },
+	{ 47375 /* avcodec_descriptor_next */, 634, 4, 0 },
+	{ 47399 /* avcodec_encode_reconfigure */, 635, 4, 0 },
+	{ 47426 /* avcodec_encode_subtitle */, 636, 4, 0 },
+	{ 47450 /* avcodec_fill_audio_frame */, 638, 4, 0 },
+	{ 47475 /* avcodec_find_best_pix_fmt_of_list */, 639, 4, 0 },
+	{ 47509 /* avcodec_find_decoder */, 640, 4, 0 },
+	{ 47530 /* avcodec_find_decoder_by_name */, 641, 4, 0 },
+	{ 47559 /* avcodec_find_encoder */, 640, 4, 0 },
+	{ 47580 /* avcodec_find_encoder_by_name */, 641, 4, 0 },
+	{ 47609 /* avcodec_flush_buffers */, 642, 4, 0 },
+	{ 47631 /* avcodec_free_context */, 643, 4, 0 },
+	{ 47652 /* avcodec_get_class */, 607, 4, 0 },
+	{ 47670 /* avcodec_get_hw_config */, 645, 4, 0 },
+	{ 47692 /* avcodec_get_hw_frames_parameters */, 648, 4, 0 },
+	{ 47725 /* avcodec_get_name */, 649, 4, 0 },
+	{ 47742 /* avcodec_get_subtitle_rect_class */, 607, 4, 0 },
+	{ 47774 /* avcodec_get_supported_config */, 650, 4, 0 },
+	{ 47803 /* avcodec_get_type */, 654, 4, 0 },
+	{ 47820 /* avcodec_is_open */, 655, 4, 0 },
+	{ 47836 /* avcodec_license */, 613, 4, 0 },
+	{ 47852 /* avcodec_open2 */, 656, 4, 0 },
+	{ 47866 /* avcodec_parameters_alloc */, 657, 4, 0 },
+	{ 47891 /* avcodec_parameters_copy */, 658, 4, 0 },
+	{ 47915 /* avcodec_parameters_free */, 659, 4, 0 },
+	{ 47939 /* avcodec_parameters_from_context */, 661, 4, 0 },
+	{ 47971 /* avcodec_parameters_to_context */, 662, 4, 0 },
+	{ 48001 /* avcodec_pix_fmt_to_codec_tag */, 663, 4, 0 },
+	{ 48030 /* avcodec_profile_name */, 664, 4, 0 },
+	{ 48051 /* avcodec_receive_frame */, 665, 4, 0 },
+	{ 48073 /* avcodec_receive_frame_flags */, 666, 4, 0 },
+	{ 48101 /* avcodec_receive_packet */, 667, 4, 0 },
+	{ 48124 /* avcodec_send_frame */, 668, 4, 0 },
+	{ 48143 /* avcodec_send_packet */, 669, 4, 0 },
+	{ 48163 /* avcodec_string */, 670, 4, 0 },
+	{ 48178 /* avcodec_version */, 671, 4, 0 },
+	{ 48194 /* avformat_alloc_context */, 672, 4, 0 },
+	{ 48217 /* avformat_alloc_output_context2 */, 673, 4, 0 },
+	{ 48248 /* avformat_close_input */, 674, 4, 0 },
+	{ 48269 /* avformat_configuration */, 613, 4, 0 },
+	{ 48292 /* avformat_find_stream_info */, 675, 4, 0 },
+	{ 48318 /* avformat_flush */, 260, 4, 0 },
+	{ 48333 /* avformat_free_context */, 676, 4, 0 },
+	{ 48355 /* avformat_get_class */, 607, 4, 0 },
+	{ 48374 /* avformat_get_mov_audio_tags */, 677, 4, 0 },
+	{ 48402 /* avformat_get_mov_video_tags */, 677, 4, 0 },
+	{ 48430 /* avformat_get_riff_audio_tags */, 677, 4, 0 },
+	{ 48459 /* avformat_get_riff_video_tags */, 677, 4, 0 },
+	{ 48488 /* avformat_index_get_entries_count */, 679, 4, 0 },
+	{ 48521 /* avformat_index_get_entry */, 680, 4, 0 },
+	{ 48546 /* avformat_index_get_entry_from_timestamp */, 683, 4, 0 },
+	{ 48586 /* avformat_init_output */, 675, 4, 0 },
+	{ 48607 /* avformat_license */, 613, 4, 0 },
+	{ 48624 /* avformat_match_stream_specifier */, 684, 4, 0 },
+	{ 48656 /* avformat_network_deinit */, 181, 4, 0 },
+	{ 48680 /* avformat_network_init */, 181, 4, 0 },
+	{ 48702 /* avformat_new_stream */, 685, 4, 0 },
+	{ 48722 /* avformat_open_input */, 686, 4, 0 },
+	{ 48742 /* avformat_query_codec */, 687, 4, 0 },
+	{ 48763 /* avformat_queue_attached_pictures */, 260, 4, 0 },
+	{ 48796 /* avformat_receive_command_reply */, 688, 4, 0 },
+	{ 48827 /* avformat_seek_file */, 690, 4, 0 },
+	{ 48846 /* avformat_send_command */, 691, 4, 0 },
+	{ 48868 /* avformat_stream_group_add_stream */, 692, 4, 0 },
+	{ 48901 /* avformat_stream_group_add_stream_group */, 693, 4, 0 },
+	{ 48940 /* avformat_stream_group_create */, 694, 4, 0 },
+	{ 48969 /* avformat_stream_group_name */, 695, 4, 0 },
+	{ 48996 /* avformat_version */, 671, 4, 0 },
+	{ 49013 /* avformat_write_header */, 675, 4, 0 },
+	{ 49035 /* avio_accept */, 696, 4, 0 },
+	{ 49047 /* avio_alloc_context */, 697, 4, 0 },
+	{ 49066 /* avio_check */, 698, 4, 0 },
+	{ 49077 /* avio_close */, 699, 4, 0 },
+	{ 49088 /* avio_close_dir */, 700, 4, 0 },
+	{ 49103 /* avio_close_dyn_buf */, 704, 4, 0 },
+	{ 49122 /* avio_closep */, 705, 4, 0 },
+	{ 49134 /* avio_context_free */, 706, 4, 0 },
+	{ 49152 /* avio_enum_protocols */, 707, 4, 0 },
+	{ 49172 /* avio_feof */, 699, 4, 0 },
+	{ 49182 /* avio_find_protocol_name */, 708, 4, 0 },
+	{ 49206 /* avio_flush */, 709, 4, 0 },
+	{ 49217 /* avio_free_directory_entry */, 710, 4, 0 },
+	{ 49243 /* avio_get_dyn_buf */, 704, 4, 0 },
+	{ 49260 /* avio_get_str */, 714, 4, 0 },
+	{ 49273 /* avio_get_str16be */, 714, 4, 0 },
+	{ 49290 /* avio_get_str16le */, 714, 4, 0 },
+	{ 49307 /* avio_handshake */, 699, 4, 0 },
+	{ 49322 /* avio_open */, 715, 4, 0 },
+	{ 49332 /* avio_open2 */, 716, 4, 0 },
+	{ 49343 /* avio_open_dir */, 718, 4, 0 },
+	{ 49357 /* avio_open_dir2 */, 719, 4, 0 },
+	{ 49372 /* avio_open_dyn_buf */, 705, 4, 0 },
+	{ 49390 /* avio_pause */, 720, 4, 0 },
+	{ 49401 /* avio_print_string_array */, 721, 4, 0 },
+	{ 49425 /* avio_printf */, 722, 4, 0 },
+	{ 49437 /* avio_protocol_get_class */, 723, 4, 0 },
+	{ 49461 /* avio_put_str */, 724, 4, 0 },
+	{ 49474 /* avio_put_str16be */, 724, 4, 0 },
+	{ 49491 /* avio_put_str16le */, 724, 4, 0 },
+	{ 49508 /* avio_r8 */, 699, 4, 0 },
+	{ 49516 /* avio_rb16 */, 725, 4, 0 },
+	{ 49526 /* avio_rb24 */, 725, 4, 0 },
+	{ 49536 /* avio_rb32 */, 725, 4, 0 },
+	{ 49546 /* avio_rb64 */, 726, 4, 0 },
+	{ 49556 /* avio_read */, 727, 4, 0 },
+	{ 49566 /* avio_read_dir */, 728, 4, 0 },
+	{ 49580 /* avio_read_partial */, 727, 4, 0 },
+	{ 49598 /* avio_read_to_bprint */, 729, 4, 0 },
+	{ 49618 /* avio_rl16 */, 725, 4, 0 },
+	{ 49628 /* avio_rl24 */, 725, 4, 0 },
+	{ 49638 /* avio_rl32 */, 725, 4, 0 },
+	{ 49648 /* avio_rl64 */, 726, 4, 0 },
+	{ 49658 /* avio_seek */, 730, 4, 0 },
+	{ 49668 /* avio_seek_time */, 731, 4, 0 },
+	{ 49683 /* avio_size */, 732, 4, 0 },
+	{ 49693 /* avio_skip */, 733, 4, 0 },
+	{ 49703 /* avio_vprintf */, 734, 4, 0 },
+	{ 49716 /* avio_w8 */, 735, 4, 0 },
+	{ 49724 /* avio_wb16 */, 736, 4, 0 },
+	{ 49734 /* avio_wb24 */, 736, 4, 0 },
+	{ 49744 /* avio_wb32 */, 736, 4, 0 },
+	{ 49754 /* avio_wb64 */, 737, 4, 0 },
+	{ 49764 /* avio_wl16 */, 736, 4, 0 },
+	{ 49774 /* avio_wl24 */, 736, 4, 0 },
+	{ 49784 /* avio_wl32 */, 736, 4, 0 },
+	{ 49794 /* avio_wl64 */, 737, 4, 0 },
+	{ 49804 /* avio_write */, 738, 4, 0 },
+	{ 49815 /* avio_write_marker */, 739, 4, 0 },
+	{ 49833 /* avsubtitle_free */, 740, 4, 0 },
+	{ 49849 /* avutil_configuration */, 613, 4, 1 },
+	{ 49870 /* avutil_license */, 613, 5, 1 },
+	{ 49885 /* avutil_version */, 671, 6, 0 },
+	{ 49900 /* swr_alloc */, 741, 6, 0 },
+	{ 49910 /* swr_alloc_set_opts2 */, 744, 6, 0 },
+	{ 49930 /* swr_build_matrix2 */, 746, 6, 0 },
+	{ 49948 /* swr_close */, 748, 6, 0 },
+	{ 49958 /* swr_config_frame */, 749, 6, 0 },
+	{ 49975 /* swr_convert */, 750, 6, 2 },
+	{ 49987 /* swr_convert_frame */, 751, 8, 0 },
+	{ 50005 /* swr_drop_output */, 752, 8, 0 },
+	{ 50021 /* swr_free */, 753, 8, 0 },
+	{ 50030 /* swr_get_class */, 607, 8, 0 },
+	{ 50044 /* swr_get_delay */, 754, 8, 0 },
+	{ 50058 /* swr_get_out_samples */, 752, 8, 0 },
+	{ 50078 /* swr_init */, 755, 8, 0 },
+	{ 50087 /* swr_inject_silence */, 752, 8, 0 },
+	{ 50106 /* swr_is_initialized */, 755, 8, 0 },
+	{ 50125 /* swr_next_pts */, 754, 8, 0 },
+	{ 50138 /* swr_set_channel_mapping */, 756, 8, 0 },
+	{ 50162 /* swr_set_compensation */, 757, 8, 0 },
+	{ 50183 /* swr_set_matrix */, 758, 8, 0 },
+	{ 50198 /* swresample_configuration */, 613, 8, 0 },
+	{ 50223 /* swresample_license */, 613, 8, 0 },
+	{ 50242 /* swresample_version */, 671, 8, 0 },
+	{ 50261 /* sws_allocVec */, 761, 8, 0 },
+	{ 50274 /* sws_alloc_context */, 764, 8, 0 },
+	{ 50292 /* sws_convertPalette8ToPacked24 */, 772, 8, 0 },
+	{ 50322 /* sws_convertPalette8ToPacked32 */, 772, 8, 0 },
+	{ 50352 /* sws_frame_end */, 773, 8, 0 },
+	{ 50366 /* sws_frame_setup */, 774, 8, 0 },
+	{ 50382 /* sws_frame_start */, 775, 8, 0 },
+	{ 50398 /* sws_freeContext */, 773, 8, 0 },
+	{ 50414 /* sws_freeFilter */, 776, 8, 0 },
+	{ 50429 /* sws_freeVec */, 779, 8, 0 },
+	{ 50441 /* sws_free_context */, 780, 8, 0 },
+	{ 50458 /* sws_getCachedContext */, 782, 8, 0 },
+	{ 50479 /* sws_getCoefficients */, 783, 8, 1 },
+	{ 50499 /* sws_getColorspaceDetails */, 784, 9, 0 },
+	{ 50524 /* sws_getContext */, 786, 9, 0 },
+	{ 50539 /* sws_getDefaultFilter */, 787, 9, 0 },
+	{ 50560 /* sws_getGaussianVec */, 788, 9, 0 },
+	{ 50579 /* sws_get_class */, 607, 9, 0 },
+	{ 50593 /* sws_init_context */, 789, 9, 0 },
+	{ 50610 /* sws_isSupportedEndiannessConversion */, 559, 9, 0 },
+	{ 50646 /* sws_isSupportedInput */, 559, 9, 0 },
+	{ 50667 /* sws_isSupportedOutput */, 559, 9, 0 },
+	{ 50689 /* sws_is_noop */, 790, 9, 0 },
+	{ 50701 /* sws_normalizeVec */, 791, 9, 0 },
+	{ 50718 /* sws_receive_slice */, 792, 9, 0 },
+	{ 50736 /* sws_receive_slice_alignment */, 793, 9, 0 },
+	{ 50764 /* sws_scale */, 795, 9, 2 },
+	{ 50774 /* sws_scaleVec */, 791, 11, 0 },
+	{ 50787 /* sws_scale_frame */, 775, 11, 0 },
+	{ 50803 /* sws_send_slice */, 792, 11, 0 },
+	{ 50818 /* sws_setColorspaceDetails */, 796, 11, 0 },
+	{ 50843 /* sws_test_colorspace */, 797, 11, 0 },
+	{ 50863 /* sws_test_format */, 798, 11, 0 },
+	{ 50879 /* sws_test_frame */, 799, 11, 0 },
+	{ 50894 /* sws_test_hw_format */, 559, 11, 0 },
+	{ 50913 /* sws_test_primaries */, 800, 11, 0 },
+	{ 50932 /* sws_test_transfer */, 801, 11, 0 },
+	{ 50950 /* swscale_configuration */, 613, 11, 0 },
+	{ 50972 /* swscale_license */, 613, 11, 0 },
+	{ 50988 /* swscale_version */, 671, 11, 0 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -4302,8 +4304,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 };
 
 const struct emu_hl_library emu_hl_lib_ffmpeg = {
-	"ffmpeg", "libavutil.so.61 libavcodec.so.63 libavformat.so.63 libswresample.so.7 libswscale.so.10",
-	strings,
+	"ffmpeg", "libavutil.so.61 libavcodec.so.63 libavformat.so.63 libswresample.so.7 libswscale.so.10", strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

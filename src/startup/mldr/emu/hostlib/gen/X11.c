@@ -4,4342 +4,4344 @@
 #include "../../emu_hostlib.h"
 
 static const char strings[] =
-	"int (struct _XDisplay *)" "\0"
-	"int" "\0"
-	"struct _XDisplay *" "\0"
-	"struct _XDisplay" "\0"
-	"struct _XExtData *" "\0"
-	"struct _XExtData" "\0"
-	"int (*)(struct _XExtData *)" "\0"
-	"int (struct _XExtData *)" "\0"
-	"char *" "\0"
-	"char" "\0"
-	"struct _XPrivate *" "\0"
-	"struct _XPrivate" "\0"
-	"unsigned long" "\0"
-	"unsigned long (*)(struct _XDisplay *)" "\0"
-	"unsigned long (struct _XDisplay *)" "\0"
-	"ScreenFormat *" "\0"
-	"ScreenFormat" "\0"
-	"unsigned int" "\0"
-	"struct _XrmHashBucketRec *" "\0"
-	"struct _XrmHashBucketRec" "\0"
-	"int (*)(struct _XDisplay *)" "\0"
-	"Screen *" "\0"
-	"Screen" "\0"
-	"Depth *" "\0"
-	"Depth" "\0"
-	"Visual *" "\0"
-	"Visual" "\0"
-	"struct _XGC *" "\0"
-	"struct _XGC" "\0"
-	"long" "\0"
-	"int (struct _XDisplay *, void (*)(struct _XDisplay *, char *, int, int, char **), char *)" "\0"
-	"void (*)(struct _XDisplay *, char *, int, int, char **)" "\0"
-	"void (struct _XDisplay *, char *, int, int, char **)" "\0"
-	"void" "\0"
-	"char **" "\0"
-	"XExtCodes *(struct _XDisplay *)" "\0"
-	"XExtCodes *" "\0"
-	"XExtCodes" "\0"
-	"int (struct _XDisplay *, XHostAddress *)" "\0"
-	"XHostAddress *" "\0"
-	"XHostAddress" "\0"
-	"int (struct _XDisplay *, XHostAddress *, int)" "\0"
-	"int (struct _XExtData **, struct _XExtData *)" "\0"
-	"struct _XExtData **" "\0"
-	"int (struct _XDisplay *, unsigned long)" "\0"
-	"unsigned long (void)" "\0"
-	"XClassHint *(void)" "\0"
-	"XClassHint *" "\0"
-	"XClassHint" "\0"
-	"int (struct _XDisplay *, unsigned long, XColor *)" "\0"
-	"XColor *" "\0"
-	"XColor" "\0"
-	"unsigned short" "\0"
-	"int (struct _XDisplay *, unsigned long, int, unsigned long *, unsigned int, unsigned long *, unsigned int)" "\0"
-	"unsigned long *" "\0"
-	"int (struct _XDisplay *, unsigned long, int, unsigned long *, int, int, int, int, unsigned long *, unsigned long *, unsigned long *)" "\0"
-	"XIconSize *(void)" "\0"
-	"XIconSize *" "\0"
-	"XIconSize" "\0"
-	"int (struct _XDisplay *, unsigned long, const char *, XColor *, XColor *)" "\0"
-	"const char *" "\0"
-	"const char" "\0"
-	"XSizeHints *(void)" "\0"
-	"XSizeHints *" "\0"
-	"XSizeHints" "\0"
-	"struct XSizeHints::(unnamed at /usr/include/X11/Xutil.h:88:2)" "\0"
-	"XStandardColormap *(void)" "\0"
-	"XStandardColormap *" "\0"
-	"XStandardColormap" "\0"
-	"XWMHints *(void)" "\0"
-	"XWMHints *" "\0"
-	"XWMHints" "\0"
-	"int (struct _XDisplay *, int, unsigned long)" "\0"
-	"char *(struct _XOC *)" "\0"
-	"struct _XOC *" "\0"
-	"struct _XOC" "\0"
-	"int (struct _XDisplay *, int)" "\0"
-	"unsigned long (struct _XDisplay *, int)" "\0"
-	"unsigned long (Screen *)" "\0"
-	"int (Screen *)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned long, unsigned long)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, unsigned long, XGCValues *)" "\0"
-	"XGCValues *" "\0"
-	"XGCValues" "\0"
-	"int (struct _XDisplay *, unsigned long, XKeyboardControl *)" "\0"
-	"XKeyboardControl *" "\0"
-	"XKeyboardControl" "\0"
-	"int (struct _XDisplay *, int, int, unsigned long *, int)" "\0"
-	"int (struct _XDisplay *, int, int, int, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, unsigned long, int, int, const unsigned char *, int)" "\0"
-	"const unsigned char *" "\0"
-	"const unsigned char" "\0"
-	"int (struct _XDisplay *, unsigned long, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, XSetWindowAttributes *)" "\0"
-	"XSetWindowAttributes *" "\0"
-	"XSetWindowAttributes" "\0"
-	"int (struct _XDisplay *, union _XEvent *, int (*)(struct _XDisplay *, union _XEvent *, char *), char *)" "\0"
-	"union _XEvent *" "\0"
-	"union _XEvent" "\0"
-	"XAnyEvent" "\0"
-	"XKeyEvent" "\0"
-	"XButtonEvent" "\0"
-	"XMotionEvent" "\0"
-	"XCrossingEvent" "\0"
-	"XFocusChangeEvent" "\0"
-	"XExposeEvent" "\0"
-	"XGraphicsExposeEvent" "\0"
-	"XNoExposeEvent" "\0"
-	"XVisibilityEvent" "\0"
-	"XCreateWindowEvent" "\0"
-	"XDestroyWindowEvent" "\0"
-	"XUnmapEvent" "\0"
-	"XMapEvent" "\0"
-	"XMapRequestEvent" "\0"
-	"XReparentEvent" "\0"
-	"XConfigureEvent" "\0"
-	"XGravityEvent" "\0"
-	"XResizeRequestEvent" "\0"
-	"XConfigureRequestEvent" "\0"
-	"XCirculateEvent" "\0"
-	"XCirculateRequestEvent" "\0"
-	"XPropertyEvent" "\0"
-	"XSelectionClearEvent" "\0"
-	"XSelectionRequestEvent" "\0"
-	"XSelectionEvent" "\0"
-	"XColormapEvent" "\0"
-	"XClientMessageEvent" "\0"
-	"union XClientMessageEvent::(unnamed at /usr/include/X11/Xlib.h:901:2)" "\0"
-	"char[20]" "\0"
-	"short[10]" "\0"
-	"short" "\0"
-	"long[5]" "\0"
-	"XMappingEvent" "\0"
-	"XErrorEvent" "\0"
-	"unsigned char" "\0"
-	"XKeymapEvent" "\0"
-	"char[32]" "\0"
-	"XGenericEvent" "\0"
-	"XGenericEventCookie" "\0"
-	"void *" "\0"
-	"long[24]" "\0"
-	"int (*)(struct _XDisplay *, union _XEvent *, char *)" "\0"
-	"int (struct _XDisplay *, union _XEvent *, char *)" "\0"
-	"int (struct _XDisplay *, long, union _XEvent *)" "\0"
-	"int (struct _XDisplay *, int, union _XEvent *)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, union _XEvent *)" "\0"
-	"int (struct _XDisplay *, unsigned long, long, union _XEvent *)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, int)" "\0"
-	"int (struct _XRegion *, XRectangle *)" "\0"
-	"struct _XRegion *" "\0"
-	"struct _XRegion" "\0"
-	"XRectangle *" "\0"
-	"XRectangle" "\0"
-	"int (struct _XIM *)" "\0"
-	"struct _XIM *" "\0"
-	"struct _XIM" "\0"
-	"int (struct _XOM *)" "\0"
-	"struct _XOM *" "\0"
-	"struct _XOM" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned int, XWindowChanges *)" "\0"
-	"XWindowChanges *" "\0"
-	"XWindowChanges" "\0"
-	"int (struct _XOC *)" "\0"
-	"void (unsigned long, unsigned long *, unsigned long *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, unsigned long, struct _XGC *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int, unsigned long)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, const char *, unsigned int, unsigned int)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, Visual *, int)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned int)" "\0"
-	"struct _XOC *(struct _XDisplay *, const char *, char ***, int *, char **)" "\0"
-	"char ***" "\0"
-	"int *" "\0"
-	"struct _XGC *(struct _XDisplay *, unsigned long, unsigned long, XGCValues *)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, unsigned long, unsigned int, unsigned int, const XColor *, const XColor *)" "\0"
-	"const XColor *" "\0"
-	"struct _XIC *(struct _XIM *, ...)" "\0"
-	"struct _XIC *" "\0"
-	"struct _XIC" "\0"
-	"struct _XImage *(struct _XDisplay *, Visual *, unsigned int, int, int, char *, unsigned int, unsigned int, int, int)" "\0"
-	"struct _XImage *" "\0"
-	"struct _XImage" "\0"
-	"struct funcs" "\0"
-	"struct _XImage *(*)(struct _XDisplay *, Visual *, unsigned int, int, int, char *, unsigned int, unsigned int, int, int)" "\0"
-	"int (*)(struct _XImage *)" "\0"
-	"int (struct _XImage *)" "\0"
-	"unsigned long (*)(struct _XImage *, int, int)" "\0"
-	"unsigned long (struct _XImage *, int, int)" "\0"
-	"int (*)(struct _XImage *, int, int, unsigned long)" "\0"
-	"int (struct _XImage *, int, int, unsigned long)" "\0"
-	"struct _XImage *(*)(struct _XImage *, int, int, unsigned int, unsigned int)" "\0"
-	"struct _XImage *(struct _XImage *, int, int, unsigned int, unsigned int)" "\0"
-	"int (*)(struct _XImage *, long)" "\0"
-	"int (struct _XImage *, long)" "\0"
-	"struct _XOC *(struct _XOM *, ...)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, unsigned int, unsigned int, unsigned int)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, unsigned long, XColor *, XColor *, unsigned int, unsigned int)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, char *, unsigned int, unsigned int, unsigned long, unsigned long, unsigned int)" "\0"
-	"struct _XRegion *(void)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned int, unsigned long, unsigned long)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned int, int, unsigned int, Visual *, unsigned long, XSetWindowAttributes *)" "\0"
-	"struct _XGC *(struct _XDisplay *, int)" "\0"
-	"struct _XGC *(Screen *)" "\0"
-	"Screen *(struct _XDisplay *)" "\0"
-	"const char *(void)" "\0"
-	"Visual *(struct _XDisplay *, int)" "\0"
-	"Visual *(Screen *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long)" "\0"
-	"XModifierKeymap *(XModifierKeymap *, unsigned char, int)" "\0"
-	"XModifierKeymap *" "\0"
-	"XModifierKeymap" "\0"
-	"unsigned char *" "\0"
-	"void (struct _XIC *)" "\0"
-	"void (struct _XOC *)" "\0"
-	"int (struct _XRegion *)" "\0"
-	"int (struct _XDisplay *, int *, int *)" "\0"
-	"char *(const char *)" "\0"
-	"struct _XDisplay *(struct _XIM *)" "\0"
-	"struct _XDisplay *(struct _XOM *)" "\0"
-	"struct _XDisplay *(Screen *)" "\0"
-	"char *(struct _XDisplay *)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, XArc *, int)" "\0"
-	"XArc *" "\0"
-	"XArc" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, const char *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, const XChar2b *, int)" "\0"
-	"const XChar2b *" "\0"
-	"const XChar2b" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, XPoint *, int, int)" "\0"
-	"XPoint *" "\0"
-	"XPoint" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, XRectangle *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, XSegment *, int)" "\0"
-	"XSegment *" "\0"
-	"XSegment" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XTextItem *, int)" "\0"
-	"XTextItem *" "\0"
-	"XTextItem" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XTextItem16 *, int)" "\0"
-	"XTextItem16 *" "\0"
-	"XTextItem16" "\0"
-	"XChar2b *" "\0"
-	"struct _XExtData **(XEDataObject)" "\0"
-	"XEDataObject" "\0"
-	"XFontStruct *" "\0"
-	"XFontStruct" "\0"
-	"XFontProp *" "\0"
-	"XFontProp" "\0"
-	"XCharStruct" "\0"
-	"XCharStruct *" "\0"
-	"int (struct _XRegion *, struct _XRegion *)" "\0"
-	"long (Screen *)" "\0"
-	"long (struct _XDisplay *)" "\0"
-	"XFontSetExtents *(struct _XOC *)" "\0"
-	"XFontSetExtents *" "\0"
-	"XFontSetExtents" "\0"
-	"char *(struct _XDisplay *, int *, int)" "\0"
-	"char *(struct _XDisplay *, int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, char **)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, XPoint *, int, int, int)" "\0"
-	"int (union _XEvent *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, char **)" "\0"
-	"struct _XExtData *(struct _XExtData **, int)" "\0"
-	"void (struct _XDisplay *, struct _XGC *)" "\0"
-	"int (struct _XOC *, XFontStruct ***, char ***)" "\0"
-	"XFontStruct ***" "\0"
-	"XFontStruct **" "\0"
-	"int (void *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *, int, unsigned long)" "\0"
-	"void (struct _XDisplay *, XGenericEventCookie *)" "\0"
-	"XGenericEventCookie *" "\0"
-	"int (char **)" "\0"
-	"int (struct _XDisplay *, XFontStruct *)" "\0"
-	"int (char **, XFontStruct *, int)" "\0"
-	"void (struct _XDisplay *, struct _XOC *)" "\0"
-	"int (struct _XDisplay *, struct _XGC *)" "\0"
-	"int (XModifierKeymap *)" "\0"
-	"void (char **)" "\0"
-	"int (void)" "\0"
-	"unsigned long (struct _XGC *)" "\0"
-	"int (struct _XDisplay *, int, const char *, const char *, unsigned int, unsigned int, unsigned int, int, int, int *, int *, int *, int *)" "\0"
-	"char *(struct _XDisplay *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long *, int, char **)" "\0"
-	"int (struct _XDisplay *, unsigned long, XClassHint *)" "\0"
-	"int (struct _XDisplay *, unsigned long, char ***, int *)" "\0"
-	"char *(struct _XDisplay *, const char *, const char *)" "\0"
-	"int (struct _XDisplay *, const char *, const char *, const char *, char *, int)" "\0"
-	"int (struct _XDisplay *, int, char *, int)" "\0"
-	"int (struct _XDisplay *, XGenericEventCookie *)" "\0"
-	"char **(struct _XDisplay *, int *)" "\0"
-	"int (XFontStruct *, unsigned long, unsigned long *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *, int *, int *, unsigned int *, unsigned int *, unsigned int *, unsigned int *)" "\0"
-	"unsigned int *" "\0"
-	"char *(struct _XIC *, ...)" "\0"
-	"char *(struct _XIM *, ...)" "\0"
-	"int (struct _XDisplay *, unsigned long, XIconSize **, int *)" "\0"
-	"XIconSize **" "\0"
-	"struct _XImage *(struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned long, int)" "\0"
-	"int (struct _XDisplay *, unsigned long *, int *)" "\0"
-	"int (struct _XDisplay *, XKeyboardState *)" "\0"
-	"XKeyboardState *" "\0"
-	"XKeyboardState" "\0"
-	"unsigned long *(struct _XDisplay *, unsigned char, int, int *)" "\0"
-	"XModifierKeymap *(struct _XDisplay *)" "\0"
-	"XTimeCoord *(struct _XDisplay *, unsigned long, unsigned long, unsigned long, int *)" "\0"
-	"XTimeCoord *" "\0"
-	"XTimeCoord" "\0"
-	"int (struct _XDisplay *, unsigned long, XSizeHints *)" "\0"
-	"char *(struct _XOC *, ...)" "\0"
-	"char *(struct _XOM *, ...)" "\0"
-	"int (struct _XDisplay *, int *, int *, int *)" "\0"
-	"int (struct _XDisplay *, unsigned char *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, XStandardColormap **, int *, unsigned long)" "\0"
-	"XStandardColormap **" "\0"
-	"int (struct _XDisplay *, int *, int *, int *, int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, XSizeHints *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, XStandardColormap *, unsigned long)" "\0"
-	"struct _XImage *(struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned long, int, struct _XImage *, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, XTextProperty *, unsigned long)" "\0"
-	"XTextProperty *" "\0"
-	"XTextProperty" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *)" "\0"
-	"XVisualInfo *(struct _XDisplay *, long, XVisualInfo *, int *)" "\0"
-	"XVisualInfo *" "\0"
-	"XVisualInfo" "\0"
-	"int (struct _XDisplay *, unsigned long, XTextProperty *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long **, int *)" "\0"
-	"unsigned long **" "\0"
-	"XWMHints *(struct _XDisplay *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, XSizeHints *, long *)" "\0"
-	"long *" "\0"
-	"int (struct _XDisplay *, unsigned long, XSizeHints *, long *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, XWindowAttributes *)" "\0"
-	"XWindowAttributes *" "\0"
-	"XWindowAttributes" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, long, long, int, unsigned long, unsigned long *, int *, unsigned long *, unsigned long *, unsigned char **)" "\0"
-	"unsigned char **" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned long, int, unsigned int, int, int, unsigned long, unsigned long)" "\0"
-	"int (struct _XDisplay *, int, unsigned int, unsigned long, int, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, int, int, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, unsigned int, int, int, unsigned long, unsigned long, unsigned long)" "\0"
-	"struct _XIM *(struct _XIC *)" "\0"
-	"XExtCodes *(struct _XDisplay *, const char *)" "\0"
-	"unsigned long (struct _XDisplay *, const char *, int)" "\0"
-	"int (struct _XDisplay *, char **, int, int, unsigned long *)" "\0"
-	"int (struct _XDisplay *, int **, int *)" "\0"
-	"int **" "\0"
-	"int (struct _XRegion *, struct _XRegion *, struct _XRegion *)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned char, int)" "\0"
-	"unsigned char (struct _XDisplay *, unsigned long)" "\0"
-	"char *(unsigned long)" "\0"
-	"int *(struct _XDisplay *, int, int *)" "\0"
-	"char **(struct _XDisplay *, const char *, int, int *)" "\0"
-	"char **(struct _XDisplay *, const char *, int, int *, XFontStruct **)" "\0"
-	"XHostAddress *(struct _XDisplay *, int *, int *)" "\0"
-	"unsigned long *(struct _XDisplay *, unsigned long, int *)" "\0"
-	"XPixmapFormatValues *(struct _XDisplay *, int *)" "\0"
-	"XPixmapFormatValues *" "\0"
-	"XPixmapFormatValues" "\0"
-	"unsigned long (struct _XDisplay *, const char *)" "\0"
-	"XFontStruct *(struct _XDisplay *, const char *)" "\0"
-	"char *(struct _XIM *)" "\0"
-	"char *(struct _XOM *)" "\0"
-	"void (struct _XDisplay *)" "\0"
-	"unsigned long (XKeyEvent *, int)" "\0"
-	"XKeyEvent *" "\0"
-	"int (XKeyEvent *, char *, int, unsigned long *, struct _XComposeStatus *)" "\0"
-	"struct _XComposeStatus *" "\0"
-	"struct _XComposeStatus" "\0"
-	"int (struct _XDisplay *, int, int, int, XVisualInfo *)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, int)" "\0"
-	"XModifierKeymap *(int)" "\0"
-	"int (struct _XDisplay *, union _XEvent *)" "\0"
-	"struct _XOM *(struct _XOC *)" "\0"
-	"int (struct _XRegion *, int, int)" "\0"
-	"struct _XDisplay *(const char *)" "\0"
-	"struct _XIM *(struct _XDisplay *, struct _XrmHashBucketRec *, char *, char *)" "\0"
-	"struct _XOM *(struct _XDisplay *, struct _XrmHashBucketRec *, const char *, const char *)" "\0"
-	"int (struct _XDisplay *, unsigned long, const char *, XColor *)" "\0"
-	"int (const char *, int *, int *, unsigned int *, unsigned int *)" "\0"
-	"struct _XRegion *(XPoint *, int, int)" "\0"
-	"void (struct _XDisplay *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XGC *, struct _XImage *, int, int, int, int, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned int, unsigned int, unsigned int *, unsigned int *)" "\0"
-	"int (struct _XDisplay *, int, unsigned long, unsigned int, unsigned int, unsigned int *, unsigned int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, XColor *, int)" "\0"
-	"int (struct _XDisplay *, const char *, int *, int *, int *)" "\0"
-	"XFontStruct *(struct _XDisplay *, unsigned long)" "\0"
-	"int (struct _XDisplay *, char *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *, unsigned long *, int *, int *, int *, int *, unsigned int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, const char *, int, int *, int *, int *, XCharStruct *)" "\0"
-	"int (struct _XDisplay *, unsigned long, const XChar2b *, int, int *, int *, int *, XCharStruct *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *, unsigned long *, unsigned long **, unsigned int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, const char *, unsigned int *, unsigned int *, unsigned long *, int *, int *)" "\0"
-	"int (const char *, unsigned int *, unsigned int *, unsigned char **, int *, int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *, int, const unsigned char *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, XColor *, XColor *)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, unsigned int, XWindowChanges *)" "\0"
-	"int (struct _XRegion *, int, int, unsigned int, unsigned int)" "\0"
-	"int (XMappingEvent *)" "\0"
-	"XMappingEvent *" "\0"
-	"int (struct _XDisplay *, struct _XrmHashBucketRec *, char *, char *, void (*)(struct _XDisplay *, char *, char *), char *)" "\0"
-	"void (*)(struct _XDisplay *, char *, char *)" "\0"
-	"void (struct _XDisplay *, char *, char *)" "\0"
-	"void (struct _XDisplay *, void (*)(struct _XDisplay *, char *, int, int, char **), char *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, unsigned long *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, const char *)" "\0"
-	"Screen *(struct _XDisplay *, int)" "\0"
-	"char *(Screen *)" "\0"
-	"int (struct _XDisplay *, unsigned long, long)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, long, union _XEvent *)" "\0"
-	"int (*(struct _XDisplay *, int (*)(struct _XDisplay *)))(struct _XDisplay *)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, int)" "\0"
-	"void (char *, int, char *, int)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, unsigned long)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, int, int)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, int, int, XRectangle *, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, char **, int)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, int, const char *, int)" "\0"
-	"int (*(int (*)(struct _XDisplay *, XErrorEvent *)))(struct _XDisplay *, XErrorEvent *)" "\0"
-	"int (*)(struct _XDisplay *, XErrorEvent *)" "\0"
-	"int (struct _XDisplay *, XErrorEvent *)" "\0"
-	"XErrorEvent *" "\0"
-	"int (struct _XDisplay *, char **, int)" "\0"
-	"void (struct _XDisplay *, void (*)(struct _XDisplay *, void *), void *)" "\0"
-	"void (*)(struct _XDisplay *, void *)" "\0"
-	"void (struct _XDisplay *, void *)" "\0"
-	"int (*(int (*)(struct _XDisplay *)))(struct _XDisplay *)" "\0"
-	"int (struct _XDisplay *, unsigned long, const char *)" "\0"
-	"int (struct _XDisplay *, unsigned long, XIconSize *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, unsigned long)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, unsigned int, int, int, int)" "\0"
-	"int (struct _XDisplay *, XModifierKeymap *)" "\0"
-	"int (struct _XDisplay *, const unsigned char *, int)" "\0"
-	"void (struct _XDisplay *, unsigned long, XStandardColormap *, int, unsigned long)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, struct _XRegion *)" "\0"
-	"int (struct _XDisplay *, int, int, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, unsigned long)" "\0"
-	"void (struct _XDisplay *, unsigned long, XStandardColormap *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, const char *, const char *, unsigned long, char **, int, XSizeHints *)" "\0"
-	"int (struct _XDisplay *, struct _XGC *, unsigned long, unsigned long, int, unsigned long)" "\0"
-	"void (struct _XDisplay *, unsigned long, XTextProperty *, unsigned long)" "\0"
-	"void (struct _XDisplay *, unsigned long, XTextProperty *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, XWMHints *)" "\0"
-	"void (struct _XDisplay *, unsigned long, XSizeHints *)" "\0"
-	"void (struct _XDisplay *, unsigned long, XTextProperty *, XTextProperty *, char **, int, XSizeHints *, XWMHints *, XClassHint *)" "\0"
-	"void (struct _XDisplay *, unsigned long, XSizeHints *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned int)" "\0"
-	"int (struct _XDisplay *, const char *, int, int)" "\0"
-	"int (struct _XDisplay *, const char *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, const char *, unsigned long, int)" "\0"
-	"int (char **, int, XTextProperty *)" "\0"
-	"unsigned long (const char *)" "\0"
-	"int (*(struct _XDisplay *, int))(struct _XDisplay *)" "\0"
-	"int (XFontStruct *, const char *, int, int *, int *, int *, XCharStruct *)" "\0"
-	"int (XFontStruct *, const XChar2b *, int, int *, int *, int *, XCharStruct *)" "\0"
-	"int (XTextProperty *, char ***, int *)" "\0"
-	"int (XFontStruct *, const char *, int)" "\0"
-	"int (XFontStruct *, const XChar2b *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, int, int, int *, int *, unsigned long *)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned long)" "\0"
-	"int (struct _XDisplay *, int, unsigned int, unsigned long)" "\0"
-	"int (XRectangle *, struct _XRegion *, struct _XRegion *)" "\0"
-	"void *(int, ...)" "\0"
-	"unsigned long (Visual *)" "\0"
-	"int (struct _XDisplay *, int, const char *, const char *, unsigned int, XSizeHints *, int *, int *, int *, int *, int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned long, int, int, unsigned int, unsigned int, int, int)" "\0"
-	"int (struct _XDisplay *, const char *, unsigned long, unsigned int, unsigned int, int, int)" "\0"
-	"struct _XkbDeviceLedInfo *(struct _XkbDeviceInfo *, unsigned int, unsigned int)" "\0"
-	"struct _XkbDeviceLedInfo *" "\0"
-	"struct _XkbDeviceLedInfo" "\0"
-	"unsigned long[32]" "\0"
-	"struct _XkbIndicatorMapRec[32]" "\0"
-	"struct _XkbIndicatorMapRec" "\0"
-	"struct _XkbMods" "\0"
-	"struct _XkbDeviceInfo *" "\0"
-	"struct _XkbDeviceInfo" "\0"
-	"union _XkbAction *" "\0"
-	"union _XkbAction" "\0"
-	"struct _XkbAnyAction" "\0"
-	"unsigned char[7]" "\0"
-	"struct _XkbModAction" "\0"
-	"struct _XkbGroupAction" "\0"
-	"struct _XkbISOAction" "\0"
-	"struct _XkbPtrAction" "\0"
-	"struct _XkbPtrBtnAction" "\0"
-	"struct _XkbPtrDfltAction" "\0"
-	"struct _XkbSwitchScreenAction" "\0"
-	"struct _XkbCtrlsAction" "\0"
-	"struct _XkbMessageAction" "\0"
-	"unsigned char[6]" "\0"
-	"struct _XkbRedirectKeyAction" "\0"
-	"struct _XkbDeviceBtnAction" "\0"
-	"struct _XkbDeviceValuatorAction" "\0"
-	"struct _XkbKeyType *(struct _XkbDesc *, unsigned long, int, int, int)" "\0"
-	"struct _XkbKeyType *" "\0"
-	"struct _XkbKeyType" "\0"
-	"struct _XkbKTMapEntry *" "\0"
-	"struct _XkbKTMapEntry" "\0"
-	"struct _XkbMods *" "\0"
-	"struct _XkbDesc *" "\0"
-	"struct _XkbDesc" "\0"
-	"struct _XkbControls *" "\0"
-	"struct _XkbControls" "\0"
-	"unsigned char[32]" "\0"
-	"struct _XkbServerMapRec *" "\0"
-	"struct _XkbServerMapRec" "\0"
-	"struct _XkbBehavior *" "\0"
-	"struct _XkbBehavior" "\0"
-	"unsigned short *" "\0"
-	"unsigned char[16]" "\0"
-	"struct _XkbClientMapRec *" "\0"
-	"struct _XkbClientMapRec" "\0"
-	"struct _XkbSymMapRec *" "\0"
-	"struct _XkbSymMapRec" "\0"
-	"unsigned char[4]" "\0"
-	"struct _XkbIndicatorRec *" "\0"
-	"struct _XkbIndicatorRec" "\0"
-	"struct _XkbNamesRec *" "\0"
-	"struct _XkbNamesRec" "\0"
-	"unsigned long[16]" "\0"
-	"unsigned long[4]" "\0"
-	"struct _XkbKeyNameRec *" "\0"
-	"struct _XkbKeyNameRec" "\0"
-	"char[4]" "\0"
-	"struct _XkbKeyAliasRec *" "\0"
-	"struct _XkbKeyAliasRec" "\0"
-	"struct _XkbCompatMapRec *" "\0"
-	"struct _XkbCompatMapRec" "\0"
-	"struct _XkbSymInterpretRec *" "\0"
-	"struct _XkbSymInterpretRec" "\0"
-	"struct _XkbMods[4]" "\0"
-	"struct _XkbGeometry *" "\0"
-	"struct _XkbGeometry" "\0"
-	"int (struct _XkbDesc *, unsigned int, unsigned int)" "\0"
-	"int (struct _XkbDesc *, unsigned int)" "\0"
-	"struct _XkbDeviceInfo *(unsigned int, unsigned int, unsigned int)" "\0"
-	"int (struct _XkbDesc *)" "\0"
-	"struct _XkbDesc *(void)" "\0"
-	"int (struct _XkbDesc *, unsigned int, int, int)" "\0"
-	"int (struct _XkbDesc *, unsigned char, struct _XkbChanges *)" "\0"
-	"struct _XkbChanges *" "\0"
-	"struct _XkbChanges" "\0"
-	"struct _XkbMapChanges" "\0"
-	"struct _XkbControlsChanges" "\0"
-	"struct _XkbIndicatorChanges" "\0"
-	"struct _XkbNameChanges" "\0"
-	"struct _XkbCompatChanges" "\0"
-	"int (struct _XkbDesc *, unsigned int, struct _XkbChanges *)" "\0"
-	"int (struct _XDisplay *, struct _XkbDeviceInfo *, struct _XkbDeviceChanges *)" "\0"
-	"struct _XkbDeviceChanges *" "\0"
-	"struct _XkbDeviceChanges" "\0"
-	"struct _XkbDeviceLedChanges" "\0"
-	"struct _XkbDeviceLedChanges *" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int)" "\0"
-	"int (struct _XkbDesc *, int, int, struct _XkbChanges *)" "\0"
-	"int (struct _XDisplay *, struct _XkbDesc *, struct _XkbMapChanges *)" "\0"
-	"struct _XkbMapChanges *" "\0"
-	"int (struct _XDisplay *, struct _XkbDesc *, struct _XkbNameChanges *)" "\0"
-	"struct _XkbNameChanges *" "\0"
-	"int (struct _XkbDesc *, int, int, unsigned int, int *, struct _XkbMapChanges *)" "\0"
-	"int (struct _XkbDesc *, struct _XkbKeyType *, unsigned char *)" "\0"
-	"int (struct _XkbKeyType *, struct _XkbKeyType *)" "\0"
-	"int (struct _XkbKeyType *, struct _XkbKeyType *, int)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, int, int, int, unsigned long)" "\0"
-	"void (struct _XkbDesc *, unsigned int, int)" "\0"
-	"void (struct _XkbComponentList *)" "\0"
-	"struct _XkbComponentList *" "\0"
-	"struct _XkbComponentList" "\0"
-	"struct _XkbComponentName *" "\0"
-	"struct _XkbComponentName" "\0"
-	"void (struct _XkbDeviceInfo *, unsigned int, int)" "\0"
-	"void (struct _XkbDesc *)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int *, unsigned int *)" "\0"
-	"int (struct _XDisplay *, unsigned int *, unsigned int *)" "\0"
-	"int (struct _XDisplay *, unsigned int, struct _XkbDesc *)" "\0"
-	"int (struct _XDisplay *, unsigned long, struct _XkbDesc *)" "\0"
-	"int (struct _XDisplay *, int *)" "\0"
-	"int (struct _XDisplay *, struct _XkbDeviceInfo *, int, unsigned int, unsigned int)" "\0"
-	"struct _XkbDeviceInfo *(struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, struct _XkbDeviceInfo *, unsigned int, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int *)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, struct _XkbDesc *)" "\0"
-	"struct _XkbDesc *(struct _XDisplay *, unsigned int, unsigned int)" "\0"
-	"struct _XkbDesc *(struct _XDisplay *, unsigned int, struct _XkbComponentNames *, unsigned int, unsigned int, int)" "\0"
-	"struct _XkbComponentNames *" "\0"
-	"struct _XkbComponentNames" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned long, int *, int *, struct _XkbIndicatorMapRec *, int *)" "\0"
-	"struct _XkbIndicatorMapRec *" "\0"
-	"int (struct _XDisplay *, unsigned long, int *, int *, struct _XkbIndicatorMapRec *, int *)" "\0"
-	"int (struct _XDisplay *, unsigned int *)" "\0"
-	"int (struct _XDisplay *, unsigned int, struct _XkbStateRec *)" "\0"
-	"struct _XkbStateRec *" "\0"
-	"struct _XkbStateRec" "\0"
-	"unsigned int (struct _XDisplay *)" "\0"
-	"int (int)" "\0"
-	"int (struct _XkbDesc *, unsigned int, int)" "\0"
-	"int (struct _XkbDesc *, int, unsigned long *, unsigned int, int *, unsigned long *)" "\0"
-	"unsigned long (struct _XDisplay *, unsigned char, int, int)" "\0"
-	"unsigned int (struct _XDisplay *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int)" "\0"
-	"int (int *, int *)" "\0"
-	"struct _XkbComponentList *(struct _XDisplay *, unsigned int, struct _XkbComponentNames *, int *)" "\0"
-	"int (struct _XDisplay *, unsigned long, unsigned int, char *, int, int *)" "\0"
-	"int (struct _XDisplay *, unsigned char, unsigned int, unsigned int *, unsigned long *)" "\0"
-	"void (struct _XkbControlsChanges *, struct _XkbControlsNotify *, unsigned int)" "\0"
-	"struct _XkbControlsChanges *" "\0"
-	"struct _XkbControlsNotify *" "\0"
-	"struct _XkbControlsNotify" "\0"
-	"void (struct _XkbDeviceChanges *, struct _XkbExtensionDeviceNotify *, unsigned int)" "\0"
-	"struct _XkbExtensionDeviceNotify *" "\0"
-	"struct _XkbExtensionDeviceNotify" "\0"
-	"void (struct _XkbMapChanges *, struct _XkbMapNotifyEvent *, unsigned int)" "\0"
-	"struct _XkbMapNotifyEvent *" "\0"
-	"struct _XkbMapNotifyEvent" "\0"
-	"void (struct _XkbNameChanges *, struct _XkbNamesNotify *, unsigned int)" "\0"
-	"struct _XkbNamesNotify *" "\0"
-	"struct _XkbNamesNotify" "\0"
-	"struct _XDisplay *(const char *, int *, int *, int *, int *, int *)" "\0"
-	"int (struct _XDisplay *, int *, int *, int *, int *, int *)" "\0"
-	"int (struct _XkbMapNotifyEvent *)" "\0"
-	"int (struct _XkbDeviceInfo *, unsigned int)" "\0"
-	"union _XkbAction *(struct _XkbDesc *, int, int)" "\0"
-	"unsigned long *(struct _XkbDesc *, int, int)" "\0"
-	"int (struct _XkbDesc *, int, int, int, int)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned long, unsigned long)" "\0"
-	"void (unsigned long (*)(struct _XDisplay *, const char *, int), char *(*)(struct _XDisplay *, unsigned long))" "\0"
-	"unsigned long (*)(struct _XDisplay *, const char *, int)" "\0"
-	"char *(*)(struct _XDisplay *, unsigned long)" "\0"
-	"int (struct _XDisplay *, unsigned int, struct _XkbDesc *, int)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, char *, unsigned int, unsigned int, unsigned int *, unsigned int *)" "\0"
-	"int (struct _XDisplay *, int, int *)" "\0"
-	"int (struct _XDisplay *, struct _XkbDeviceInfo *, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, unsigned int, struct _XkbDeviceInfo *)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned long, int, int, int, struct _XkbIndicatorMapRec *)" "\0"
-	"int (struct _XDisplay *, unsigned long, int, int, int, struct _XkbIndicatorMapRec *)" "\0"
-	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, struct _XkbDesc *)" "\0"
-	"unsigned int (struct _XDisplay *, unsigned int, unsigned int)" "\0"
-	"char (char)" "\0"
-	"int (struct _XkbDesc *, unsigned char, unsigned int, unsigned int *, unsigned long *)" "\0"
-	"int (struct _XDisplay *, unsigned long *, unsigned int, char *, int, int *)" "\0"
-	"int (struct _XkbDesc *, union _XkbAction *, unsigned int)" "\0"
-	"void (struct _XkbDesc *, struct _XkbKeyType *, unsigned int, struct _XkbChanges *)" "\0"
-	"int (struct _XkbDesc *, unsigned char, int, int, unsigned long *, struct _XkbChanges *)" "\0"
-	"int (struct _XkbDesc *, unsigned int, unsigned int *)" "\0"
-	"unsigned int (void)" "\0"
-	"void (struct _XDisplay *, unsigned long, struct _XOC *, struct _XGC *, int, int, const char *, int)" "\0"
-	"void (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XmbTextItem *, int)" "\0"
-	"XmbTextItem *" "\0"
-	"XmbTextItem" "\0"
-	"int (struct _XIC *, XKeyEvent *, char *, int, unsigned long *, int *)" "\0"
-	"char *(struct _XIC *)" "\0"
-	"void (struct _XDisplay *, unsigned long, const char *, const char *, char **, int, XSizeHints *, XWMHints *, XClassHint *)" "\0"
-	"int (struct _XOC *, const char *, int)" "\0"
-	"int (struct _XOC *, const char *, int, XRectangle *, XRectangle *)" "\0"
-	"int (struct _XDisplay *, char **, int, XICCEncodingStyle, XTextProperty *)" "\0"
-	"XICCEncodingStyle" "\0"
-	"int (struct _XOC *, const char *, int, XRectangle *, XRectangle *, int, int *, XRectangle *, XRectangle *)" "\0"
-	"int (struct _XDisplay *, const XTextProperty *, char ***, int *)" "\0"
-	"const XTextProperty *" "\0"
-	"char *(unsigned int)" "\0"
-	"void (struct _XrmHashBucketRec *, struct _XrmHashBucketRec **, int)" "\0"
-	"struct _XrmHashBucketRec **" "\0"
-	"int (const char *, struct _XrmHashBucketRec **, int)" "\0"
-	"void (struct _XrmHashBucketRec *)" "\0"
-	"int (struct _XrmHashBucketRec *, int *, int *, int, int (*)(struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *), char *)" "\0"
-	"int (*)(struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *)" "\0"
-	"int (struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *)" "\0"
-	"XrmBinding *" "\0"
-	"XrmBinding" "\0"
-	"XrmValue *" "\0"
-	"XrmValue" "\0"
-	"struct _XrmHashBucketRec *(struct _XDisplay *)" "\0"
-	"struct _XrmHashBucketRec *(const char *)" "\0"
-	"int (struct _XrmHashBucketRec *, const char *, const char *, char **, XrmValue *)" "\0"
-	"void (void)" "\0"
-	"const char *(struct _XrmHashBucketRec *)" "\0"
-	"void (struct _XrmHashBucketRec *, struct _XrmHashBucketRec **)" "\0"
-	"void (struct _XrmHashBucketRec **, XrmOptionDescRec *, int, const char *, int *, char **)" "\0"
-	"XrmOptionDescRec *" "\0"
-	"XrmOptionDescRec" "\0"
-	"XrmOptionKind" "\0"
-	"int (const char *)" "\0"
-	"void (struct _XrmHashBucketRec *, const char *)" "\0"
-	"void (struct _XrmHashBucketRec **, const char *)" "\0"
-	"void (struct _XrmHashBucketRec **, const char *, const char *, XrmValue *)" "\0"
-	"void (struct _XrmHashBucketRec **, const char *, const char *)" "\0"
-	"int (struct _XrmHashBucketRec *, int *, int *, int *, XrmValue *)" "\0"
-	"int (struct _XrmHashBucketRec *, int *, int *, struct _XrmHashBucketRec ***, int)" "\0"
-	"struct _XrmHashBucketRec ***" "\0"
-	"int (struct _XrmHashBucketRec ***, int, int, int *, XrmValue *)" "\0"
-	"void (struct _XrmHashBucketRec **, XrmBinding *, int *, int, XrmValue *)" "\0"
-	"void (struct _XrmHashBucketRec **, XrmBinding *, int *, const char *)" "\0"
-	"char *(int)" "\0"
-	"void (struct _XDisplay *, struct _XrmHashBucketRec *)" "\0"
-	"void (const char *, XrmBinding *, int *)" "\0"
-	"void (const char *, int *)" "\0"
-	"void (struct _XDisplay *, unsigned long, struct _XOC *, struct _XGC *, int, int, const int *, int)" "\0"
-	"const int *" "\0"
-	"const int" "\0"
-	"void (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XwcTextItem *, int)" "\0"
-	"XwcTextItem *" "\0"
-	"XwcTextItem" "\0"
-	"void (int **)" "\0"
-	"int (struct _XIC *, XKeyEvent *, int *, int, unsigned long *, int *)" "\0"
-	"int *(struct _XIC *)" "\0"
-	"int (struct _XOC *, const int *, int)" "\0"
-	"int (struct _XOC *, const int *, int, XRectangle *, XRectangle *)" "\0"
-	"int (struct _XDisplay *, int **, int, XICCEncodingStyle, XTextProperty *)" "\0"
-	"int (struct _XOC *, const int *, int, XRectangle *, XRectangle *, int, int *, XRectangle *, XRectangle *)" "\0"
-	"int (struct _XDisplay *, const XTextProperty *, int ***, int *)" "\0"
-	"int ***" "\0"
-	"int (char *, int)" "\0"
-	"int (int *, char *, int)" "\0"
-	"void (*)(struct _XIM *, char *, char *)" "\0"
-	"void (struct _XIM *, char *, char *)" "\0"
-	"XIMStyles" "\0"
-	"XIMCallback" "\0"
-	"struct _XkbAnyEvent" "\0"
-	"struct _XkbNewKeyboardNotify" "\0"
-	"struct _XkbStateNotifyEvent" "\0"
-	"struct _XkbIndicatorNotify" "\0"
-	"struct _XkbCompatMapNotify" "\0"
-	"struct _XkbBellNotify" "\0"
-	"struct _XkbActionMessage" "\0"
-	"char[7]" "\0"
-	"struct _XkbAccessXNotify" "\0"
-	"union _XkbEvent" "\0"
-	"XRRScreenChangeNotifyEvent" "\0"
-	"XRRNotifyEvent" "\0"
-	"XRROutputChangeNotifyEvent" "\0"
-	"XRRCrtcChangeNotifyEvent" "\0"
-	"XRROutputPropertyNotifyEvent" "\0"
-	"XRRProviderChangeNotifyEvent" "\0"
-	"XRRProviderPropertyNotifyEvent" "\0"
-	"XRRResourceChangeNotifyEvent" "\0"
-	"XIAnyClassInfo" "\0"
-	"XIButtonClassInfo" "\0"
-	"XIButtonState" "\0"
-	"XIKeyClassInfo" "\0"
-	"XIValuatorClassInfo" "\0"
-	"double" "\0"
-	"XIScrollClassInfo" "\0"
-	"XITouchClassInfo" "\0"
-	"XIGestureClassInfo" "\0"
-	"XIHierarchyEvent" "\0"
-	"XIHierarchyInfo *" "\0"
-	"XIHierarchyInfo" "\0"
-	"XIDeviceChangedEvent" "\0"
-	"XIAnyClassInfo **" "\0"
-	"XIAnyClassInfo *" "\0"
-	"XIDeviceEvent" "\0"
-	"XIValuatorState" "\0"
-	"double *" "\0"
-	"XIModifierState" "\0"
-	"XIRawEvent" "\0"
-	"XIEnterEvent" "\0"
-	"XIPropertyEvent" "\0"
-	"XITouchOwnershipEvent" "\0"
-	"XIBarrierEvent" "\0"
-	"XIGesturePinchEvent" "\0"
-	"XIGestureSwipeEvent" "\0"
-	"XShapeEvent" "\0"
-	"int (*)(struct _XIC *, char *, char *)" "\0"
-	"int (struct _XIC *, char *, char *)" "\0"
-	"void (*)(struct _XIC *, char *, struct _XIMPreeditDrawCallbackStruct *)" "\0"
-	"void (struct _XIC *, char *, struct _XIMPreeditDrawCallbackStruct *)" "\0"
-	"struct _XIMPreeditDrawCallbackStruct *" "\0"
-	"struct _XIMPreeditDrawCallbackStruct" "\0"
-	"struct _XIMText *" "\0"
-	"struct _XIMText" "\0"
-	"union _XIMText::(unnamed at /usr/include/X11/Xlib.h:1257:5)" "\0"
-	"void (*)(struct _XIC *, char *, struct _XIMPreeditCaretCallbackStruct *)" "\0"
-	"void (struct _XIC *, char *, struct _XIMPreeditCaretCallbackStruct *)" "\0"
-	"struct _XIMPreeditCaretCallbackStruct *" "\0"
-	"struct _XIMPreeditCaretCallbackStruct" "\0"
-	"XIMCaretDirection" "\0"
-	"XIMCaretStyle" "\0"
-	"number" "\0"
-	"next" "\0"
-	"free_private" "\0"
-	"private_data" "\0"
-	"ext_data" "\0"
-	"depth" "\0"
-	"bits_per_pixel" "\0"
-	"scanline_pad" "\0"
-	"visualid" "\0"
-	"class" "\0"
-	"red_mask" "\0"
-	"green_mask" "\0"
-	"blue_mask" "\0"
-	"bits_per_rgb" "\0"
-	"map_entries" "\0"
-	"nvisuals" "\0"
-	"visuals" "\0"
-	"display" "\0"
-	"root" "\0"
-	"width" "\0"
-	"height" "\0"
-	"mwidth" "\0"
-	"mheight" "\0"
-	"ndepths" "\0"
-	"depths" "\0"
-	"root_depth" "\0"
-	"root_visual" "\0"
-	"default_gc" "\0"
-	"cmap" "\0"
-	"white_pixel" "\0"
-	"black_pixel" "\0"
-	"max_maps" "\0"
-	"min_maps" "\0"
-	"backing_store" "\0"
-	"save_unders" "\0"
-	"root_input_mask" "\0"
-	"private1" "\0"
-	"fd" "\0"
-	"private2" "\0"
-	"proto_major_version" "\0"
-	"proto_minor_version" "\0"
-	"vendor" "\0"
-	"private3" "\0"
-	"private4" "\0"
-	"private5" "\0"
-	"private6" "\0"
-	"resource_alloc" "\0"
-	"byte_order" "\0"
-	"bitmap_unit" "\0"
-	"bitmap_pad" "\0"
-	"bitmap_bit_order" "\0"
-	"nformats" "\0"
-	"pixmap_format" "\0"
-	"private8" "\0"
-	"release" "\0"
-	"private9" "\0"
-	"private10" "\0"
-	"qlen" "\0"
-	"last_request_read" "\0"
-	"request" "\0"
-	"private11" "\0"
-	"private12" "\0"
-	"private13" "\0"
-	"private14" "\0"
-	"max_request_size" "\0"
-	"db" "\0"
-	"private15" "\0"
-	"display_name" "\0"
-	"default_screen" "\0"
-	"nscreens" "\0"
-	"screens" "\0"
-	"motion_buffer" "\0"
-	"private16" "\0"
-	"min_keycode" "\0"
-	"max_keycode" "\0"
-	"private17" "\0"
-	"private18" "\0"
-	"private19" "\0"
-	"xdefaults" "\0"
-	"extension" "\0"
-	"major_opcode" "\0"
-	"first_event" "\0"
-	"first_error" "\0"
-	"family" "\0"
-	"length" "\0"
-	"address" "\0"
-	"res_name" "\0"
-	"res_class" "\0"
-	"pixel" "\0"
-	"red" "\0"
-	"green" "\0"
-	"blue" "\0"
-	"flags" "\0"
-	"pad" "\0"
-	"min_width" "\0"
-	"min_height" "\0"
-	"max_width" "\0"
-	"max_height" "\0"
-	"width_inc" "\0"
-	"height_inc" "\0"
-	"x" "\0"
-	"y" "\0"
-	"min_aspect" "\0"
-	"max_aspect" "\0"
-	"base_width" "\0"
-	"base_height" "\0"
-	"win_gravity" "\0"
-	"colormap" "\0"
-	"red_max" "\0"
-	"red_mult" "\0"
-	"green_max" "\0"
-	"green_mult" "\0"
-	"blue_max" "\0"
-	"blue_mult" "\0"
-	"base_pixel" "\0"
-	"killid" "\0"
-	"input" "\0"
-	"initial_state" "\0"
-	"icon_pixmap" "\0"
-	"icon_window" "\0"
-	"icon_x" "\0"
-	"icon_y" "\0"
-	"icon_mask" "\0"
-	"window_group" "\0"
-	"function" "\0"
-	"plane_mask" "\0"
-	"foreground" "\0"
-	"background" "\0"
-	"line_width" "\0"
-	"line_style" "\0"
-	"cap_style" "\0"
-	"join_style" "\0"
-	"fill_style" "\0"
-	"fill_rule" "\0"
-	"arc_mode" "\0"
-	"tile" "\0"
-	"stipple" "\0"
-	"ts_x_origin" "\0"
-	"ts_y_origin" "\0"
-	"font" "\0"
-	"subwindow_mode" "\0"
-	"graphics_exposures" "\0"
-	"clip_x_origin" "\0"
-	"clip_y_origin" "\0"
-	"clip_mask" "\0"
-	"dash_offset" "\0"
-	"dashes" "\0"
-	"key_click_percent" "\0"
-	"bell_percent" "\0"
-	"bell_pitch" "\0"
-	"bell_duration" "\0"
-	"led" "\0"
-	"led_mode" "\0"
-	"key" "\0"
-	"auto_repeat_mode" "\0"
-	"background_pixmap" "\0"
-	"background_pixel" "\0"
-	"border_pixmap" "\0"
-	"border_pixel" "\0"
-	"bit_gravity" "\0"
-	"backing_planes" "\0"
-	"backing_pixel" "\0"
-	"save_under" "\0"
-	"event_mask" "\0"
-	"do_not_propagate_mask" "\0"
-	"override_redirect" "\0"
-	"cursor" "\0"
-	"type" "\0"
-	"serial" "\0"
-	"send_event" "\0"
-	"window" "\0"
-	"subwindow" "\0"
-	"time" "\0"
-	"x_root" "\0"
-	"y_root" "\0"
-	"state" "\0"
-	"keycode" "\0"
-	"same_screen" "\0"
-	"button" "\0"
-	"is_hint" "\0"
-	"mode" "\0"
-	"detail" "\0"
-	"focus" "\0"
-	"count" "\0"
-	"drawable" "\0"
-	"major_code" "\0"
-	"minor_code" "\0"
-	"parent" "\0"
-	"border_width" "\0"
-	"event" "\0"
-	"from_configure" "\0"
-	"above" "\0"
-	"value_mask" "\0"
-	"place" "\0"
-	"atom" "\0"
-	"selection" "\0"
-	"owner" "\0"
-	"requestor" "\0"
-	"target" "\0"
-	"property" "\0"
-	"new" "\0"
-	"b" "\0"
-	"s" "\0"
-	"l" "\0"
-	"message_type" "\0"
-	"format" "\0"
-	"data" "\0"
-	"first_keycode" "\0"
-	"resourceid" "\0"
-	"error_code" "\0"
-	"request_code" "\0"
-	"key_vector" "\0"
-	"evtype" "\0"
-	"cookie" "\0"
-	"xany" "\0"
-	"xkey" "\0"
-	"xbutton" "\0"
-	"xmotion" "\0"
-	"xcrossing" "\0"
-	"xfocus" "\0"
-	"xexpose" "\0"
-	"xgraphicsexpose" "\0"
-	"xnoexpose" "\0"
-	"xvisibility" "\0"
-	"xcreatewindow" "\0"
-	"xdestroywindow" "\0"
-	"xunmap" "\0"
-	"xmap" "\0"
-	"xmaprequest" "\0"
-	"xreparent" "\0"
-	"xconfigure" "\0"
-	"xgravity" "\0"
-	"xresizerequest" "\0"
-	"xconfigurerequest" "\0"
-	"xcirculate" "\0"
-	"xcirculaterequest" "\0"
-	"xproperty" "\0"
-	"xselectionclear" "\0"
-	"xselectionrequest" "\0"
-	"xselection" "\0"
-	"xcolormap" "\0"
-	"xclient" "\0"
-	"xmapping" "\0"
-	"xerror" "\0"
-	"xkeymap" "\0"
-	"xgeneric" "\0"
-	"xcookie" "\0"
-	"sibling" "\0"
-	"stack_mode" "\0"
-	"create_image" "\0"
-	"destroy_image" "\0"
-	"get_pixel" "\0"
-	"put_pixel" "\0"
-	"sub_image" "\0"
-	"add_pixel" "\0"
-	"xoffset" "\0"
-	"bytes_per_line" "\0"
-	"obdata" "\0"
-	"f" "\0"
-	"max_keypermod" "\0"
-	"modifiermap" "\0"
-	"angle1" "\0"
-	"angle2" "\0"
-	"byte1" "\0"
-	"byte2" "\0"
-	"x1" "\0"
-	"y1" "\0"
-	"x2" "\0"
-	"y2" "\0"
-	"chars" "\0"
-	"nchars" "\0"
-	"delta" "\0"
-	"name" "\0"
-	"card32" "\0"
-	"lbearing" "\0"
-	"rbearing" "\0"
-	"ascent" "\0"
-	"descent" "\0"
-	"attributes" "\0"
-	"fid" "\0"
-	"direction" "\0"
-	"min_char_or_byte2" "\0"
-	"max_char_or_byte2" "\0"
-	"min_byte1" "\0"
-	"max_byte1" "\0"
-	"all_chars_exist" "\0"
-	"default_char" "\0"
-	"n_properties" "\0"
-	"properties" "\0"
-	"min_bounds" "\0"
-	"max_bounds" "\0"
-	"per_char" "\0"
-	"gc" "\0"
-	"visual" "\0"
-	"screen" "\0"
-	"max_ink_extent" "\0"
-	"max_logical_extent" "\0"
-	"led_mask" "\0"
-	"global_auto_repeat" "\0"
-	"auto_repeats" "\0"
-	"value" "\0"
-	"encoding" "\0"
-	"nitems" "\0"
-	"colormap_size" "\0"
-	"map_installed" "\0"
-	"map_state" "\0"
-	"all_event_masks" "\0"
-	"your_event_mask" "\0"
-	"compose_ptr" "\0"
-	"chars_matched" "\0"
-	"mask" "\0"
-	"real_mods" "\0"
-	"vmods" "\0"
-	"which_groups" "\0"
-	"groups" "\0"
-	"which_mods" "\0"
-	"mods" "\0"
-	"ctrls" "\0"
-	"led_class" "\0"
-	"led_id" "\0"
-	"phys_indicators" "\0"
-	"maps_present" "\0"
-	"names_present" "\0"
-	"names" "\0"
-	"maps" "\0"
-	"vmods1" "\0"
-	"vmods2" "\0"
-	"group_XXX" "\0"
-	"affect" "\0"
-	"high_XXX" "\0"
-	"low_XXX" "\0"
-	"high_YYY" "\0"
-	"low_YYY" "\0"
-	"valueXXX" "\0"
-	"screenXXX" "\0"
-	"ctrls3" "\0"
-	"ctrls2" "\0"
-	"ctrls1" "\0"
-	"ctrls0" "\0"
-	"message" "\0"
-	"new_key" "\0"
-	"mods_mask" "\0"
-	"vmods_mask0" "\0"
-	"vmods_mask1" "\0"
-	"vmods0" "\0"
-	"device" "\0"
-	"v1_what" "\0"
-	"v1_ndx" "\0"
-	"v1_value" "\0"
-	"v2_what" "\0"
-	"v2_ndx" "\0"
-	"v2_value" "\0"
-	"any" "\0"
-	"group" "\0"
-	"iso" "\0"
-	"ptr" "\0"
-	"btn" "\0"
-	"dflt" "\0"
-	"msg" "\0"
-	"redirect" "\0"
-	"devbtn" "\0"
-	"devval" "\0"
-	"device_spec" "\0"
-	"has_own_state" "\0"
-	"supported" "\0"
-	"unsupported" "\0"
-	"num_btns" "\0"
-	"btn_acts" "\0"
-	"sz_leds" "\0"
-	"num_leds" "\0"
-	"dflt_kbd_fb" "\0"
-	"dflt_led_fb" "\0"
-	"leds" "\0"
-	"active" "\0"
-	"level" "\0"
-	"num_levels" "\0"
-	"map_count" "\0"
-	"map" "\0"
-	"preserve" "\0"
-	"level_names" "\0"
-	"mk_dflt_btn" "\0"
-	"num_groups" "\0"
-	"groups_wrap" "\0"
-	"internal" "\0"
-	"ignore_lock" "\0"
-	"enabled_ctrls" "\0"
-	"repeat_delay" "\0"
-	"repeat_interval" "\0"
-	"slow_keys_delay" "\0"
-	"debounce_delay" "\0"
-	"mk_delay" "\0"
-	"mk_interval" "\0"
-	"mk_time_to_max" "\0"
-	"mk_max_speed" "\0"
-	"mk_curve" "\0"
-	"ax_options" "\0"
-	"ax_timeout" "\0"
-	"axt_opts_mask" "\0"
-	"axt_opts_values" "\0"
-	"axt_ctrls_mask" "\0"
-	"axt_ctrls_values" "\0"
-	"per_key_repeat" "\0"
-	"num_acts" "\0"
-	"size_acts" "\0"
-	"acts" "\0"
-	"behaviors" "\0"
-	"key_acts" "\0"
-	"explicit" "\0"
-	"vmodmap" "\0"
-	"kt_index" "\0"
-	"group_info" "\0"
-	"offset" "\0"
-	"size_types" "\0"
-	"num_types" "\0"
-	"types" "\0"
-	"size_syms" "\0"
-	"num_syms" "\0"
-	"syms" "\0"
-	"key_sym_map" "\0"
-	"modmap" "\0"
-	"real" "\0"
-	"alias" "\0"
-	"keycodes" "\0"
-	"geometry" "\0"
-	"symbols" "\0"
-	"compat" "\0"
-	"indicators" "\0"
-	"keys" "\0"
-	"key_aliases" "\0"
-	"radio_groups" "\0"
-	"phys_symbols" "\0"
-	"num_keys" "\0"
-	"num_key_aliases" "\0"
-	"num_rg" "\0"
-	"sym" "\0"
-	"match" "\0"
-	"virtual_mod" "\0"
-	"act" "\0"
-	"sym_interpret" "\0"
-	"num_si" "\0"
-	"size_si" "\0"
-	"dpy" "\0"
-	"min_key_code" "\0"
-	"max_key_code" "\0"
-	"server" "\0"
-	"geom" "\0"
-	"changed" "\0"
-	"first_type" "\0"
-	"first_key_sym" "\0"
-	"num_key_syms" "\0"
-	"first_key_act" "\0"
-	"num_key_acts" "\0"
-	"first_key_behavior" "\0"
-	"num_key_behaviors" "\0"
-	"first_key_explicit" "\0"
-	"num_key_explicit" "\0"
-	"first_modmap_key" "\0"
-	"num_modmap_keys" "\0"
-	"first_vmodmap_key" "\0"
-	"num_vmodmap_keys" "\0"
-	"changed_ctrls" "\0"
-	"enabled_ctrls_changes" "\0"
-	"num_groups_changed" "\0"
-	"state_changes" "\0"
-	"map_changes" "\0"
-	"first_lvl" "\0"
-	"num_lvls" "\0"
-	"num_aliases" "\0"
-	"first_key" "\0"
-	"changed_vmods" "\0"
-	"changed_indicators" "\0"
-	"changed_groups" "\0"
-	"first_si" "\0"
-	"defined" "\0"
-	"first_btn" "\0"
-	"num_keymaps" "\0"
-	"num_keycodes" "\0"
-	"num_compat" "\0"
-	"num_symbols" "\0"
-	"num_geometry" "\0"
-	"keymaps" "\0"
-	"keymap" "\0"
-	"locked_group" "\0"
-	"base_group" "\0"
-	"latched_group" "\0"
-	"base_mods" "\0"
-	"latched_mods" "\0"
-	"locked_mods" "\0"
-	"compat_state" "\0"
-	"grab_mods" "\0"
-	"compat_grab_mods" "\0"
-	"lookup_mods" "\0"
-	"compat_lookup_mods" "\0"
-	"ptr_buttons" "\0"
-	"xkb_type" "\0"
-	"enabled_ctrl_changes" "\0"
-	"event_type" "\0"
-	"req_major" "\0"
-	"req_minor" "\0"
-	"reason" "\0"
-	"leds_defined" "\0"
-	"led_state" "\0"
-	"num_radio_groups" "\0"
-	"font_set" "\0"
-	"size" "\0"
-	"addr" "\0"
-	"option" "\0"
-	"specifier" "\0"
-	"argKind" "\0"
-	"count_styles" "\0"
-	"supported_styles" "\0"
-	"client_data" "\0"
-	"callback" "\0"
-	"old_device" "\0"
-	"old_min_key_code" "\0"
-	"old_max_key_code" "\0"
-	"num_total_si" "\0"
-	"percent" "\0"
-	"pitch" "\0"
-	"duration" "\0"
-	"bell_class" "\0"
-	"bell_id" "\0"
-	"event_only" "\0"
-	"press" "\0"
-	"key_event_follows" "\0"
-	"sk_delay" "\0"
-	"new_kbd" "\0"
-	"bell" "\0"
-	"accessx" "\0"
-	"core" "\0"
-	"timestamp" "\0"
-	"config_timestamp" "\0"
-	"size_index" "\0"
-	"subpixel_order" "\0"
-	"rotation" "\0"
-	"subtype" "\0"
-	"output" "\0"
-	"crtc" "\0"
-	"connection" "\0"
-	"provider" "\0"
-	"current_role" "\0"
-	"sourceid" "\0"
-	"mask_len" "\0"
-	"num_buttons" "\0"
-	"labels" "\0"
-	"label" "\0"
-	"min" "\0"
-	"max" "\0"
-	"resolution" "\0"
-	"scroll_type" "\0"
-	"increment" "\0"
-	"num_touches" "\0"
-	"deviceid" "\0"
-	"attachment" "\0"
-	"use" "\0"
-	"enabled" "\0"
-	"num_info" "\0"
-	"info" "\0"
-	"num_classes" "\0"
-	"classes" "\0"
-	"values" "\0"
-	"base" "\0"
-	"latched" "\0"
-	"locked" "\0"
-	"effective" "\0"
-	"child" "\0"
-	"root_x" "\0"
-	"root_y" "\0"
-	"event_x" "\0"
-	"event_y" "\0"
-	"buttons" "\0"
-	"valuators" "\0"
-	"raw_values" "\0"
-	"what" "\0"
-	"touchid" "\0"
-	"dx" "\0"
-	"dy" "\0"
-	"dtime" "\0"
-	"barrier" "\0"
-	"eventid" "\0"
-	"delta_x" "\0"
-	"delta_y" "\0"
-	"delta_unaccel_x" "\0"
-	"delta_unaccel_y" "\0"
-	"scale" "\0"
-	"delta_angle" "\0"
-	"kind" "\0"
-	"shaped" "\0"
-	"multi_byte" "\0"
-	"wide_char" "\0"
-	"feedback" "\0"
-	"encoding_is_wchar" "\0"
-	"string" "\0"
-	"caret" "\0"
-	"chg_first" "\0"
-	"chg_length" "\0"
-	"text" "\0"
-	"position" "\0"
-	"style" "\0"
-	"XEvent" "\0"
-	"XIMProc" "\0"
-	"XkbAccessXNotifyEvent" "\0"
-	"XkbActionMessageEvent" "\0"
-	"XkbAnyEvent" "\0"
-	"XkbBellNotifyEvent" "\0"
-	"XkbCompatMapNotifyEvent" "\0"
-	"XkbControlsNotifyEvent" "\0"
-	"XkbEvent" "\0"
-	"XkbExtensionDeviceNotifyEvent" "\0"
-	"XkbIndicatorNotifyEvent" "\0"
-	"XkbMapNotifyEvent" "\0"
-	"XkbNamesNotifyEvent" "\0"
-	"XkbNewKeyboardNotifyEvent" "\0"
-	"XkbStateNotifyEvent" "\0"
-	"emu_XIMPreeditCaretProc" "\0"
-	"emu_XIMPreeditDrawProc" "\0"
-	"emu_XIMPreeditStartProc" "\0"
-	"XActivateScreenSaver" "\0"
-	"XAddConnectionWatch" "\0"
-	"XAddExtension" "\0"
-	"XAddHost" "\0"
-	"XAddHosts" "\0"
-	"XAddToExtensionList" "\0"
-	"XAddToSaveSet" "\0"
-	"XAllPlanes" "\0"
-	"XAllocClassHint" "\0"
-	"XAllocColor" "\0"
-	"XAllocColorCells" "\0"
-	"XAllocColorPlanes" "\0"
-	"XAllocIconSize" "\0"
-	"XAllocNamedColor" "\0"
-	"XAllocSizeHints" "\0"
-	"XAllocStandardColormap" "\0"
-	"XAllocWMHints" "\0"
-	"XAllowEvents" "\0"
-	"XAutoRepeatOff" "\0"
-	"XAutoRepeatOn" "\0"
-	"XBaseFontNameListOfFontSet" "\0"
-	"XBell" "\0"
-	"XBitmapBitOrder" "\0"
-	"XBitmapPad" "\0"
-	"XBitmapUnit" "\0"
-	"XBlackPixel" "\0"
-	"XBlackPixelOfScreen" "\0"
-	"XCellsOfScreen" "\0"
-	"XChangeActivePointerGrab" "\0"
-	"XChangeGC" "\0"
-	"XChangeKeyboardControl" "\0"
-	"XChangeKeyboardMapping" "\0"
-	"XChangePointerControl" "\0"
-	"XChangeProperty" "\0"
-	"XChangeSaveSet" "\0"
-	"XChangeWindowAttributes" "\0"
-	"XCheckIfEvent" "\0"
-	"XCheckMaskEvent" "\0"
-	"XCheckTypedEvent" "\0"
-	"XCheckTypedWindowEvent" "\0"
-	"XCheckWindowEvent" "\0"
-	"XCirculateSubwindows" "\0"
-	"XCirculateSubwindowsDown" "\0"
-	"XCirculateSubwindowsUp" "\0"
-	"XClearArea" "\0"
-	"XClearWindow" "\0"
-	"XClipBox" "\0"
-	"XCloseDisplay" "\0"
-	"XCloseIM" "\0"
-	"XCloseOM" "\0"
-	"XConfigureWindow" "\0"
-	"XConnectionNumber" "\0"
-	"XContextDependentDrawing" "\0"
-	"XContextualDrawing" "\0"
-	"XConvertCase" "\0"
-	"XConvertSelection" "\0"
-	"XCopyArea" "\0"
-	"XCopyColormapAndFree" "\0"
-	"XCopyGC" "\0"
-	"XCopyPlane" "\0"
-	"XCreateBitmapFromData" "\0"
-	"XCreateColormap" "\0"
-	"XCreateFontCursor" "\0"
-	"XCreateFontSet" "\0"
-	"XCreateGC" "\0"
-	"XCreateGlyphCursor" "\0"
-	"XCreateIC" "\0"
-	"XCreateImage" "\0"
-	"XCreateOC" "\0"
-	"XCreatePixmap" "\0"
-	"XCreatePixmapCursor" "\0"
-	"XCreatePixmapFromBitmapData" "\0"
-	"XCreateRegion" "\0"
-	"XCreateSimpleWindow" "\0"
-	"XCreateWindow" "\0"
-	"XDefaultColormap" "\0"
-	"XDefaultColormapOfScreen" "\0"
-	"XDefaultDepth" "\0"
-	"XDefaultDepthOfScreen" "\0"
-	"XDefaultGC" "\0"
-	"XDefaultGCOfScreen" "\0"
-	"XDefaultRootWindow" "\0"
-	"XDefaultScreen" "\0"
-	"XDefaultScreenOfDisplay" "\0"
-	"XDefaultString" "\0"
-	"XDefaultVisual" "\0"
-	"XDefaultVisualOfScreen" "\0"
-	"XDefineCursor" "\0"
-	"XDeleteContext" "\0"
-	"XDeleteModifiermapEntry" "\0"
-	"XDeleteProperty" "\0"
-	"XDestroyIC" "\0"
-	"XDestroyOC" "\0"
-	"XDestroyRegion" "\0"
-	"XDestroySubwindows" "\0"
-	"XDestroyWindow" "\0"
-	"XDirectionalDependentDrawing" "\0"
-	"XDisableAccessControl" "\0"
-	"XDisplayCells" "\0"
-	"XDisplayHeight" "\0"
-	"XDisplayHeightMM" "\0"
-	"XDisplayKeycodes" "\0"
-	"XDisplayMotionBufferSize" "\0"
-	"XDisplayName" "\0"
-	"XDisplayOfIM" "\0"
-	"XDisplayOfOM" "\0"
-	"XDisplayOfScreen" "\0"
-	"XDisplayPlanes" "\0"
-	"XDisplayString" "\0"
-	"XDisplayWidth" "\0"
-	"XDisplayWidthMM" "\0"
-	"XDoesBackingStore" "\0"
-	"XDoesSaveUnders" "\0"
-	"XDrawArc" "\0"
-	"XDrawArcs" "\0"
-	"XDrawImageString" "\0"
-	"XDrawImageString16" "\0"
-	"XDrawLine" "\0"
-	"XDrawLines" "\0"
-	"XDrawPoint" "\0"
-	"XDrawPoints" "\0"
-	"XDrawRectangle" "\0"
-	"XDrawRectangles" "\0"
-	"XDrawSegments" "\0"
-	"XDrawString" "\0"
-	"XDrawString16" "\0"
-	"XDrawText" "\0"
-	"XDrawText16" "\0"
-	"XEHeadOfExtensionList" "\0"
-	"XEmptyRegion" "\0"
-	"XEnableAccessControl" "\0"
-	"XEqualRegion" "\0"
-	"XEventMaskOfScreen" "\0"
-	"XEventsQueued" "\0"
-	"XExtendedMaxRequestSize" "\0"
-	"XExtentsOfFontSet" "\0"
-	"XFetchBuffer" "\0"
-	"XFetchBytes" "\0"
-	"XFetchName" "\0"
-	"XFillArc" "\0"
-	"XFillArcs" "\0"
-	"XFillPolygon" "\0"
-	"XFillRectangle" "\0"
-	"XFillRectangles" "\0"
-	"XFilterEvent" "\0"
-	"XFindContext" "\0"
-	"XFindOnExtensionList" "\0"
-	"XFlush" "\0"
-	"XFlushGC" "\0"
-	"XFontsOfFontSet" "\0"
-	"XForceScreenSaver" "\0"
-	"XFree" "\0"
-	"XFreeColormap" "\0"
-	"XFreeColors" "\0"
-	"XFreeCursor" "\0"
-	"XFreeEventData" "\0"
-	"XFreeExtensionList" "\0"
-	"XFreeFont" "\0"
-	"XFreeFontInfo" "\0"
-	"XFreeFontNames" "\0"
-	"XFreeFontPath" "\0"
-	"XFreeFontSet" "\0"
-	"XFreeGC" "\0"
-	"XFreeModifiermap" "\0"
-	"XFreePixmap" "\0"
-	"XFreeStringList" "\0"
-	"XFreeThreads" "\0"
-	"XGContextFromGC" "\0"
-	"XGeometry" "\0"
-	"XGetAtomName" "\0"
-	"XGetAtomNames" "\0"
-	"XGetClassHint" "\0"
-	"XGetCommand" "\0"
-	"XGetDefault" "\0"
-	"XGetErrorDatabaseText" "\0"
-	"XGetErrorText" "\0"
-	"XGetEventData" "\0"
-	"XGetFontPath" "\0"
-	"XGetFontProperty" "\0"
-	"XGetGCValues" "\0"
-	"XGetGeometry" "\0"
-	"XGetICValues" "\0"
-	"XGetIMValues" "\0"
-	"XGetIconName" "\0"
-	"XGetIconSizes" "\0"
-	"XGetImage" "\0"
-	"XGetInputFocus" "\0"
-	"XGetKeyboardControl" "\0"
-	"XGetKeyboardMapping" "\0"
-	"XGetModifierMapping" "\0"
-	"XGetMotionEvents" "\0"
-	"XGetNormalHints" "\0"
-	"XGetOCValues" "\0"
-	"XGetOMValues" "\0"
-	"XGetPointerControl" "\0"
-	"XGetPointerMapping" "\0"
-	"XGetRGBColormaps" "\0"
-	"XGetScreenSaver" "\0"
-	"XGetSelectionOwner" "\0"
-	"XGetSizeHints" "\0"
-	"XGetStandardColormap" "\0"
-	"XGetSubImage" "\0"
-	"XGetTextProperty" "\0"
-	"XGetTransientForHint" "\0"
-	"XGetVisualInfo" "\0"
-	"XGetWMClientMachine" "\0"
-	"XGetWMColormapWindows" "\0"
-	"XGetWMHints" "\0"
-	"XGetWMIconName" "\0"
-	"XGetWMName" "\0"
-	"XGetWMNormalHints" "\0"
-	"XGetWMProtocols" "\0"
-	"XGetWMSizeHints" "\0"
-	"XGetWindowAttributes" "\0"
-	"XGetWindowProperty" "\0"
-	"XGetZoomHints" "\0"
-	"XGrabButton" "\0"
-	"XGrabKey" "\0"
-	"XGrabKeyboard" "\0"
-	"XGrabPointer" "\0"
-	"XGrabServer" "\0"
-	"XHeightMMOfScreen" "\0"
-	"XHeightOfScreen" "\0"
-	"XIMOfIC" "\0"
-	"XIconifyWindow" "\0"
-	"XIfEvent" "\0"
-	"XImageByteOrder" "\0"
-	"XInitExtension" "\0"
-	"XInitImage" "\0"
-	"XInitThreads" "\0"
-	"XInsertModifiermapEntry" "\0"
-	"XInstallColormap" "\0"
-	"XInternAtom" "\0"
-	"XInternAtoms" "\0"
-	"XInternalConnectionNumbers" "\0"
-	"XIntersectRegion" "\0"
-	"XKeycodeToKeysym" "\0"
-	"XKeysymToKeycode" "\0"
-	"XKeysymToString" "\0"
-	"XKillClient" "\0"
-	"XLastKnownRequestProcessed" "\0"
-	"XListDepths" "\0"
-	"XListExtensions" "\0"
-	"XListFonts" "\0"
-	"XListFontsWithInfo" "\0"
-	"XListHosts" "\0"
-	"XListInstalledColormaps" "\0"
-	"XListPixmapFormats" "\0"
-	"XListProperties" "\0"
-	"XLoadFont" "\0"
-	"XLoadQueryFont" "\0"
-	"XLocaleOfFontSet" "\0"
-	"XLocaleOfIM" "\0"
-	"XLocaleOfOM" "\0"
-	"XLockDisplay" "\0"
-	"XLookupColor" "\0"
-	"XLookupKeysym" "\0"
-	"XLookupString" "\0"
-	"XLowerWindow" "\0"
-	"XMapRaised" "\0"
-	"XMapSubwindows" "\0"
-	"XMapWindow" "\0"
-	"XMaskEvent" "\0"
-	"XMatchVisualInfo" "\0"
-	"XMaxCmapsOfScreen" "\0"
-	"XMaxRequestSize" "\0"
-	"XMinCmapsOfScreen" "\0"
-	"XMoveResizeWindow" "\0"
-	"XMoveWindow" "\0"
-	"XNewModifiermap" "\0"
-	"XNextEvent" "\0"
-	"XNextRequest" "\0"
-	"XNoOp" "\0"
-	"XOMOfOC" "\0"
-	"XOffsetRegion" "\0"
-	"XOpenDisplay" "\0"
-	"XOpenIM" "\0"
-	"XOpenOM" "\0"
-	"XParseColor" "\0"
-	"XParseGeometry" "\0"
-	"XPeekEvent" "\0"
-	"XPeekIfEvent" "\0"
-	"XPending" "\0"
-	"XPlanesOfScreen" "\0"
-	"XPointInRegion" "\0"
-	"XPolygonRegion" "\0"
-	"XProcessInternalConnection" "\0"
-	"XProtocolRevision" "\0"
-	"XProtocolVersion" "\0"
-	"XPutBackEvent" "\0"
-	"XPutImage" "\0"
-	"XQLength" "\0"
-	"XQueryBestCursor" "\0"
-	"XQueryBestSize" "\0"
-	"XQueryBestStipple" "\0"
-	"XQueryBestTile" "\0"
-	"XQueryColor" "\0"
-	"XQueryColors" "\0"
-	"XQueryExtension" "\0"
-	"XQueryFont" "\0"
-	"XQueryKeymap" "\0"
-	"XQueryPointer" "\0"
-	"XQueryTextExtents" "\0"
-	"XQueryTextExtents16" "\0"
-	"XQueryTree" "\0"
-	"XRaiseWindow" "\0"
-	"XReadBitmapFile" "\0"
-	"XReadBitmapFileData" "\0"
-	"XRebindKeysym" "\0"
-	"XRecolorCursor" "\0"
-	"XReconfigureWMWindow" "\0"
-	"XRectInRegion" "\0"
-	"XRefreshKeyboardMapping" "\0"
-	"XRegisterIMInstantiateCallback" "\0"
-	"XRemoveConnectionWatch" "\0"
-	"XRemoveFromSaveSet" "\0"
-	"XRemoveHost" "\0"
-	"XRemoveHosts" "\0"
-	"XReparentWindow" "\0"
-	"XResetScreenSaver" "\0"
-	"XResizeWindow" "\0"
-	"XResourceManagerString" "\0"
-	"XRestackWindows" "\0"
-	"XRootWindow" "\0"
-	"XRootWindowOfScreen" "\0"
-	"XRotateBuffers" "\0"
-	"XRotateWindowProperties" "\0"
-	"XSaveContext" "\0"
-	"XScreenCount" "\0"
-	"XScreenNumberOfScreen" "\0"
-	"XScreenOfDisplay" "\0"
-	"XScreenResourceString" "\0"
-	"XSelectInput" "\0"
-	"XSendEvent" "\0"
-	"XServerVendor" "\0"
-	"XSetAccessControl" "\0"
-	"XSetAfterFunction" "\0"
-	"XSetArcMode" "\0"
-	"XSetAuthorization" "\0"
-	"XSetBackground" "\0"
-	"XSetClassHint" "\0"
-	"XSetClipMask" "\0"
-	"XSetClipOrigin" "\0"
-	"XSetClipRectangles" "\0"
-	"XSetCloseDownMode" "\0"
-	"XSetCommand" "\0"
-	"XSetDashes" "\0"
-	"XSetErrorHandler" "\0"
-	"XSetFillRule" "\0"
-	"XSetFillStyle" "\0"
-	"XSetFont" "\0"
-	"XSetFontPath" "\0"
-	"XSetForeground" "\0"
-	"XSetFunction" "\0"
-	"XSetGraphicsExposures" "\0"
-	"XSetICFocus" "\0"
-	"XSetICValues" "\0"
-	"XSetIMValues" "\0"
-	"XSetIOErrorExitHandler" "\0"
-	"XSetIOErrorHandler" "\0"
-	"XSetIconName" "\0"
-	"XSetIconSizes" "\0"
-	"XSetInputFocus" "\0"
-	"XSetLineAttributes" "\0"
-	"XSetLocaleModifiers" "\0"
-	"XSetModifierMapping" "\0"
-	"XSetNormalHints" "\0"
-	"XSetOCValues" "\0"
-	"XSetOMValues" "\0"
-	"XSetPlaneMask" "\0"
-	"XSetPointerMapping" "\0"
-	"XSetRGBColormaps" "\0"
-	"XSetRegion" "\0"
-	"XSetScreenSaver" "\0"
-	"XSetSelectionOwner" "\0"
-	"XSetSizeHints" "\0"
-	"XSetStandardColormap" "\0"
-	"XSetStandardProperties" "\0"
-	"XSetState" "\0"
-	"XSetStipple" "\0"
-	"XSetSubwindowMode" "\0"
-	"XSetTSOrigin" "\0"
-	"XSetTextProperty" "\0"
-	"XSetTile" "\0"
-	"XSetTransientForHint" "\0"
-	"XSetWMClientMachine" "\0"
-	"XSetWMColormapWindows" "\0"
-	"XSetWMHints" "\0"
-	"XSetWMIconName" "\0"
-	"XSetWMName" "\0"
-	"XSetWMNormalHints" "\0"
-	"XSetWMProperties" "\0"
-	"XSetWMProtocols" "\0"
-	"XSetWMSizeHints" "\0"
-	"XSetWindowBackground" "\0"
-	"XSetWindowBackgroundPixmap" "\0"
-	"XSetWindowBorder" "\0"
-	"XSetWindowBorderPixmap" "\0"
-	"XSetWindowBorderWidth" "\0"
-	"XSetWindowColormap" "\0"
-	"XSetZoomHints" "\0"
-	"XShrinkRegion" "\0"
-	"XStoreBuffer" "\0"
-	"XStoreBytes" "\0"
-	"XStoreColor" "\0"
-	"XStoreColors" "\0"
-	"XStoreName" "\0"
-	"XStoreNamedColor" "\0"
-	"XStringListToTextProperty" "\0"
-	"XStringToKeysym" "\0"
-	"XSubtractRegion" "\0"
-	"XSupportsLocale" "\0"
-	"XSync" "\0"
-	"XSynchronize" "\0"
-	"XTextExtents" "\0"
-	"XTextExtents16" "\0"
-	"XTextPropertyToStringList" "\0"
-	"XTextWidth" "\0"
-	"XTextWidth16" "\0"
-	"XTranslateCoordinates" "\0"
-	"XUndefineCursor" "\0"
-	"XUngrabButton" "\0"
-	"XUngrabKey" "\0"
-	"XUngrabKeyboard" "\0"
-	"XUngrabPointer" "\0"
-	"XUngrabServer" "\0"
-	"XUninstallColormap" "\0"
-	"XUnionRectWithRegion" "\0"
-	"XUnionRegion" "\0"
-	"XUnloadFont" "\0"
-	"XUnlockDisplay" "\0"
-	"XUnmapSubwindows" "\0"
-	"XUnmapWindow" "\0"
-	"XUnregisterIMInstantiateCallback" "\0"
-	"XUnsetICFocus" "\0"
-	"XVaCreateNestedList" "\0"
-	"XVendorRelease" "\0"
-	"XVisualIDFromVisual" "\0"
-	"XWMGeometry" "\0"
-	"XWarpPointer" "\0"
-	"XWhitePixel" "\0"
-	"XWhitePixelOfScreen" "\0"
-	"XWidthMMOfScreen" "\0"
-	"XWidthOfScreen" "\0"
-	"XWindowEvent" "\0"
-	"XWithdrawWindow" "\0"
-	"XWriteBitmapFile" "\0"
-	"XXorRegion" "\0"
-	"XkbAddDeviceLedInfo" "\0"
-	"XkbAddKeyType" "\0"
-	"XkbAllocClientMap" "\0"
-	"XkbAllocCompatMap" "\0"
-	"XkbAllocControls" "\0"
-	"XkbAllocDeviceInfo" "\0"
-	"XkbAllocIndicatorMaps" "\0"
-	"XkbAllocKeyboard" "\0"
-	"XkbAllocNames" "\0"
-	"XkbAllocServerMap" "\0"
-	"XkbApplyCompatMapToKey" "\0"
-	"XkbApplyVirtualModChanges" "\0"
-	"XkbBell" "\0"
-	"XkbBellEvent" "\0"
-	"XkbChangeDeviceInfo" "\0"
-	"XkbChangeEnabledControls" "\0"
-	"XkbChangeKeycodeRange" "\0"
-	"XkbChangeMap" "\0"
-	"XkbChangeNames" "\0"
-	"XkbChangeTypesOfKey" "\0"
-	"XkbComputeEffectiveMap" "\0"
-	"XkbCopyKeyType" "\0"
-	"XkbCopyKeyTypes" "\0"
-	"XkbDeviceBell" "\0"
-	"XkbDeviceBellEvent" "\0"
-	"XkbForceBell" "\0"
-	"XkbForceDeviceBell" "\0"
-	"XkbFreeClientMap" "\0"
-	"XkbFreeCompatMap" "\0"
-	"XkbFreeComponentList" "\0"
-	"XkbFreeControls" "\0"
-	"XkbFreeDeviceInfo" "\0"
-	"XkbFreeIndicatorMaps" "\0"
-	"XkbFreeKeyboard" "\0"
-	"XkbFreeNames" "\0"
-	"XkbFreeServerMap" "\0"
-	"XkbGetAutoRepeatRate" "\0"
-	"XkbGetAutoResetControls" "\0"
-	"XkbGetCompatMap" "\0"
-	"XkbGetControls" "\0"
-	"XkbGetDetectableAutoRepeat" "\0"
-	"XkbGetDeviceButtonActions" "\0"
-	"XkbGetDeviceInfo" "\0"
-	"XkbGetDeviceInfoChanges" "\0"
-	"XkbGetDeviceLedInfo" "\0"
-	"XkbGetIndicatorMap" "\0"
-	"XkbGetIndicatorState" "\0"
-	"XkbGetKeyActions" "\0"
-	"XkbGetKeyBehaviors" "\0"
-	"XkbGetKeyExplicitComponents" "\0"
-	"XkbGetKeyModifierMap" "\0"
-	"XkbGetKeySyms" "\0"
-	"XkbGetKeyTypes" "\0"
-	"XkbGetKeyVirtualModMap" "\0"
-	"XkbGetKeyboard" "\0"
-	"XkbGetKeyboardByName" "\0"
-	"XkbGetMap" "\0"
-	"XkbGetMapChanges" "\0"
-	"XkbGetNamedDeviceIndicator" "\0"
-	"XkbGetNamedIndicator" "\0"
-	"XkbGetNames" "\0"
-	"XkbGetPerClientControls" "\0"
-	"XkbGetState" "\0"
-	"XkbGetUpdatedMap" "\0"
-	"XkbGetVirtualMods" "\0"
-	"XkbGetXlibControls" "\0"
-	"XkbIgnoreExtension" "\0"
-	"XkbInitCanonicalKeyTypes" "\0"
-	"XkbKeyTypesForCoreSymbols" "\0"
-	"XkbKeycodeToKeysym" "\0"
-	"XkbKeysymToModifiers" "\0"
-	"XkbLatchGroup" "\0"
-	"XkbLatchModifiers" "\0"
-	"XkbLibraryVersion" "\0"
-	"XkbListComponents" "\0"
-	"XkbLockGroup" "\0"
-	"XkbLockModifiers" "\0"
-	"XkbLookupKeyBinding" "\0"
-	"XkbLookupKeySym" "\0"
-	"XkbNoteControlsChanges" "\0"
-	"XkbNoteDeviceChanges" "\0"
-	"XkbNoteMapChanges" "\0"
-	"XkbNoteNameChanges" "\0"
-	"XkbOpenDisplay" "\0"
-	"XkbQueryExtension" "\0"
-	"XkbRefreshKeyboardMapping" "\0"
-	"XkbResizeDeviceButtonActions" "\0"
-	"XkbResizeKeyActions" "\0"
-	"XkbResizeKeySyms" "\0"
-	"XkbResizeKeyType" "\0"
-	"XkbSelectEventDetails" "\0"
-	"XkbSelectEvents" "\0"
-	"XkbSetAtomFuncs" "\0"
-	"XkbSetAutoRepeatRate" "\0"
-	"XkbSetAutoResetControls" "\0"
-	"XkbSetCompatMap" "\0"
-	"XkbSetControls" "\0"
-	"XkbSetDebuggingFlags" "\0"
-	"XkbSetDetectableAutoRepeat" "\0"
-	"XkbSetDeviceButtonActions" "\0"
-	"XkbSetDeviceInfo" "\0"
-	"XkbSetDeviceLedInfo" "\0"
-	"XkbSetIgnoreLockMods" "\0"
-	"XkbSetIndicatorMap" "\0"
-	"XkbSetMap" "\0"
-	"XkbSetNamedDeviceIndicator" "\0"
-	"XkbSetNamedIndicator" "\0"
-	"XkbSetNames" "\0"
-	"XkbSetPerClientControls" "\0"
-	"XkbSetServerInternalMods" "\0"
-	"XkbSetXlibControls" "\0"
-	"XkbToControl" "\0"
-	"XkbTranslateKeyCode" "\0"
-	"XkbTranslateKeySym" "\0"
-	"XkbUpdateActionVirtualMods" "\0"
-	"XkbUpdateKeyTypeVirtualMods" "\0"
-	"XkbUpdateMapFromCore" "\0"
-	"XkbUseExtension" "\0"
-	"XkbVirtualModsToReal" "\0"
-	"XkbXlibControlsImplemented" "\0"
-	"XmbDrawImageString" "\0"
-	"XmbDrawString" "\0"
-	"XmbDrawText" "\0"
-	"XmbLookupString" "\0"
-	"XmbResetIC" "\0"
-	"XmbSetWMProperties" "\0"
-	"XmbTextEscapement" "\0"
-	"XmbTextExtents" "\0"
-	"XmbTextListToTextProperty" "\0"
-	"XmbTextPerCharExtents" "\0"
-	"XmbTextPropertyToTextList" "\0"
-	"Xpermalloc" "\0"
-	"XrmCombineDatabase" "\0"
-	"XrmCombineFileDatabase" "\0"
-	"XrmDestroyDatabase" "\0"
-	"XrmEnumerateDatabase" "\0"
-	"XrmGetDatabase" "\0"
-	"XrmGetFileDatabase" "\0"
-	"XrmGetResource" "\0"
-	"XrmGetStringDatabase" "\0"
-	"XrmInitialize" "\0"
-	"XrmLocaleOfDatabase" "\0"
-	"XrmMergeDatabases" "\0"
-	"XrmParseCommand" "\0"
-	"XrmPermStringToQuark" "\0"
-	"XrmPutFileDatabase" "\0"
-	"XrmPutLineResource" "\0"
-	"XrmPutResource" "\0"
-	"XrmPutStringResource" "\0"
-	"XrmQGetResource" "\0"
-	"XrmQGetSearchList" "\0"
-	"XrmQGetSearchResource" "\0"
-	"XrmQPutResource" "\0"
-	"XrmQPutStringResource" "\0"
-	"XrmQuarkToString" "\0"
-	"XrmSetDatabase" "\0"
-	"XrmStringToBindingQuarkList" "\0"
-	"XrmStringToQuark" "\0"
-	"XrmStringToQuarkList" "\0"
-	"XrmUniqueQuark" "\0"
-	"Xutf8DrawImageString" "\0"
-	"Xutf8DrawString" "\0"
-	"Xutf8DrawText" "\0"
-	"Xutf8LookupString" "\0"
-	"Xutf8ResetIC" "\0"
-	"Xutf8SetWMProperties" "\0"
-	"Xutf8TextEscapement" "\0"
-	"Xutf8TextExtents" "\0"
-	"Xutf8TextListToTextProperty" "\0"
-	"Xutf8TextPerCharExtents" "\0"
-	"Xutf8TextPropertyToTextList" "\0"
-	"XwcDrawImageString" "\0"
-	"XwcDrawString" "\0"
-	"XwcDrawText" "\0"
-	"XwcFreeStringList" "\0"
-	"XwcLookupString" "\0"
-	"XwcResetIC" "\0"
-	"XwcTextEscapement" "\0"
-	"XwcTextExtents" "\0"
-	"XwcTextListToTextProperty" "\0"
-	"XwcTextPerCharExtents" "\0"
-	"XwcTextPropertyToTextList" "\0"
-	"_Xmblen" "\0"
-	"_Xmbtowc" "\0"
-	"_Xwctomb" "\0";
+	"\0"
+	"int (struct _XDisplay *)\0"
+	"int\0"
+	"struct _XDisplay *\0"
+	"struct _XDisplay\0"
+	"struct _XExtData *\0"
+	"struct _XExtData\0"
+	"int (*)(struct _XExtData *)\0"
+	"int (struct _XExtData *)\0"
+	"char *\0"
+	"char\0"
+	"struct _XPrivate *\0"
+	"struct _XPrivate\0"
+	"unsigned long\0"
+	"unsigned long (*)(struct _XDisplay *)\0"
+	"unsigned long (struct _XDisplay *)\0"
+	"ScreenFormat *\0"
+	"ScreenFormat\0"
+	"unsigned int\0"
+	"struct _XrmHashBucketRec *\0"
+	"struct _XrmHashBucketRec\0"
+	"int (*)(struct _XDisplay *)\0"
+	"Screen *\0"
+	"Screen\0"
+	"Depth *\0"
+	"Depth\0"
+	"Visual *\0"
+	"Visual\0"
+	"struct _XGC *\0"
+	"struct _XGC\0"
+	"long\0"
+	"int (struct _XDisplay *, void (*)(struct _XDisplay *, char *, int, int, char **), char *)\0"
+	"void (*)(struct _XDisplay *, char *, int, int, char **)\0"
+	"void (struct _XDisplay *, char *, int, int, char **)\0"
+	"void\0"
+	"char **\0"
+	"XExtCodes *(struct _XDisplay *)\0"
+	"XExtCodes *\0"
+	"XExtCodes\0"
+	"int (struct _XDisplay *, XHostAddress *)\0"
+	"XHostAddress *\0"
+	"XHostAddress\0"
+	"int (struct _XDisplay *, XHostAddress *, int)\0"
+	"int (struct _XExtData **, struct _XExtData *)\0"
+	"struct _XExtData **\0"
+	"int (struct _XDisplay *, unsigned long)\0"
+	"unsigned long (void)\0"
+	"XClassHint *(void)\0"
+	"XClassHint *\0"
+	"XClassHint\0"
+	"int (struct _XDisplay *, unsigned long, XColor *)\0"
+	"XColor *\0"
+	"XColor\0"
+	"unsigned short\0"
+	"int (struct _XDisplay *, unsigned long, int, unsigned long *, unsigned int, unsigned long *, unsigned int)\0"
+	"unsigned long *\0"
+	"int (struct _XDisplay *, unsigned long, int, unsigned long *, int, int, int, int, unsigned long *, unsigned long *, unsigned long *)\0"
+	"XIconSize *(void)\0"
+	"XIconSize *\0"
+	"XIconSize\0"
+	"int (struct _XDisplay *, unsigned long, const char *, XColor *, XColor *)\0"
+	"const char *\0"
+	"const char\0"
+	"XSizeHints *(void)\0"
+	"XSizeHints *\0"
+	"XSizeHints\0"
+	"struct XSizeHints::(unnamed at /usr/include/X11/Xutil.h:88:2)\0"
+	"XStandardColormap *(void)\0"
+	"XStandardColormap *\0"
+	"XStandardColormap\0"
+	"XWMHints *(void)\0"
+	"XWMHints *\0"
+	"XWMHints\0"
+	"int (struct _XDisplay *, int, unsigned long)\0"
+	"char *(struct _XOC *)\0"
+	"struct _XOC *\0"
+	"struct _XOC\0"
+	"int (struct _XDisplay *, int)\0"
+	"unsigned long (struct _XDisplay *, int)\0"
+	"unsigned long (Screen *)\0"
+	"int (Screen *)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned long, unsigned long)\0"
+	"int (struct _XDisplay *, struct _XGC *, unsigned long, XGCValues *)\0"
+	"XGCValues *\0"
+	"XGCValues\0"
+	"int (struct _XDisplay *, unsigned long, XKeyboardControl *)\0"
+	"XKeyboardControl *\0"
+	"XKeyboardControl\0"
+	"int (struct _XDisplay *, int, int, unsigned long *, int)\0"
+	"int (struct _XDisplay *, int, int, int, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, unsigned long, int, int, const unsigned char *, int)\0"
+	"const unsigned char *\0"
+	"const unsigned char\0"
+	"int (struct _XDisplay *, unsigned long, int)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, XSetWindowAttributes *)\0"
+	"XSetWindowAttributes *\0"
+	"XSetWindowAttributes\0"
+	"int (struct _XDisplay *, union _XEvent *, int (*)(struct _XDisplay *, union _XEvent *, char *), char *)\0"
+	"union _XEvent *\0"
+	"union _XEvent\0"
+	"XAnyEvent\0"
+	"XKeyEvent\0"
+	"XButtonEvent\0"
+	"XMotionEvent\0"
+	"XCrossingEvent\0"
+	"XFocusChangeEvent\0"
+	"XExposeEvent\0"
+	"XGraphicsExposeEvent\0"
+	"XNoExposeEvent\0"
+	"XVisibilityEvent\0"
+	"XCreateWindowEvent\0"
+	"XDestroyWindowEvent\0"
+	"XUnmapEvent\0"
+	"XMapEvent\0"
+	"XMapRequestEvent\0"
+	"XReparentEvent\0"
+	"XConfigureEvent\0"
+	"XGravityEvent\0"
+	"XResizeRequestEvent\0"
+	"XConfigureRequestEvent\0"
+	"XCirculateEvent\0"
+	"XCirculateRequestEvent\0"
+	"XPropertyEvent\0"
+	"XSelectionClearEvent\0"
+	"XSelectionRequestEvent\0"
+	"XSelectionEvent\0"
+	"XColormapEvent\0"
+	"XClientMessageEvent\0"
+	"union XClientMessageEvent::(unnamed at /usr/include/X11/Xlib.h:901:2)\0"
+	"char[20]\0"
+	"short[10]\0"
+	"short\0"
+	"long[5]\0"
+	"XMappingEvent\0"
+	"XErrorEvent\0"
+	"unsigned char\0"
+	"XKeymapEvent\0"
+	"char[32]\0"
+	"XGenericEvent\0"
+	"XGenericEventCookie\0"
+	"void *\0"
+	"long[24]\0"
+	"int (*)(struct _XDisplay *, union _XEvent *, char *)\0"
+	"int (struct _XDisplay *, union _XEvent *, char *)\0"
+	"int (struct _XDisplay *, long, union _XEvent *)\0"
+	"int (struct _XDisplay *, int, union _XEvent *)\0"
+	"int (struct _XDisplay *, unsigned long, int, union _XEvent *)\0"
+	"int (struct _XDisplay *, unsigned long, long, union _XEvent *)\0"
+	"int (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, int)\0"
+	"int (struct _XRegion *, XRectangle *)\0"
+	"struct _XRegion *\0"
+	"struct _XRegion\0"
+	"XRectangle *\0"
+	"XRectangle\0"
+	"int (struct _XIM *)\0"
+	"struct _XIM *\0"
+	"struct _XIM\0"
+	"int (struct _XOM *)\0"
+	"struct _XOM *\0"
+	"struct _XOM\0"
+	"int (struct _XDisplay *, unsigned long, unsigned int, XWindowChanges *)\0"
+	"XWindowChanges *\0"
+	"XWindowChanges\0"
+	"int (struct _XOC *)\0"
+	"void (unsigned long, unsigned long *, unsigned long *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int)\0"
+	"unsigned long (struct _XDisplay *, unsigned long)\0"
+	"int (struct _XDisplay *, struct _XGC *, unsigned long, struct _XGC *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int, unsigned long)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, const char *, unsigned int, unsigned int)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, Visual *, int)\0"
+	"unsigned long (struct _XDisplay *, unsigned int)\0"
+	"struct _XOC *(struct _XDisplay *, const char *, char ***, int *, char **)\0"
+	"char ***\0"
+	"int *\0"
+	"struct _XGC *(struct _XDisplay *, unsigned long, unsigned long, XGCValues *)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, unsigned long, unsigned int, unsigned int, const XColor *, const XColor *)\0"
+	"const XColor *\0"
+	"struct _XIC *(struct _XIM *, ...)\0"
+	"struct _XIC *\0"
+	"struct _XIC\0"
+	"struct _XImage *(struct _XDisplay *, Visual *, unsigned int, int, int, char *, unsigned int, unsigned int, int, int)\0"
+	"struct _XImage *\0"
+	"struct _XImage\0"
+	"struct funcs\0"
+	"struct _XImage *(*)(struct _XDisplay *, Visual *, unsigned int, int, int, char *, unsigned int, unsigned int, int, int)\0"
+	"int (*)(struct _XImage *)\0"
+	"int (struct _XImage *)\0"
+	"unsigned long (*)(struct _XImage *, int, int)\0"
+	"unsigned long (struct _XImage *, int, int)\0"
+	"int (*)(struct _XImage *, int, int, unsigned long)\0"
+	"int (struct _XImage *, int, int, unsigned long)\0"
+	"struct _XImage *(*)(struct _XImage *, int, int, unsigned int, unsigned int)\0"
+	"struct _XImage *(struct _XImage *, int, int, unsigned int, unsigned int)\0"
+	"int (*)(struct _XImage *, long)\0"
+	"int (struct _XImage *, long)\0"
+	"struct _XOC *(struct _XOM *, ...)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, unsigned int, unsigned int, unsigned int)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, unsigned long, XColor *, XColor *, unsigned int, unsigned int)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, char *, unsigned int, unsigned int, unsigned long, unsigned long, unsigned int)\0"
+	"struct _XRegion *(void)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned int, unsigned long, unsigned long)\0"
+	"unsigned long (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned int, int, unsigned int, Visual *, unsigned long, XSetWindowAttributes *)\0"
+	"struct _XGC *(struct _XDisplay *, int)\0"
+	"struct _XGC *(Screen *)\0"
+	"Screen *(struct _XDisplay *)\0"
+	"const char *(void)\0"
+	"Visual *(struct _XDisplay *, int)\0"
+	"Visual *(Screen *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long)\0"
+	"XModifierKeymap *(XModifierKeymap *, unsigned char, int)\0"
+	"XModifierKeymap *\0"
+	"XModifierKeymap\0"
+	"unsigned char *\0"
+	"void (struct _XIC *)\0"
+	"void (struct _XOC *)\0"
+	"int (struct _XRegion *)\0"
+	"int (struct _XDisplay *, int *, int *)\0"
+	"char *(const char *)\0"
+	"struct _XDisplay *(struct _XIM *)\0"
+	"struct _XDisplay *(struct _XOM *)\0"
+	"struct _XDisplay *(Screen *)\0"
+	"char *(struct _XDisplay *)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, XArc *, int)\0"
+	"XArc *\0"
+	"XArc\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, const char *, int)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, const XChar2b *, int)\0"
+	"const XChar2b *\0"
+	"const XChar2b\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, XPoint *, int, int)\0"
+	"XPoint *\0"
+	"XPoint\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, XRectangle *, int)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, XSegment *, int)\0"
+	"XSegment *\0"
+	"XSegment\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XTextItem *, int)\0"
+	"XTextItem *\0"
+	"XTextItem\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XTextItem16 *, int)\0"
+	"XTextItem16 *\0"
+	"XTextItem16\0"
+	"XChar2b *\0"
+	"struct _XExtData **(XEDataObject)\0"
+	"XEDataObject\0"
+	"XFontStruct *\0"
+	"XFontStruct\0"
+	"XFontProp *\0"
+	"XFontProp\0"
+	"XCharStruct\0"
+	"XCharStruct *\0"
+	"int (struct _XRegion *, struct _XRegion *)\0"
+	"long (Screen *)\0"
+	"long (struct _XDisplay *)\0"
+	"XFontSetExtents *(struct _XOC *)\0"
+	"XFontSetExtents *\0"
+	"XFontSetExtents\0"
+	"char *(struct _XDisplay *, int *, int)\0"
+	"char *(struct _XDisplay *, int *)\0"
+	"int (struct _XDisplay *, unsigned long, char **)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, XPoint *, int, int, int)\0"
+	"int (union _XEvent *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, int, char **)\0"
+	"struct _XExtData *(struct _XExtData **, int)\0"
+	"void (struct _XDisplay *, struct _XGC *)\0"
+	"int (struct _XOC *, XFontStruct ***, char ***)\0"
+	"XFontStruct ***\0"
+	"XFontStruct **\0"
+	"int (void *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *, int, unsigned long)\0"
+	"void (struct _XDisplay *, XGenericEventCookie *)\0"
+	"XGenericEventCookie *\0"
+	"int (char **)\0"
+	"int (struct _XDisplay *, XFontStruct *)\0"
+	"int (char **, XFontStruct *, int)\0"
+	"void (struct _XDisplay *, struct _XOC *)\0"
+	"int (struct _XDisplay *, struct _XGC *)\0"
+	"int (XModifierKeymap *)\0"
+	"void (char **)\0"
+	"int (void)\0"
+	"unsigned long (struct _XGC *)\0"
+	"int (struct _XDisplay *, int, const char *, const char *, unsigned int, unsigned int, unsigned int, int, int, int *, int *, int *, int *)\0"
+	"char *(struct _XDisplay *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long *, int, char **)\0"
+	"int (struct _XDisplay *, unsigned long, XClassHint *)\0"
+	"int (struct _XDisplay *, unsigned long, char ***, int *)\0"
+	"char *(struct _XDisplay *, const char *, const char *)\0"
+	"int (struct _XDisplay *, const char *, const char *, const char *, char *, int)\0"
+	"int (struct _XDisplay *, int, char *, int)\0"
+	"int (struct _XDisplay *, XGenericEventCookie *)\0"
+	"char **(struct _XDisplay *, int *)\0"
+	"int (XFontStruct *, unsigned long, unsigned long *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *, int *, int *, unsigned int *, unsigned int *, unsigned int *, unsigned int *)\0"
+	"unsigned int *\0"
+	"char *(struct _XIC *, ...)\0"
+	"char *(struct _XIM *, ...)\0"
+	"int (struct _XDisplay *, unsigned long, XIconSize **, int *)\0"
+	"XIconSize **\0"
+	"struct _XImage *(struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned long, int)\0"
+	"int (struct _XDisplay *, unsigned long *, int *)\0"
+	"int (struct _XDisplay *, XKeyboardState *)\0"
+	"XKeyboardState *\0"
+	"XKeyboardState\0"
+	"unsigned long *(struct _XDisplay *, unsigned char, int, int *)\0"
+	"XModifierKeymap *(struct _XDisplay *)\0"
+	"XTimeCoord *(struct _XDisplay *, unsigned long, unsigned long, unsigned long, int *)\0"
+	"XTimeCoord *\0"
+	"XTimeCoord\0"
+	"int (struct _XDisplay *, unsigned long, XSizeHints *)\0"
+	"char *(struct _XOC *, ...)\0"
+	"char *(struct _XOM *, ...)\0"
+	"int (struct _XDisplay *, int *, int *, int *)\0"
+	"int (struct _XDisplay *, unsigned char *, int)\0"
+	"int (struct _XDisplay *, unsigned long, XStandardColormap **, int *, unsigned long)\0"
+	"XStandardColormap **\0"
+	"int (struct _XDisplay *, int *, int *, int *, int *)\0"
+	"int (struct _XDisplay *, unsigned long, XSizeHints *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, XStandardColormap *, unsigned long)\0"
+	"struct _XImage *(struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned long, int, struct _XImage *, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, XTextProperty *, unsigned long)\0"
+	"XTextProperty *\0"
+	"XTextProperty\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *)\0"
+	"XVisualInfo *(struct _XDisplay *, long, XVisualInfo *, int *)\0"
+	"XVisualInfo *\0"
+	"XVisualInfo\0"
+	"int (struct _XDisplay *, unsigned long, XTextProperty *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long **, int *)\0"
+	"unsigned long **\0"
+	"XWMHints *(struct _XDisplay *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, XSizeHints *, long *)\0"
+	"long *\0"
+	"int (struct _XDisplay *, unsigned long, XSizeHints *, long *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, XWindowAttributes *)\0"
+	"XWindowAttributes *\0"
+	"XWindowAttributes\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, long, long, int, unsigned long, unsigned long *, int *, unsigned long *, unsigned long *, unsigned char **)\0"
+	"unsigned char **\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned long, int, unsigned int, int, int, unsigned long, unsigned long)\0"
+	"int (struct _XDisplay *, int, unsigned int, unsigned long, int, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, int, int, int, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, int, unsigned int, int, int, unsigned long, unsigned long, unsigned long)\0"
+	"struct _XIM *(struct _XIC *)\0"
+	"XExtCodes *(struct _XDisplay *, const char *)\0"
+	"unsigned long (struct _XDisplay *, const char *, int)\0"
+	"int (struct _XDisplay *, char **, int, int, unsigned long *)\0"
+	"int (struct _XDisplay *, int **, int *)\0"
+	"int **\0"
+	"int (struct _XRegion *, struct _XRegion *, struct _XRegion *)\0"
+	"unsigned long (struct _XDisplay *, unsigned char, int)\0"
+	"unsigned char (struct _XDisplay *, unsigned long)\0"
+	"char *(unsigned long)\0"
+	"int *(struct _XDisplay *, int, int *)\0"
+	"char **(struct _XDisplay *, const char *, int, int *)\0"
+	"char **(struct _XDisplay *, const char *, int, int *, XFontStruct **)\0"
+	"XHostAddress *(struct _XDisplay *, int *, int *)\0"
+	"unsigned long *(struct _XDisplay *, unsigned long, int *)\0"
+	"XPixmapFormatValues *(struct _XDisplay *, int *)\0"
+	"XPixmapFormatValues *\0"
+	"XPixmapFormatValues\0"
+	"unsigned long (struct _XDisplay *, const char *)\0"
+	"XFontStruct *(struct _XDisplay *, const char *)\0"
+	"char *(struct _XIM *)\0"
+	"char *(struct _XOM *)\0"
+	"void (struct _XDisplay *)\0"
+	"unsigned long (XKeyEvent *, int)\0"
+	"XKeyEvent *\0"
+	"int (XKeyEvent *, char *, int, unsigned long *, struct _XComposeStatus *)\0"
+	"struct _XComposeStatus *\0"
+	"struct _XComposeStatus\0"
+	"int (struct _XDisplay *, int, int, int, XVisualInfo *)\0"
+	"int (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, unsigned long, int, int)\0"
+	"XModifierKeymap *(int)\0"
+	"int (struct _XDisplay *, union _XEvent *)\0"
+	"struct _XOM *(struct _XOC *)\0"
+	"int (struct _XRegion *, int, int)\0"
+	"struct _XDisplay *(const char *)\0"
+	"struct _XIM *(struct _XDisplay *, struct _XrmHashBucketRec *, char *, char *)\0"
+	"struct _XOM *(struct _XDisplay *, struct _XrmHashBucketRec *, const char *, const char *)\0"
+	"int (struct _XDisplay *, unsigned long, const char *, XColor *)\0"
+	"int (const char *, int *, int *, unsigned int *, unsigned int *)\0"
+	"struct _XRegion *(XPoint *, int, int)\0"
+	"void (struct _XDisplay *, int)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XGC *, struct _XImage *, int, int, int, int, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned int, unsigned int, unsigned int *, unsigned int *)\0"
+	"int (struct _XDisplay *, int, unsigned long, unsigned int, unsigned int, unsigned int *, unsigned int *)\0"
+	"int (struct _XDisplay *, unsigned long, XColor *, int)\0"
+	"int (struct _XDisplay *, const char *, int *, int *, int *)\0"
+	"XFontStruct *(struct _XDisplay *, unsigned long)\0"
+	"int (struct _XDisplay *, char *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *, unsigned long *, int *, int *, int *, int *, unsigned int *)\0"
+	"int (struct _XDisplay *, unsigned long, const char *, int, int *, int *, int *, XCharStruct *)\0"
+	"int (struct _XDisplay *, unsigned long, const XChar2b *, int, int *, int *, int *, XCharStruct *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *, unsigned long *, unsigned long **, unsigned int *)\0"
+	"int (struct _XDisplay *, unsigned long, const char *, unsigned int *, unsigned int *, unsigned long *, int *, int *)\0"
+	"int (const char *, unsigned int *, unsigned int *, unsigned char **, int *, int *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *, int, const unsigned char *, int)\0"
+	"int (struct _XDisplay *, unsigned long, XColor *, XColor *)\0"
+	"int (struct _XDisplay *, unsigned long, int, unsigned int, XWindowChanges *)\0"
+	"int (struct _XRegion *, int, int, unsigned int, unsigned int)\0"
+	"int (XMappingEvent *)\0"
+	"XMappingEvent *\0"
+	"int (struct _XDisplay *, struct _XrmHashBucketRec *, char *, char *, void (*)(struct _XDisplay *, char *, char *), char *)\0"
+	"void (*)(struct _XDisplay *, char *, char *)\0"
+	"void (struct _XDisplay *, char *, char *)\0"
+	"void (struct _XDisplay *, void (*)(struct _XDisplay *, char *, int, int, char **), char *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, unsigned long *, int)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, int, const char *)\0"
+	"Screen *(struct _XDisplay *, int)\0"
+	"char *(Screen *)\0"
+	"int (struct _XDisplay *, unsigned long, long)\0"
+	"int (struct _XDisplay *, unsigned long, int, long, union _XEvent *)\0"
+	"int (*(struct _XDisplay *, int (*)(struct _XDisplay *)))(struct _XDisplay *)\0"
+	"int (struct _XDisplay *, struct _XGC *, int)\0"
+	"void (char *, int, char *, int)\0"
+	"int (struct _XDisplay *, struct _XGC *, unsigned long)\0"
+	"int (struct _XDisplay *, struct _XGC *, int, int)\0"
+	"int (struct _XDisplay *, struct _XGC *, int, int, XRectangle *, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, char **, int)\0"
+	"int (struct _XDisplay *, struct _XGC *, int, const char *, int)\0"
+	"int (*(int (*)(struct _XDisplay *, XErrorEvent *)))(struct _XDisplay *, XErrorEvent *)\0"
+	"int (*)(struct _XDisplay *, XErrorEvent *)\0"
+	"int (struct _XDisplay *, XErrorEvent *)\0"
+	"XErrorEvent *\0"
+	"int (struct _XDisplay *, char **, int)\0"
+	"void (struct _XDisplay *, void (*)(struct _XDisplay *, void *), void *)\0"
+	"void (*)(struct _XDisplay *, void *)\0"
+	"void (struct _XDisplay *, void *)\0"
+	"int (*(int (*)(struct _XDisplay *)))(struct _XDisplay *)\0"
+	"int (struct _XDisplay *, unsigned long, const char *)\0"
+	"int (struct _XDisplay *, unsigned long, XIconSize *, int)\0"
+	"int (struct _XDisplay *, unsigned long, int, unsigned long)\0"
+	"int (struct _XDisplay *, struct _XGC *, unsigned int, int, int, int)\0"
+	"int (struct _XDisplay *, XModifierKeymap *)\0"
+	"int (struct _XDisplay *, const unsigned char *, int)\0"
+	"void (struct _XDisplay *, unsigned long, XStandardColormap *, int, unsigned long)\0"
+	"int (struct _XDisplay *, struct _XGC *, struct _XRegion *)\0"
+	"int (struct _XDisplay *, int, int, int, int)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, unsigned long)\0"
+	"void (struct _XDisplay *, unsigned long, XStandardColormap *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, const char *, const char *, unsigned long, char **, int, XSizeHints *)\0"
+	"int (struct _XDisplay *, struct _XGC *, unsigned long, unsigned long, int, unsigned long)\0"
+	"void (struct _XDisplay *, unsigned long, XTextProperty *, unsigned long)\0"
+	"void (struct _XDisplay *, unsigned long, XTextProperty *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long *, int)\0"
+	"int (struct _XDisplay *, unsigned long, XWMHints *)\0"
+	"void (struct _XDisplay *, unsigned long, XSizeHints *)\0"
+	"void (struct _XDisplay *, unsigned long, XTextProperty *, XTextProperty *, char **, int, XSizeHints *, XWMHints *, XClassHint *)\0"
+	"void (struct _XDisplay *, unsigned long, XSizeHints *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned int)\0"
+	"int (struct _XDisplay *, const char *, int, int)\0"
+	"int (struct _XDisplay *, const char *, int)\0"
+	"int (struct _XDisplay *, unsigned long, const char *, unsigned long, int)\0"
+	"int (char **, int, XTextProperty *)\0"
+	"unsigned long (const char *)\0"
+	"int (*(struct _XDisplay *, int))(struct _XDisplay *)\0"
+	"int (XFontStruct *, const char *, int, int *, int *, int *, XCharStruct *)\0"
+	"int (XFontStruct *, const XChar2b *, int, int *, int *, int *, XCharStruct *)\0"
+	"int (XTextProperty *, char ***, int *)\0"
+	"int (XFontStruct *, const char *, int)\0"
+	"int (XFontStruct *, const XChar2b *, int)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, int, int, int *, int *, unsigned long *)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned long)\0"
+	"int (struct _XDisplay *, int, unsigned int, unsigned long)\0"
+	"int (XRectangle *, struct _XRegion *, struct _XRegion *)\0"
+	"void *(int, ...)\0"
+	"unsigned long (Visual *)\0"
+	"int (struct _XDisplay *, int, const char *, const char *, unsigned int, XSizeHints *, int *, int *, int *, int *, int *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, int, int, unsigned int, unsigned int, int, int)\0"
+	"int (struct _XDisplay *, const char *, unsigned long, unsigned int, unsigned int, int, int)\0"
+	"struct _XkbDeviceLedInfo *(struct _XkbDeviceInfo *, unsigned int, unsigned int)\0"
+	"struct _XkbDeviceLedInfo *\0"
+	"struct _XkbDeviceLedInfo\0"
+	"unsigned long[32]\0"
+	"struct _XkbIndicatorMapRec[32]\0"
+	"struct _XkbIndicatorMapRec\0"
+	"struct _XkbMods\0"
+	"struct _XkbDeviceInfo *\0"
+	"struct _XkbDeviceInfo\0"
+	"union _XkbAction *\0"
+	"union _XkbAction\0"
+	"struct _XkbAnyAction\0"
+	"unsigned char[7]\0"
+	"struct _XkbModAction\0"
+	"struct _XkbGroupAction\0"
+	"struct _XkbISOAction\0"
+	"struct _XkbPtrAction\0"
+	"struct _XkbPtrBtnAction\0"
+	"struct _XkbPtrDfltAction\0"
+	"struct _XkbSwitchScreenAction\0"
+	"struct _XkbCtrlsAction\0"
+	"struct _XkbMessageAction\0"
+	"unsigned char[6]\0"
+	"struct _XkbRedirectKeyAction\0"
+	"struct _XkbDeviceBtnAction\0"
+	"struct _XkbDeviceValuatorAction\0"
+	"struct _XkbKeyType *(struct _XkbDesc *, unsigned long, int, int, int)\0"
+	"struct _XkbKeyType *\0"
+	"struct _XkbKeyType\0"
+	"struct _XkbKTMapEntry *\0"
+	"struct _XkbKTMapEntry\0"
+	"struct _XkbMods *\0"
+	"struct _XkbDesc *\0"
+	"struct _XkbDesc\0"
+	"struct _XkbControls *\0"
+	"struct _XkbControls\0"
+	"unsigned char[32]\0"
+	"struct _XkbServerMapRec *\0"
+	"struct _XkbServerMapRec\0"
+	"struct _XkbBehavior *\0"
+	"struct _XkbBehavior\0"
+	"unsigned short *\0"
+	"unsigned char[16]\0"
+	"struct _XkbClientMapRec *\0"
+	"struct _XkbClientMapRec\0"
+	"struct _XkbSymMapRec *\0"
+	"struct _XkbSymMapRec\0"
+	"unsigned char[4]\0"
+	"struct _XkbIndicatorRec *\0"
+	"struct _XkbIndicatorRec\0"
+	"struct _XkbNamesRec *\0"
+	"struct _XkbNamesRec\0"
+	"unsigned long[16]\0"
+	"unsigned long[4]\0"
+	"struct _XkbKeyNameRec *\0"
+	"struct _XkbKeyNameRec\0"
+	"char[4]\0"
+	"struct _XkbKeyAliasRec *\0"
+	"struct _XkbKeyAliasRec\0"
+	"struct _XkbCompatMapRec *\0"
+	"struct _XkbCompatMapRec\0"
+	"struct _XkbSymInterpretRec *\0"
+	"struct _XkbSymInterpretRec\0"
+	"struct _XkbMods[4]\0"
+	"struct _XkbGeometry *\0"
+	"struct _XkbGeometry\0"
+	"int (struct _XkbDesc *, unsigned int, unsigned int)\0"
+	"int (struct _XkbDesc *, unsigned int)\0"
+	"struct _XkbDeviceInfo *(unsigned int, unsigned int, unsigned int)\0"
+	"int (struct _XkbDesc *)\0"
+	"struct _XkbDesc *(void)\0"
+	"int (struct _XkbDesc *, unsigned int, int, int)\0"
+	"int (struct _XkbDesc *, unsigned char, struct _XkbChanges *)\0"
+	"struct _XkbChanges *\0"
+	"struct _XkbChanges\0"
+	"struct _XkbMapChanges\0"
+	"struct _XkbControlsChanges\0"
+	"struct _XkbIndicatorChanges\0"
+	"struct _XkbNameChanges\0"
+	"struct _XkbCompatChanges\0"
+	"int (struct _XkbDesc *, unsigned int, struct _XkbChanges *)\0"
+	"int (struct _XDisplay *, struct _XkbDeviceInfo *, struct _XkbDeviceChanges *)\0"
+	"struct _XkbDeviceChanges *\0"
+	"struct _XkbDeviceChanges\0"
+	"struct _XkbDeviceLedChanges\0"
+	"struct _XkbDeviceLedChanges *\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int)\0"
+	"int (struct _XkbDesc *, int, int, struct _XkbChanges *)\0"
+	"int (struct _XDisplay *, struct _XkbDesc *, struct _XkbMapChanges *)\0"
+	"struct _XkbMapChanges *\0"
+	"int (struct _XDisplay *, struct _XkbDesc *, struct _XkbNameChanges *)\0"
+	"struct _XkbNameChanges *\0"
+	"int (struct _XkbDesc *, int, int, unsigned int, int *, struct _XkbMapChanges *)\0"
+	"int (struct _XkbDesc *, struct _XkbKeyType *, unsigned char *)\0"
+	"int (struct _XkbKeyType *, struct _XkbKeyType *)\0"
+	"int (struct _XkbKeyType *, struct _XkbKeyType *, int)\0"
+	"int (struct _XDisplay *, unsigned long, int, int, int, int, unsigned long)\0"
+	"void (struct _XkbDesc *, unsigned int, int)\0"
+	"void (struct _XkbComponentList *)\0"
+	"struct _XkbComponentList *\0"
+	"struct _XkbComponentList\0"
+	"struct _XkbComponentName *\0"
+	"struct _XkbComponentName\0"
+	"void (struct _XkbDeviceInfo *, unsigned int, int)\0"
+	"void (struct _XkbDesc *)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int *, unsigned int *)\0"
+	"int (struct _XDisplay *, unsigned int *, unsigned int *)\0"
+	"int (struct _XDisplay *, unsigned int, struct _XkbDesc *)\0"
+	"int (struct _XDisplay *, unsigned long, struct _XkbDesc *)\0"
+	"int (struct _XDisplay *, int *)\0"
+	"int (struct _XDisplay *, struct _XkbDeviceInfo *, int, unsigned int, unsigned int)\0"
+	"struct _XkbDeviceInfo *(struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, struct _XkbDeviceInfo *, unsigned int, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int *)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, struct _XkbDesc *)\0"
+	"struct _XkbDesc *(struct _XDisplay *, unsigned int, unsigned int)\0"
+	"struct _XkbDesc *(struct _XDisplay *, unsigned int, struct _XkbComponentNames *, unsigned int, unsigned int, int)\0"
+	"struct _XkbComponentNames *\0"
+	"struct _XkbComponentNames\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned long, int *, int *, struct _XkbIndicatorMapRec *, int *)\0"
+	"struct _XkbIndicatorMapRec *\0"
+	"int (struct _XDisplay *, unsigned long, int *, int *, struct _XkbIndicatorMapRec *, int *)\0"
+	"int (struct _XDisplay *, unsigned int *)\0"
+	"int (struct _XDisplay *, unsigned int, struct _XkbStateRec *)\0"
+	"struct _XkbStateRec *\0"
+	"struct _XkbStateRec\0"
+	"unsigned int (struct _XDisplay *)\0"
+	"int (int)\0"
+	"int (struct _XkbDesc *, unsigned int, int)\0"
+	"int (struct _XkbDesc *, int, unsigned long *, unsigned int, int *, unsigned long *)\0"
+	"unsigned long (struct _XDisplay *, unsigned char, int, int)\0"
+	"unsigned int (struct _XDisplay *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int)\0"
+	"int (int *, int *)\0"
+	"struct _XkbComponentList *(struct _XDisplay *, unsigned int, struct _XkbComponentNames *, int *)\0"
+	"int (struct _XDisplay *, unsigned long, unsigned int, char *, int, int *)\0"
+	"int (struct _XDisplay *, unsigned char, unsigned int, unsigned int *, unsigned long *)\0"
+	"void (struct _XkbControlsChanges *, struct _XkbControlsNotify *, unsigned int)\0"
+	"struct _XkbControlsChanges *\0"
+	"struct _XkbControlsNotify *\0"
+	"struct _XkbControlsNotify\0"
+	"void (struct _XkbDeviceChanges *, struct _XkbExtensionDeviceNotify *, unsigned int)\0"
+	"struct _XkbExtensionDeviceNotify *\0"
+	"struct _XkbExtensionDeviceNotify\0"
+	"void (struct _XkbMapChanges *, struct _XkbMapNotifyEvent *, unsigned int)\0"
+	"struct _XkbMapNotifyEvent *\0"
+	"struct _XkbMapNotifyEvent\0"
+	"void (struct _XkbNameChanges *, struct _XkbNamesNotify *, unsigned int)\0"
+	"struct _XkbNamesNotify *\0"
+	"struct _XkbNamesNotify\0"
+	"struct _XDisplay *(const char *, int *, int *, int *, int *, int *)\0"
+	"int (struct _XDisplay *, int *, int *, int *, int *, int *)\0"
+	"int (struct _XkbMapNotifyEvent *)\0"
+	"int (struct _XkbDeviceInfo *, unsigned int)\0"
+	"union _XkbAction *(struct _XkbDesc *, int, int)\0"
+	"unsigned long *(struct _XkbDesc *, int, int)\0"
+	"int (struct _XkbDesc *, int, int, int, int)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned long, unsigned long)\0"
+	"void (unsigned long (*)(struct _XDisplay *, const char *, int), char *(*)(struct _XDisplay *, unsigned long))\0"
+	"unsigned long (*)(struct _XDisplay *, const char *, int)\0"
+	"char *(*)(struct _XDisplay *, unsigned long)\0"
+	"int (struct _XDisplay *, unsigned int, struct _XkbDesc *, int)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, char *, unsigned int, unsigned int, unsigned int *, unsigned int *)\0"
+	"int (struct _XDisplay *, int, int *)\0"
+	"int (struct _XDisplay *, struct _XkbDeviceInfo *, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, unsigned int, struct _XkbDeviceInfo *)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned long, int, int, int, struct _XkbIndicatorMapRec *)\0"
+	"int (struct _XDisplay *, unsigned long, int, int, int, struct _XkbIndicatorMapRec *)\0"
+	"int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, struct _XkbDesc *)\0"
+	"unsigned int (struct _XDisplay *, unsigned int, unsigned int)\0"
+	"char (char)\0"
+	"int (struct _XkbDesc *, unsigned char, unsigned int, unsigned int *, unsigned long *)\0"
+	"int (struct _XDisplay *, unsigned long *, unsigned int, char *, int, int *)\0"
+	"int (struct _XkbDesc *, union _XkbAction *, unsigned int)\0"
+	"void (struct _XkbDesc *, struct _XkbKeyType *, unsigned int, struct _XkbChanges *)\0"
+	"int (struct _XkbDesc *, unsigned char, int, int, unsigned long *, struct _XkbChanges *)\0"
+	"int (struct _XkbDesc *, unsigned int, unsigned int *)\0"
+	"unsigned int (void)\0"
+	"void (struct _XDisplay *, unsigned long, struct _XOC *, struct _XGC *, int, int, const char *, int)\0"
+	"void (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XmbTextItem *, int)\0"
+	"XmbTextItem *\0"
+	"XmbTextItem\0"
+	"int (struct _XIC *, XKeyEvent *, char *, int, unsigned long *, int *)\0"
+	"char *(struct _XIC *)\0"
+	"void (struct _XDisplay *, unsigned long, const char *, const char *, char **, int, XSizeHints *, XWMHints *, XClassHint *)\0"
+	"int (struct _XOC *, const char *, int)\0"
+	"int (struct _XOC *, const char *, int, XRectangle *, XRectangle *)\0"
+	"int (struct _XDisplay *, char **, int, XICCEncodingStyle, XTextProperty *)\0"
+	"XICCEncodingStyle\0"
+	"int (struct _XOC *, const char *, int, XRectangle *, XRectangle *, int, int *, XRectangle *, XRectangle *)\0"
+	"int (struct _XDisplay *, const XTextProperty *, char ***, int *)\0"
+	"const XTextProperty *\0"
+	"char *(unsigned int)\0"
+	"void (struct _XrmHashBucketRec *, struct _XrmHashBucketRec **, int)\0"
+	"struct _XrmHashBucketRec **\0"
+	"int (const char *, struct _XrmHashBucketRec **, int)\0"
+	"void (struct _XrmHashBucketRec *)\0"
+	"int (struct _XrmHashBucketRec *, int *, int *, int, int (*)(struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *), char *)\0"
+	"int (*)(struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *)\0"
+	"int (struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *)\0"
+	"XrmBinding *\0"
+	"XrmBinding\0"
+	"XrmValue *\0"
+	"XrmValue\0"
+	"struct _XrmHashBucketRec *(struct _XDisplay *)\0"
+	"struct _XrmHashBucketRec *(const char *)\0"
+	"int (struct _XrmHashBucketRec *, const char *, const char *, char **, XrmValue *)\0"
+	"void (void)\0"
+	"const char *(struct _XrmHashBucketRec *)\0"
+	"void (struct _XrmHashBucketRec *, struct _XrmHashBucketRec **)\0"
+	"void (struct _XrmHashBucketRec **, XrmOptionDescRec *, int, const char *, int *, char **)\0"
+	"XrmOptionDescRec *\0"
+	"XrmOptionDescRec\0"
+	"XrmOptionKind\0"
+	"int (const char *)\0"
+	"void (struct _XrmHashBucketRec *, const char *)\0"
+	"void (struct _XrmHashBucketRec **, const char *)\0"
+	"void (struct _XrmHashBucketRec **, const char *, const char *, XrmValue *)\0"
+	"void (struct _XrmHashBucketRec **, const char *, const char *)\0"
+	"int (struct _XrmHashBucketRec *, int *, int *, int *, XrmValue *)\0"
+	"int (struct _XrmHashBucketRec *, int *, int *, struct _XrmHashBucketRec ***, int)\0"
+	"struct _XrmHashBucketRec ***\0"
+	"int (struct _XrmHashBucketRec ***, int, int, int *, XrmValue *)\0"
+	"void (struct _XrmHashBucketRec **, XrmBinding *, int *, int, XrmValue *)\0"
+	"void (struct _XrmHashBucketRec **, XrmBinding *, int *, const char *)\0"
+	"char *(int)\0"
+	"void (struct _XDisplay *, struct _XrmHashBucketRec *)\0"
+	"void (const char *, XrmBinding *, int *)\0"
+	"void (const char *, int *)\0"
+	"void (struct _XDisplay *, unsigned long, struct _XOC *, struct _XGC *, int, int, const int *, int)\0"
+	"const int *\0"
+	"const int\0"
+	"void (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XwcTextItem *, int)\0"
+	"XwcTextItem *\0"
+	"XwcTextItem\0"
+	"void (int **)\0"
+	"int (struct _XIC *, XKeyEvent *, int *, int, unsigned long *, int *)\0"
+	"int *(struct _XIC *)\0"
+	"int (struct _XOC *, const int *, int)\0"
+	"int (struct _XOC *, const int *, int, XRectangle *, XRectangle *)\0"
+	"int (struct _XDisplay *, int **, int, XICCEncodingStyle, XTextProperty *)\0"
+	"int (struct _XOC *, const int *, int, XRectangle *, XRectangle *, int, int *, XRectangle *, XRectangle *)\0"
+	"int (struct _XDisplay *, const XTextProperty *, int ***, int *)\0"
+	"int ***\0"
+	"int (char *, int)\0"
+	"int (int *, char *, int)\0"
+	"void (*)(struct _XIM *, char *, char *)\0"
+	"void (struct _XIM *, char *, char *)\0"
+	"XIMStyles\0"
+	"XIMCallback\0"
+	"struct _XkbAnyEvent\0"
+	"struct _XkbNewKeyboardNotify\0"
+	"struct _XkbStateNotifyEvent\0"
+	"struct _XkbIndicatorNotify\0"
+	"struct _XkbCompatMapNotify\0"
+	"struct _XkbBellNotify\0"
+	"struct _XkbActionMessage\0"
+	"char[7]\0"
+	"struct _XkbAccessXNotify\0"
+	"union _XkbEvent\0"
+	"XRRScreenChangeNotifyEvent\0"
+	"XRRNotifyEvent\0"
+	"XRROutputChangeNotifyEvent\0"
+	"XRRCrtcChangeNotifyEvent\0"
+	"XRROutputPropertyNotifyEvent\0"
+	"XRRProviderChangeNotifyEvent\0"
+	"XRRProviderPropertyNotifyEvent\0"
+	"XRRResourceChangeNotifyEvent\0"
+	"XIAnyClassInfo\0"
+	"XIButtonClassInfo\0"
+	"XIButtonState\0"
+	"XIKeyClassInfo\0"
+	"XIValuatorClassInfo\0"
+	"double\0"
+	"XIScrollClassInfo\0"
+	"XITouchClassInfo\0"
+	"XIGestureClassInfo\0"
+	"XIHierarchyEvent\0"
+	"XIHierarchyInfo *\0"
+	"XIHierarchyInfo\0"
+	"XIDeviceChangedEvent\0"
+	"XIAnyClassInfo **\0"
+	"XIAnyClassInfo *\0"
+	"XIDeviceEvent\0"
+	"XIValuatorState\0"
+	"double *\0"
+	"XIModifierState\0"
+	"XIRawEvent\0"
+	"XIEnterEvent\0"
+	"XIPropertyEvent\0"
+	"XITouchOwnershipEvent\0"
+	"XIBarrierEvent\0"
+	"XIGesturePinchEvent\0"
+	"XIGestureSwipeEvent\0"
+	"XShapeEvent\0"
+	"int (*)(struct _XIC *, char *, char *)\0"
+	"int (struct _XIC *, char *, char *)\0"
+	"void (*)(struct _XIC *, char *, struct _XIMPreeditDrawCallbackStruct *)\0"
+	"void (struct _XIC *, char *, struct _XIMPreeditDrawCallbackStruct *)\0"
+	"struct _XIMPreeditDrawCallbackStruct *\0"
+	"struct _XIMPreeditDrawCallbackStruct\0"
+	"struct _XIMText *\0"
+	"struct _XIMText\0"
+	"union _XIMText::(unnamed at /usr/include/X11/Xlib.h:1257:5)\0"
+	"void (*)(struct _XIC *, char *, struct _XIMPreeditCaretCallbackStruct *)\0"
+	"void (struct _XIC *, char *, struct _XIMPreeditCaretCallbackStruct *)\0"
+	"struct _XIMPreeditCaretCallbackStruct *\0"
+	"struct _XIMPreeditCaretCallbackStruct\0"
+	"XIMCaretDirection\0"
+	"XIMCaretStyle\0"
+	"number\0"
+	"next\0"
+	"free_private\0"
+	"private_data\0"
+	"ext_data\0"
+	"depth\0"
+	"bits_per_pixel\0"
+	"scanline_pad\0"
+	"visualid\0"
+	"class\0"
+	"red_mask\0"
+	"green_mask\0"
+	"blue_mask\0"
+	"bits_per_rgb\0"
+	"map_entries\0"
+	"nvisuals\0"
+	"visuals\0"
+	"display\0"
+	"root\0"
+	"width\0"
+	"height\0"
+	"mwidth\0"
+	"mheight\0"
+	"ndepths\0"
+	"depths\0"
+	"root_depth\0"
+	"root_visual\0"
+	"default_gc\0"
+	"cmap\0"
+	"white_pixel\0"
+	"black_pixel\0"
+	"max_maps\0"
+	"min_maps\0"
+	"backing_store\0"
+	"save_unders\0"
+	"root_input_mask\0"
+	"private1\0"
+	"fd\0"
+	"private2\0"
+	"proto_major_version\0"
+	"proto_minor_version\0"
+	"vendor\0"
+	"private3\0"
+	"private4\0"
+	"private5\0"
+	"private6\0"
+	"resource_alloc\0"
+	"byte_order\0"
+	"bitmap_unit\0"
+	"bitmap_pad\0"
+	"bitmap_bit_order\0"
+	"nformats\0"
+	"pixmap_format\0"
+	"private8\0"
+	"release\0"
+	"private9\0"
+	"private10\0"
+	"qlen\0"
+	"last_request_read\0"
+	"request\0"
+	"private11\0"
+	"private12\0"
+	"private13\0"
+	"private14\0"
+	"max_request_size\0"
+	"db\0"
+	"private15\0"
+	"display_name\0"
+	"default_screen\0"
+	"nscreens\0"
+	"screens\0"
+	"motion_buffer\0"
+	"private16\0"
+	"min_keycode\0"
+	"max_keycode\0"
+	"private17\0"
+	"private18\0"
+	"private19\0"
+	"xdefaults\0"
+	"extension\0"
+	"major_opcode\0"
+	"first_event\0"
+	"first_error\0"
+	"family\0"
+	"length\0"
+	"address\0"
+	"res_name\0"
+	"res_class\0"
+	"pixel\0"
+	"red\0"
+	"green\0"
+	"blue\0"
+	"flags\0"
+	"pad\0"
+	"min_width\0"
+	"min_height\0"
+	"max_width\0"
+	"max_height\0"
+	"width_inc\0"
+	"height_inc\0"
+	"x\0"
+	"y\0"
+	"min_aspect\0"
+	"max_aspect\0"
+	"base_width\0"
+	"base_height\0"
+	"win_gravity\0"
+	"colormap\0"
+	"red_max\0"
+	"red_mult\0"
+	"green_max\0"
+	"green_mult\0"
+	"blue_max\0"
+	"blue_mult\0"
+	"base_pixel\0"
+	"killid\0"
+	"input\0"
+	"initial_state\0"
+	"icon_pixmap\0"
+	"icon_window\0"
+	"icon_x\0"
+	"icon_y\0"
+	"icon_mask\0"
+	"window_group\0"
+	"function\0"
+	"plane_mask\0"
+	"foreground\0"
+	"background\0"
+	"line_width\0"
+	"line_style\0"
+	"cap_style\0"
+	"join_style\0"
+	"fill_style\0"
+	"fill_rule\0"
+	"arc_mode\0"
+	"tile\0"
+	"stipple\0"
+	"ts_x_origin\0"
+	"ts_y_origin\0"
+	"font\0"
+	"subwindow_mode\0"
+	"graphics_exposures\0"
+	"clip_x_origin\0"
+	"clip_y_origin\0"
+	"clip_mask\0"
+	"dash_offset\0"
+	"dashes\0"
+	"key_click_percent\0"
+	"bell_percent\0"
+	"bell_pitch\0"
+	"bell_duration\0"
+	"led\0"
+	"led_mode\0"
+	"key\0"
+	"auto_repeat_mode\0"
+	"background_pixmap\0"
+	"background_pixel\0"
+	"border_pixmap\0"
+	"border_pixel\0"
+	"bit_gravity\0"
+	"backing_planes\0"
+	"backing_pixel\0"
+	"save_under\0"
+	"event_mask\0"
+	"do_not_propagate_mask\0"
+	"override_redirect\0"
+	"cursor\0"
+	"type\0"
+	"serial\0"
+	"send_event\0"
+	"window\0"
+	"subwindow\0"
+	"time\0"
+	"x_root\0"
+	"y_root\0"
+	"state\0"
+	"keycode\0"
+	"same_screen\0"
+	"button\0"
+	"is_hint\0"
+	"mode\0"
+	"detail\0"
+	"focus\0"
+	"count\0"
+	"drawable\0"
+	"major_code\0"
+	"minor_code\0"
+	"parent\0"
+	"border_width\0"
+	"event\0"
+	"from_configure\0"
+	"above\0"
+	"value_mask\0"
+	"place\0"
+	"atom\0"
+	"selection\0"
+	"owner\0"
+	"requestor\0"
+	"target\0"
+	"property\0"
+	"new\0"
+	"b\0"
+	"s\0"
+	"l\0"
+	"message_type\0"
+	"format\0"
+	"data\0"
+	"first_keycode\0"
+	"resourceid\0"
+	"error_code\0"
+	"request_code\0"
+	"key_vector\0"
+	"evtype\0"
+	"cookie\0"
+	"xany\0"
+	"xkey\0"
+	"xbutton\0"
+	"xmotion\0"
+	"xcrossing\0"
+	"xfocus\0"
+	"xexpose\0"
+	"xgraphicsexpose\0"
+	"xnoexpose\0"
+	"xvisibility\0"
+	"xcreatewindow\0"
+	"xdestroywindow\0"
+	"xunmap\0"
+	"xmap\0"
+	"xmaprequest\0"
+	"xreparent\0"
+	"xconfigure\0"
+	"xgravity\0"
+	"xresizerequest\0"
+	"xconfigurerequest\0"
+	"xcirculate\0"
+	"xcirculaterequest\0"
+	"xproperty\0"
+	"xselectionclear\0"
+	"xselectionrequest\0"
+	"xselection\0"
+	"xcolormap\0"
+	"xclient\0"
+	"xmapping\0"
+	"xerror\0"
+	"xkeymap\0"
+	"xgeneric\0"
+	"xcookie\0"
+	"sibling\0"
+	"stack_mode\0"
+	"create_image\0"
+	"destroy_image\0"
+	"get_pixel\0"
+	"put_pixel\0"
+	"sub_image\0"
+	"add_pixel\0"
+	"xoffset\0"
+	"bytes_per_line\0"
+	"obdata\0"
+	"f\0"
+	"max_keypermod\0"
+	"modifiermap\0"
+	"angle1\0"
+	"angle2\0"
+	"byte1\0"
+	"byte2\0"
+	"x1\0"
+	"y1\0"
+	"x2\0"
+	"y2\0"
+	"chars\0"
+	"nchars\0"
+	"delta\0"
+	"name\0"
+	"card32\0"
+	"lbearing\0"
+	"rbearing\0"
+	"ascent\0"
+	"descent\0"
+	"attributes\0"
+	"fid\0"
+	"direction\0"
+	"min_char_or_byte2\0"
+	"max_char_or_byte2\0"
+	"min_byte1\0"
+	"max_byte1\0"
+	"all_chars_exist\0"
+	"default_char\0"
+	"n_properties\0"
+	"properties\0"
+	"min_bounds\0"
+	"max_bounds\0"
+	"per_char\0"
+	"gc\0"
+	"visual\0"
+	"screen\0"
+	"max_ink_extent\0"
+	"max_logical_extent\0"
+	"led_mask\0"
+	"global_auto_repeat\0"
+	"auto_repeats\0"
+	"value\0"
+	"encoding\0"
+	"nitems\0"
+	"colormap_size\0"
+	"map_installed\0"
+	"map_state\0"
+	"all_event_masks\0"
+	"your_event_mask\0"
+	"compose_ptr\0"
+	"chars_matched\0"
+	"mask\0"
+	"real_mods\0"
+	"vmods\0"
+	"which_groups\0"
+	"groups\0"
+	"which_mods\0"
+	"mods\0"
+	"ctrls\0"
+	"led_class\0"
+	"led_id\0"
+	"phys_indicators\0"
+	"maps_present\0"
+	"names_present\0"
+	"names\0"
+	"maps\0"
+	"vmods1\0"
+	"vmods2\0"
+	"group_XXX\0"
+	"affect\0"
+	"high_XXX\0"
+	"low_XXX\0"
+	"high_YYY\0"
+	"low_YYY\0"
+	"valueXXX\0"
+	"screenXXX\0"
+	"ctrls3\0"
+	"ctrls2\0"
+	"ctrls1\0"
+	"ctrls0\0"
+	"message\0"
+	"new_key\0"
+	"mods_mask\0"
+	"vmods_mask0\0"
+	"vmods_mask1\0"
+	"vmods0\0"
+	"device\0"
+	"v1_what\0"
+	"v1_ndx\0"
+	"v1_value\0"
+	"v2_what\0"
+	"v2_ndx\0"
+	"v2_value\0"
+	"any\0"
+	"group\0"
+	"iso\0"
+	"ptr\0"
+	"btn\0"
+	"dflt\0"
+	"msg\0"
+	"redirect\0"
+	"devbtn\0"
+	"devval\0"
+	"device_spec\0"
+	"has_own_state\0"
+	"supported\0"
+	"unsupported\0"
+	"num_btns\0"
+	"btn_acts\0"
+	"sz_leds\0"
+	"num_leds\0"
+	"dflt_kbd_fb\0"
+	"dflt_led_fb\0"
+	"leds\0"
+	"active\0"
+	"level\0"
+	"num_levels\0"
+	"map_count\0"
+	"map\0"
+	"preserve\0"
+	"level_names\0"
+	"mk_dflt_btn\0"
+	"num_groups\0"
+	"groups_wrap\0"
+	"internal\0"
+	"ignore_lock\0"
+	"enabled_ctrls\0"
+	"repeat_delay\0"
+	"repeat_interval\0"
+	"slow_keys_delay\0"
+	"debounce_delay\0"
+	"mk_delay\0"
+	"mk_interval\0"
+	"mk_time_to_max\0"
+	"mk_max_speed\0"
+	"mk_curve\0"
+	"ax_options\0"
+	"ax_timeout\0"
+	"axt_opts_mask\0"
+	"axt_opts_values\0"
+	"axt_ctrls_mask\0"
+	"axt_ctrls_values\0"
+	"per_key_repeat\0"
+	"num_acts\0"
+	"size_acts\0"
+	"acts\0"
+	"behaviors\0"
+	"key_acts\0"
+	"explicit\0"
+	"vmodmap\0"
+	"kt_index\0"
+	"group_info\0"
+	"offset\0"
+	"size_types\0"
+	"num_types\0"
+	"types\0"
+	"size_syms\0"
+	"num_syms\0"
+	"syms\0"
+	"key_sym_map\0"
+	"modmap\0"
+	"real\0"
+	"alias\0"
+	"keycodes\0"
+	"geometry\0"
+	"symbols\0"
+	"compat\0"
+	"indicators\0"
+	"keys\0"
+	"key_aliases\0"
+	"radio_groups\0"
+	"phys_symbols\0"
+	"num_keys\0"
+	"num_key_aliases\0"
+	"num_rg\0"
+	"sym\0"
+	"match\0"
+	"virtual_mod\0"
+	"act\0"
+	"sym_interpret\0"
+	"num_si\0"
+	"size_si\0"
+	"dpy\0"
+	"min_key_code\0"
+	"max_key_code\0"
+	"server\0"
+	"geom\0"
+	"changed\0"
+	"first_type\0"
+	"first_key_sym\0"
+	"num_key_syms\0"
+	"first_key_act\0"
+	"num_key_acts\0"
+	"first_key_behavior\0"
+	"num_key_behaviors\0"
+	"first_key_explicit\0"
+	"num_key_explicit\0"
+	"first_modmap_key\0"
+	"num_modmap_keys\0"
+	"first_vmodmap_key\0"
+	"num_vmodmap_keys\0"
+	"changed_ctrls\0"
+	"enabled_ctrls_changes\0"
+	"num_groups_changed\0"
+	"state_changes\0"
+	"map_changes\0"
+	"first_lvl\0"
+	"num_lvls\0"
+	"num_aliases\0"
+	"first_key\0"
+	"changed_vmods\0"
+	"changed_indicators\0"
+	"changed_groups\0"
+	"first_si\0"
+	"defined\0"
+	"first_btn\0"
+	"num_keymaps\0"
+	"num_keycodes\0"
+	"num_compat\0"
+	"num_symbols\0"
+	"num_geometry\0"
+	"keymaps\0"
+	"keymap\0"
+	"locked_group\0"
+	"base_group\0"
+	"latched_group\0"
+	"base_mods\0"
+	"latched_mods\0"
+	"locked_mods\0"
+	"compat_state\0"
+	"grab_mods\0"
+	"compat_grab_mods\0"
+	"lookup_mods\0"
+	"compat_lookup_mods\0"
+	"ptr_buttons\0"
+	"xkb_type\0"
+	"enabled_ctrl_changes\0"
+	"event_type\0"
+	"req_major\0"
+	"req_minor\0"
+	"reason\0"
+	"leds_defined\0"
+	"led_state\0"
+	"num_radio_groups\0"
+	"font_set\0"
+	"size\0"
+	"addr\0"
+	"option\0"
+	"specifier\0"
+	"argKind\0"
+	"count_styles\0"
+	"supported_styles\0"
+	"client_data\0"
+	"callback\0"
+	"old_device\0"
+	"old_min_key_code\0"
+	"old_max_key_code\0"
+	"num_total_si\0"
+	"percent\0"
+	"pitch\0"
+	"duration\0"
+	"bell_class\0"
+	"bell_id\0"
+	"event_only\0"
+	"press\0"
+	"key_event_follows\0"
+	"sk_delay\0"
+	"new_kbd\0"
+	"bell\0"
+	"accessx\0"
+	"core\0"
+	"timestamp\0"
+	"config_timestamp\0"
+	"size_index\0"
+	"subpixel_order\0"
+	"rotation\0"
+	"subtype\0"
+	"output\0"
+	"crtc\0"
+	"connection\0"
+	"provider\0"
+	"current_role\0"
+	"sourceid\0"
+	"mask_len\0"
+	"num_buttons\0"
+	"labels\0"
+	"label\0"
+	"min\0"
+	"max\0"
+	"resolution\0"
+	"scroll_type\0"
+	"increment\0"
+	"num_touches\0"
+	"deviceid\0"
+	"attachment\0"
+	"use\0"
+	"enabled\0"
+	"num_info\0"
+	"info\0"
+	"num_classes\0"
+	"classes\0"
+	"values\0"
+	"base\0"
+	"latched\0"
+	"locked\0"
+	"effective\0"
+	"child\0"
+	"root_x\0"
+	"root_y\0"
+	"event_x\0"
+	"event_y\0"
+	"buttons\0"
+	"valuators\0"
+	"raw_values\0"
+	"what\0"
+	"touchid\0"
+	"dx\0"
+	"dy\0"
+	"dtime\0"
+	"barrier\0"
+	"eventid\0"
+	"delta_x\0"
+	"delta_y\0"
+	"delta_unaccel_x\0"
+	"delta_unaccel_y\0"
+	"scale\0"
+	"delta_angle\0"
+	"kind\0"
+	"shaped\0"
+	"multi_byte\0"
+	"wide_char\0"
+	"feedback\0"
+	"encoding_is_wchar\0"
+	"string\0"
+	"caret\0"
+	"chg_first\0"
+	"chg_length\0"
+	"text\0"
+	"position\0"
+	"style\0"
+	"XEvent\0"
+	"XIMProc\0"
+	"XkbAccessXNotifyEvent\0"
+	"XkbActionMessageEvent\0"
+	"XkbAnyEvent\0"
+	"XkbBellNotifyEvent\0"
+	"XkbCompatMapNotifyEvent\0"
+	"XkbControlsNotifyEvent\0"
+	"XkbEvent\0"
+	"XkbExtensionDeviceNotifyEvent\0"
+	"XkbIndicatorNotifyEvent\0"
+	"XkbMapNotifyEvent\0"
+	"XkbNamesNotifyEvent\0"
+	"XkbNewKeyboardNotifyEvent\0"
+	"XkbStateNotifyEvent\0"
+	"emu_XIMPreeditCaretProc\0"
+	"emu_XIMPreeditDrawProc\0"
+	"emu_XIMPreeditStartProc\0"
+	"XActivateScreenSaver\0"
+	"XAddConnectionWatch\0"
+	"XAddExtension\0"
+	"XAddHost\0"
+	"XAddHosts\0"
+	"XAddToExtensionList\0"
+	"XAddToSaveSet\0"
+	"XAllPlanes\0"
+	"XAllocClassHint\0"
+	"XAllocColor\0"
+	"XAllocColorCells\0"
+	"XAllocColorPlanes\0"
+	"XAllocIconSize\0"
+	"XAllocNamedColor\0"
+	"XAllocSizeHints\0"
+	"XAllocStandardColormap\0"
+	"XAllocWMHints\0"
+	"XAllowEvents\0"
+	"XAutoRepeatOff\0"
+	"XAutoRepeatOn\0"
+	"XBaseFontNameListOfFontSet\0"
+	"XBell\0"
+	"XBitmapBitOrder\0"
+	"XBitmapPad\0"
+	"XBitmapUnit\0"
+	"XBlackPixel\0"
+	"XBlackPixelOfScreen\0"
+	"XCellsOfScreen\0"
+	"XChangeActivePointerGrab\0"
+	"XChangeGC\0"
+	"XChangeKeyboardControl\0"
+	"XChangeKeyboardMapping\0"
+	"XChangePointerControl\0"
+	"XChangeProperty\0"
+	"XChangeSaveSet\0"
+	"XChangeWindowAttributes\0"
+	"XCheckIfEvent\0"
+	"XCheckMaskEvent\0"
+	"XCheckTypedEvent\0"
+	"XCheckTypedWindowEvent\0"
+	"XCheckWindowEvent\0"
+	"XCirculateSubwindows\0"
+	"XCirculateSubwindowsDown\0"
+	"XCirculateSubwindowsUp\0"
+	"XClearArea\0"
+	"XClearWindow\0"
+	"XClipBox\0"
+	"XCloseDisplay\0"
+	"XCloseIM\0"
+	"XCloseOM\0"
+	"XConfigureWindow\0"
+	"XConnectionNumber\0"
+	"XContextDependentDrawing\0"
+	"XContextualDrawing\0"
+	"XConvertCase\0"
+	"XConvertSelection\0"
+	"XCopyArea\0"
+	"XCopyColormapAndFree\0"
+	"XCopyGC\0"
+	"XCopyPlane\0"
+	"XCreateBitmapFromData\0"
+	"XCreateColormap\0"
+	"XCreateFontCursor\0"
+	"XCreateFontSet\0"
+	"XCreateGC\0"
+	"XCreateGlyphCursor\0"
+	"XCreateIC\0"
+	"XCreateImage\0"
+	"XCreateOC\0"
+	"XCreatePixmap\0"
+	"XCreatePixmapCursor\0"
+	"XCreatePixmapFromBitmapData\0"
+	"XCreateRegion\0"
+	"XCreateSimpleWindow\0"
+	"XCreateWindow\0"
+	"XDefaultColormap\0"
+	"XDefaultColormapOfScreen\0"
+	"XDefaultDepth\0"
+	"XDefaultDepthOfScreen\0"
+	"XDefaultGC\0"
+	"XDefaultGCOfScreen\0"
+	"XDefaultRootWindow\0"
+	"XDefaultScreen\0"
+	"XDefaultScreenOfDisplay\0"
+	"XDefaultString\0"
+	"XDefaultVisual\0"
+	"XDefaultVisualOfScreen\0"
+	"XDefineCursor\0"
+	"XDeleteContext\0"
+	"XDeleteModifiermapEntry\0"
+	"XDeleteProperty\0"
+	"XDestroyIC\0"
+	"XDestroyOC\0"
+	"XDestroyRegion\0"
+	"XDestroySubwindows\0"
+	"XDestroyWindow\0"
+	"XDirectionalDependentDrawing\0"
+	"XDisableAccessControl\0"
+	"XDisplayCells\0"
+	"XDisplayHeight\0"
+	"XDisplayHeightMM\0"
+	"XDisplayKeycodes\0"
+	"XDisplayMotionBufferSize\0"
+	"XDisplayName\0"
+	"XDisplayOfIM\0"
+	"XDisplayOfOM\0"
+	"XDisplayOfScreen\0"
+	"XDisplayPlanes\0"
+	"XDisplayString\0"
+	"XDisplayWidth\0"
+	"XDisplayWidthMM\0"
+	"XDoesBackingStore\0"
+	"XDoesSaveUnders\0"
+	"XDrawArc\0"
+	"XDrawArcs\0"
+	"XDrawImageString\0"
+	"XDrawImageString16\0"
+	"XDrawLine\0"
+	"XDrawLines\0"
+	"XDrawPoint\0"
+	"XDrawPoints\0"
+	"XDrawRectangle\0"
+	"XDrawRectangles\0"
+	"XDrawSegments\0"
+	"XDrawString\0"
+	"XDrawString16\0"
+	"XDrawText\0"
+	"XDrawText16\0"
+	"XEHeadOfExtensionList\0"
+	"XEmptyRegion\0"
+	"XEnableAccessControl\0"
+	"XEqualRegion\0"
+	"XEventMaskOfScreen\0"
+	"XEventsQueued\0"
+	"XExtendedMaxRequestSize\0"
+	"XExtentsOfFontSet\0"
+	"XFetchBuffer\0"
+	"XFetchBytes\0"
+	"XFetchName\0"
+	"XFillArc\0"
+	"XFillArcs\0"
+	"XFillPolygon\0"
+	"XFillRectangle\0"
+	"XFillRectangles\0"
+	"XFilterEvent\0"
+	"XFindContext\0"
+	"XFindOnExtensionList\0"
+	"XFlush\0"
+	"XFlushGC\0"
+	"XFontsOfFontSet\0"
+	"XForceScreenSaver\0"
+	"XFree\0"
+	"XFreeColormap\0"
+	"XFreeColors\0"
+	"XFreeCursor\0"
+	"XFreeEventData\0"
+	"XFreeExtensionList\0"
+	"XFreeFont\0"
+	"XFreeFontInfo\0"
+	"XFreeFontNames\0"
+	"XFreeFontPath\0"
+	"XFreeFontSet\0"
+	"XFreeGC\0"
+	"XFreeModifiermap\0"
+	"XFreePixmap\0"
+	"XFreeStringList\0"
+	"XFreeThreads\0"
+	"XGContextFromGC\0"
+	"XGeometry\0"
+	"XGetAtomName\0"
+	"XGetAtomNames\0"
+	"XGetClassHint\0"
+	"XGetCommand\0"
+	"XGetDefault\0"
+	"XGetErrorDatabaseText\0"
+	"XGetErrorText\0"
+	"XGetEventData\0"
+	"XGetFontPath\0"
+	"XGetFontProperty\0"
+	"XGetGCValues\0"
+	"XGetGeometry\0"
+	"XGetICValues\0"
+	"XGetIMValues\0"
+	"XGetIconName\0"
+	"XGetIconSizes\0"
+	"XGetImage\0"
+	"XGetInputFocus\0"
+	"XGetKeyboardControl\0"
+	"XGetKeyboardMapping\0"
+	"XGetModifierMapping\0"
+	"XGetMotionEvents\0"
+	"XGetNormalHints\0"
+	"XGetOCValues\0"
+	"XGetOMValues\0"
+	"XGetPointerControl\0"
+	"XGetPointerMapping\0"
+	"XGetRGBColormaps\0"
+	"XGetScreenSaver\0"
+	"XGetSelectionOwner\0"
+	"XGetSizeHints\0"
+	"XGetStandardColormap\0"
+	"XGetSubImage\0"
+	"XGetTextProperty\0"
+	"XGetTransientForHint\0"
+	"XGetVisualInfo\0"
+	"XGetWMClientMachine\0"
+	"XGetWMColormapWindows\0"
+	"XGetWMHints\0"
+	"XGetWMIconName\0"
+	"XGetWMName\0"
+	"XGetWMNormalHints\0"
+	"XGetWMProtocols\0"
+	"XGetWMSizeHints\0"
+	"XGetWindowAttributes\0"
+	"XGetWindowProperty\0"
+	"XGetZoomHints\0"
+	"XGrabButton\0"
+	"XGrabKey\0"
+	"XGrabKeyboard\0"
+	"XGrabPointer\0"
+	"XGrabServer\0"
+	"XHeightMMOfScreen\0"
+	"XHeightOfScreen\0"
+	"XIMOfIC\0"
+	"XIconifyWindow\0"
+	"XIfEvent\0"
+	"XImageByteOrder\0"
+	"XInitExtension\0"
+	"XInitImage\0"
+	"XInitThreads\0"
+	"XInsertModifiermapEntry\0"
+	"XInstallColormap\0"
+	"XInternAtom\0"
+	"XInternAtoms\0"
+	"XInternalConnectionNumbers\0"
+	"XIntersectRegion\0"
+	"XKeycodeToKeysym\0"
+	"XKeysymToKeycode\0"
+	"XKeysymToString\0"
+	"XKillClient\0"
+	"XLastKnownRequestProcessed\0"
+	"XListDepths\0"
+	"XListExtensions\0"
+	"XListFonts\0"
+	"XListFontsWithInfo\0"
+	"XListHosts\0"
+	"XListInstalledColormaps\0"
+	"XListPixmapFormats\0"
+	"XListProperties\0"
+	"XLoadFont\0"
+	"XLoadQueryFont\0"
+	"XLocaleOfFontSet\0"
+	"XLocaleOfIM\0"
+	"XLocaleOfOM\0"
+	"XLockDisplay\0"
+	"XLookupColor\0"
+	"XLookupKeysym\0"
+	"XLookupString\0"
+	"XLowerWindow\0"
+	"XMapRaised\0"
+	"XMapSubwindows\0"
+	"XMapWindow\0"
+	"XMaskEvent\0"
+	"XMatchVisualInfo\0"
+	"XMaxCmapsOfScreen\0"
+	"XMaxRequestSize\0"
+	"XMinCmapsOfScreen\0"
+	"XMoveResizeWindow\0"
+	"XMoveWindow\0"
+	"XNewModifiermap\0"
+	"XNextEvent\0"
+	"XNextRequest\0"
+	"XNoOp\0"
+	"XOMOfOC\0"
+	"XOffsetRegion\0"
+	"XOpenDisplay\0"
+	"XOpenIM\0"
+	"XOpenOM\0"
+	"XParseColor\0"
+	"XParseGeometry\0"
+	"XPeekEvent\0"
+	"XPeekIfEvent\0"
+	"XPending\0"
+	"XPlanesOfScreen\0"
+	"XPointInRegion\0"
+	"XPolygonRegion\0"
+	"XProcessInternalConnection\0"
+	"XProtocolRevision\0"
+	"XProtocolVersion\0"
+	"XPutBackEvent\0"
+	"XPutImage\0"
+	"XQLength\0"
+	"XQueryBestCursor\0"
+	"XQueryBestSize\0"
+	"XQueryBestStipple\0"
+	"XQueryBestTile\0"
+	"XQueryColor\0"
+	"XQueryColors\0"
+	"XQueryExtension\0"
+	"XQueryFont\0"
+	"XQueryKeymap\0"
+	"XQueryPointer\0"
+	"XQueryTextExtents\0"
+	"XQueryTextExtents16\0"
+	"XQueryTree\0"
+	"XRaiseWindow\0"
+	"XReadBitmapFile\0"
+	"XReadBitmapFileData\0"
+	"XRebindKeysym\0"
+	"XRecolorCursor\0"
+	"XReconfigureWMWindow\0"
+	"XRectInRegion\0"
+	"XRefreshKeyboardMapping\0"
+	"XRegisterIMInstantiateCallback\0"
+	"XRemoveConnectionWatch\0"
+	"XRemoveFromSaveSet\0"
+	"XRemoveHost\0"
+	"XRemoveHosts\0"
+	"XReparentWindow\0"
+	"XResetScreenSaver\0"
+	"XResizeWindow\0"
+	"XResourceManagerString\0"
+	"XRestackWindows\0"
+	"XRootWindow\0"
+	"XRootWindowOfScreen\0"
+	"XRotateBuffers\0"
+	"XRotateWindowProperties\0"
+	"XSaveContext\0"
+	"XScreenCount\0"
+	"XScreenNumberOfScreen\0"
+	"XScreenOfDisplay\0"
+	"XScreenResourceString\0"
+	"XSelectInput\0"
+	"XSendEvent\0"
+	"XServerVendor\0"
+	"XSetAccessControl\0"
+	"XSetAfterFunction\0"
+	"XSetArcMode\0"
+	"XSetAuthorization\0"
+	"XSetBackground\0"
+	"XSetClassHint\0"
+	"XSetClipMask\0"
+	"XSetClipOrigin\0"
+	"XSetClipRectangles\0"
+	"XSetCloseDownMode\0"
+	"XSetCommand\0"
+	"XSetDashes\0"
+	"XSetErrorHandler\0"
+	"XSetFillRule\0"
+	"XSetFillStyle\0"
+	"XSetFont\0"
+	"XSetFontPath\0"
+	"XSetForeground\0"
+	"XSetFunction\0"
+	"XSetGraphicsExposures\0"
+	"XSetICFocus\0"
+	"XSetICValues\0"
+	"XSetIMValues\0"
+	"XSetIOErrorExitHandler\0"
+	"XSetIOErrorHandler\0"
+	"XSetIconName\0"
+	"XSetIconSizes\0"
+	"XSetInputFocus\0"
+	"XSetLineAttributes\0"
+	"XSetLocaleModifiers\0"
+	"XSetModifierMapping\0"
+	"XSetNormalHints\0"
+	"XSetOCValues\0"
+	"XSetOMValues\0"
+	"XSetPlaneMask\0"
+	"XSetPointerMapping\0"
+	"XSetRGBColormaps\0"
+	"XSetRegion\0"
+	"XSetScreenSaver\0"
+	"XSetSelectionOwner\0"
+	"XSetSizeHints\0"
+	"XSetStandardColormap\0"
+	"XSetStandardProperties\0"
+	"XSetState\0"
+	"XSetStipple\0"
+	"XSetSubwindowMode\0"
+	"XSetTSOrigin\0"
+	"XSetTextProperty\0"
+	"XSetTile\0"
+	"XSetTransientForHint\0"
+	"XSetWMClientMachine\0"
+	"XSetWMColormapWindows\0"
+	"XSetWMHints\0"
+	"XSetWMIconName\0"
+	"XSetWMName\0"
+	"XSetWMNormalHints\0"
+	"XSetWMProperties\0"
+	"XSetWMProtocols\0"
+	"XSetWMSizeHints\0"
+	"XSetWindowBackground\0"
+	"XSetWindowBackgroundPixmap\0"
+	"XSetWindowBorder\0"
+	"XSetWindowBorderPixmap\0"
+	"XSetWindowBorderWidth\0"
+	"XSetWindowColormap\0"
+	"XSetZoomHints\0"
+	"XShrinkRegion\0"
+	"XStoreBuffer\0"
+	"XStoreBytes\0"
+	"XStoreColor\0"
+	"XStoreColors\0"
+	"XStoreName\0"
+	"XStoreNamedColor\0"
+	"XStringListToTextProperty\0"
+	"XStringToKeysym\0"
+	"XSubtractRegion\0"
+	"XSupportsLocale\0"
+	"XSync\0"
+	"XSynchronize\0"
+	"XTextExtents\0"
+	"XTextExtents16\0"
+	"XTextPropertyToStringList\0"
+	"XTextWidth\0"
+	"XTextWidth16\0"
+	"XTranslateCoordinates\0"
+	"XUndefineCursor\0"
+	"XUngrabButton\0"
+	"XUngrabKey\0"
+	"XUngrabKeyboard\0"
+	"XUngrabPointer\0"
+	"XUngrabServer\0"
+	"XUninstallColormap\0"
+	"XUnionRectWithRegion\0"
+	"XUnionRegion\0"
+	"XUnloadFont\0"
+	"XUnlockDisplay\0"
+	"XUnmapSubwindows\0"
+	"XUnmapWindow\0"
+	"XUnregisterIMInstantiateCallback\0"
+	"XUnsetICFocus\0"
+	"XVaCreateNestedList\0"
+	"XVendorRelease\0"
+	"XVisualIDFromVisual\0"
+	"XWMGeometry\0"
+	"XWarpPointer\0"
+	"XWhitePixel\0"
+	"XWhitePixelOfScreen\0"
+	"XWidthMMOfScreen\0"
+	"XWidthOfScreen\0"
+	"XWindowEvent\0"
+	"XWithdrawWindow\0"
+	"XWriteBitmapFile\0"
+	"XXorRegion\0"
+	"XkbAddDeviceLedInfo\0"
+	"XkbAddKeyType\0"
+	"XkbAllocClientMap\0"
+	"XkbAllocCompatMap\0"
+	"XkbAllocControls\0"
+	"XkbAllocDeviceInfo\0"
+	"XkbAllocIndicatorMaps\0"
+	"XkbAllocKeyboard\0"
+	"XkbAllocNames\0"
+	"XkbAllocServerMap\0"
+	"XkbApplyCompatMapToKey\0"
+	"XkbApplyVirtualModChanges\0"
+	"XkbBell\0"
+	"XkbBellEvent\0"
+	"XkbChangeDeviceInfo\0"
+	"XkbChangeEnabledControls\0"
+	"XkbChangeKeycodeRange\0"
+	"XkbChangeMap\0"
+	"XkbChangeNames\0"
+	"XkbChangeTypesOfKey\0"
+	"XkbComputeEffectiveMap\0"
+	"XkbCopyKeyType\0"
+	"XkbCopyKeyTypes\0"
+	"XkbDeviceBell\0"
+	"XkbDeviceBellEvent\0"
+	"XkbForceBell\0"
+	"XkbForceDeviceBell\0"
+	"XkbFreeClientMap\0"
+	"XkbFreeCompatMap\0"
+	"XkbFreeComponentList\0"
+	"XkbFreeControls\0"
+	"XkbFreeDeviceInfo\0"
+	"XkbFreeIndicatorMaps\0"
+	"XkbFreeKeyboard\0"
+	"XkbFreeNames\0"
+	"XkbFreeServerMap\0"
+	"XkbGetAutoRepeatRate\0"
+	"XkbGetAutoResetControls\0"
+	"XkbGetCompatMap\0"
+	"XkbGetControls\0"
+	"XkbGetDetectableAutoRepeat\0"
+	"XkbGetDeviceButtonActions\0"
+	"XkbGetDeviceInfo\0"
+	"XkbGetDeviceInfoChanges\0"
+	"XkbGetDeviceLedInfo\0"
+	"XkbGetIndicatorMap\0"
+	"XkbGetIndicatorState\0"
+	"XkbGetKeyActions\0"
+	"XkbGetKeyBehaviors\0"
+	"XkbGetKeyExplicitComponents\0"
+	"XkbGetKeyModifierMap\0"
+	"XkbGetKeySyms\0"
+	"XkbGetKeyTypes\0"
+	"XkbGetKeyVirtualModMap\0"
+	"XkbGetKeyboard\0"
+	"XkbGetKeyboardByName\0"
+	"XkbGetMap\0"
+	"XkbGetMapChanges\0"
+	"XkbGetNamedDeviceIndicator\0"
+	"XkbGetNamedIndicator\0"
+	"XkbGetNames\0"
+	"XkbGetPerClientControls\0"
+	"XkbGetState\0"
+	"XkbGetUpdatedMap\0"
+	"XkbGetVirtualMods\0"
+	"XkbGetXlibControls\0"
+	"XkbIgnoreExtension\0"
+	"XkbInitCanonicalKeyTypes\0"
+	"XkbKeyTypesForCoreSymbols\0"
+	"XkbKeycodeToKeysym\0"
+	"XkbKeysymToModifiers\0"
+	"XkbLatchGroup\0"
+	"XkbLatchModifiers\0"
+	"XkbLibraryVersion\0"
+	"XkbListComponents\0"
+	"XkbLockGroup\0"
+	"XkbLockModifiers\0"
+	"XkbLookupKeyBinding\0"
+	"XkbLookupKeySym\0"
+	"XkbNoteControlsChanges\0"
+	"XkbNoteDeviceChanges\0"
+	"XkbNoteMapChanges\0"
+	"XkbNoteNameChanges\0"
+	"XkbOpenDisplay\0"
+	"XkbQueryExtension\0"
+	"XkbRefreshKeyboardMapping\0"
+	"XkbResizeDeviceButtonActions\0"
+	"XkbResizeKeyActions\0"
+	"XkbResizeKeySyms\0"
+	"XkbResizeKeyType\0"
+	"XkbSelectEventDetails\0"
+	"XkbSelectEvents\0"
+	"XkbSetAtomFuncs\0"
+	"XkbSetAutoRepeatRate\0"
+	"XkbSetAutoResetControls\0"
+	"XkbSetCompatMap\0"
+	"XkbSetControls\0"
+	"XkbSetDebuggingFlags\0"
+	"XkbSetDetectableAutoRepeat\0"
+	"XkbSetDeviceButtonActions\0"
+	"XkbSetDeviceInfo\0"
+	"XkbSetDeviceLedInfo\0"
+	"XkbSetIgnoreLockMods\0"
+	"XkbSetIndicatorMap\0"
+	"XkbSetMap\0"
+	"XkbSetNamedDeviceIndicator\0"
+	"XkbSetNamedIndicator\0"
+	"XkbSetNames\0"
+	"XkbSetPerClientControls\0"
+	"XkbSetServerInternalMods\0"
+	"XkbSetXlibControls\0"
+	"XkbToControl\0"
+	"XkbTranslateKeyCode\0"
+	"XkbTranslateKeySym\0"
+	"XkbUpdateActionVirtualMods\0"
+	"XkbUpdateKeyTypeVirtualMods\0"
+	"XkbUpdateMapFromCore\0"
+	"XkbUseExtension\0"
+	"XkbVirtualModsToReal\0"
+	"XkbXlibControlsImplemented\0"
+	"XmbDrawImageString\0"
+	"XmbDrawString\0"
+	"XmbDrawText\0"
+	"XmbLookupString\0"
+	"XmbResetIC\0"
+	"XmbSetWMProperties\0"
+	"XmbTextEscapement\0"
+	"XmbTextExtents\0"
+	"XmbTextListToTextProperty\0"
+	"XmbTextPerCharExtents\0"
+	"XmbTextPropertyToTextList\0"
+	"Xpermalloc\0"
+	"XrmCombineDatabase\0"
+	"XrmCombineFileDatabase\0"
+	"XrmDestroyDatabase\0"
+	"XrmEnumerateDatabase\0"
+	"XrmGetDatabase\0"
+	"XrmGetFileDatabase\0"
+	"XrmGetResource\0"
+	"XrmGetStringDatabase\0"
+	"XrmInitialize\0"
+	"XrmLocaleOfDatabase\0"
+	"XrmMergeDatabases\0"
+	"XrmParseCommand\0"
+	"XrmPermStringToQuark\0"
+	"XrmPutFileDatabase\0"
+	"XrmPutLineResource\0"
+	"XrmPutResource\0"
+	"XrmPutStringResource\0"
+	"XrmQGetResource\0"
+	"XrmQGetSearchList\0"
+	"XrmQGetSearchResource\0"
+	"XrmQPutResource\0"
+	"XrmQPutStringResource\0"
+	"XrmQuarkToString\0"
+	"XrmSetDatabase\0"
+	"XrmStringToBindingQuarkList\0"
+	"XrmStringToQuark\0"
+	"XrmStringToQuarkList\0"
+	"XrmUniqueQuark\0"
+	"Xutf8DrawImageString\0"
+	"Xutf8DrawString\0"
+	"Xutf8DrawText\0"
+	"Xutf8LookupString\0"
+	"Xutf8ResetIC\0"
+	"Xutf8SetWMProperties\0"
+	"Xutf8TextEscapement\0"
+	"Xutf8TextExtents\0"
+	"Xutf8TextListToTextProperty\0"
+	"Xutf8TextPerCharExtents\0"
+	"Xutf8TextPropertyToTextList\0"
+	"XwcDrawImageString\0"
+	"XwcDrawString\0"
+	"XwcDrawText\0"
+	"XwcFreeStringList\0"
+	"XwcLookupString\0"
+	"XwcResetIC\0"
+	"XwcTextEscapement\0"
+	"XwcTextExtents\0"
+	"XwcTextListToTextProperty\0"
+	"XwcTextPerCharExtents\0"
+	"XwcTextPropertyToTextList\0"
+	"_Xmblen\0"
+	"_Xmbtowc\0"
+	"_Xwctomb\0"
+	;
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 2, 1, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
-	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 25 },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29 },
-	/* 3 */ { EMU_HL_STRUCT, EMU_HL_F_HOSTOWNED, 0, 39, 44, { 176, 296, 176 }, { 4, 8, 4 }, 48 },
-	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 65 },
-	/* 5 */ { EMU_HL_STRUCT, 0, 0, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 84 },
-	/* 6 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 101 },
-	/* 7 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 129 },
-	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 154 },
-	/* 9 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 161 },
-	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 166 },
-	/* 11 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 185 },
-	/* 12 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 202 },
-	/* 13 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 216 },
-	/* 14 */ { EMU_HL_FUNCTION, 0, 12, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, 254 },
-	/* 15 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 289 },
-	/* 16 */ { EMU_HL_STRUCT, 0, 0, 4, 4, { 16, 24, 16 }, { 4, 8, 4 }, 304 },
-	/* 17 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 317 },
-	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 330 },
-	/* 19 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 357 },
-	/* 20 */ { EMU_HL_POINTER, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 382 },
-	/* 21 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 410 },
-	/* 22 */ { EMU_HL_STRUCT, 0, 0, 19, 20, { 80, 128, 80 }, { 4, 8, 4 }, 419 },
-	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 426 },
-	/* 24 */ { EMU_HL_STRUCT, 0, 0, 16, 3, { 12, 16, 12 }, { 4, 8, 4 }, 434 },
-	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 440 },
-	/* 26 */ { EMU_HL_STRUCT, 0, 0, 8, 8, { 32, 56, 32 }, { 4, 8, 4 }, 449 },
-	/* 27 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 456 },
-	/* 28 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 470 },
-	/* 29 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 482 },
-	/* 30 */ { EMU_HL_FUNCTION, 0, 1, 8, 3, { 0, 0, 0 }, { 0, 0, 0 }, 487 },
-	/* 31 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 577 },
-	/* 32 */ { EMU_HL_FUNCTION, 0, 33, 3, 5, { 0, 0, 0 }, { 0, 0, 0 }, 633 },
-	/* 33 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 686 },
-	/* 34 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 691 },
-	/* 35 */ { EMU_HL_FUNCTION, 0, 36, 11, 1, { 0, 0, 0 }, { 0, 0, 0 }, 699 },
-	/* 36 */ { EMU_HL_POINTER, 0, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 731 },
-	/* 37 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 83, 4, { 16, 16, 16 }, { 4, 4, 4 }, 743 },
-	/* 38 */ { EMU_HL_FUNCTION, 0, 1, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, 753 },
-	/* 39 */ { EMU_HL_POINTER, 0, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 794 },
-	/* 40 */ { EMU_HL_STRUCT, 0, 0, 87, 3, { 12, 16, 12 }, { 4, 8, 4 }, 809 },
-	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 14, 3, { 0, 0, 0 }, { 0, 0, 0 }, 822 },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 1, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 868 },
-	/* 43 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 914 },
-	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 19, 2, { 0, 0, 0 }, { 0, 0, 0 }, 934 },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 12, 21, 0, { 0, 0, 0 }, { 0, 0, 0 }, 974 },
-	/* 46 */ { EMU_HL_FUNCTION, 0, 47, 21, 0, { 0, 0, 0 }, { 0, 0, 0 }, 995 },
-	/* 47 */ { EMU_HL_POINTER, 0, 48, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1014 },
-	/* 48 */ { EMU_HL_STRUCT, 0, 0, 90, 2, { 8, 16, 8 }, { 4, 8, 4 }, 1027 },
-	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 21, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1038 },
-	/* 50 */ { EMU_HL_POINTER, 0, 51, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1088 },
-	/* 51 */ { EMU_HL_STRUCT, 0, 0, 92, 6, { 12, 16, 12 }, { 4, 8, 4 }, 1097 },
-	/* 52 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 1104 },
-	/* 53 */ { EMU_HL_FUNCTION, 0, 1, 24, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1119 },
-	/* 54 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1226 },
-	/* 55 */ { EMU_HL_FUNCTION, 0, 1, 31, 11, { 0, 0, 0 }, { 0, 0, 0 }, 1242 },
-	/* 56 */ { EMU_HL_FUNCTION, 0, 57, 42, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1375 },
-	/* 57 */ { EMU_HL_POINTER, 0, 58, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1393 },
-	/* 58 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 98, 6, { 24, 24, 24 }, { 4, 4, 4 }, 1405 },
-	/* 59 */ { EMU_HL_FUNCTION, 0, 1, 42, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1415 },
-	/* 60 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 61, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1489 },
-	/* 61 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1502 },
-	/* 62 */ { EMU_HL_FUNCTION, 0, 63, 47, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1513 },
-	/* 63 */ { EMU_HL_POINTER, 0, 64, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1532 },
-	/* 64 */ { EMU_HL_STRUCT, 0, 0, 106, 16, { 72, 80, 72 }, { 4, 8, 4 }, 1545 },
-	/* 65 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 104, 2, { 8, 8, 8 }, { 4, 4, 4 }, 1556 },
-	/* 66 */ { EMU_HL_FUNCTION, 0, 67, 47, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1618 },
-	/* 67 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1644 },
-	/* 68 */ { EMU_HL_STRUCT, 0, 0, 122, 10, { 40, 80, 40 }, { 4, 8, 4 }, 1664 },
-	/* 69 */ { EMU_HL_FUNCTION, 0, 70, 47, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1682 },
-	/* 70 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1699 },
-	/* 71 */ { EMU_HL_STRUCT, 0, 0, 132, 9, { 36, 56, 36 }, { 4, 8, 4 }, 1710 },
-	/* 72 */ { EMU_HL_FUNCTION, 0, 1, 47, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1719 },
-	/* 73 */ { EMU_HL_FUNCTION, 0, 8, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1764 },
-	/* 74 */ { EMU_HL_POINTER, 0, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1786 },
-	/* 75 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1800 },
-	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1812 },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 12, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1842 },
-	/* 78 */ { EMU_HL_FUNCTION, 0, 12, 55, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1882 },
-	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 56, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1907 },
-	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 57, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1922 },
-	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 61, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1991 },
-	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2059 },
-	/* 83 */ { EMU_HL_STRUCT, 0, 0, 141, 23, { 92, 128, 92 }, { 4, 8, 4 }, 2071 },
-	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 65, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2081 },
-	/* 85 */ { EMU_HL_POINTER, 0, 86, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2141 },
-	/* 86 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 164, 8, { 32, 32, 32 }, { 4, 4, 4 }, 2160 },
-	/* 87 */ { EMU_HL_FUNCTION, 0, 1, 68, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2177 },
-	/* 88 */ { EMU_HL_FUNCTION, 0, 1, 73, 6, { 0, 0, 0 }, { 0, 0, 0 }, 2234 },
-	/* 89 */ { EMU_HL_FUNCTION, 0, 1, 79, 8, { 0, 0, 0 }, { 0, 0, 0 }, 2284 },
-	/* 90 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2392 },
-	/* 91 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2414 },
-	/* 92 */ { EMU_HL_FUNCTION, 0, 1, 87, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2434 },
-	/* 93 */ { EMU_HL_FUNCTION, 0, 1, 90, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2479 },
-	/* 94 */ { EMU_HL_POINTER, 0, 95, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2558 },
-	/* 95 */ { EMU_HL_STRUCT, 0, 0, 172, 15, { 60, 112, 60 }, { 4, 8, 4 }, 2581 },
-	/* 96 */ { EMU_HL_FUNCTION, 0, 1, 97, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2602 },
-	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2706 },
-	/* 98 */ { EMU_HL_UNION, 0, 0, 488, 35, { 96, 192, 96 }, { 4, 8, 4 }, 2722 },
-	/* 99 */ { EMU_HL_STRUCT, 0, 0, 187, 5, { 20, 40, 20 }, { 4, 8, 4 }, 2736 },
-	/* 100 */ { EMU_HL_STRUCT, 0, 0, 192, 15, { 60, 96, 60 }, { 4, 8, 4 }, 2746 },
-	/* 101 */ { EMU_HL_STRUCT, 0, 0, 207, 15, { 60, 96, 60 }, { 4, 8, 4 }, 2756 },
-	/* 102 */ { EMU_HL_STRUCT, 0, 0, 222, 15, { 60, 96, 60 }, { 4, 8, 4 }, 2769 },
-	/* 103 */ { EMU_HL_STRUCT, 0, 0, 237, 17, { 68, 104, 68 }, { 4, 8, 4 }, 2782 },
-	/* 104 */ { EMU_HL_STRUCT, 0, 0, 254, 7, { 28, 48, 28 }, { 4, 8, 4 }, 2797 },
-	/* 105 */ { EMU_HL_STRUCT, 0, 0, 261, 10, { 40, 64, 40 }, { 4, 8, 4 }, 2815 },
-	/* 106 */ { EMU_HL_STRUCT, 0, 0, 271, 12, { 48, 72, 48 }, { 4, 8, 4 }, 2828 },
-	/* 107 */ { EMU_HL_STRUCT, 0, 0, 283, 7, { 28, 48, 28 }, { 4, 8, 4 }, 2849 },
-	/* 108 */ { EMU_HL_STRUCT, 0, 0, 290, 6, { 24, 48, 24 }, { 4, 8, 4 }, 2864 },
-	/* 109 */ { EMU_HL_STRUCT, 0, 0, 296, 12, { 48, 72, 48 }, { 4, 8, 4 }, 2881 },
-	/* 110 */ { EMU_HL_STRUCT, 0, 0, 308, 6, { 24, 48, 24 }, { 4, 8, 4 }, 2900 },
-	/* 111 */ { EMU_HL_STRUCT, 0, 0, 314, 7, { 28, 56, 28 }, { 4, 8, 4 }, 2920 },
-	/* 112 */ { EMU_HL_STRUCT, 0, 0, 321, 7, { 28, 56, 28 }, { 4, 8, 4 }, 2932 },
-	/* 113 */ { EMU_HL_STRUCT, 0, 0, 328, 6, { 24, 48, 24 }, { 4, 8, 4 }, 2942 },
-	/* 114 */ { EMU_HL_STRUCT, 0, 0, 334, 10, { 40, 72, 40 }, { 4, 8, 4 }, 2959 },
-	/* 115 */ { EMU_HL_STRUCT, 0, 0, 344, 13, { 52, 88, 52 }, { 4, 8, 4 }, 2974 },
-	/* 116 */ { EMU_HL_STRUCT, 0, 0, 357, 8, { 32, 56, 32 }, { 4, 8, 4 }, 2990 },
-	/* 117 */ { EMU_HL_STRUCT, 0, 0, 365, 7, { 28, 48, 28 }, { 4, 8, 4 }, 3004 },
-	/* 118 */ { EMU_HL_STRUCT, 0, 0, 372, 14, { 56, 96, 56 }, { 4, 8, 4 }, 3024 },
-	/* 119 */ { EMU_HL_STRUCT, 0, 0, 386, 7, { 28, 56, 28 }, { 4, 8, 4 }, 3047 },
-	/* 120 */ { EMU_HL_STRUCT, 0, 0, 393, 7, { 28, 56, 28 }, { 4, 8, 4 }, 3063 },
-	/* 121 */ { EMU_HL_STRUCT, 0, 0, 400, 8, { 32, 64, 32 }, { 4, 8, 4 }, 3086 },
-	/* 122 */ { EMU_HL_STRUCT, 0, 0, 408, 7, { 28, 56, 28 }, { 4, 8, 4 }, 3101 },
-	/* 123 */ { EMU_HL_STRUCT, 0, 0, 415, 10, { 40, 80, 40 }, { 4, 8, 4 }, 3122 },
-	/* 124 */ { EMU_HL_STRUCT, 0, 0, 425, 9, { 36, 72, 36 }, { 4, 8, 4 }, 3145 },
-	/* 125 */ { EMU_HL_STRUCT, 0, 0, 434, 8, { 32, 56, 32 }, { 4, 8, 4 }, 3161 },
-	/* 126 */ { EMU_HL_STRUCT, 0, 0, 445, 8, { 48, 96, 48 }, { 4, 8, 4 }, 3176 },
-	/* 127 */ { EMU_HL_UNION, 0, 0, 442, 3, { 20, 40, 20 }, { 4, 8, 4 }, 3196 },
-	/* 128 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 20, { 20, 20, 20 }, { 1, 1, 1 }, 3266 },
-	/* 129 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 130, 0, 10, { 20, 20, 20 }, { 2, 2, 2 }, 3275 },
-	/* 130 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 3285 },
-	/* 131 */ { EMU_HL_ARRAY, 0, 29, 0, 5, { 20, 40, 20 }, { 4, 8, 4 }, 3291 },
-	/* 132 */ { EMU_HL_STRUCT, 0, 0, 453, 8, { 32, 56, 32 }, { 4, 8, 4 }, 3299 },
-	/* 133 */ { EMU_HL_STRUCT, 0, 0, 461, 7, { 20, 40, 20 }, { 4, 8, 4 }, 3313 },
-	/* 134 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 3325 },
-	/* 135 */ { EMU_HL_STRUCT, 0, 0, 468, 6, { 52, 72, 52 }, { 4, 8, 4 }, 3339 },
-	/* 136 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 32, { 32, 32, 32 }, { 1, 1, 1 }, 3352 },
-	/* 137 */ { EMU_HL_STRUCT, 0, 0, 474, 6, { 24, 40, 24 }, { 4, 8, 4 }, 3361 },
-	/* 138 */ { EMU_HL_STRUCT, 0, 0, 480, 8, { 32, 56, 32 }, { 4, 8, 4 }, 3375 },
-	/* 139 */ { EMU_HL_POINTER, 0, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3395 },
-	/* 140 */ { EMU_HL_ARRAY, 0, 29, 0, 24, { 96, 192, 96 }, { 4, 8, 4 }, 3402 },
-	/* 141 */ { EMU_HL_POINTER, 0, 142, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3411 },
-	/* 142 */ { EMU_HL_FUNCTION, 0, 1, 94, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3464 },
-	/* 143 */ { EMU_HL_FUNCTION, 0, 1, 101, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3514 },
-	/* 144 */ { EMU_HL_FUNCTION, 0, 1, 104, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3562 },
-	/* 145 */ { EMU_HL_FUNCTION, 0, 1, 107, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3609 },
-	/* 146 */ { EMU_HL_FUNCTION, 0, 1, 111, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3671 },
-	/* 147 */ { EMU_HL_FUNCTION, 0, 1, 115, 7, { 0, 0, 0 }, { 0, 0, 0 }, 3734 },
-	/* 148 */ { EMU_HL_FUNCTION, 0, 1, 122, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3817 },
-	/* 149 */ { EMU_HL_POINTER, 0, 150, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3855 },
-	/* 150 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3873 },
-	/* 151 */ { EMU_HL_POINTER, 0, 152, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3889 },
-	/* 152 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 523, 4, { 8, 8, 8 }, { 2, 2, 2 }, 3902 },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 1, 124, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3913 },
-	/* 154 */ { EMU_HL_POINTER, 0, 155, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3933 },
-	/* 155 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3947 },
-	/* 156 */ { EMU_HL_FUNCTION, 0, 1, 125, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3959 },
-	/* 157 */ { EMU_HL_POINTER, 0, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3979 },
-	/* 158 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3993 },
-	/* 159 */ { EMU_HL_FUNCTION, 0, 1, 126, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4005 },
-	/* 160 */ { EMU_HL_POINTER, 0, 161, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4077 },
-	/* 161 */ { EMU_HL_STRUCT, 0, 0, 527, 7, { 28, 40, 28 }, { 4, 8, 4 }, 4094 },
-	/* 162 */ { EMU_HL_FUNCTION, 0, 1, 130, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4109 },
-	/* 163 */ { EMU_HL_FUNCTION, 0, 33, 131, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4129 },
-	/* 164 */ { EMU_HL_FUNCTION, 0, 1, 134, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4184 },
-	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 140, 10, { 0, 0, 0 }, { 0, 0, 0 }, 4284 },
-	/* 166 */ { EMU_HL_FUNCTION, 0, 12, 150, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4402 },
-	/* 167 */ { EMU_HL_FUNCTION, 0, 1, 152, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4452 },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 1, 156, 11, { 0, 0, 0 }, { 0, 0, 0 }, 4522 },
-	/* 169 */ { EMU_HL_FUNCTION, 0, 12, 167, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4655 },
-	/* 170 */ { EMU_HL_FUNCTION, 0, 12, 172, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4747 },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 12, 176, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4812 },
-	/* 172 */ { EMU_HL_FUNCTION, 0, 74, 178, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4861 },
-	/* 173 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4935 },
-	/* 174 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4944 },
-	/* 175 */ { EMU_HL_FUNCTION, 0, 27, 183, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4950 },
-	/* 176 */ { EMU_HL_FUNCTION, 0, 12, 187, 7, { 0, 0, 0 }, { 0, 0, 0 }, 5027 },
-	/* 177 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 51, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5152 },
-	/* 178 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 179, 194, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5167 },
-	/* 179 */ { EMU_HL_POINTER, 0, 180, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5201 },
-	/* 180 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5215 },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 182, 210, 10, { 0, 0, 0 }, { 0, 0, 0 }, 5227 },
-	/* 182 */ { EMU_HL_POINTER, 0, 183, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5344 },
-	/* 183 */ { EMU_HL_STRUCT, 0, 0, 540, 17, { 88, 136, 88 }, { 4, 8, 4 }, 5361 },
-	/* 184 */ { EMU_HL_STRUCT, 0, 0, 534, 6, { 24, 48, 24 }, { 4, 8, 4 }, 5376 },
-	/* 185 */ { EMU_HL_POINTER, 0, 181, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5389 },
-	/* 186 */ { EMU_HL_POINTER, 0, 187, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5509 },
-	/* 187 */ { EMU_HL_FUNCTION, 0, 1, 195, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5535 },
-	/* 188 */ { EMU_HL_POINTER, 0, 189, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5558 },
-	/* 189 */ { EMU_HL_FUNCTION, 0, 12, 196, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5604 },
-	/* 190 */ { EMU_HL_POINTER, 0, 191, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5647 },
-	/* 191 */ { EMU_HL_FUNCTION, 0, 1, 199, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5698 },
-	/* 192 */ { EMU_HL_POINTER, 0, 193, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5746 },
-	/* 193 */ { EMU_HL_FUNCTION, 0, 182, 203, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5822 },
-	/* 194 */ { EMU_HL_POINTER, 0, 195, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5895 },
-	/* 195 */ { EMU_HL_FUNCTION, 0, 1, 208, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5927 },
-	/* 196 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 74, 220, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5956 },
-	/* 197 */ { EMU_HL_FUNCTION, 0, 12, 221, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5990 },
-	/* 198 */ { EMU_HL_FUNCTION, 0, 12, 226, 7, { 0, 0, 0 }, { 0, 0, 0 }, 6082 },
-	/* 199 */ { EMU_HL_FUNCTION, 0, 12, 233, 8, { 0, 0, 0 }, { 0, 0, 0 }, 6195 },
-	/* 200 */ { EMU_HL_FUNCTION, 0, 149, 241, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6325 },
-	/* 201 */ { EMU_HL_FUNCTION, 0, 12, 241, 9, { 0, 0, 0 }, { 0, 0, 0 }, 6349 },
-	/* 202 */ { EMU_HL_FUNCTION, 0, 12, 250, 12, { 0, 0, 0 }, { 0, 0, 0 }, 6481 },
-	/* 203 */ { EMU_HL_FUNCTION, 0, 27, 262, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6651 },
-	/* 204 */ { EMU_HL_FUNCTION, 0, 27, 264, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6690 },
-	/* 205 */ { EMU_HL_FUNCTION, 0, 21, 265, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6714 },
-	/* 206 */ { EMU_HL_FUNCTION, 0, 60, 266, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6743 },
-	/* 207 */ { EMU_HL_FUNCTION, 0, 25, 266, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6762 },
-	/* 208 */ { EMU_HL_FUNCTION, 0, 25, 268, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6796 },
-	/* 209 */ { EMU_HL_FUNCTION, 0, 1, 269, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6815 },
-	/* 210 */ { EMU_HL_FUNCTION, 0, 211, 272, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6870 },
-	/* 211 */ { EMU_HL_POINTER, 0, 212, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6927 },
-	/* 212 */ { EMU_HL_STRUCT, 0, 0, 557, 2, { 8, 16, 8 }, { 4, 8, 4 }, 6945 },
-	/* 213 */ { EMU_HL_POINTER, 0, 134, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6961 },
-	/* 214 */ { EMU_HL_FUNCTION, 0, 33, 275, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6977 },
-	/* 215 */ { EMU_HL_FUNCTION, 0, 33, 276, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6998 },
-	/* 216 */ { EMU_HL_FUNCTION, 0, 1, 277, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7019 },
-	/* 217 */ { EMU_HL_FUNCTION, 0, 1, 278, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7043 },
-	/* 218 */ { EMU_HL_FUNCTION, 0, 8, 281, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7082 },
-	/* 219 */ { EMU_HL_FUNCTION, 0, 2, 282, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7103 },
-	/* 220 */ { EMU_HL_FUNCTION, 0, 2, 283, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7137 },
-	/* 221 */ { EMU_HL_FUNCTION, 0, 2, 284, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7171 },
-	/* 222 */ { EMU_HL_FUNCTION, 0, 8, 285, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7200 },
-	/* 223 */ { EMU_HL_FUNCTION, 0, 1, 286, 9, { 0, 0, 0 }, { 0, 0, 0 }, 7227 },
-	/* 224 */ { EMU_HL_FUNCTION, 0, 1, 295, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7330 },
-	/* 225 */ { EMU_HL_POINTER, 0, 226, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7398 },
-	/* 226 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 559, 6, { 12, 12, 12 }, { 2, 2, 2 }, 7405 },
-	/* 227 */ { EMU_HL_FUNCTION, 0, 1, 300, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7410 },
-	/* 228 */ { EMU_HL_FUNCTION, 0, 1, 307, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7494 },
-	/* 229 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 230, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7581 },
-	/* 230 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 565, 2, { 2, 2, 2 }, { 1, 1, 1 }, 7597 },
-	/* 231 */ { EMU_HL_FUNCTION, 0, 1, 314, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7611 },
-	/* 232 */ { EMU_HL_FUNCTION, 0, 1, 321, 6, { 0, 0, 0 }, { 0, 0, 0 }, 7686 },
-	/* 233 */ { EMU_HL_POINTER, 0, 234, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7761 },
-	/* 234 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 567, 2, { 4, 4, 4 }, { 2, 2, 2 }, 7770 },
-	/* 235 */ { EMU_HL_FUNCTION, 0, 1, 327, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7777 },
-	/* 236 */ { EMU_HL_FUNCTION, 0, 1, 332, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7842 },
-	/* 237 */ { EMU_HL_FUNCTION, 0, 1, 339, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7935 },
-	/* 238 */ { EMU_HL_FUNCTION, 0, 1, 344, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8009 },
-	/* 239 */ { EMU_HL_POINTER, 0, 240, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8081 },
-	/* 240 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 569, 4, { 8, 8, 8 }, { 2, 2, 2 }, 8092 },
-	/* 241 */ { EMU_HL_FUNCTION, 0, 1, 349, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8101 },
-	/* 242 */ { EMU_HL_POINTER, 0, 243, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8184 },
-	/* 243 */ { EMU_HL_STRUCT, 0, 0, 573, 4, { 16, 24, 16 }, { 4, 8, 4 }, 8196 },
-	/* 244 */ { EMU_HL_FUNCTION, 0, 1, 356, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8206 },
-	/* 245 */ { EMU_HL_POINTER, 0, 246, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8291 },
-	/* 246 */ { EMU_HL_STRUCT, 0, 0, 577, 4, { 16, 24, 16 }, { 4, 8, 4 }, 8305 },
-	/* 247 */ { EMU_HL_POINTER, 0, 230, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8317 },
-	/* 248 */ { EMU_HL_FUNCTION, 0, 43, 363, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8327 },
-	/* 249 */ { EMU_HL_UNION, 0, 0, 605, 6, { 4, 8, 4 }, { 4, 8, 4 }, 8361 },
-	/* 250 */ { EMU_HL_POINTER, 0, 251, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8374 },
-	/* 251 */ { EMU_HL_STRUCT, 0, 0, 589, 16, { 80, 96, 80 }, { 4, 8, 4 }, 8388 },
-	/* 252 */ { EMU_HL_POINTER, 0, 253, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8400 },
-	/* 253 */ { EMU_HL_STRUCT, 0, 0, 581, 2, { 8, 16, 8 }, { 4, 8, 4 }, 8412 },
-	/* 254 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 583, 6, { 12, 12, 12 }, { 2, 2, 2 }, 8422 },
-	/* 255 */ { EMU_HL_POINTER, 0, 254, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8434 },
-	/* 256 */ { EMU_HL_FUNCTION, 0, 1, 364, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8448 },
-	/* 257 */ { EMU_HL_FUNCTION, 0, 29, 366, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8491 },
-	/* 258 */ { EMU_HL_FUNCTION, 0, 29, 367, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8507 },
-	/* 259 */ { EMU_HL_FUNCTION, 0, 260, 368, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8533 },
-	/* 260 */ { EMU_HL_POINTER, 0, 261, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8566 },
-	/* 261 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 611, 2, { 16, 16, 16 }, { 2, 2, 2 }, 8584 },
-	/* 262 */ { EMU_HL_FUNCTION, 0, 8, 369, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8600 },
-	/* 263 */ { EMU_HL_FUNCTION, 0, 8, 372, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8639 },
-	/* 264 */ { EMU_HL_FUNCTION, 0, 1, 374, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8673 },
-	/* 265 */ { EMU_HL_FUNCTION, 0, 1, 377, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8722 },
-	/* 266 */ { EMU_HL_FUNCTION, 0, 1, 384, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8802 },
-	/* 267 */ { EMU_HL_FUNCTION, 0, 1, 386, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8839 },
-	/* 268 */ { EMU_HL_FUNCTION, 0, 4, 390, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8893 },
-	/* 269 */ { EMU_HL_FUNCTION, 0, 33, 392, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8938 },
-	/* 270 */ { EMU_HL_FUNCTION, 0, 1, 394, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8979 },
-	/* 271 */ { EMU_HL_POINTER, 0, 272, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9026 },
-	/* 272 */ { EMU_HL_POINTER, 0, 250, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9042 },
-	/* 273 */ { EMU_HL_FUNCTION, 0, 1, 397, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9057 },
-	/* 274 */ { EMU_HL_FUNCTION, 0, 1, 398, 5, { 0, 0, 0 }, { 0, 0, 0 }, 9070 },
-	/* 275 */ { EMU_HL_FUNCTION, 0, 33, 403, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9147 },
-	/* 276 */ { EMU_HL_POINTER, 0, 138, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9196 },
-	/* 277 */ { EMU_HL_FUNCTION, 0, 1, 405, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9218 },
-	/* 278 */ { EMU_HL_FUNCTION, 0, 1, 406, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9232 },
-	/* 279 */ { EMU_HL_FUNCTION, 0, 1, 408, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9272 },
-	/* 280 */ { EMU_HL_FUNCTION, 0, 33, 411, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9306 },
-	/* 281 */ { EMU_HL_FUNCTION, 0, 1, 413, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9347 },
-	/* 282 */ { EMU_HL_FUNCTION, 0, 1, 415, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9387 },
-	/* 283 */ { EMU_HL_FUNCTION, 0, 33, 416, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9411 },
-	/* 284 */ { EMU_HL_FUNCTION, 0, 1, 417, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9426 },
-	/* 285 */ { EMU_HL_FUNCTION, 0, 12, 417, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9437 },
-	/* 286 */ { EMU_HL_FUNCTION, 0, 1, 418, 13, { 0, 0, 0 }, { 0, 0, 0 }, 9467 },
-	/* 287 */ { EMU_HL_FUNCTION, 0, 8, 431, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9605 },
-	/* 288 */ { EMU_HL_FUNCTION, 0, 1, 433, 4, { 0, 0, 0 }, { 0, 0, 0 }, 9647 },
-	/* 289 */ { EMU_HL_FUNCTION, 0, 1, 437, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9703 },
-	/* 290 */ { EMU_HL_FUNCTION, 0, 1, 440, 4, { 0, 0, 0 }, { 0, 0, 0 }, 9757 },
-	/* 291 */ { EMU_HL_FUNCTION, 0, 8, 444, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9814 },
-	/* 292 */ { EMU_HL_FUNCTION, 0, 1, 447, 6, { 0, 0, 0 }, { 0, 0, 0 }, 9869 },
-	/* 293 */ { EMU_HL_FUNCTION, 0, 1, 453, 4, { 0, 0, 0 }, { 0, 0, 0 }, 9949 },
-	/* 294 */ { EMU_HL_FUNCTION, 0, 1, 457, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9992 },
-	/* 295 */ { EMU_HL_FUNCTION, 0, 34, 459, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10040 },
-	/* 296 */ { EMU_HL_FUNCTION, 0, 1, 461, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10075 },
-	/* 297 */ { EMU_HL_FUNCTION, 0, 1, 464, 9, { 0, 0, 0 }, { 0, 0, 0 }, 10127 },
-	/* 298 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10262 },
-	/* 299 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 473, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10277 },
-	/* 300 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 474, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10304 },
-	/* 301 */ { EMU_HL_FUNCTION, 0, 1, 475, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10331 },
-	/* 302 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10392 },
-	/* 303 */ { EMU_HL_FUNCTION, 0, 182, 479, 8, { 0, 0, 0 }, { 0, 0, 0 }, 10405 },
-	/* 304 */ { EMU_HL_FUNCTION, 0, 1, 487, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10515 },
-	/* 305 */ { EMU_HL_FUNCTION, 0, 1, 490, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10564 },
-	/* 306 */ { EMU_HL_POINTER, 0, 307, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10607 },
-	/* 307 */ { EMU_HL_STRUCT, 0, 0, 613, 7, { 56, 64, 56 }, { 4, 8, 4 }, 10624 },
-	/* 308 */ { EMU_HL_FUNCTION, 0, 54, 492, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10639 },
-	/* 309 */ { EMU_HL_FUNCTION, 0, 211, 496, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10702 },
-	/* 310 */ { EMU_HL_FUNCTION, 0, 311, 497, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10740 },
-	/* 311 */ { EMU_HL_POINTER, 0, 312, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10825 },
-	/* 312 */ { EMU_HL_STRUCT, 0, 0, 620, 3, { 8, 16, 8 }, { 4, 8, 4 }, 10838 },
-	/* 313 */ { EMU_HL_FUNCTION, 0, 1, 502, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10849 },
-	/* 314 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 505, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10903 },
-	/* 315 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 506, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10930 },
-	/* 316 */ { EMU_HL_FUNCTION, 0, 1, 507, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10957 },
-	/* 317 */ { EMU_HL_FUNCTION, 0, 1, 511, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11003 },
-	/* 318 */ { EMU_HL_FUNCTION, 0, 1, 514, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11050 },
-	/* 319 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11134 },
-	/* 320 */ { EMU_HL_FUNCTION, 0, 1, 519, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11155 },
-	/* 321 */ { EMU_HL_FUNCTION, 0, 1, 524, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11208 },
-	/* 322 */ { EMU_HL_FUNCTION, 0, 1, 528, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11277 },
-	/* 323 */ { EMU_HL_FUNCTION, 0, 182, 532, 11, { 0, 0, 0 }, { 0, 0, 0 }, 11353 },
-	/* 324 */ { EMU_HL_FUNCTION, 0, 1, 543, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11491 },
-	/* 325 */ { EMU_HL_POINTER, 0, 326, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11563 },
-	/* 326 */ { EMU_HL_STRUCT, 0, 0, 623, 4, { 16, 32, 16 }, { 4, 8, 4 }, 11579 },
-	/* 327 */ { EMU_HL_FUNCTION, 0, 1, 547, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11593 },
-	/* 328 */ { EMU_HL_FUNCTION, 0, 329, 550, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11650 },
-	/* 329 */ { EMU_HL_POINTER, 0, 330, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11712 },
-	/* 330 */ { EMU_HL_STRUCT, 0, 0, 627, 10, { 40, 64, 40 }, { 4, 8, 4 }, 11726 },
-	/* 331 */ { EMU_HL_FUNCTION, 0, 1, 554, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11738 },
-	/* 332 */ { EMU_HL_FUNCTION, 0, 1, 557, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11795 },
-	/* 333 */ { EMU_HL_POINTER, 0, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11860 },
-	/* 334 */ { EMU_HL_FUNCTION, 0, 70, 561, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11877 },
-	/* 335 */ { EMU_HL_FUNCTION, 0, 1, 563, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11923 },
-	/* 336 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11985 },
-	/* 337 */ { EMU_HL_FUNCTION, 0, 1, 567, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11992 },
-	/* 338 */ { EMU_HL_FUNCTION, 0, 1, 572, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12069 },
-	/* 339 */ { EMU_HL_POINTER, 0, 340, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12130 },
-	/* 340 */ { EMU_HL_STRUCT, 0, 0, 637, 23, { 92, 136, 92 }, { 4, 8, 4 }, 12150 },
-	/* 341 */ { EMU_HL_FUNCTION, 0, 1, 575, 12, { 0, 0, 0 }, { 0, 0, 0 }, 12168 },
-	/* 342 */ { EMU_HL_POINTER, 0, 213, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12331 },
-	/* 343 */ { EMU_HL_FUNCTION, 0, 1, 587, 10, { 0, 0, 0 }, { 0, 0, 0 }, 12348 },
-	/* 344 */ { EMU_HL_FUNCTION, 0, 1, 597, 7, { 0, 0, 0 }, { 0, 0, 0 }, 12475 },
-	/* 345 */ { EMU_HL_FUNCTION, 0, 1, 604, 6, { 0, 0, 0 }, { 0, 0, 0 }, 12549 },
-	/* 346 */ { EMU_HL_FUNCTION, 0, 1, 610, 9, { 0, 0, 0 }, { 0, 0, 0 }, 12619 },
-	/* 347 */ { EMU_HL_FUNCTION, 0, 154, 619, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12733 },
-	/* 348 */ { EMU_HL_FUNCTION, 0, 36, 620, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12762 },
-	/* 349 */ { EMU_HL_FUNCTION, 0, 12, 622, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12808 },
-	/* 350 */ { EMU_HL_FUNCTION, 0, 1, 625, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12862 },
-	/* 351 */ { EMU_HL_FUNCTION, 0, 1, 630, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12923 },
-	/* 352 */ { EMU_HL_POINTER, 0, 174, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12963 },
-	/* 353 */ { EMU_HL_FUNCTION, 0, 1, 633, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12970 },
-	/* 354 */ { EMU_HL_FUNCTION, 0, 12, 636, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13032 },
-	/* 355 */ { EMU_HL_FUNCTION, 0, 134, 639, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13087 },
-	/* 356 */ { EMU_HL_FUNCTION, 0, 8, 641, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13137 },
-	/* 357 */ { EMU_HL_FUNCTION, 0, 174, 642, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13159 },
-	/* 358 */ { EMU_HL_FUNCTION, 0, 34, 645, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13197 },
-	/* 359 */ { EMU_HL_FUNCTION, 0, 34, 649, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13251 },
-	/* 360 */ { EMU_HL_FUNCTION, 0, 39, 654, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13321 },
-	/* 361 */ { EMU_HL_FUNCTION, 0, 54, 657, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13370 },
-	/* 362 */ { EMU_HL_FUNCTION, 0, 363, 660, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13428 },
-	/* 363 */ { EMU_HL_POINTER, 0, 364, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13477 },
-	/* 364 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 660, 3, { 12, 12, 12 }, { 4, 4, 4 }, 13499 },
-	/* 365 */ { EMU_HL_FUNCTION, 0, 12, 662, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13519 },
-	/* 366 */ { EMU_HL_FUNCTION, 0, 250, 664, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13568 },
-	/* 367 */ { EMU_HL_FUNCTION, 0, 8, 666, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13616 },
-	/* 368 */ { EMU_HL_FUNCTION, 0, 8, 667, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13638 },
-	/* 369 */ { EMU_HL_FUNCTION, 0, 33, 668, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13660 },
-	/* 370 */ { EMU_HL_FUNCTION, 0, 12, 669, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13686 },
-	/* 371 */ { EMU_HL_POINTER, 0, 100, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13719 },
-	/* 372 */ { EMU_HL_FUNCTION, 0, 1, 671, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13731 },
-	/* 373 */ { EMU_HL_POINTER, 0, 374, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13805 },
-	/* 374 */ { EMU_HL_STRUCT, 0, 0, 663, 2, { 8, 16, 8 }, { 4, 8, 4 }, 13830 },
-	/* 375 */ { EMU_HL_FUNCTION, 0, 1, 676, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13853 },
-	/* 376 */ { EMU_HL_FUNCTION, 0, 1, 681, 6, { 0, 0, 0 }, { 0, 0, 0 }, 13908 },
-	/* 377 */ { EMU_HL_FUNCTION, 0, 1, 687, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13986 },
-	/* 378 */ { EMU_HL_FUNCTION, 0, 211, 691, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14036 },
-	/* 379 */ { EMU_HL_FUNCTION, 0, 1, 692, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14059 },
-	/* 380 */ { EMU_HL_FUNCTION, 0, 157, 694, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14101 },
-	/* 381 */ { EMU_HL_FUNCTION, 0, 1, 695, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14130 },
-	/* 382 */ { EMU_HL_FUNCTION, 0, 2, 698, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14164 },
-	/* 383 */ { EMU_HL_FUNCTION, 0, 154, 699, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14197 },
-	/* 384 */ { EMU_HL_FUNCTION, 0, 157, 703, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14275 },
-	/* 385 */ { EMU_HL_FUNCTION, 0, 1, 707, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14365 },
-	/* 386 */ { EMU_HL_FUNCTION, 0, 1, 711, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14429 },
-	/* 387 */ { EMU_HL_FUNCTION, 0, 149, 716, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14494 },
-	/* 388 */ { EMU_HL_FUNCTION, 0, 33, 719, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14532 },
-	/* 389 */ { EMU_HL_FUNCTION, 0, 1, 721, 10, { 0, 0, 0 }, { 0, 0, 0 }, 14563 },
-	/* 390 */ { EMU_HL_FUNCTION, 0, 1, 731, 6, { 0, 0, 0 }, { 0, 0, 0 }, 14684 },
-	/* 391 */ { EMU_HL_FUNCTION, 0, 1, 737, 7, { 0, 0, 0 }, { 0, 0, 0 }, 14784 },
-	/* 392 */ { EMU_HL_FUNCTION, 0, 1, 744, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14889 },
-	/* 393 */ { EMU_HL_FUNCTION, 0, 1, 748, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14944 },
-	/* 394 */ { EMU_HL_FUNCTION, 0, 250, 753, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15004 },
-	/* 395 */ { EMU_HL_FUNCTION, 0, 1, 755, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15053 },
-	/* 396 */ { EMU_HL_FUNCTION, 0, 1, 757, 9, { 0, 0, 0 }, { 0, 0, 0 }, 15086 },
-	/* 397 */ { EMU_HL_FUNCTION, 0, 1, 766, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15204 },
-	/* 398 */ { EMU_HL_FUNCTION, 0, 1, 774, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15299 },
-	/* 399 */ { EMU_HL_FUNCTION, 0, 1, 782, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15397 },
-	/* 400 */ { EMU_HL_FUNCTION, 0, 1, 788, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15505 },
-	/* 401 */ { EMU_HL_FUNCTION, 0, 1, 796, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15622 },
-	/* 402 */ { EMU_HL_FUNCTION, 0, 1, 802, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15705 },
-	/* 403 */ { EMU_HL_FUNCTION, 0, 1, 808, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15795 },
-	/* 404 */ { EMU_HL_FUNCTION, 0, 1, 812, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15855 },
-	/* 405 */ { EMU_HL_FUNCTION, 0, 1, 817, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15932 },
-	/* 406 */ { EMU_HL_FUNCTION, 0, 1, 822, 1, { 0, 0, 0 }, { 0, 0, 0 }, 15994 },
-	/* 407 */ { EMU_HL_POINTER, 0, 132, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16016 },
-	/* 408 */ { EMU_HL_FUNCTION, 0, 1, 826, 6, { 0, 0, 0 }, { 0, 0, 0 }, 16032 },
-	/* 409 */ { EMU_HL_POINTER, 0, 410, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16155 },
-	/* 410 */ { EMU_HL_FUNCTION, 0, 33, 823, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16200 },
-	/* 411 */ { EMU_HL_FUNCTION, 0, 33, 832, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16242 },
-	/* 412 */ { EMU_HL_FUNCTION, 0, 1, 835, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16333 },
-	/* 413 */ { EMU_HL_FUNCTION, 0, 1, 840, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16398 },
-	/* 414 */ { EMU_HL_FUNCTION, 0, 1, 844, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16466 },
-	/* 415 */ { EMU_HL_FUNCTION, 0, 1, 847, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16513 },
-	/* 416 */ { EMU_HL_FUNCTION, 0, 1, 852, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16580 },
-	/* 417 */ { EMU_HL_FUNCTION, 0, 21, 856, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16639 },
-	/* 418 */ { EMU_HL_FUNCTION, 0, 8, 858, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16673 },
-	/* 419 */ { EMU_HL_FUNCTION, 0, 1, 859, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16690 },
-	/* 420 */ { EMU_HL_FUNCTION, 0, 1, 862, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16736 },
-	/* 421 */ { EMU_HL_FUNCTION, 0, 20, 867, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16804 },
-	/* 422 */ { EMU_HL_FUNCTION, 0, 1, 869, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16881 },
-	/* 423 */ { EMU_HL_FUNCTION, 0, 33, 872, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16926 },
-	/* 424 */ { EMU_HL_FUNCTION, 0, 1, 876, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16958 },
-	/* 425 */ { EMU_HL_FUNCTION, 0, 1, 879, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17013 },
-	/* 426 */ { EMU_HL_FUNCTION, 0, 1, 883, 7, { 0, 0, 0 }, { 0, 0, 0 }, 17063 },
-	/* 427 */ { EMU_HL_FUNCTION, 0, 1, 890, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17137 },
-	/* 428 */ { EMU_HL_FUNCTION, 0, 1, 894, 5, { 0, 0, 0 }, { 0, 0, 0 }, 17191 },
-	/* 429 */ { EMU_HL_FUNCTION, 0, 430, 901, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17255 },
-	/* 430 */ { EMU_HL_POINTER, 0, 431, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17342 },
-	/* 431 */ { EMU_HL_FUNCTION, 0, 1, 899, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17385 },
-	/* 432 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17425 },
-	/* 433 */ { EMU_HL_FUNCTION, 0, 1, 902, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17439 },
-	/* 434 */ { EMU_HL_FUNCTION, 0, 33, 907, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17478 },
-	/* 435 */ { EMU_HL_POINTER, 0, 436, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17550 },
-	/* 436 */ { EMU_HL_FUNCTION, 0, 33, 905, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17587 },
-	/* 437 */ { EMU_HL_FUNCTION, 0, 20, 910, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17621 },
-	/* 438 */ { EMU_HL_FUNCTION, 0, 1, 911, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17678 },
-	/* 439 */ { EMU_HL_FUNCTION, 0, 1, 914, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17732 },
-	/* 440 */ { EMU_HL_FUNCTION, 0, 1, 918, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17790 },
-	/* 441 */ { EMU_HL_FUNCTION, 0, 1, 922, 6, { 0, 0, 0 }, { 0, 0, 0 }, 17850 },
-	/* 442 */ { EMU_HL_FUNCTION, 0, 1, 928, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17919 },
-	/* 443 */ { EMU_HL_FUNCTION, 0, 1, 930, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17963 },
-	/* 444 */ { EMU_HL_FUNCTION, 0, 33, 933, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18016 },
-	/* 445 */ { EMU_HL_FUNCTION, 0, 1, 938, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18098 },
-	/* 446 */ { EMU_HL_FUNCTION, 0, 1, 941, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18157 },
-	/* 447 */ { EMU_HL_FUNCTION, 0, 1, 946, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18202 },
-	/* 448 */ { EMU_HL_FUNCTION, 0, 33, 950, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18272 },
-	/* 449 */ { EMU_HL_FUNCTION, 0, 1, 954, 8, { 0, 0, 0 }, { 0, 0, 0 }, 18349 },
-	/* 450 */ { EMU_HL_FUNCTION, 0, 1, 962, 6, { 0, 0, 0 }, { 0, 0, 0 }, 18460 },
-	/* 451 */ { EMU_HL_FUNCTION, 0, 33, 968, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18550 },
-	/* 452 */ { EMU_HL_FUNCTION, 0, 33, 972, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18623 },
-	/* 453 */ { EMU_HL_FUNCTION, 0, 1, 975, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18681 },
-	/* 454 */ { EMU_HL_FUNCTION, 0, 1, 979, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18743 },
-	/* 455 */ { EMU_HL_FUNCTION, 0, 33, 982, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18795 },
-	/* 456 */ { EMU_HL_FUNCTION, 0, 33, 985, 9, { 0, 0, 0 }, { 0, 0, 0 }, 18850 },
-	/* 457 */ { EMU_HL_FUNCTION, 0, 33, 994, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18979 },
-	/* 458 */ { EMU_HL_FUNCTION, 0, 1, 998, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19049 },
-	/* 459 */ { EMU_HL_FUNCTION, 0, 1, 1001, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19103 },
-	/* 460 */ { EMU_HL_FUNCTION, 0, 1, 1005, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19152 },
-	/* 461 */ { EMU_HL_FUNCTION, 0, 1, 1008, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19196 },
-	/* 462 */ { EMU_HL_FUNCTION, 0, 1, 1013, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19270 },
-	/* 463 */ { EMU_HL_FUNCTION, 0, 12, 1016, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19306 },
-	/* 464 */ { EMU_HL_FUNCTION, 0, 20, 1017, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19335 },
-	/* 465 */ { EMU_HL_FUNCTION, 0, 1, 1019, 7, { 0, 0, 0 }, { 0, 0, 0 }, 19388 },
-	/* 466 */ { EMU_HL_FUNCTION, 0, 1, 1026, 7, { 0, 0, 0 }, { 0, 0, 0 }, 19463 },
-	/* 467 */ { EMU_HL_FUNCTION, 0, 1, 1033, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19541 },
-	/* 468 */ { EMU_HL_FUNCTION, 0, 1, 1036, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19580 },
-	/* 469 */ { EMU_HL_FUNCTION, 0, 1, 1039, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19619 },
-	/* 470 */ { EMU_HL_FUNCTION, 0, 1, 1042, 8, { 0, 0, 0 }, { 0, 0, 0 }, 19661 },
-	/* 471 */ { EMU_HL_FUNCTION, 0, 1, 1050, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19757 },
-	/* 472 */ { EMU_HL_FUNCTION, 0, 1, 1054, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19825 },
-	/* 473 */ { EMU_HL_FUNCTION, 0, 1, 1058, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19884 },
-	/* 474 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 139, 1061, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19941 },
-	/* 475 */ { EMU_HL_FUNCTION, 0, 12, 1062, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19958 },
-	/* 476 */ { EMU_HL_FUNCTION, 0, 1, 1063, 11, { 0, 0, 0 }, { 0, 0, 0 }, 19983 },
-	/* 477 */ { EMU_HL_FUNCTION, 0, 1, 1074, 9, { 0, 0, 0 }, { 0, 0, 0 }, 20104 },
-	/* 478 */ { EMU_HL_FUNCTION, 0, 1, 1083, 7, { 0, 0, 0 }, { 0, 0, 0 }, 20207 },
-	/* 479 */ { EMU_HL_FUNCTION, 0, 480, 1090, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20299 },
-	/* 480 */ { EMU_HL_POINTER, 0, 481, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20379 },
-	/* 481 */ { EMU_HL_STRUCT, 0, 0, 674, 8, { 532, 664, 532 }, { 4, 8, 4 }, 20406 },
-	/* 482 */ { EMU_HL_ARRAY, 0, 12, 0, 32, { 128, 256, 128 }, { 4, 8, 4 }, 20431 },
-	/* 483 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 484, 0, 32, { 384, 384, 384 }, { 4, 4, 4 }, 20449 },
-	/* 484 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 668, 6, { 12, 12, 12 }, { 4, 4, 4 }, 20480 },
-	/* 485 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 665, 3, { 4, 4, 4 }, { 2, 2, 2 }, 20507 },
-	/* 486 */ { EMU_HL_POINTER, 0, 487, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20523 },
-	/* 487 */ { EMU_HL_STRUCT, 0, 0, 762, 13, { 40, 56, 40 }, { 4, 8, 4 }, 20547 },
-	/* 488 */ { EMU_HL_POINTER, 0, 489, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20569 },
-	/* 489 */ { EMU_HL_UNION, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 748, 14, { 8, 8, 8 }, { 1, 1, 1 }, 20588 },
-	/* 490 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 682, 2, { 8, 8, 8 }, { 1, 1, 1 }, 20605 },
-	/* 491 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 7, { 7, 7, 7 }, { 1, 1, 1 }, 20626 },
-	/* 492 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 684, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20643 },
-	/* 493 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 690, 3, { 3, 3, 3 }, { 1, 1, 1 }, 20664 },
-	/* 494 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 693, 8, { 8, 8, 8 }, { 1, 1, 1 }, 20687 },
-	/* 495 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 701, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20708 },
-	/* 496 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 707, 4, { 4, 4, 4 }, { 1, 1, 1 }, 20729 },
-	/* 497 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 711, 4, { 4, 4, 4 }, { 1, 1, 1 }, 20753 },
-	/* 498 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 715, 3, { 3, 3, 3 }, { 1, 1, 1 }, 20778 },
-	/* 499 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 718, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20808 },
-	/* 500 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 724, 3, { 8, 8, 8 }, { 1, 1, 1 }, 20831 },
-	/* 501 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20856 },
-	/* 502 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 727, 8, { 8, 8, 8 }, { 1, 1, 1 }, 20873 },
-	/* 503 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 735, 5, { 5, 5, 5 }, { 1, 1, 1 }, 20902 },
-	/* 504 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 740, 8, { 8, 8, 8 }, { 1, 1, 1 }, 20929 },
-	/* 505 */ { EMU_HL_FUNCTION, 0, 506, 1093, 5, { 0, 0, 0 }, { 0, 0, 0 }, 20961 },
-	/* 506 */ { EMU_HL_POINTER, 0, 507, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21031 },
-	/* 507 */ { EMU_HL_STRUCT, 0, 0, 778, 7, { 24, 40, 24 }, { 4, 8, 4 }, 21052 },
-	/* 508 */ { EMU_HL_POINTER, 0, 509, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21071 },
-	/* 509 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 775, 3, { 12, 12, 12 }, { 4, 4, 4 }, 21095 },
-	/* 510 */ { EMU_HL_POINTER, 0, 485, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21117 },
-	/* 511 */ { EMU_HL_POINTER, 0, 512, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21135 },
-	/* 512 */ { EMU_HL_STRUCT, 0, 0, 859, 12, { 40, 72, 40 }, { 4, 8, 4 }, 21153 },
-	/* 513 */ { EMU_HL_POINTER, 0, 514, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21169 },
-	/* 514 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 785, 22, { 84, 84, 84 }, { 4, 4, 4 }, 21191 },
-	/* 515 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 32, { 32, 32, 32 }, { 1, 1, 1 }, 21211 },
-	/* 516 */ { EMU_HL_POINTER, 0, 517, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21229 },
-	/* 517 */ { EMU_HL_STRUCT, 0, 0, 809, 8, { 40, 64, 40 }, { 4, 8, 4 }, 21255 },
-	/* 518 */ { EMU_HL_POINTER, 0, 519, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21279 },
-	/* 519 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 807, 2, { 2, 2, 2 }, { 1, 1, 1 }, 21301 },
-	/* 520 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21321 },
-	/* 521 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, 21338 },
-	/* 522 */ { EMU_HL_POINTER, 0, 523, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21356 },
-	/* 523 */ { EMU_HL_STRUCT, 0, 0, 821, 8, { 24, 48, 24 }, { 4, 8, 4 }, 21382 },
-	/* 524 */ { EMU_HL_POINTER, 0, 525, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21406 },
-	/* 525 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 817, 4, { 8, 8, 8 }, { 2, 2, 2 }, 21429 },
-	/* 526 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, 21450 },
-	/* 527 */ { EMU_HL_POINTER, 0, 528, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21467 },
-	/* 528 */ { EMU_HL_STRUCT, 0, 0, 829, 2, { 388, 392, 388 }, { 4, 8, 4 }, 21493 },
-	/* 529 */ { EMU_HL_POINTER, 0, 530, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21517 },
-	/* 530 */ { EMU_HL_STRUCT, 0, 0, 834, 15, { 248, 496, 248 }, { 4, 8, 4 }, 21539 },
-	/* 531 */ { EMU_HL_ARRAY, 0, 12, 0, 16, { 64, 128, 64 }, { 4, 8, 4 }, 21559 },
-	/* 532 */ { EMU_HL_ARRAY, 0, 12, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 21577 },
-	/* 533 */ { EMU_HL_POINTER, 0, 534, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21594 },
-	/* 534 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 831, 1, { 4, 4, 4 }, { 1, 1, 1 }, 21618 },
-	/* 535 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, 21640 },
-	/* 536 */ { EMU_HL_POINTER, 0, 537, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21648 },
-	/* 537 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 832, 2, { 8, 8, 8 }, { 1, 1, 1 }, 21673 },
-	/* 538 */ { EMU_HL_POINTER, 0, 539, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21696 },
-	/* 539 */ { EMU_HL_STRUCT, 0, 0, 855, 4, { 24, 32, 24 }, { 4, 8, 4 }, 21722 },
-	/* 540 */ { EMU_HL_POINTER, 0, 541, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21746 },
-	/* 541 */ { EMU_HL_STRUCT, 0, 0, 849, 6, { 16, 24, 16 }, { 4, 8, 4 }, 21775 },
-	/* 542 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 485, 0, 4, { 16, 16, 16 }, { 2, 2, 2 }, 21802 },
-	/* 543 */ { EMU_HL_POINTER, 0, 544, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21821 },
-	/* 544 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 21843 },
-	/* 545 */ { EMU_HL_FUNCTION, 0, 1, 1098, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21863 },
-	/* 546 */ { EMU_HL_FUNCTION, 0, 1, 1101, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21915 },
-	/* 547 */ { EMU_HL_FUNCTION, 0, 486, 1103, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21953 },
-	/* 548 */ { EMU_HL_FUNCTION, 0, 1, 1106, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22019 },
-	/* 549 */ { EMU_HL_FUNCTION, 0, 511, 1107, 0, { 0, 0, 0 }, { 0, 0, 0 }, 22043 },
-	/* 550 */ { EMU_HL_FUNCTION, 0, 1, 1107, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22067 },
-	/* 551 */ { EMU_HL_FUNCTION, 0, 1, 1111, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22115 },
-	/* 552 */ { EMU_HL_POINTER, 0, 553, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22176 },
-	/* 553 */ { EMU_HL_STRUCT, 0, 0, 910, 7, { 80, 88, 80 }, { 4, 8, 4 }, 22197 },
-	/* 554 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 871, 19, { 22, 22, 22 }, { 2, 2, 2 }, 22216 },
-	/* 555 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 890, 3, { 12, 12, 12 }, { 4, 4, 4 }, 22238 },
-	/* 556 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 893, 2, { 8, 8, 8 }, { 4, 4, 4 }, 22265 },
-	/* 557 */ { EMU_HL_STRUCT, 0, 0, 895, 12, { 24, 32, 24 }, { 4, 8, 4 }, 22293 },
-	/* 558 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 907, 3, { 6, 6, 6 }, { 2, 2, 2 }, 22316 },
-	/* 559 */ { EMU_HL_FUNCTION, 0, 1, 1114, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22341 },
-	/* 560 */ { EMU_HL_FUNCTION, 0, 1, 1117, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22401 },
-	/* 561 */ { EMU_HL_POINTER, 0, 562, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22479 },
-	/* 562 */ { EMU_HL_STRUCT, 0, 0, 921, 4, { 20, 24, 20 }, { 4, 8, 4 }, 22506 },
-	/* 563 */ { EMU_HL_STRUCT, 0, 0, 917, 4, { 12, 16, 12 }, { 4, 8, 4 }, 22531 },
-	/* 564 */ { EMU_HL_POINTER, 0, 563, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22559 },
-	/* 565 */ { EMU_HL_FUNCTION, 0, 1, 1120, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22589 },
-	/* 566 */ { EMU_HL_FUNCTION, 0, 1, 1124, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22656 },
-	/* 567 */ { EMU_HL_FUNCTION, 0, 1, 1128, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22712 },
-	/* 568 */ { EMU_HL_POINTER, 0, 554, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22781 },
-	/* 569 */ { EMU_HL_FUNCTION, 0, 1, 1131, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22805 },
-	/* 570 */ { EMU_HL_POINTER, 0, 557, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22875 },
-	/* 571 */ { EMU_HL_FUNCTION, 0, 1, 1134, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22900 },
-	/* 572 */ { EMU_HL_FUNCTION, 0, 1, 1140, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22980 },
-	/* 573 */ { EMU_HL_FUNCTION, 0, 1, 1143, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23043 },
-	/* 574 */ { EMU_HL_FUNCTION, 0, 1, 1145, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23092 },
-	/* 575 */ { EMU_HL_FUNCTION, 0, 1, 1148, 7, { 0, 0, 0 }, { 0, 0, 0 }, 23146 },
-	/* 576 */ { EMU_HL_FUNCTION, 0, 33, 1155, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23221 },
-	/* 577 */ { EMU_HL_FUNCTION, 0, 33, 1158, 1, { 0, 0, 0 }, { 0, 0, 0 }, 23265 },
-	/* 578 */ { EMU_HL_POINTER, 0, 579, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23299 },
-	/* 579 */ { EMU_HL_STRUCT, 0, 0, 927, 12, { 48, 72, 48 }, { 4, 8, 4 }, 23326 },
-	/* 580 */ { EMU_HL_POINTER, 0, 581, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23351 },
-	/* 581 */ { EMU_HL_STRUCT, 0, 0, 925, 2, { 8, 16, 8 }, { 4, 8, 4 }, 23378 },
-	/* 582 */ { EMU_HL_FUNCTION, 0, 33, 1159, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23403 },
-	/* 583 */ { EMU_HL_FUNCTION, 0, 33, 1162, 1, { 0, 0, 0 }, { 0, 0, 0 }, 23453 },
-	/* 584 */ { EMU_HL_FUNCTION, 0, 1, 1163, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23478 },
-	/* 585 */ { EMU_HL_FUNCTION, 0, 1, 1167, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23549 },
-	/* 586 */ { EMU_HL_FUNCTION, 0, 1, 1170, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23606 },
-	/* 587 */ { EMU_HL_FUNCTION, 0, 1, 1173, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23664 },
-	/* 588 */ { EMU_HL_FUNCTION, 0, 1, 1176, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23723 },
-	/* 589 */ { EMU_HL_FUNCTION, 0, 1, 1178, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23755 },
-	/* 590 */ { EMU_HL_FUNCTION, 0, 486, 1183, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23838 },
-	/* 591 */ { EMU_HL_FUNCTION, 0, 1, 1188, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23938 },
-	/* 592 */ { EMU_HL_FUNCTION, 0, 1, 1193, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24030 },
-	/* 593 */ { EMU_HL_FUNCTION, 0, 1, 1196, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24085 },
-	/* 594 */ { EMU_HL_FUNCTION, 0, 511, 1200, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24157 },
-	/* 595 */ { EMU_HL_FUNCTION, 0, 511, 1203, 6, { 0, 0, 0 }, { 0, 0, 0 }, 24223 },
-	/* 596 */ { EMU_HL_POINTER, 0, 597, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24337 },
-	/* 597 */ { EMU_HL_STRUCT, 0, 0, 939, 6, { 24, 48, 24 }, { 4, 8, 4 }, 24365 },
-	/* 598 */ { EMU_HL_FUNCTION, 0, 1, 1209, 9, { 0, 0, 0 }, { 0, 0, 0 }, 24391 },
-	/* 599 */ { EMU_HL_POINTER, 0, 484, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24524 },
-	/* 600 */ { EMU_HL_FUNCTION, 0, 1, 1218, 6, { 0, 0, 0 }, { 0, 0, 0 }, 24553 },
-	/* 601 */ { EMU_HL_FUNCTION, 0, 1, 1224, 2, { 0, 0, 0 }, { 0, 0, 0 }, 24644 },
-	/* 602 */ { EMU_HL_FUNCTION, 0, 1, 1226, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24685 },
-	/* 603 */ { EMU_HL_POINTER, 0, 604, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24747 },
-	/* 604 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 945, 14, { 18, 18, 18 }, { 2, 2, 2 }, 24769 },
-	/* 605 */ { EMU_HL_FUNCTION, 0, 17, 1229, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24789 },
-	/* 606 */ { EMU_HL_FUNCTION, 0, 1, 1230, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24823 },
-	/* 607 */ { EMU_HL_FUNCTION, 0, 1, 1231, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24833 },
-	/* 608 */ { EMU_HL_FUNCTION, 0, 1, 1234, 6, { 0, 0, 0 }, { 0, 0, 0 }, 24876 },
-	/* 609 */ { EMU_HL_FUNCTION, 0, 12, 1240, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24960 },
-	/* 610 */ { EMU_HL_FUNCTION, 0, 17, 1244, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25020 },
-	/* 611 */ { EMU_HL_FUNCTION, 0, 1, 1246, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25069 },
-	/* 612 */ { EMU_HL_FUNCTION, 0, 1, 1249, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25122 },
-	/* 613 */ { EMU_HL_FUNCTION, 0, 578, 1251, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25141 },
-	/* 614 */ { EMU_HL_FUNCTION, 0, 1, 1255, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25238 },
-	/* 615 */ { EMU_HL_FUNCTION, 0, 1, 1261, 5, { 0, 0, 0 }, { 0, 0, 0 }, 25312 },
-	/* 616 */ { EMU_HL_FUNCTION, 0, 33, 1266, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25399 },
-	/* 617 */ { EMU_HL_POINTER, 0, 555, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25478 },
-	/* 618 */ { EMU_HL_POINTER, 0, 619, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25507 },
-	/* 619 */ { EMU_HL_STRUCT, 0, 0, 959, 15, { 48, 72, 48 }, { 4, 8, 4 }, 25535 },
-	/* 620 */ { EMU_HL_FUNCTION, 0, 33, 1269, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25561 },
-	/* 621 */ { EMU_HL_POINTER, 0, 622, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25645 },
-	/* 622 */ { EMU_HL_STRUCT, 0, 0, 974, 16, { 64, 88, 64 }, { 4, 8, 4 }, 25680 },
-	/* 623 */ { EMU_HL_FUNCTION, 0, 33, 1272, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25713 },
-	/* 624 */ { EMU_HL_POINTER, 0, 625, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25787 },
-	/* 625 */ { EMU_HL_STRUCT, 0, 0, 990, 26, { 80, 104, 80 }, { 4, 8, 4 }, 25815 },
-	/* 626 */ { EMU_HL_FUNCTION, 0, 33, 1275, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25841 },
-	/* 627 */ { EMU_HL_POINTER, 0, 628, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25913 },
-	/* 628 */ { EMU_HL_STRUCT, 0, 0, 1016, 19, { 76, 96, 76 }, { 4, 8, 4 }, 25938 },
-	/* 629 */ { EMU_HL_FUNCTION, 0, 2, 1278, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25961 },
-	/* 630 */ { EMU_HL_FUNCTION, 0, 1, 1284, 6, { 0, 0, 0 }, { 0, 0, 0 }, 26029 },
-	/* 631 */ { EMU_HL_FUNCTION, 0, 1, 1290, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26089 },
-	/* 632 */ { EMU_HL_FUNCTION, 0, 1, 1291, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26123 },
-	/* 633 */ { EMU_HL_FUNCTION, 0, 488, 1293, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26167 },
-	/* 634 */ { EMU_HL_FUNCTION, 0, 54, 1296, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26215 },
-	/* 635 */ { EMU_HL_FUNCTION, 0, 1, 1299, 5, { 0, 0, 0 }, { 0, 0, 0 }, 26260 },
-	/* 636 */ { EMU_HL_FUNCTION, 0, 1, 1304, 5, { 0, 0, 0 }, { 0, 0, 0 }, 26304 },
-	/* 637 */ { EMU_HL_FUNCTION, 0, 33, 1309, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26387 },
-	/* 638 */ { EMU_HL_POINTER, 0, 349, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26497 },
-	/* 639 */ { EMU_HL_POINTER, 0, 287, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26554 },
-	/* 640 */ { EMU_HL_FUNCTION, 0, 1, 1311, 4, { 0, 0, 0 }, { 0, 0, 0 }, 26599 },
-	/* 641 */ { EMU_HL_FUNCTION, 0, 1, 1315, 8, { 0, 0, 0 }, { 0, 0, 0 }, 26662 },
-	/* 642 */ { EMU_HL_FUNCTION, 0, 1, 1323, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26783 },
-	/* 643 */ { EMU_HL_FUNCTION, 0, 1, 1326, 4, { 0, 0, 0 }, { 0, 0, 0 }, 26820 },
-	/* 644 */ { EMU_HL_FUNCTION, 0, 1, 1330, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26898 },
-	/* 645 */ { EMU_HL_FUNCTION, 0, 1, 1333, 6, { 0, 0, 0 }, { 0, 0, 0 }, 26962 },
-	/* 646 */ { EMU_HL_FUNCTION, 0, 1, 1339, 9, { 0, 0, 0 }, { 0, 0, 0 }, 27057 },
-	/* 647 */ { EMU_HL_FUNCTION, 0, 1, 1348, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27184 },
-	/* 648 */ { EMU_HL_FUNCTION, 0, 1, 1354, 5, { 0, 0, 0 }, { 0, 0, 0 }, 27269 },
-	/* 649 */ { EMU_HL_FUNCTION, 0, 17, 1359, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27355 },
-	/* 650 */ { EMU_HL_FUNCTION, 0, 9, 1362, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27417 },
-	/* 651 */ { EMU_HL_FUNCTION, 0, 1, 1363, 5, { 0, 0, 0 }, { 0, 0, 0 }, 27429 },
-	/* 652 */ { EMU_HL_FUNCTION, 0, 1, 1368, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27515 },
-	/* 653 */ { EMU_HL_FUNCTION, 0, 1, 1374, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27591 },
-	/* 654 */ { EMU_HL_FUNCTION, 0, 33, 1377, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27649 },
-	/* 655 */ { EMU_HL_FUNCTION, 0, 1, 1381, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27732 },
-	/* 656 */ { EMU_HL_FUNCTION, 0, 1, 1387, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27820 },
-	/* 657 */ { EMU_HL_FUNCTION, 0, 17, 1390, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27874 },
-	/* 658 */ { EMU_HL_FUNCTION, 0, 33, 1390, 8, { 0, 0, 0 }, { 0, 0, 0 }, 27894 },
-	/* 659 */ { EMU_HL_FUNCTION, 0, 33, 1398, 7, { 0, 0, 0 }, { 0, 0, 0 }, 27994 },
-	/* 660 */ { EMU_HL_POINTER, 0, 661, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 28080 },
-	/* 661 */ { EMU_HL_STRUCT, 0, 0, 1035, 4, { 16, 24, 16 }, { 4, 8, 4 }, 28094 },
-	/* 662 */ { EMU_HL_FUNCTION, 0, 1, 1405, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28106 },
-	/* 663 */ { EMU_HL_FUNCTION, 0, 8, 1411, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28176 },
-	/* 664 */ { EMU_HL_FUNCTION, 0, 33, 1412, 9, { 0, 0, 0 }, { 0, 0, 0 }, 28198 },
-	/* 665 */ { EMU_HL_FUNCTION, 0, 1, 1421, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28321 },
-	/* 666 */ { EMU_HL_FUNCTION, 0, 1, 1424, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28360 },
-	/* 667 */ { EMU_HL_FUNCTION, 0, 1, 1429, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28427 },
-	/* 668 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 28502 },
-	/* 669 */ { EMU_HL_FUNCTION, 0, 1, 1434, 9, { 0, 0, 0 }, { 0, 0, 0 }, 28520 },
-	/* 670 */ { EMU_HL_FUNCTION, 0, 1, 1443, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28627 },
-	/* 671 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 326, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 28692 },
-	/* 672 */ { EMU_HL_FUNCTION, 0, 8, 1447, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28714 },
-	/* 673 */ { EMU_HL_FUNCTION, 0, 33, 1448, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28735 },
-	/* 674 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 28803 },
-	/* 675 */ { EMU_HL_FUNCTION, 0, 1, 1451, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28831 },
-	/* 676 */ { EMU_HL_FUNCTION, 0, 33, 1454, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28884 },
-	/* 677 */ { EMU_HL_FUNCTION, 0, 1, 1461, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28918 },
-	/* 678 */ { EMU_HL_POINTER, 0, 679, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29064 },
-	/* 679 */ { EMU_HL_FUNCTION, 0, 1, 1455, 6, { 0, 0, 0 }, { 0, 0, 0 }, 29149 },
-	/* 680 */ { EMU_HL_POINTER, 0, 681, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29231 },
-	/* 681 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 29244 },
-	/* 682 */ { EMU_HL_POINTER, 0, 683, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29255 },
-	/* 683 */ { EMU_HL_STRUCT, 0, 0, 1039, 2, { 8, 16, 8 }, { 4, 8, 4 }, 29266 },
-	/* 684 */ { EMU_HL_FUNCTION, 0, 18, 1467, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29275 },
-	/* 685 */ { EMU_HL_FUNCTION, 0, 18, 1468, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29322 },
-	/* 686 */ { EMU_HL_FUNCTION, 0, 1, 1469, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29363 },
-	/* 687 */ { EMU_HL_FUNCTION, 0, 33, 1474, 0, { 0, 0, 0 }, { 0, 0, 0 }, 29445 },
-	/* 688 */ { EMU_HL_FUNCTION, 0, 60, 1474, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29457 },
-	/* 689 */ { EMU_HL_FUNCTION, 0, 33, 1475, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29498 },
-	/* 690 */ { EMU_HL_FUNCTION, 0, 33, 1477, 6, { 0, 0, 0 }, { 0, 0, 0 }, 29561 },
-	/* 691 */ { EMU_HL_POINTER, 0, 692, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29651 },
-	/* 692 */ { EMU_HL_STRUCT, 0, 0, 1041, 4, { 16, 32, 16 }, { 4, 8, 4 }, 29670 },
-	/* 693 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 29687 },
-	/* 694 */ { EMU_HL_FUNCTION, 0, 1, 1483, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29701 },
-	/* 695 */ { EMU_HL_FUNCTION, 0, 33, 1484, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29720 },
-	/* 696 */ { EMU_HL_FUNCTION, 0, 33, 1486, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29768 },
-	/* 697 */ { EMU_HL_FUNCTION, 0, 33, 1488, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29817 },
-	/* 698 */ { EMU_HL_FUNCTION, 0, 33, 1492, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29892 },
-	/* 699 */ { EMU_HL_FUNCTION, 0, 1, 1495, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29955 },
-	/* 700 */ { EMU_HL_FUNCTION, 0, 1, 1500, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30021 },
-	/* 701 */ { EMU_HL_POINTER, 0, 674, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30103 },
-	/* 702 */ { EMU_HL_FUNCTION, 0, 1, 1505, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30132 },
-	/* 703 */ { EMU_HL_FUNCTION, 0, 33, 1510, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30196 },
-	/* 704 */ { EMU_HL_FUNCTION, 0, 33, 1515, 4, { 0, 0, 0 }, { 0, 0, 0 }, 30269 },
-	/* 705 */ { EMU_HL_FUNCTION, 0, 8, 1519, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30339 },
-	/* 706 */ { EMU_HL_FUNCTION, 0, 33, 1520, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30351 },
-	/* 707 */ { EMU_HL_FUNCTION, 0, 33, 1522, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30405 },
-	/* 708 */ { EMU_HL_FUNCTION, 0, 33, 1525, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30446 },
-	/* 709 */ { EMU_HL_FUNCTION, 0, 33, 1527, 8, { 0, 0, 0 }, { 0, 0, 0 }, 30473 },
-	/* 710 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 711, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30572 },
-	/* 711 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 30584 },
-	/* 712 */ { EMU_HL_FUNCTION, 0, 33, 1535, 7, { 0, 0, 0 }, { 0, 0, 0 }, 30594 },
-	/* 713 */ { EMU_HL_POINTER, 0, 714, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30680 },
-	/* 714 */ { EMU_HL_STRUCT, 0, 0, 1045, 4, { 16, 24, 16 }, { 4, 8, 4 }, 30694 },
-	/* 715 */ { EMU_HL_FUNCTION, 0, 33, 1542, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30706 },
-	/* 716 */ { EMU_HL_FUNCTION, 0, 1, 1543, 6, { 0, 0, 0 }, { 0, 0, 0 }, 30720 },
-	/* 717 */ { EMU_HL_FUNCTION, 0, 174, 1549, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30789 },
-	/* 718 */ { EMU_HL_FUNCTION, 0, 1, 1550, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30810 },
-	/* 719 */ { EMU_HL_FUNCTION, 0, 1, 1553, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30848 },
-	/* 720 */ { EMU_HL_FUNCTION, 0, 1, 1558, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30914 },
-	/* 721 */ { EMU_HL_FUNCTION, 0, 1, 1563, 9, { 0, 0, 0 }, { 0, 0, 0 }, 30988 },
-	/* 722 */ { EMU_HL_FUNCTION, 0, 1, 1572, 4, { 0, 0, 0 }, { 0, 0, 0 }, 31094 },
-	/* 723 */ { EMU_HL_POINTER, 0, 352, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31158 },
-	/* 724 */ { EMU_HL_FUNCTION, 0, 1, 1576, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31166 },
-	/* 725 */ { EMU_HL_FUNCTION, 0, 1, 1578, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31184 },
-	/* 726 */ { EMU_HL_POINTER, 0, 727, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31209 },
-	/* 727 */ { EMU_HL_FUNCTION, 0, 33, 1581, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31249 },
-	/* 728 */ { EMU_HL_STRUCT, 0, 0, 1049, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31286 },
-	/* 729 */ { EMU_HL_STRUCT, 0, 0, 1051, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31296 },
-	/* 730 */ { EMU_HL_STRUCT, 0, 0, 1053, 7, { 28, 48, 28 }, { 4, 8, 4 }, 31308 },
-	/* 731 */ { EMU_HL_STRUCT, 0, 0, 1060, 15, { 56, 80, 56 }, { 4, 8, 4 }, 31328 },
-	/* 732 */ { EMU_HL_STRUCT, 0, 0, 1075, 26, { 80, 104, 80 }, { 4, 8, 4 }, 31357 },
-	/* 733 */ { EMU_HL_STRUCT, 0, 0, 1101, 9, { 36, 56, 36 }, { 4, 8, 4 }, 31385 },
-	/* 734 */ { EMU_HL_STRUCT, 0, 0, 1110, 11, { 44, 64, 44 }, { 4, 8, 4 }, 31412 },
-	/* 735 */ { EMU_HL_STRUCT, 0, 0, 1121, 15, { 60, 96, 60 }, { 4, 8, 4 }, 31439 },
-	/* 736 */ { EMU_HL_STRUCT, 0, 0, 1136, 13, { 56, 80, 56 }, { 4, 8, 4 }, 31461 },
-	/* 737 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 7, { 7, 7, 7 }, { 1, 1, 1 }, 31486 },
-	/* 738 */ { EMU_HL_STRUCT, 0, 0, 1149, 11, { 44, 64, 44 }, { 4, 8, 4 }, 31494 },
-	/* 739 */ { EMU_HL_UNION, 0, 0, 1160, 14, { 96, 192, 96 }, { 4, 8, 4 }, 31519 },
-	/* 740 */ { EMU_HL_STRUCT, 0, 0, 1174, 15, { 56, 88, 56 }, { 4, 8, 4 }, 31535 },
-	/* 741 */ { EMU_HL_STRUCT, 0, 0, 1189, 6, { 24, 48, 24 }, { 4, 8, 4 }, 31562 },
-	/* 742 */ { EMU_HL_STRUCT, 0, 0, 1195, 12, { 44, 80, 44 }, { 4, 8, 4 }, 31577 },
-	/* 743 */ { EMU_HL_STRUCT, 0, 0, 1207, 13, { 52, 88, 52 }, { 4, 8, 4 }, 31604 },
-	/* 744 */ { EMU_HL_STRUCT, 0, 0, 1220, 10, { 40, 80, 40 }, { 4, 8, 4 }, 31629 },
-	/* 745 */ { EMU_HL_STRUCT, 0, 0, 1230, 9, { 36, 72, 36 }, { 4, 8, 4 }, 31658 },
-	/* 746 */ { EMU_HL_STRUCT, 0, 0, 1239, 10, { 40, 80, 40 }, { 4, 8, 4 }, 31687 },
-	/* 747 */ { EMU_HL_STRUCT, 0, 0, 1249, 7, { 28, 56, 28 }, { 4, 8, 4 }, 31718 },
-	/* 748 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1256, 2, { 8, 8, 8 }, { 4, 4, 4 }, 31747 },
-	/* 749 */ { EMU_HL_STRUCT, 0, 0, 1260, 5, { 24, 40, 24 }, { 4, 8, 4 }, 31762 },
-	/* 750 */ { EMU_HL_STRUCT, 0, 0, 1258, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31780 },
-	/* 751 */ { EMU_HL_STRUCT, 0, 0, 1265, 4, { 16, 24, 16 }, { 4, 8, 4 }, 31794 },
-	/* 752 */ { EMU_HL_STRUCT, 0, 0, 1269, 9, { 48, 56, 48 }, { 4, 8, 4 }, 31809 },
-	/* 753 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 31829 },
-	/* 754 */ { EMU_HL_STRUCT, 0, 0, 1278, 6, { 28, 32, 28 }, { 4, 8, 4 }, 31836 },
-	/* 755 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1284, 4, { 16, 16, 16 }, { 4, 4, 4 }, 31854 },
-	/* 756 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1288, 3, { 12, 12, 12 }, { 4, 4, 4 }, 31871 },
-	/* 757 */ { EMU_HL_STRUCT, 0, 0, 1296, 10, { 40, 64, 40 }, { 4, 8, 4 }, 31890 },
-	/* 758 */ { EMU_HL_POINTER, 0, 759, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31907 },
-	/* 759 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1291, 5, { 20, 20, 20 }, { 4, 4, 4 }, 31925 },
-	/* 760 */ { EMU_HL_STRUCT, 0, 0, 1306, 12, { 48, 72, 48 }, { 4, 8, 4 }, 31941 },
-	/* 761 */ { EMU_HL_POINTER, 0, 762, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31962 },
-	/* 762 */ { EMU_HL_POINTER, 0, 748, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31980 },
-	/* 763 */ { EMU_HL_STRUCT, 0, 0, 1325, 22, { 140, 200, 140 }, { 4, 8, 4 }, 31997 },
-	/* 764 */ { EMU_HL_STRUCT, 0, 0, 1318, 3, { 12, 24, 12 }, { 4, 8, 4 }, 32011 },
-	/* 765 */ { EMU_HL_POINTER, 0, 753, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32027 },
-	/* 766 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1321, 4, { 16, 16, 16 }, { 4, 4, 4 }, 32036 },
-	/* 767 */ { EMU_HL_STRUCT, 0, 0, 1347, 13, { 60, 96, 60 }, { 4, 8, 4 }, 32052 },
-	/* 768 */ { EMU_HL_STRUCT, 0, 0, 1360, 23, { 136, 184, 136 }, { 4, 8, 4 }, 32063 },
-	/* 769 */ { EMU_HL_STRUCT, 0, 0, 1383, 10, { 40, 72, 40 }, { 4, 8, 4 }, 32076 },
-	/* 770 */ { EMU_HL_STRUCT, 0, 0, 1393, 14, { 56, 96, 56 }, { 4, 8, 4 }, 32092 },
-	/* 771 */ { EMU_HL_STRUCT, 0, 0, 1407, 19, { 92, 128, 92 }, { 4, 8, 4 }, 32114 },
-	/* 772 */ { EMU_HL_STRUCT, 0, 0, 1426, 26, { 168, 208, 168 }, { 4, 8, 4 }, 32129 },
-	/* 773 */ { EMU_HL_STRUCT, 0, 0, 1452, 24, { 152, 192, 152 }, { 4, 8, 4 }, 32149 },
-	/* 774 */ { EMU_HL_STRUCT, 0, 0, 1476, 12, { 48, 80, 48 }, { 4, 8, 4 }, 32169 },
-	/* 775 */ { EMU_HL_POINTER, 0, 776, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32181 },
-	/* 776 */ { EMU_HL_FUNCTION, 0, 1, 1584, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32220 },
-	/* 777 */ { EMU_HL_POINTER, 0, 778, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32256 },
-	/* 778 */ { EMU_HL_FUNCTION, 0, 33, 1587, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32328 },
-	/* 779 */ { EMU_HL_POINTER, 0, 780, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32397 },
-	/* 780 */ { EMU_HL_STRUCT, 0, 0, 1494, 4, { 16, 24, 16 }, { 4, 8, 4 }, 32436 },
-	/* 781 */ { EMU_HL_POINTER, 0, 782, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32473 },
-	/* 782 */ { EMU_HL_STRUCT, 0, 0, 1490, 4, { 16, 32, 16 }, { 4, 8, 4 }, 32491 },
-	/* 783 */ { EMU_HL_UNION, 0, 0, 1488, 2, { 4, 8, 4 }, { 4, 8, 4 }, 32507 },
-	/* 784 */ { EMU_HL_POINTER, 0, 785, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32567 },
-	/* 785 */ { EMU_HL_FUNCTION, 0, 33, 1590, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32640 },
-	/* 786 */ { EMU_HL_POINTER, 0, 787, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32710 },
-	/* 787 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1498, 3, { 12, 12, 12 }, { 4, 4, 4 }, 32750 },
-	/* 788 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 32788 },
-	/* 789 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 32806 },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 2, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1 /* int (struct _XDisplay *) */ },
+	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 26 /* int */ },
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30 /* struct _XDisplay * */ },
+	/* 3 */ { EMU_HL_STRUCT, EMU_HL_F_HOSTOWNED, 0, 39, 44, { 176, 296, 176 }, { 4, 8, 4 }, 49 /* struct _XDisplay */ },
+	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 66 /* struct _XExtData * */ },
+	/* 5 */ { EMU_HL_STRUCT, 0, 0, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 85 /* struct _XExtData */ },
+	/* 6 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 102 /* int (*)(struct _XExtData *) */ },
+	/* 7 */ { EMU_HL_FUNCTION, 0, 1, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 130 /* int (struct _XExtData *) */ },
+	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 155 /* char * */ },
+	/* 9 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 162 /* char */ },
+	/* 10 */ { EMU_HL_POINTER, 0, 11, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 167 /* struct _XPrivate * */ },
+	/* 11 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 186 /* struct _XPrivate */ },
+	/* 12 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 203 /* unsigned long */ },
+	/* 13 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 217 /* unsigned long (*)(struct _XDisplay *) */ },
+	/* 14 */ { EMU_HL_FUNCTION, 0, 12, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, 255 /* unsigned long (struct _XDisplay *) */ },
+	/* 15 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 290 /* ScreenFormat * */ },
+	/* 16 */ { EMU_HL_STRUCT, 0, 0, 4, 4, { 16, 24, 16 }, { 4, 8, 4 }, 305 /* ScreenFormat */ },
+	/* 17 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 318 /* unsigned int */ },
+	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 331 /* struct _XrmHashBucketRec * */ },
+	/* 19 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 358 /* struct _XrmHashBucketRec */ },
+	/* 20 */ { EMU_HL_POINTER, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 383 /* int (*)(struct _XDisplay *) */ },
+	/* 21 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 411 /* Screen * */ },
+	/* 22 */ { EMU_HL_STRUCT, 0, 0, 19, 20, { 80, 128, 80 }, { 4, 8, 4 }, 420 /* Screen */ },
+	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 427 /* Depth * */ },
+	/* 24 */ { EMU_HL_STRUCT, 0, 0, 16, 3, { 12, 16, 12 }, { 4, 8, 4 }, 435 /* Depth */ },
+	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 441 /* Visual * */ },
+	/* 26 */ { EMU_HL_STRUCT, 0, 0, 8, 8, { 32, 56, 32 }, { 4, 8, 4 }, 450 /* Visual */ },
+	/* 27 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 457 /* struct _XGC * */ },
+	/* 28 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 471 /* struct _XGC */ },
+	/* 29 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 483 /* long */ },
+	/* 30 */ { EMU_HL_FUNCTION, 0, 1, 8, 3, { 0, 0, 0 }, { 0, 0, 0 }, 488 /* int (struct _XDisplay *, void (*)(struct _XDisplay *, char *, int, int, char **), char *) */ },
+	/* 31 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 578 /* void (*)(struct _XDisplay *, char *, int, int, char **) */ },
+	/* 32 */ { EMU_HL_FUNCTION, 0, 33, 3, 5, { 0, 0, 0 }, { 0, 0, 0 }, 634 /* void (struct _XDisplay *, char *, int, int, char **) */ },
+	/* 33 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 687 /* void */ },
+	/* 34 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 692 /* char ** */ },
+	/* 35 */ { EMU_HL_FUNCTION, 0, 36, 11, 1, { 0, 0, 0 }, { 0, 0, 0 }, 700 /* XExtCodes *(struct _XDisplay *) */ },
+	/* 36 */ { EMU_HL_POINTER, 0, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 732 /* XExtCodes * */ },
+	/* 37 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 83, 4, { 16, 16, 16 }, { 4, 4, 4 }, 744 /* XExtCodes */ },
+	/* 38 */ { EMU_HL_FUNCTION, 0, 1, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, 754 /* int (struct _XDisplay *, XHostAddress *) */ },
+	/* 39 */ { EMU_HL_POINTER, 0, 40, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 795 /* XHostAddress * */ },
+	/* 40 */ { EMU_HL_STRUCT, 0, 0, 87, 3, { 12, 16, 12 }, { 4, 8, 4 }, 810 /* XHostAddress */ },
+	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 14, 3, { 0, 0, 0 }, { 0, 0, 0 }, 823 /* int (struct _XDisplay *, XHostAddress *, int) */ },
+	/* 42 */ { EMU_HL_FUNCTION, 0, 1, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 869 /* int (struct _XExtData **, struct _XExtData *) */ },
+	/* 43 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 915 /* struct _XExtData ** */ },
+	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 19, 2, { 0, 0, 0 }, { 0, 0, 0 }, 935 /* int (struct _XDisplay *, unsigned long) */ },
+	/* 45 */ { EMU_HL_FUNCTION, 0, 12, 21, 0, { 0, 0, 0 }, { 0, 0, 0 }, 975 /* unsigned long (void) */ },
+	/* 46 */ { EMU_HL_FUNCTION, 0, 47, 21, 0, { 0, 0, 0 }, { 0, 0, 0 }, 996 /* XClassHint *(void) */ },
+	/* 47 */ { EMU_HL_POINTER, 0, 48, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1015 /* XClassHint * */ },
+	/* 48 */ { EMU_HL_STRUCT, 0, 0, 90, 2, { 8, 16, 8 }, { 4, 8, 4 }, 1028 /* XClassHint */ },
+	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 21, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1039 /* int (struct _XDisplay *, unsigned long, XColor *) */ },
+	/* 50 */ { EMU_HL_POINTER, 0, 51, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1089 /* XColor * */ },
+	/* 51 */ { EMU_HL_STRUCT, 0, 0, 92, 6, { 12, 16, 12 }, { 4, 8, 4 }, 1098 /* XColor */ },
+	/* 52 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 1105 /* unsigned short */ },
+	/* 53 */ { EMU_HL_FUNCTION, 0, 1, 24, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1120 /* int (struct _XDisplay *, unsigned long, int, unsigned long *, unsigned int, unsigned long *, unsigned int) */ },
+	/* 54 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1227 /* unsigned long * */ },
+	/* 55 */ { EMU_HL_FUNCTION, 0, 1, 31, 11, { 0, 0, 0 }, { 0, 0, 0 }, 1243 /* int (struct _XDisplay *, unsigned long, int, unsigned long *, int, int, int, int, unsigned long *, unsigned long *, unsigned long *) */ },
+	/* 56 */ { EMU_HL_FUNCTION, 0, 57, 42, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1376 /* XIconSize *(void) */ },
+	/* 57 */ { EMU_HL_POINTER, 0, 58, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1394 /* XIconSize * */ },
+	/* 58 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 98, 6, { 24, 24, 24 }, { 4, 4, 4 }, 1406 /* XIconSize */ },
+	/* 59 */ { EMU_HL_FUNCTION, 0, 1, 42, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1416 /* int (struct _XDisplay *, unsigned long, const char *, XColor *, XColor *) */ },
+	/* 60 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 61, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1490 /* const char * */ },
+	/* 61 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1503 /* const char */ },
+	/* 62 */ { EMU_HL_FUNCTION, 0, 63, 47, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1514 /* XSizeHints *(void) */ },
+	/* 63 */ { EMU_HL_POINTER, 0, 64, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1533 /* XSizeHints * */ },
+	/* 64 */ { EMU_HL_STRUCT, 0, 0, 106, 16, { 72, 80, 72 }, { 4, 8, 4 }, 1546 /* XSizeHints */ },
+	/* 65 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 104, 2, { 8, 8, 8 }, { 4, 4, 4 }, 1557 /* struct XSizeHints::(unnamed at /usr/include/X11/Xutil.h:88:2) */ },
+	/* 66 */ { EMU_HL_FUNCTION, 0, 67, 47, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1619 /* XStandardColormap *(void) */ },
+	/* 67 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1645 /* XStandardColormap * */ },
+	/* 68 */ { EMU_HL_STRUCT, 0, 0, 122, 10, { 40, 80, 40 }, { 4, 8, 4 }, 1665 /* XStandardColormap */ },
+	/* 69 */ { EMU_HL_FUNCTION, 0, 70, 47, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1683 /* XWMHints *(void) */ },
+	/* 70 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1700 /* XWMHints * */ },
+	/* 71 */ { EMU_HL_STRUCT, 0, 0, 132, 9, { 36, 56, 36 }, { 4, 8, 4 }, 1711 /* XWMHints */ },
+	/* 72 */ { EMU_HL_FUNCTION, 0, 1, 47, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1720 /* int (struct _XDisplay *, int, unsigned long) */ },
+	/* 73 */ { EMU_HL_FUNCTION, 0, 8, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1765 /* char *(struct _XOC *) */ },
+	/* 74 */ { EMU_HL_POINTER, 0, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1787 /* struct _XOC * */ },
+	/* 75 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1801 /* struct _XOC */ },
+	/* 76 */ { EMU_HL_FUNCTION, 0, 1, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1813 /* int (struct _XDisplay *, int) */ },
+	/* 77 */ { EMU_HL_FUNCTION, 0, 12, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1843 /* unsigned long (struct _XDisplay *, int) */ },
+	/* 78 */ { EMU_HL_FUNCTION, 0, 12, 55, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1883 /* unsigned long (Screen *) */ },
+	/* 79 */ { EMU_HL_FUNCTION, 0, 1, 56, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1908 /* int (Screen *) */ },
+	/* 80 */ { EMU_HL_FUNCTION, 0, 1, 57, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1923 /* int (struct _XDisplay *, unsigned int, unsigned long, unsigned long) */ },
+	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 61, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1992 /* int (struct _XDisplay *, struct _XGC *, unsigned long, XGCValues *) */ },
+	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2060 /* XGCValues * */ },
+	/* 83 */ { EMU_HL_STRUCT, 0, 0, 141, 23, { 92, 128, 92 }, { 4, 8, 4 }, 2072 /* XGCValues */ },
+	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 65, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2082 /* int (struct _XDisplay *, unsigned long, XKeyboardControl *) */ },
+	/* 85 */ { EMU_HL_POINTER, 0, 86, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2142 /* XKeyboardControl * */ },
+	/* 86 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 164, 8, { 32, 32, 32 }, { 4, 4, 4 }, 2161 /* XKeyboardControl */ },
+	/* 87 */ { EMU_HL_FUNCTION, 0, 1, 68, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2178 /* int (struct _XDisplay *, int, int, unsigned long *, int) */ },
+	/* 88 */ { EMU_HL_FUNCTION, 0, 1, 73, 6, { 0, 0, 0 }, { 0, 0, 0 }, 2235 /* int (struct _XDisplay *, int, int, int, int, int) */ },
+	/* 89 */ { EMU_HL_FUNCTION, 0, 1, 79, 8, { 0, 0, 0 }, { 0, 0, 0 }, 2285 /* int (struct _XDisplay *, unsigned long, unsigned long, unsigned long, int, int, const unsigned char *, int) */ },
+	/* 90 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2393 /* const unsigned char * */ },
+	/* 91 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 2415 /* const unsigned char */ },
+	/* 92 */ { EMU_HL_FUNCTION, 0, 1, 87, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2435 /* int (struct _XDisplay *, unsigned long, int) */ },
+	/* 93 */ { EMU_HL_FUNCTION, 0, 1, 90, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2480 /* int (struct _XDisplay *, unsigned long, unsigned long, XSetWindowAttributes *) */ },
+	/* 94 */ { EMU_HL_POINTER, 0, 95, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2559 /* XSetWindowAttributes * */ },
+	/* 95 */ { EMU_HL_STRUCT, 0, 0, 172, 15, { 60, 112, 60 }, { 4, 8, 4 }, 2582 /* XSetWindowAttributes */ },
+	/* 96 */ { EMU_HL_FUNCTION, 0, 1, 97, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2603 /* int (struct _XDisplay *, union _XEvent *, int (*)(struct _XDisplay *, union _XEvent *, char *), char *) */ },
+	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2707 /* union _XEvent * */ },
+	/* 98 */ { EMU_HL_UNION, 0, 0, 488, 35, { 96, 192, 96 }, { 4, 8, 4 }, 2723 /* union _XEvent */ },
+	/* 99 */ { EMU_HL_STRUCT, 0, 0, 187, 5, { 20, 40, 20 }, { 4, 8, 4 }, 2737 /* XAnyEvent */ },
+	/* 100 */ { EMU_HL_STRUCT, 0, 0, 192, 15, { 60, 96, 60 }, { 4, 8, 4 }, 2747 /* XKeyEvent */ },
+	/* 101 */ { EMU_HL_STRUCT, 0, 0, 207, 15, { 60, 96, 60 }, { 4, 8, 4 }, 2757 /* XButtonEvent */ },
+	/* 102 */ { EMU_HL_STRUCT, 0, 0, 222, 15, { 60, 96, 60 }, { 4, 8, 4 }, 2770 /* XMotionEvent */ },
+	/* 103 */ { EMU_HL_STRUCT, 0, 0, 237, 17, { 68, 104, 68 }, { 4, 8, 4 }, 2783 /* XCrossingEvent */ },
+	/* 104 */ { EMU_HL_STRUCT, 0, 0, 254, 7, { 28, 48, 28 }, { 4, 8, 4 }, 2798 /* XFocusChangeEvent */ },
+	/* 105 */ { EMU_HL_STRUCT, 0, 0, 261, 10, { 40, 64, 40 }, { 4, 8, 4 }, 2816 /* XExposeEvent */ },
+	/* 106 */ { EMU_HL_STRUCT, 0, 0, 271, 12, { 48, 72, 48 }, { 4, 8, 4 }, 2829 /* XGraphicsExposeEvent */ },
+	/* 107 */ { EMU_HL_STRUCT, 0, 0, 283, 7, { 28, 48, 28 }, { 4, 8, 4 }, 2850 /* XNoExposeEvent */ },
+	/* 108 */ { EMU_HL_STRUCT, 0, 0, 290, 6, { 24, 48, 24 }, { 4, 8, 4 }, 2865 /* XVisibilityEvent */ },
+	/* 109 */ { EMU_HL_STRUCT, 0, 0, 296, 12, { 48, 72, 48 }, { 4, 8, 4 }, 2882 /* XCreateWindowEvent */ },
+	/* 110 */ { EMU_HL_STRUCT, 0, 0, 308, 6, { 24, 48, 24 }, { 4, 8, 4 }, 2901 /* XDestroyWindowEvent */ },
+	/* 111 */ { EMU_HL_STRUCT, 0, 0, 314, 7, { 28, 56, 28 }, { 4, 8, 4 }, 2921 /* XUnmapEvent */ },
+	/* 112 */ { EMU_HL_STRUCT, 0, 0, 321, 7, { 28, 56, 28 }, { 4, 8, 4 }, 2933 /* XMapEvent */ },
+	/* 113 */ { EMU_HL_STRUCT, 0, 0, 328, 6, { 24, 48, 24 }, { 4, 8, 4 }, 2943 /* XMapRequestEvent */ },
+	/* 114 */ { EMU_HL_STRUCT, 0, 0, 334, 10, { 40, 72, 40 }, { 4, 8, 4 }, 2960 /* XReparentEvent */ },
+	/* 115 */ { EMU_HL_STRUCT, 0, 0, 344, 13, { 52, 88, 52 }, { 4, 8, 4 }, 2975 /* XConfigureEvent */ },
+	/* 116 */ { EMU_HL_STRUCT, 0, 0, 357, 8, { 32, 56, 32 }, { 4, 8, 4 }, 2991 /* XGravityEvent */ },
+	/* 117 */ { EMU_HL_STRUCT, 0, 0, 365, 7, { 28, 48, 28 }, { 4, 8, 4 }, 3005 /* XResizeRequestEvent */ },
+	/* 118 */ { EMU_HL_STRUCT, 0, 0, 372, 14, { 56, 96, 56 }, { 4, 8, 4 }, 3025 /* XConfigureRequestEvent */ },
+	/* 119 */ { EMU_HL_STRUCT, 0, 0, 386, 7, { 28, 56, 28 }, { 4, 8, 4 }, 3048 /* XCirculateEvent */ },
+	/* 120 */ { EMU_HL_STRUCT, 0, 0, 393, 7, { 28, 56, 28 }, { 4, 8, 4 }, 3064 /* XCirculateRequestEvent */ },
+	/* 121 */ { EMU_HL_STRUCT, 0, 0, 400, 8, { 32, 64, 32 }, { 4, 8, 4 }, 3087 /* XPropertyEvent */ },
+	/* 122 */ { EMU_HL_STRUCT, 0, 0, 408, 7, { 28, 56, 28 }, { 4, 8, 4 }, 3102 /* XSelectionClearEvent */ },
+	/* 123 */ { EMU_HL_STRUCT, 0, 0, 415, 10, { 40, 80, 40 }, { 4, 8, 4 }, 3123 /* XSelectionRequestEvent */ },
+	/* 124 */ { EMU_HL_STRUCT, 0, 0, 425, 9, { 36, 72, 36 }, { 4, 8, 4 }, 3146 /* XSelectionEvent */ },
+	/* 125 */ { EMU_HL_STRUCT, 0, 0, 434, 8, { 32, 56, 32 }, { 4, 8, 4 }, 3162 /* XColormapEvent */ },
+	/* 126 */ { EMU_HL_STRUCT, 0, 0, 445, 8, { 48, 96, 48 }, { 4, 8, 4 }, 3177 /* XClientMessageEvent */ },
+	/* 127 */ { EMU_HL_UNION, 0, 0, 442, 3, { 20, 40, 20 }, { 4, 8, 4 }, 3197 /* union XClientMessageEvent::(unnamed at /usr/include/X11/Xlib.h:901:2) */ },
+	/* 128 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 20, { 20, 20, 20 }, { 1, 1, 1 }, 3267 /* char[20] */ },
+	/* 129 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 130, 0, 10, { 20, 20, 20 }, { 2, 2, 2 }, 3276 /* short[10] */ },
+	/* 130 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 3286 /* short */ },
+	/* 131 */ { EMU_HL_ARRAY, 0, 29, 0, 5, { 20, 40, 20 }, { 4, 8, 4 }, 3292 /* long[5] */ },
+	/* 132 */ { EMU_HL_STRUCT, 0, 0, 453, 8, { 32, 56, 32 }, { 4, 8, 4 }, 3300 /* XMappingEvent */ },
+	/* 133 */ { EMU_HL_STRUCT, 0, 0, 461, 7, { 20, 40, 20 }, { 4, 8, 4 }, 3314 /* XErrorEvent */ },
+	/* 134 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 3326 /* unsigned char */ },
+	/* 135 */ { EMU_HL_STRUCT, 0, 0, 468, 6, { 52, 72, 52 }, { 4, 8, 4 }, 3340 /* XKeymapEvent */ },
+	/* 136 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 32, { 32, 32, 32 }, { 1, 1, 1 }, 3353 /* char[32] */ },
+	/* 137 */ { EMU_HL_STRUCT, 0, 0, 474, 6, { 24, 40, 24 }, { 4, 8, 4 }, 3362 /* XGenericEvent */ },
+	/* 138 */ { EMU_HL_STRUCT, 0, 0, 480, 8, { 32, 56, 32 }, { 4, 8, 4 }, 3376 /* XGenericEventCookie */ },
+	/* 139 */ { EMU_HL_POINTER, 0, 33, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3396 /* void * */ },
+	/* 140 */ { EMU_HL_ARRAY, 0, 29, 0, 24, { 96, 192, 96 }, { 4, 8, 4 }, 3403 /* long[24] */ },
+	/* 141 */ { EMU_HL_POINTER, 0, 142, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3412 /* int (*)(struct _XDisplay *, union _XEvent *, char *) */ },
+	/* 142 */ { EMU_HL_FUNCTION, 0, 1, 94, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3465 /* int (struct _XDisplay *, union _XEvent *, char *) */ },
+	/* 143 */ { EMU_HL_FUNCTION, 0, 1, 101, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3515 /* int (struct _XDisplay *, long, union _XEvent *) */ },
+	/* 144 */ { EMU_HL_FUNCTION, 0, 1, 104, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3563 /* int (struct _XDisplay *, int, union _XEvent *) */ },
+	/* 145 */ { EMU_HL_FUNCTION, 0, 1, 107, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3610 /* int (struct _XDisplay *, unsigned long, int, union _XEvent *) */ },
+	/* 146 */ { EMU_HL_FUNCTION, 0, 1, 111, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3672 /* int (struct _XDisplay *, unsigned long, long, union _XEvent *) */ },
+	/* 147 */ { EMU_HL_FUNCTION, 0, 1, 115, 7, { 0, 0, 0 }, { 0, 0, 0 }, 3735 /* int (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, int) */ },
+	/* 148 */ { EMU_HL_FUNCTION, 0, 1, 122, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3818 /* int (struct _XRegion *, XRectangle *) */ },
+	/* 149 */ { EMU_HL_POINTER, 0, 150, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3856 /* struct _XRegion * */ },
+	/* 150 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3874 /* struct _XRegion */ },
+	/* 151 */ { EMU_HL_POINTER, 0, 152, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3890 /* XRectangle * */ },
+	/* 152 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 523, 4, { 8, 8, 8 }, { 2, 2, 2 }, 3903 /* XRectangle */ },
+	/* 153 */ { EMU_HL_FUNCTION, 0, 1, 124, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3914 /* int (struct _XIM *) */ },
+	/* 154 */ { EMU_HL_POINTER, 0, 155, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3934 /* struct _XIM * */ },
+	/* 155 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3948 /* struct _XIM */ },
+	/* 156 */ { EMU_HL_FUNCTION, 0, 1, 125, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3960 /* int (struct _XOM *) */ },
+	/* 157 */ { EMU_HL_POINTER, 0, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3980 /* struct _XOM * */ },
+	/* 158 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3994 /* struct _XOM */ },
+	/* 159 */ { EMU_HL_FUNCTION, 0, 1, 126, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4006 /* int (struct _XDisplay *, unsigned long, unsigned int, XWindowChanges *) */ },
+	/* 160 */ { EMU_HL_POINTER, 0, 161, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4078 /* XWindowChanges * */ },
+	/* 161 */ { EMU_HL_STRUCT, 0, 0, 527, 7, { 28, 40, 28 }, { 4, 8, 4 }, 4095 /* XWindowChanges */ },
+	/* 162 */ { EMU_HL_FUNCTION, 0, 1, 130, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4110 /* int (struct _XOC *) */ },
+	/* 163 */ { EMU_HL_FUNCTION, 0, 33, 131, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4130 /* void (unsigned long, unsigned long *, unsigned long *) */ },
+	/* 164 */ { EMU_HL_FUNCTION, 0, 1, 134, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4185 /* int (struct _XDisplay *, unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) */ },
+	/* 165 */ { EMU_HL_FUNCTION, 0, 1, 140, 10, { 0, 0, 0 }, { 0, 0, 0 }, 4285 /* int (struct _XDisplay *, unsigned long, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int) */ },
+	/* 166 */ { EMU_HL_FUNCTION, 0, 12, 150, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4403 /* unsigned long (struct _XDisplay *, unsigned long) */ },
+	/* 167 */ { EMU_HL_FUNCTION, 0, 1, 152, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4453 /* int (struct _XDisplay *, struct _XGC *, unsigned long, struct _XGC *) */ },
+	/* 168 */ { EMU_HL_FUNCTION, 0, 1, 156, 11, { 0, 0, 0 }, { 0, 0, 0 }, 4523 /* int (struct _XDisplay *, unsigned long, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int, unsigned long) */ },
+	/* 169 */ { EMU_HL_FUNCTION, 0, 12, 167, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4656 /* unsigned long (struct _XDisplay *, unsigned long, const char *, unsigned int, unsigned int) */ },
+	/* 170 */ { EMU_HL_FUNCTION, 0, 12, 172, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4748 /* unsigned long (struct _XDisplay *, unsigned long, Visual *, int) */ },
+	/* 171 */ { EMU_HL_FUNCTION, 0, 12, 176, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4813 /* unsigned long (struct _XDisplay *, unsigned int) */ },
+	/* 172 */ { EMU_HL_FUNCTION, 0, 74, 178, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4862 /* struct _XOC *(struct _XDisplay *, const char *, char ***, int *, char **) */ },
+	/* 173 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4936 /* char *** */ },
+	/* 174 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4945 /* int * */ },
+	/* 175 */ { EMU_HL_FUNCTION, 0, 27, 183, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4951 /* struct _XGC *(struct _XDisplay *, unsigned long, unsigned long, XGCValues *) */ },
+	/* 176 */ { EMU_HL_FUNCTION, 0, 12, 187, 7, { 0, 0, 0 }, { 0, 0, 0 }, 5028 /* unsigned long (struct _XDisplay *, unsigned long, unsigned long, unsigned int, unsigned int, const XColor *, const XColor *) */ },
+	/* 177 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 51, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5153 /* const XColor * */ },
+	/* 178 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 179, 194, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5168 /* struct _XIC *(struct _XIM *, ...) */ },
+	/* 179 */ { EMU_HL_POINTER, 0, 180, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5202 /* struct _XIC * */ },
+	/* 180 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5216 /* struct _XIC */ },
+	/* 181 */ { EMU_HL_FUNCTION, 0, 182, 210, 10, { 0, 0, 0 }, { 0, 0, 0 }, 5228 /* struct _XImage *(struct _XDisplay *, Visual *, unsigned int, int, int, char *, unsigned int, unsigned int, int, int) */ },
+	/* 182 */ { EMU_HL_POINTER, 0, 183, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5345 /* struct _XImage * */ },
+	/* 183 */ { EMU_HL_STRUCT, 0, 0, 540, 17, { 88, 136, 88 }, { 4, 8, 4 }, 5362 /* struct _XImage */ },
+	/* 184 */ { EMU_HL_STRUCT, 0, 0, 534, 6, { 24, 48, 24 }, { 4, 8, 4 }, 5377 /* struct funcs */ },
+	/* 185 */ { EMU_HL_POINTER, 0, 181, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5390 /* struct _XImage *(*)(struct _XDisplay *, Visual *, unsigned int, int, int, char *, unsigned int, unsigned int, int, int) */ },
+	/* 186 */ { EMU_HL_POINTER, 0, 187, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5510 /* int (*)(struct _XImage *) */ },
+	/* 187 */ { EMU_HL_FUNCTION, 0, 1, 195, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5536 /* int (struct _XImage *) */ },
+	/* 188 */ { EMU_HL_POINTER, 0, 189, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5559 /* unsigned long (*)(struct _XImage *, int, int) */ },
+	/* 189 */ { EMU_HL_FUNCTION, 0, 12, 196, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5605 /* unsigned long (struct _XImage *, int, int) */ },
+	/* 190 */ { EMU_HL_POINTER, 0, 191, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5648 /* int (*)(struct _XImage *, int, int, unsigned long) */ },
+	/* 191 */ { EMU_HL_FUNCTION, 0, 1, 199, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5699 /* int (struct _XImage *, int, int, unsigned long) */ },
+	/* 192 */ { EMU_HL_POINTER, 0, 193, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5747 /* struct _XImage *(*)(struct _XImage *, int, int, unsigned int, unsigned int) */ },
+	/* 193 */ { EMU_HL_FUNCTION, 0, 182, 203, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5823 /* struct _XImage *(struct _XImage *, int, int, unsigned int, unsigned int) */ },
+	/* 194 */ { EMU_HL_POINTER, 0, 195, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5896 /* int (*)(struct _XImage *, long) */ },
+	/* 195 */ { EMU_HL_FUNCTION, 0, 1, 208, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5928 /* int (struct _XImage *, long) */ },
+	/* 196 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 74, 220, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5957 /* struct _XOC *(struct _XOM *, ...) */ },
+	/* 197 */ { EMU_HL_FUNCTION, 0, 12, 221, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5991 /* unsigned long (struct _XDisplay *, unsigned long, unsigned int, unsigned int, unsigned int) */ },
+	/* 198 */ { EMU_HL_FUNCTION, 0, 12, 226, 7, { 0, 0, 0 }, { 0, 0, 0 }, 6083 /* unsigned long (struct _XDisplay *, unsigned long, unsigned long, XColor *, XColor *, unsigned int, unsigned int) */ },
+	/* 199 */ { EMU_HL_FUNCTION, 0, 12, 233, 8, { 0, 0, 0 }, { 0, 0, 0 }, 6196 /* unsigned long (struct _XDisplay *, unsigned long, char *, unsigned int, unsigned int, unsigned long, unsigned long, unsigned int) */ },
+	/* 200 */ { EMU_HL_FUNCTION, 0, 149, 241, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6326 /* struct _XRegion *(void) */ },
+	/* 201 */ { EMU_HL_FUNCTION, 0, 12, 241, 9, { 0, 0, 0 }, { 0, 0, 0 }, 6350 /* unsigned long (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned int, unsigned long, unsigned long) */ },
+	/* 202 */ { EMU_HL_FUNCTION, 0, 12, 250, 12, { 0, 0, 0 }, { 0, 0, 0 }, 6482 /* unsigned long (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned int, int, unsigned int, Visual *, unsigned long, XSetWindowAttributes *) */ },
+	/* 203 */ { EMU_HL_FUNCTION, 0, 27, 262, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6652 /* struct _XGC *(struct _XDisplay *, int) */ },
+	/* 204 */ { EMU_HL_FUNCTION, 0, 27, 264, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6691 /* struct _XGC *(Screen *) */ },
+	/* 205 */ { EMU_HL_FUNCTION, 0, 21, 265, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6715 /* Screen *(struct _XDisplay *) */ },
+	/* 206 */ { EMU_HL_FUNCTION, 0, 60, 266, 0, { 0, 0, 0 }, { 0, 0, 0 }, 6744 /* const char *(void) */ },
+	/* 207 */ { EMU_HL_FUNCTION, 0, 25, 266, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6763 /* Visual *(struct _XDisplay *, int) */ },
+	/* 208 */ { EMU_HL_FUNCTION, 0, 25, 268, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6797 /* Visual *(Screen *) */ },
+	/* 209 */ { EMU_HL_FUNCTION, 0, 1, 269, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6816 /* int (struct _XDisplay *, unsigned long, unsigned long) */ },
+	/* 210 */ { EMU_HL_FUNCTION, 0, 211, 272, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6871 /* XModifierKeymap *(XModifierKeymap *, unsigned char, int) */ },
+	/* 211 */ { EMU_HL_POINTER, 0, 212, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6928 /* XModifierKeymap * */ },
+	/* 212 */ { EMU_HL_STRUCT, 0, 0, 557, 2, { 8, 16, 8 }, { 4, 8, 4 }, 6946 /* XModifierKeymap */ },
+	/* 213 */ { EMU_HL_POINTER, 0, 134, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6962 /* unsigned char * */ },
+	/* 214 */ { EMU_HL_FUNCTION, 0, 33, 275, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6978 /* void (struct _XIC *) */ },
+	/* 215 */ { EMU_HL_FUNCTION, 0, 33, 276, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6999 /* void (struct _XOC *) */ },
+	/* 216 */ { EMU_HL_FUNCTION, 0, 1, 277, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7020 /* int (struct _XRegion *) */ },
+	/* 217 */ { EMU_HL_FUNCTION, 0, 1, 278, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7044 /* int (struct _XDisplay *, int *, int *) */ },
+	/* 218 */ { EMU_HL_FUNCTION, 0, 8, 281, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7083 /* char *(const char *) */ },
+	/* 219 */ { EMU_HL_FUNCTION, 0, 2, 282, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7104 /* struct _XDisplay *(struct _XIM *) */ },
+	/* 220 */ { EMU_HL_FUNCTION, 0, 2, 283, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7138 /* struct _XDisplay *(struct _XOM *) */ },
+	/* 221 */ { EMU_HL_FUNCTION, 0, 2, 284, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7172 /* struct _XDisplay *(Screen *) */ },
+	/* 222 */ { EMU_HL_FUNCTION, 0, 8, 285, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7201 /* char *(struct _XDisplay *) */ },
+	/* 223 */ { EMU_HL_FUNCTION, 0, 1, 286, 9, { 0, 0, 0 }, { 0, 0, 0 }, 7228 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int, int, int) */ },
+	/* 224 */ { EMU_HL_FUNCTION, 0, 1, 295, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7331 /* int (struct _XDisplay *, unsigned long, struct _XGC *, XArc *, int) */ },
+	/* 225 */ { EMU_HL_POINTER, 0, 226, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7399 /* XArc * */ },
+	/* 226 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 559, 6, { 12, 12, 12 }, { 2, 2, 2 }, 7406 /* XArc */ },
+	/* 227 */ { EMU_HL_FUNCTION, 0, 1, 300, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7411 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, const char *, int) */ },
+	/* 228 */ { EMU_HL_FUNCTION, 0, 1, 307, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7495 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, const XChar2b *, int) */ },
+	/* 229 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 230, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7582 /* const XChar2b * */ },
+	/* 230 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 565, 2, { 2, 2, 2 }, { 1, 1, 1 }, 7598 /* const XChar2b */ },
+	/* 231 */ { EMU_HL_FUNCTION, 0, 1, 314, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7612 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, int, int) */ },
+	/* 232 */ { EMU_HL_FUNCTION, 0, 1, 321, 6, { 0, 0, 0 }, { 0, 0, 0 }, 7687 /* int (struct _XDisplay *, unsigned long, struct _XGC *, XPoint *, int, int) */ },
+	/* 233 */ { EMU_HL_POINTER, 0, 234, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7762 /* XPoint * */ },
+	/* 234 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 567, 2, { 4, 4, 4 }, { 2, 2, 2 }, 7771 /* XPoint */ },
+	/* 235 */ { EMU_HL_FUNCTION, 0, 1, 327, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7778 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int) */ },
+	/* 236 */ { EMU_HL_FUNCTION, 0, 1, 332, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7843 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, unsigned int, unsigned int) */ },
+	/* 237 */ { EMU_HL_FUNCTION, 0, 1, 339, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7936 /* int (struct _XDisplay *, unsigned long, struct _XGC *, XRectangle *, int) */ },
+	/* 238 */ { EMU_HL_FUNCTION, 0, 1, 344, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8010 /* int (struct _XDisplay *, unsigned long, struct _XGC *, XSegment *, int) */ },
+	/* 239 */ { EMU_HL_POINTER, 0, 240, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8082 /* XSegment * */ },
+	/* 240 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 569, 4, { 8, 8, 8 }, { 2, 2, 2 }, 8093 /* XSegment */ },
+	/* 241 */ { EMU_HL_FUNCTION, 0, 1, 349, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8102 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XTextItem *, int) */ },
+	/* 242 */ { EMU_HL_POINTER, 0, 243, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8185 /* XTextItem * */ },
+	/* 243 */ { EMU_HL_STRUCT, 0, 0, 573, 4, { 16, 24, 16 }, { 4, 8, 4 }, 8197 /* XTextItem */ },
+	/* 244 */ { EMU_HL_FUNCTION, 0, 1, 356, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8207 /* int (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XTextItem16 *, int) */ },
+	/* 245 */ { EMU_HL_POINTER, 0, 246, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8292 /* XTextItem16 * */ },
+	/* 246 */ { EMU_HL_STRUCT, 0, 0, 577, 4, { 16, 24, 16 }, { 4, 8, 4 }, 8306 /* XTextItem16 */ },
+	/* 247 */ { EMU_HL_POINTER, 0, 230, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8318 /* XChar2b * */ },
+	/* 248 */ { EMU_HL_FUNCTION, 0, 43, 363, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8328 /* struct _XExtData **(XEDataObject) */ },
+	/* 249 */ { EMU_HL_UNION, 0, 0, 605, 6, { 4, 8, 4 }, { 4, 8, 4 }, 8362 /* XEDataObject */ },
+	/* 250 */ { EMU_HL_POINTER, 0, 251, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8375 /* XFontStruct * */ },
+	/* 251 */ { EMU_HL_STRUCT, 0, 0, 589, 16, { 80, 96, 80 }, { 4, 8, 4 }, 8389 /* XFontStruct */ },
+	/* 252 */ { EMU_HL_POINTER, 0, 253, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8401 /* XFontProp * */ },
+	/* 253 */ { EMU_HL_STRUCT, 0, 0, 581, 2, { 8, 16, 8 }, { 4, 8, 4 }, 8413 /* XFontProp */ },
+	/* 254 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 583, 6, { 12, 12, 12 }, { 2, 2, 2 }, 8423 /* XCharStruct */ },
+	/* 255 */ { EMU_HL_POINTER, 0, 254, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8435 /* XCharStruct * */ },
+	/* 256 */ { EMU_HL_FUNCTION, 0, 1, 364, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8449 /* int (struct _XRegion *, struct _XRegion *) */ },
+	/* 257 */ { EMU_HL_FUNCTION, 0, 29, 366, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8492 /* long (Screen *) */ },
+	/* 258 */ { EMU_HL_FUNCTION, 0, 29, 367, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8508 /* long (struct _XDisplay *) */ },
+	/* 259 */ { EMU_HL_FUNCTION, 0, 260, 368, 1, { 0, 0, 0 }, { 0, 0, 0 }, 8534 /* XFontSetExtents *(struct _XOC *) */ },
+	/* 260 */ { EMU_HL_POINTER, 0, 261, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8567 /* XFontSetExtents * */ },
+	/* 261 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 611, 2, { 16, 16, 16 }, { 2, 2, 2 }, 8585 /* XFontSetExtents */ },
+	/* 262 */ { EMU_HL_FUNCTION, 0, 8, 369, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8601 /* char *(struct _XDisplay *, int *, int) */ },
+	/* 263 */ { EMU_HL_FUNCTION, 0, 8, 372, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8640 /* char *(struct _XDisplay *, int *) */ },
+	/* 264 */ { EMU_HL_FUNCTION, 0, 1, 374, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8674 /* int (struct _XDisplay *, unsigned long, char **) */ },
+	/* 265 */ { EMU_HL_FUNCTION, 0, 1, 377, 7, { 0, 0, 0 }, { 0, 0, 0 }, 8723 /* int (struct _XDisplay *, unsigned long, struct _XGC *, XPoint *, int, int, int) */ },
+	/* 266 */ { EMU_HL_FUNCTION, 0, 1, 384, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8803 /* int (union _XEvent *, unsigned long) */ },
+	/* 267 */ { EMU_HL_FUNCTION, 0, 1, 386, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8840 /* int (struct _XDisplay *, unsigned long, int, char **) */ },
+	/* 268 */ { EMU_HL_FUNCTION, 0, 4, 390, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8894 /* struct _XExtData *(struct _XExtData **, int) */ },
+	/* 269 */ { EMU_HL_FUNCTION, 0, 33, 392, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8939 /* void (struct _XDisplay *, struct _XGC *) */ },
+	/* 270 */ { EMU_HL_FUNCTION, 0, 1, 394, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8980 /* int (struct _XOC *, XFontStruct ***, char ***) */ },
+	/* 271 */ { EMU_HL_POINTER, 0, 272, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9027 /* XFontStruct *** */ },
+	/* 272 */ { EMU_HL_POINTER, 0, 250, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9043 /* XFontStruct ** */ },
+	/* 273 */ { EMU_HL_FUNCTION, 0, 1, 397, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9058 /* int (void *) */ },
+	/* 274 */ { EMU_HL_FUNCTION, 0, 1, 398, 5, { 0, 0, 0 }, { 0, 0, 0 }, 9071 /* int (struct _XDisplay *, unsigned long, unsigned long *, int, unsigned long) */ },
+	/* 275 */ { EMU_HL_FUNCTION, 0, 33, 403, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9148 /* void (struct _XDisplay *, XGenericEventCookie *) */ },
+	/* 276 */ { EMU_HL_POINTER, 0, 138, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9197 /* XGenericEventCookie * */ },
+	/* 277 */ { EMU_HL_FUNCTION, 0, 1, 405, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9219 /* int (char **) */ },
+	/* 278 */ { EMU_HL_FUNCTION, 0, 1, 406, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9233 /* int (struct _XDisplay *, XFontStruct *) */ },
+	/* 279 */ { EMU_HL_FUNCTION, 0, 1, 408, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9273 /* int (char **, XFontStruct *, int) */ },
+	/* 280 */ { EMU_HL_FUNCTION, 0, 33, 411, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9307 /* void (struct _XDisplay *, struct _XOC *) */ },
+	/* 281 */ { EMU_HL_FUNCTION, 0, 1, 413, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9348 /* int (struct _XDisplay *, struct _XGC *) */ },
+	/* 282 */ { EMU_HL_FUNCTION, 0, 1, 415, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9388 /* int (XModifierKeymap *) */ },
+	/* 283 */ { EMU_HL_FUNCTION, 0, 33, 416, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9412 /* void (char **) */ },
+	/* 284 */ { EMU_HL_FUNCTION, 0, 1, 417, 0, { 0, 0, 0 }, { 0, 0, 0 }, 9427 /* int (void) */ },
+	/* 285 */ { EMU_HL_FUNCTION, 0, 12, 417, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9438 /* unsigned long (struct _XGC *) */ },
+	/* 286 */ { EMU_HL_FUNCTION, 0, 1, 418, 13, { 0, 0, 0 }, { 0, 0, 0 }, 9468 /* int (struct _XDisplay *, int, const char *, const char *, unsigned int, unsigned int, unsigned int, int, int, int *, int *, int *, int *) */ },
+	/* 287 */ { EMU_HL_FUNCTION, 0, 8, 431, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9606 /* char *(struct _XDisplay *, unsigned long) */ },
+	/* 288 */ { EMU_HL_FUNCTION, 0, 1, 433, 4, { 0, 0, 0 }, { 0, 0, 0 }, 9648 /* int (struct _XDisplay *, unsigned long *, int, char **) */ },
+	/* 289 */ { EMU_HL_FUNCTION, 0, 1, 437, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9704 /* int (struct _XDisplay *, unsigned long, XClassHint *) */ },
+	/* 290 */ { EMU_HL_FUNCTION, 0, 1, 440, 4, { 0, 0, 0 }, { 0, 0, 0 }, 9758 /* int (struct _XDisplay *, unsigned long, char ***, int *) */ },
+	/* 291 */ { EMU_HL_FUNCTION, 0, 8, 444, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9815 /* char *(struct _XDisplay *, const char *, const char *) */ },
+	/* 292 */ { EMU_HL_FUNCTION, 0, 1, 447, 6, { 0, 0, 0 }, { 0, 0, 0 }, 9870 /* int (struct _XDisplay *, const char *, const char *, const char *, char *, int) */ },
+	/* 293 */ { EMU_HL_FUNCTION, 0, 1, 453, 4, { 0, 0, 0 }, { 0, 0, 0 }, 9950 /* int (struct _XDisplay *, int, char *, int) */ },
+	/* 294 */ { EMU_HL_FUNCTION, 0, 1, 457, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9993 /* int (struct _XDisplay *, XGenericEventCookie *) */ },
+	/* 295 */ { EMU_HL_FUNCTION, 0, 34, 459, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10041 /* char **(struct _XDisplay *, int *) */ },
+	/* 296 */ { EMU_HL_FUNCTION, 0, 1, 461, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10076 /* int (XFontStruct *, unsigned long, unsigned long *) */ },
+	/* 297 */ { EMU_HL_FUNCTION, 0, 1, 464, 9, { 0, 0, 0 }, { 0, 0, 0 }, 10128 /* int (struct _XDisplay *, unsigned long, unsigned long *, int *, int *, unsigned int *, unsigned int *, unsigned int *, unsigned int *) */ },
+	/* 298 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10263 /* unsigned int * */ },
+	/* 299 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 473, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10278 /* char *(struct _XIC *, ...) */ },
+	/* 300 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 474, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10305 /* char *(struct _XIM *, ...) */ },
+	/* 301 */ { EMU_HL_FUNCTION, 0, 1, 475, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10332 /* int (struct _XDisplay *, unsigned long, XIconSize **, int *) */ },
+	/* 302 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10393 /* XIconSize ** */ },
+	/* 303 */ { EMU_HL_FUNCTION, 0, 182, 479, 8, { 0, 0, 0 }, { 0, 0, 0 }, 10406 /* struct _XImage *(struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned long, int) */ },
+	/* 304 */ { EMU_HL_FUNCTION, 0, 1, 487, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10516 /* int (struct _XDisplay *, unsigned long *, int *) */ },
+	/* 305 */ { EMU_HL_FUNCTION, 0, 1, 490, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10565 /* int (struct _XDisplay *, XKeyboardState *) */ },
+	/* 306 */ { EMU_HL_POINTER, 0, 307, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10608 /* XKeyboardState * */ },
+	/* 307 */ { EMU_HL_STRUCT, 0, 0, 613, 7, { 56, 64, 56 }, { 4, 8, 4 }, 10625 /* XKeyboardState */ },
+	/* 308 */ { EMU_HL_FUNCTION, 0, 54, 492, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10640 /* unsigned long *(struct _XDisplay *, unsigned char, int, int *) */ },
+	/* 309 */ { EMU_HL_FUNCTION, 0, 211, 496, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10703 /* XModifierKeymap *(struct _XDisplay *) */ },
+	/* 310 */ { EMU_HL_FUNCTION, 0, 311, 497, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10741 /* XTimeCoord *(struct _XDisplay *, unsigned long, unsigned long, unsigned long, int *) */ },
+	/* 311 */ { EMU_HL_POINTER, 0, 312, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10826 /* XTimeCoord * */ },
+	/* 312 */ { EMU_HL_STRUCT, 0, 0, 620, 3, { 8, 16, 8 }, { 4, 8, 4 }, 10839 /* XTimeCoord */ },
+	/* 313 */ { EMU_HL_FUNCTION, 0, 1, 502, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10850 /* int (struct _XDisplay *, unsigned long, XSizeHints *) */ },
+	/* 314 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 505, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10904 /* char *(struct _XOC *, ...) */ },
+	/* 315 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 8, 506, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10931 /* char *(struct _XOM *, ...) */ },
+	/* 316 */ { EMU_HL_FUNCTION, 0, 1, 507, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10958 /* int (struct _XDisplay *, int *, int *, int *) */ },
+	/* 317 */ { EMU_HL_FUNCTION, 0, 1, 511, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11004 /* int (struct _XDisplay *, unsigned char *, int) */ },
+	/* 318 */ { EMU_HL_FUNCTION, 0, 1, 514, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11051 /* int (struct _XDisplay *, unsigned long, XStandardColormap **, int *, unsigned long) */ },
+	/* 319 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11135 /* XStandardColormap ** */ },
+	/* 320 */ { EMU_HL_FUNCTION, 0, 1, 519, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11156 /* int (struct _XDisplay *, int *, int *, int *, int *) */ },
+	/* 321 */ { EMU_HL_FUNCTION, 0, 1, 524, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11209 /* int (struct _XDisplay *, unsigned long, XSizeHints *, unsigned long) */ },
+	/* 322 */ { EMU_HL_FUNCTION, 0, 1, 528, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11278 /* int (struct _XDisplay *, unsigned long, XStandardColormap *, unsigned long) */ },
+	/* 323 */ { EMU_HL_FUNCTION, 0, 182, 532, 11, { 0, 0, 0 }, { 0, 0, 0 }, 11354 /* struct _XImage *(struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int, unsigned long, int, struct _XImage *, int, int) */ },
+	/* 324 */ { EMU_HL_FUNCTION, 0, 1, 543, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11492 /* int (struct _XDisplay *, unsigned long, XTextProperty *, unsigned long) */ },
+	/* 325 */ { EMU_HL_POINTER, 0, 326, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11564 /* XTextProperty * */ },
+	/* 326 */ { EMU_HL_STRUCT, 0, 0, 623, 4, { 16, 32, 16 }, { 4, 8, 4 }, 11580 /* XTextProperty */ },
+	/* 327 */ { EMU_HL_FUNCTION, 0, 1, 547, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11594 /* int (struct _XDisplay *, unsigned long, unsigned long *) */ },
+	/* 328 */ { EMU_HL_FUNCTION, 0, 329, 550, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11651 /* XVisualInfo *(struct _XDisplay *, long, XVisualInfo *, int *) */ },
+	/* 329 */ { EMU_HL_POINTER, 0, 330, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11713 /* XVisualInfo * */ },
+	/* 330 */ { EMU_HL_STRUCT, 0, 0, 627, 10, { 40, 64, 40 }, { 4, 8, 4 }, 11727 /* XVisualInfo */ },
+	/* 331 */ { EMU_HL_FUNCTION, 0, 1, 554, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11739 /* int (struct _XDisplay *, unsigned long, XTextProperty *) */ },
+	/* 332 */ { EMU_HL_FUNCTION, 0, 1, 557, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11796 /* int (struct _XDisplay *, unsigned long, unsigned long **, int *) */ },
+	/* 333 */ { EMU_HL_POINTER, 0, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11861 /* unsigned long ** */ },
+	/* 334 */ { EMU_HL_FUNCTION, 0, 70, 561, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11878 /* XWMHints *(struct _XDisplay *, unsigned long) */ },
+	/* 335 */ { EMU_HL_FUNCTION, 0, 1, 563, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11924 /* int (struct _XDisplay *, unsigned long, XSizeHints *, long *) */ },
+	/* 336 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11986 /* long * */ },
+	/* 337 */ { EMU_HL_FUNCTION, 0, 1, 567, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11993 /* int (struct _XDisplay *, unsigned long, XSizeHints *, long *, unsigned long) */ },
+	/* 338 */ { EMU_HL_FUNCTION, 0, 1, 572, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12070 /* int (struct _XDisplay *, unsigned long, XWindowAttributes *) */ },
+	/* 339 */ { EMU_HL_POINTER, 0, 340, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12131 /* XWindowAttributes * */ },
+	/* 340 */ { EMU_HL_STRUCT, 0, 0, 637, 23, { 92, 136, 92 }, { 4, 8, 4 }, 12151 /* XWindowAttributes */ },
+	/* 341 */ { EMU_HL_FUNCTION, 0, 1, 575, 12, { 0, 0, 0 }, { 0, 0, 0 }, 12169 /* int (struct _XDisplay *, unsigned long, unsigned long, long, long, int, unsigned long, unsigned long *, int *, unsigned long *, unsigned long *, unsigned char **) */ },
+	/* 342 */ { EMU_HL_POINTER, 0, 213, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12332 /* unsigned char ** */ },
+	/* 343 */ { EMU_HL_FUNCTION, 0, 1, 587, 10, { 0, 0, 0 }, { 0, 0, 0 }, 12349 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned long, int, unsigned int, int, int, unsigned long, unsigned long) */ },
+	/* 344 */ { EMU_HL_FUNCTION, 0, 1, 597, 7, { 0, 0, 0 }, { 0, 0, 0 }, 12476 /* int (struct _XDisplay *, int, unsigned int, unsigned long, int, int, int) */ },
+	/* 345 */ { EMU_HL_FUNCTION, 0, 1, 604, 6, { 0, 0, 0 }, { 0, 0, 0 }, 12550 /* int (struct _XDisplay *, unsigned long, int, int, int, unsigned long) */ },
+	/* 346 */ { EMU_HL_FUNCTION, 0, 1, 610, 9, { 0, 0, 0 }, { 0, 0, 0 }, 12620 /* int (struct _XDisplay *, unsigned long, int, unsigned int, int, int, unsigned long, unsigned long, unsigned long) */ },
+	/* 347 */ { EMU_HL_FUNCTION, 0, 154, 619, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12734 /* struct _XIM *(struct _XIC *) */ },
+	/* 348 */ { EMU_HL_FUNCTION, 0, 36, 620, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12763 /* XExtCodes *(struct _XDisplay *, const char *) */ },
+	/* 349 */ { EMU_HL_FUNCTION, 0, 12, 622, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12809 /* unsigned long (struct _XDisplay *, const char *, int) */ },
+	/* 350 */ { EMU_HL_FUNCTION, 0, 1, 625, 5, { 0, 0, 0 }, { 0, 0, 0 }, 12863 /* int (struct _XDisplay *, char **, int, int, unsigned long *) */ },
+	/* 351 */ { EMU_HL_FUNCTION, 0, 1, 630, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12924 /* int (struct _XDisplay *, int **, int *) */ },
+	/* 352 */ { EMU_HL_POINTER, 0, 174, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12964 /* int ** */ },
+	/* 353 */ { EMU_HL_FUNCTION, 0, 1, 633, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12971 /* int (struct _XRegion *, struct _XRegion *, struct _XRegion *) */ },
+	/* 354 */ { EMU_HL_FUNCTION, 0, 12, 636, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13033 /* unsigned long (struct _XDisplay *, unsigned char, int) */ },
+	/* 355 */ { EMU_HL_FUNCTION, 0, 134, 639, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13088 /* unsigned char (struct _XDisplay *, unsigned long) */ },
+	/* 356 */ { EMU_HL_FUNCTION, 0, 8, 641, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13138 /* char *(unsigned long) */ },
+	/* 357 */ { EMU_HL_FUNCTION, 0, 174, 642, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13160 /* int *(struct _XDisplay *, int, int *) */ },
+	/* 358 */ { EMU_HL_FUNCTION, 0, 34, 645, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13198 /* char **(struct _XDisplay *, const char *, int, int *) */ },
+	/* 359 */ { EMU_HL_FUNCTION, 0, 34, 649, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13252 /* char **(struct _XDisplay *, const char *, int, int *, XFontStruct **) */ },
+	/* 360 */ { EMU_HL_FUNCTION, 0, 39, 654, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13322 /* XHostAddress *(struct _XDisplay *, int *, int *) */ },
+	/* 361 */ { EMU_HL_FUNCTION, 0, 54, 657, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13371 /* unsigned long *(struct _XDisplay *, unsigned long, int *) */ },
+	/* 362 */ { EMU_HL_FUNCTION, 0, 363, 660, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13429 /* XPixmapFormatValues *(struct _XDisplay *, int *) */ },
+	/* 363 */ { EMU_HL_POINTER, 0, 364, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13478 /* XPixmapFormatValues * */ },
+	/* 364 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 660, 3, { 12, 12, 12 }, { 4, 4, 4 }, 13500 /* XPixmapFormatValues */ },
+	/* 365 */ { EMU_HL_FUNCTION, 0, 12, 662, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13520 /* unsigned long (struct _XDisplay *, const char *) */ },
+	/* 366 */ { EMU_HL_FUNCTION, 0, 250, 664, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13569 /* XFontStruct *(struct _XDisplay *, const char *) */ },
+	/* 367 */ { EMU_HL_FUNCTION, 0, 8, 666, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13617 /* char *(struct _XIM *) */ },
+	/* 368 */ { EMU_HL_FUNCTION, 0, 8, 667, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13639 /* char *(struct _XOM *) */ },
+	/* 369 */ { EMU_HL_FUNCTION, 0, 33, 668, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13661 /* void (struct _XDisplay *) */ },
+	/* 370 */ { EMU_HL_FUNCTION, 0, 12, 669, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13687 /* unsigned long (XKeyEvent *, int) */ },
+	/* 371 */ { EMU_HL_POINTER, 0, 100, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13720 /* XKeyEvent * */ },
+	/* 372 */ { EMU_HL_FUNCTION, 0, 1, 671, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13732 /* int (XKeyEvent *, char *, int, unsigned long *, struct _XComposeStatus *) */ },
+	/* 373 */ { EMU_HL_POINTER, 0, 374, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13806 /* struct _XComposeStatus * */ },
+	/* 374 */ { EMU_HL_STRUCT, 0, 0, 663, 2, { 8, 16, 8 }, { 4, 8, 4 }, 13831 /* struct _XComposeStatus */ },
+	/* 375 */ { EMU_HL_FUNCTION, 0, 1, 676, 5, { 0, 0, 0 }, { 0, 0, 0 }, 13854 /* int (struct _XDisplay *, int, int, int, XVisualInfo *) */ },
+	/* 376 */ { EMU_HL_FUNCTION, 0, 1, 681, 6, { 0, 0, 0 }, { 0, 0, 0 }, 13909 /* int (struct _XDisplay *, unsigned long, int, int, unsigned int, unsigned int) */ },
+	/* 377 */ { EMU_HL_FUNCTION, 0, 1, 687, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13987 /* int (struct _XDisplay *, unsigned long, int, int) */ },
+	/* 378 */ { EMU_HL_FUNCTION, 0, 211, 691, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14037 /* XModifierKeymap *(int) */ },
+	/* 379 */ { EMU_HL_FUNCTION, 0, 1, 692, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14060 /* int (struct _XDisplay *, union _XEvent *) */ },
+	/* 380 */ { EMU_HL_FUNCTION, 0, 157, 694, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14102 /* struct _XOM *(struct _XOC *) */ },
+	/* 381 */ { EMU_HL_FUNCTION, 0, 1, 695, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14131 /* int (struct _XRegion *, int, int) */ },
+	/* 382 */ { EMU_HL_FUNCTION, 0, 2, 698, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14165 /* struct _XDisplay *(const char *) */ },
+	/* 383 */ { EMU_HL_FUNCTION, 0, 154, 699, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14198 /* struct _XIM *(struct _XDisplay *, struct _XrmHashBucketRec *, char *, char *) */ },
+	/* 384 */ { EMU_HL_FUNCTION, 0, 157, 703, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14276 /* struct _XOM *(struct _XDisplay *, struct _XrmHashBucketRec *, const char *, const char *) */ },
+	/* 385 */ { EMU_HL_FUNCTION, 0, 1, 707, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14366 /* int (struct _XDisplay *, unsigned long, const char *, XColor *) */ },
+	/* 386 */ { EMU_HL_FUNCTION, 0, 1, 711, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14430 /* int (const char *, int *, int *, unsigned int *, unsigned int *) */ },
+	/* 387 */ { EMU_HL_FUNCTION, 0, 149, 716, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14495 /* struct _XRegion *(XPoint *, int, int) */ },
+	/* 388 */ { EMU_HL_FUNCTION, 0, 33, 719, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14533 /* void (struct _XDisplay *, int) */ },
+	/* 389 */ { EMU_HL_FUNCTION, 0, 1, 721, 10, { 0, 0, 0 }, { 0, 0, 0 }, 14564 /* int (struct _XDisplay *, unsigned long, struct _XGC *, struct _XImage *, int, int, int, int, unsigned int, unsigned int) */ },
+	/* 390 */ { EMU_HL_FUNCTION, 0, 1, 731, 6, { 0, 0, 0 }, { 0, 0, 0 }, 14685 /* int (struct _XDisplay *, unsigned long, unsigned int, unsigned int, unsigned int *, unsigned int *) */ },
+	/* 391 */ { EMU_HL_FUNCTION, 0, 1, 737, 7, { 0, 0, 0 }, { 0, 0, 0 }, 14785 /* int (struct _XDisplay *, int, unsigned long, unsigned int, unsigned int, unsigned int *, unsigned int *) */ },
+	/* 392 */ { EMU_HL_FUNCTION, 0, 1, 744, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14890 /* int (struct _XDisplay *, unsigned long, XColor *, int) */ },
+	/* 393 */ { EMU_HL_FUNCTION, 0, 1, 748, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14945 /* int (struct _XDisplay *, const char *, int *, int *, int *) */ },
+	/* 394 */ { EMU_HL_FUNCTION, 0, 250, 753, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15005 /* XFontStruct *(struct _XDisplay *, unsigned long) */ },
+	/* 395 */ { EMU_HL_FUNCTION, 0, 1, 755, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15054 /* int (struct _XDisplay *, char *) */ },
+	/* 396 */ { EMU_HL_FUNCTION, 0, 1, 757, 9, { 0, 0, 0 }, { 0, 0, 0 }, 15087 /* int (struct _XDisplay *, unsigned long, unsigned long *, unsigned long *, int *, int *, int *, int *, unsigned int *) */ },
+	/* 397 */ { EMU_HL_FUNCTION, 0, 1, 766, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15205 /* int (struct _XDisplay *, unsigned long, const char *, int, int *, int *, int *, XCharStruct *) */ },
+	/* 398 */ { EMU_HL_FUNCTION, 0, 1, 774, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15300 /* int (struct _XDisplay *, unsigned long, const XChar2b *, int, int *, int *, int *, XCharStruct *) */ },
+	/* 399 */ { EMU_HL_FUNCTION, 0, 1, 782, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15398 /* int (struct _XDisplay *, unsigned long, unsigned long *, unsigned long *, unsigned long **, unsigned int *) */ },
+	/* 400 */ { EMU_HL_FUNCTION, 0, 1, 788, 8, { 0, 0, 0 }, { 0, 0, 0 }, 15506 /* int (struct _XDisplay *, unsigned long, const char *, unsigned int *, unsigned int *, unsigned long *, int *, int *) */ },
+	/* 401 */ { EMU_HL_FUNCTION, 0, 1, 796, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15623 /* int (const char *, unsigned int *, unsigned int *, unsigned char **, int *, int *) */ },
+	/* 402 */ { EMU_HL_FUNCTION, 0, 1, 802, 6, { 0, 0, 0 }, { 0, 0, 0 }, 15706 /* int (struct _XDisplay *, unsigned long, unsigned long *, int, const unsigned char *, int) */ },
+	/* 403 */ { EMU_HL_FUNCTION, 0, 1, 808, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15796 /* int (struct _XDisplay *, unsigned long, XColor *, XColor *) */ },
+	/* 404 */ { EMU_HL_FUNCTION, 0, 1, 812, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15856 /* int (struct _XDisplay *, unsigned long, int, unsigned int, XWindowChanges *) */ },
+	/* 405 */ { EMU_HL_FUNCTION, 0, 1, 817, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15933 /* int (struct _XRegion *, int, int, unsigned int, unsigned int) */ },
+	/* 406 */ { EMU_HL_FUNCTION, 0, 1, 822, 1, { 0, 0, 0 }, { 0, 0, 0 }, 15995 /* int (XMappingEvent *) */ },
+	/* 407 */ { EMU_HL_POINTER, 0, 132, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16017 /* XMappingEvent * */ },
+	/* 408 */ { EMU_HL_FUNCTION, 0, 1, 826, 6, { 0, 0, 0 }, { 0, 0, 0 }, 16033 /* int (struct _XDisplay *, struct _XrmHashBucketRec *, char *, char *, void (*)(struct _XDisplay *, char *, char *), char *) */ },
+	/* 409 */ { EMU_HL_POINTER, 0, 410, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 16156 /* void (*)(struct _XDisplay *, char *, char *) */ },
+	/* 410 */ { EMU_HL_FUNCTION, 0, 33, 823, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16201 /* void (struct _XDisplay *, char *, char *) */ },
+	/* 411 */ { EMU_HL_FUNCTION, 0, 33, 832, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16243 /* void (struct _XDisplay *, void (*)(struct _XDisplay *, char *, int, int, char **), char *) */ },
+	/* 412 */ { EMU_HL_FUNCTION, 0, 1, 835, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16334 /* int (struct _XDisplay *, unsigned long, unsigned long, int, int) */ },
+	/* 413 */ { EMU_HL_FUNCTION, 0, 1, 840, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16399 /* int (struct _XDisplay *, unsigned long, unsigned int, unsigned int) */ },
+	/* 414 */ { EMU_HL_FUNCTION, 0, 1, 844, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16467 /* int (struct _XDisplay *, unsigned long *, int) */ },
+	/* 415 */ { EMU_HL_FUNCTION, 0, 1, 847, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16514 /* int (struct _XDisplay *, unsigned long, unsigned long *, int, int) */ },
+	/* 416 */ { EMU_HL_FUNCTION, 0, 1, 852, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16581 /* int (struct _XDisplay *, unsigned long, int, const char *) */ },
+	/* 417 */ { EMU_HL_FUNCTION, 0, 21, 856, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16640 /* Screen *(struct _XDisplay *, int) */ },
+	/* 418 */ { EMU_HL_FUNCTION, 0, 8, 858, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16674 /* char *(Screen *) */ },
+	/* 419 */ { EMU_HL_FUNCTION, 0, 1, 859, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16691 /* int (struct _XDisplay *, unsigned long, long) */ },
+	/* 420 */ { EMU_HL_FUNCTION, 0, 1, 862, 5, { 0, 0, 0 }, { 0, 0, 0 }, 16737 /* int (struct _XDisplay *, unsigned long, int, long, union _XEvent *) */ },
+	/* 421 */ { EMU_HL_FUNCTION, 0, 20, 867, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16805 /* int (*(struct _XDisplay *, int (*)(struct _XDisplay *)))(struct _XDisplay *) */ },
+	/* 422 */ { EMU_HL_FUNCTION, 0, 1, 869, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16882 /* int (struct _XDisplay *, struct _XGC *, int) */ },
+	/* 423 */ { EMU_HL_FUNCTION, 0, 33, 872, 4, { 0, 0, 0 }, { 0, 0, 0 }, 16927 /* void (char *, int, char *, int) */ },
+	/* 424 */ { EMU_HL_FUNCTION, 0, 1, 876, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16959 /* int (struct _XDisplay *, struct _XGC *, unsigned long) */ },
+	/* 425 */ { EMU_HL_FUNCTION, 0, 1, 879, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17014 /* int (struct _XDisplay *, struct _XGC *, int, int) */ },
+	/* 426 */ { EMU_HL_FUNCTION, 0, 1, 883, 7, { 0, 0, 0 }, { 0, 0, 0 }, 17064 /* int (struct _XDisplay *, struct _XGC *, int, int, XRectangle *, int, int) */ },
+	/* 427 */ { EMU_HL_FUNCTION, 0, 1, 890, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17138 /* int (struct _XDisplay *, unsigned long, char **, int) */ },
+	/* 428 */ { EMU_HL_FUNCTION, 0, 1, 894, 5, { 0, 0, 0 }, { 0, 0, 0 }, 17192 /* int (struct _XDisplay *, struct _XGC *, int, const char *, int) */ },
+	/* 429 */ { EMU_HL_FUNCTION, 0, 430, 901, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17256 /* int (*(int (*)(struct _XDisplay *, XErrorEvent *)))(struct _XDisplay *, XErrorEvent *) */ },
+	/* 430 */ { EMU_HL_POINTER, 0, 431, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17343 /* int (*)(struct _XDisplay *, XErrorEvent *) */ },
+	/* 431 */ { EMU_HL_FUNCTION, 0, 1, 899, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17386 /* int (struct _XDisplay *, XErrorEvent *) */ },
+	/* 432 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17426 /* XErrorEvent * */ },
+	/* 433 */ { EMU_HL_FUNCTION, 0, 1, 902, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17440 /* int (struct _XDisplay *, char **, int) */ },
+	/* 434 */ { EMU_HL_FUNCTION, 0, 33, 907, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17479 /* void (struct _XDisplay *, void (*)(struct _XDisplay *, void *), void *) */ },
+	/* 435 */ { EMU_HL_POINTER, 0, 436, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 17551 /* void (*)(struct _XDisplay *, void *) */ },
+	/* 436 */ { EMU_HL_FUNCTION, 0, 33, 905, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17588 /* void (struct _XDisplay *, void *) */ },
+	/* 437 */ { EMU_HL_FUNCTION, 0, 20, 910, 1, { 0, 0, 0 }, { 0, 0, 0 }, 17622 /* int (*(int (*)(struct _XDisplay *)))(struct _XDisplay *) */ },
+	/* 438 */ { EMU_HL_FUNCTION, 0, 1, 911, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17679 /* int (struct _XDisplay *, unsigned long, const char *) */ },
+	/* 439 */ { EMU_HL_FUNCTION, 0, 1, 914, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17733 /* int (struct _XDisplay *, unsigned long, XIconSize *, int) */ },
+	/* 440 */ { EMU_HL_FUNCTION, 0, 1, 918, 4, { 0, 0, 0 }, { 0, 0, 0 }, 17791 /* int (struct _XDisplay *, unsigned long, int, unsigned long) */ },
+	/* 441 */ { EMU_HL_FUNCTION, 0, 1, 922, 6, { 0, 0, 0 }, { 0, 0, 0 }, 17851 /* int (struct _XDisplay *, struct _XGC *, unsigned int, int, int, int) */ },
+	/* 442 */ { EMU_HL_FUNCTION, 0, 1, 928, 2, { 0, 0, 0 }, { 0, 0, 0 }, 17920 /* int (struct _XDisplay *, XModifierKeymap *) */ },
+	/* 443 */ { EMU_HL_FUNCTION, 0, 1, 930, 3, { 0, 0, 0 }, { 0, 0, 0 }, 17964 /* int (struct _XDisplay *, const unsigned char *, int) */ },
+	/* 444 */ { EMU_HL_FUNCTION, 0, 33, 933, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18017 /* void (struct _XDisplay *, unsigned long, XStandardColormap *, int, unsigned long) */ },
+	/* 445 */ { EMU_HL_FUNCTION, 0, 1, 938, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18099 /* int (struct _XDisplay *, struct _XGC *, struct _XRegion *) */ },
+	/* 446 */ { EMU_HL_FUNCTION, 0, 1, 941, 5, { 0, 0, 0 }, { 0, 0, 0 }, 18158 /* int (struct _XDisplay *, int, int, int, int) */ },
+	/* 447 */ { EMU_HL_FUNCTION, 0, 1, 946, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18203 /* int (struct _XDisplay *, unsigned long, unsigned long, unsigned long) */ },
+	/* 448 */ { EMU_HL_FUNCTION, 0, 33, 950, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18273 /* void (struct _XDisplay *, unsigned long, XStandardColormap *, unsigned long) */ },
+	/* 449 */ { EMU_HL_FUNCTION, 0, 1, 954, 8, { 0, 0, 0 }, { 0, 0, 0 }, 18350 /* int (struct _XDisplay *, unsigned long, const char *, const char *, unsigned long, char **, int, XSizeHints *) */ },
+	/* 450 */ { EMU_HL_FUNCTION, 0, 1, 962, 6, { 0, 0, 0 }, { 0, 0, 0 }, 18461 /* int (struct _XDisplay *, struct _XGC *, unsigned long, unsigned long, int, unsigned long) */ },
+	/* 451 */ { EMU_HL_FUNCTION, 0, 33, 968, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18551 /* void (struct _XDisplay *, unsigned long, XTextProperty *, unsigned long) */ },
+	/* 452 */ { EMU_HL_FUNCTION, 0, 33, 972, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18624 /* void (struct _XDisplay *, unsigned long, XTextProperty *) */ },
+	/* 453 */ { EMU_HL_FUNCTION, 0, 1, 975, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18682 /* int (struct _XDisplay *, unsigned long, unsigned long *, int) */ },
+	/* 454 */ { EMU_HL_FUNCTION, 0, 1, 979, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18744 /* int (struct _XDisplay *, unsigned long, XWMHints *) */ },
+	/* 455 */ { EMU_HL_FUNCTION, 0, 33, 982, 3, { 0, 0, 0 }, { 0, 0, 0 }, 18796 /* void (struct _XDisplay *, unsigned long, XSizeHints *) */ },
+	/* 456 */ { EMU_HL_FUNCTION, 0, 33, 985, 9, { 0, 0, 0 }, { 0, 0, 0 }, 18851 /* void (struct _XDisplay *, unsigned long, XTextProperty *, XTextProperty *, char **, int, XSizeHints *, XWMHints *, XClassHint *) */ },
+	/* 457 */ { EMU_HL_FUNCTION, 0, 33, 994, 4, { 0, 0, 0 }, { 0, 0, 0 }, 18980 /* void (struct _XDisplay *, unsigned long, XSizeHints *, unsigned long) */ },
+	/* 458 */ { EMU_HL_FUNCTION, 0, 1, 998, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19050 /* int (struct _XDisplay *, unsigned long, unsigned int) */ },
+	/* 459 */ { EMU_HL_FUNCTION, 0, 1, 1001, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19104 /* int (struct _XDisplay *, const char *, int, int) */ },
+	/* 460 */ { EMU_HL_FUNCTION, 0, 1, 1005, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19153 /* int (struct _XDisplay *, const char *, int) */ },
+	/* 461 */ { EMU_HL_FUNCTION, 0, 1, 1008, 5, { 0, 0, 0 }, { 0, 0, 0 }, 19197 /* int (struct _XDisplay *, unsigned long, const char *, unsigned long, int) */ },
+	/* 462 */ { EMU_HL_FUNCTION, 0, 1, 1013, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19271 /* int (char **, int, XTextProperty *) */ },
+	/* 463 */ { EMU_HL_FUNCTION, 0, 12, 1016, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19307 /* unsigned long (const char *) */ },
+	/* 464 */ { EMU_HL_FUNCTION, 0, 20, 1017, 2, { 0, 0, 0 }, { 0, 0, 0 }, 19336 /* int (*(struct _XDisplay *, int))(struct _XDisplay *) */ },
+	/* 465 */ { EMU_HL_FUNCTION, 0, 1, 1019, 7, { 0, 0, 0 }, { 0, 0, 0 }, 19389 /* int (XFontStruct *, const char *, int, int *, int *, int *, XCharStruct *) */ },
+	/* 466 */ { EMU_HL_FUNCTION, 0, 1, 1026, 7, { 0, 0, 0 }, { 0, 0, 0 }, 19464 /* int (XFontStruct *, const XChar2b *, int, int *, int *, int *, XCharStruct *) */ },
+	/* 467 */ { EMU_HL_FUNCTION, 0, 1, 1033, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19542 /* int (XTextProperty *, char ***, int *) */ },
+	/* 468 */ { EMU_HL_FUNCTION, 0, 1, 1036, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19581 /* int (XFontStruct *, const char *, int) */ },
+	/* 469 */ { EMU_HL_FUNCTION, 0, 1, 1039, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19620 /* int (XFontStruct *, const XChar2b *, int) */ },
+	/* 470 */ { EMU_HL_FUNCTION, 0, 1, 1042, 8, { 0, 0, 0 }, { 0, 0, 0 }, 19662 /* int (struct _XDisplay *, unsigned long, unsigned long, int, int, int *, int *, unsigned long *) */ },
+	/* 471 */ { EMU_HL_FUNCTION, 0, 1, 1050, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19758 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned long) */ },
+	/* 472 */ { EMU_HL_FUNCTION, 0, 1, 1054, 4, { 0, 0, 0 }, { 0, 0, 0 }, 19826 /* int (struct _XDisplay *, int, unsigned int, unsigned long) */ },
+	/* 473 */ { EMU_HL_FUNCTION, 0, 1, 1058, 3, { 0, 0, 0 }, { 0, 0, 0 }, 19885 /* int (XRectangle *, struct _XRegion *, struct _XRegion *) */ },
+	/* 474 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 139, 1061, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19942 /* void *(int, ...) */ },
+	/* 475 */ { EMU_HL_FUNCTION, 0, 12, 1062, 1, { 0, 0, 0 }, { 0, 0, 0 }, 19959 /* unsigned long (Visual *) */ },
+	/* 476 */ { EMU_HL_FUNCTION, 0, 1, 1063, 11, { 0, 0, 0 }, { 0, 0, 0 }, 19984 /* int (struct _XDisplay *, int, const char *, const char *, unsigned int, XSizeHints *, int *, int *, int *, int *, int *) */ },
+	/* 477 */ { EMU_HL_FUNCTION, 0, 1, 1074, 9, { 0, 0, 0 }, { 0, 0, 0 }, 20105 /* int (struct _XDisplay *, unsigned long, unsigned long, int, int, unsigned int, unsigned int, int, int) */ },
+	/* 478 */ { EMU_HL_FUNCTION, 0, 1, 1083, 7, { 0, 0, 0 }, { 0, 0, 0 }, 20208 /* int (struct _XDisplay *, const char *, unsigned long, unsigned int, unsigned int, int, int) */ },
+	/* 479 */ { EMU_HL_FUNCTION, 0, 480, 1090, 3, { 0, 0, 0 }, { 0, 0, 0 }, 20300 /* struct _XkbDeviceLedInfo *(struct _XkbDeviceInfo *, unsigned int, unsigned int) */ },
+	/* 480 */ { EMU_HL_POINTER, 0, 481, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20380 /* struct _XkbDeviceLedInfo * */ },
+	/* 481 */ { EMU_HL_STRUCT, 0, 0, 674, 8, { 532, 664, 532 }, { 4, 8, 4 }, 20407 /* struct _XkbDeviceLedInfo */ },
+	/* 482 */ { EMU_HL_ARRAY, 0, 12, 0, 32, { 128, 256, 128 }, { 4, 8, 4 }, 20432 /* unsigned long[32] */ },
+	/* 483 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 484, 0, 32, { 384, 384, 384 }, { 4, 4, 4 }, 20450 /* struct _XkbIndicatorMapRec[32] */ },
+	/* 484 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 668, 6, { 12, 12, 12 }, { 4, 4, 4 }, 20481 /* struct _XkbIndicatorMapRec */ },
+	/* 485 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 665, 3, { 4, 4, 4 }, { 2, 2, 2 }, 20508 /* struct _XkbMods */ },
+	/* 486 */ { EMU_HL_POINTER, 0, 487, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20524 /* struct _XkbDeviceInfo * */ },
+	/* 487 */ { EMU_HL_STRUCT, 0, 0, 762, 13, { 40, 56, 40 }, { 4, 8, 4 }, 20548 /* struct _XkbDeviceInfo */ },
+	/* 488 */ { EMU_HL_POINTER, 0, 489, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 20570 /* union _XkbAction * */ },
+	/* 489 */ { EMU_HL_UNION, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 748, 14, { 8, 8, 8 }, { 1, 1, 1 }, 20589 /* union _XkbAction */ },
+	/* 490 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 682, 2, { 8, 8, 8 }, { 1, 1, 1 }, 20606 /* struct _XkbAnyAction */ },
+	/* 491 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 7, { 7, 7, 7 }, { 1, 1, 1 }, 20627 /* unsigned char[7] */ },
+	/* 492 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 684, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20644 /* struct _XkbModAction */ },
+	/* 493 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 690, 3, { 3, 3, 3 }, { 1, 1, 1 }, 20665 /* struct _XkbGroupAction */ },
+	/* 494 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 693, 8, { 8, 8, 8 }, { 1, 1, 1 }, 20688 /* struct _XkbISOAction */ },
+	/* 495 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 701, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20709 /* struct _XkbPtrAction */ },
+	/* 496 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 707, 4, { 4, 4, 4 }, { 1, 1, 1 }, 20730 /* struct _XkbPtrBtnAction */ },
+	/* 497 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 711, 4, { 4, 4, 4 }, { 1, 1, 1 }, 20754 /* struct _XkbPtrDfltAction */ },
+	/* 498 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 715, 3, { 3, 3, 3 }, { 1, 1, 1 }, 20779 /* struct _XkbSwitchScreenAction */ },
+	/* 499 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 718, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20809 /* struct _XkbCtrlsAction */ },
+	/* 500 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 724, 3, { 8, 8, 8 }, { 1, 1, 1 }, 20832 /* struct _XkbMessageAction */ },
+	/* 501 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 6, { 6, 6, 6 }, { 1, 1, 1 }, 20857 /* unsigned char[6] */ },
+	/* 502 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 727, 8, { 8, 8, 8 }, { 1, 1, 1 }, 20874 /* struct _XkbRedirectKeyAction */ },
+	/* 503 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 735, 5, { 5, 5, 5 }, { 1, 1, 1 }, 20903 /* struct _XkbDeviceBtnAction */ },
+	/* 504 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 740, 8, { 8, 8, 8 }, { 1, 1, 1 }, 20930 /* struct _XkbDeviceValuatorAction */ },
+	/* 505 */ { EMU_HL_FUNCTION, 0, 506, 1093, 5, { 0, 0, 0 }, { 0, 0, 0 }, 20962 /* struct _XkbKeyType *(struct _XkbDesc *, unsigned long, int, int, int) */ },
+	/* 506 */ { EMU_HL_POINTER, 0, 507, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21032 /* struct _XkbKeyType * */ },
+	/* 507 */ { EMU_HL_STRUCT, 0, 0, 778, 7, { 24, 40, 24 }, { 4, 8, 4 }, 21053 /* struct _XkbKeyType */ },
+	/* 508 */ { EMU_HL_POINTER, 0, 509, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21072 /* struct _XkbKTMapEntry * */ },
+	/* 509 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 775, 3, { 12, 12, 12 }, { 4, 4, 4 }, 21096 /* struct _XkbKTMapEntry */ },
+	/* 510 */ { EMU_HL_POINTER, 0, 485, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21118 /* struct _XkbMods * */ },
+	/* 511 */ { EMU_HL_POINTER, 0, 512, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21136 /* struct _XkbDesc * */ },
+	/* 512 */ { EMU_HL_STRUCT, 0, 0, 859, 12, { 40, 72, 40 }, { 4, 8, 4 }, 21154 /* struct _XkbDesc */ },
+	/* 513 */ { EMU_HL_POINTER, 0, 514, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21170 /* struct _XkbControls * */ },
+	/* 514 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 785, 22, { 84, 84, 84 }, { 4, 4, 4 }, 21192 /* struct _XkbControls */ },
+	/* 515 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 32, { 32, 32, 32 }, { 1, 1, 1 }, 21212 /* unsigned char[32] */ },
+	/* 516 */ { EMU_HL_POINTER, 0, 517, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21230 /* struct _XkbServerMapRec * */ },
+	/* 517 */ { EMU_HL_STRUCT, 0, 0, 809, 8, { 40, 64, 40 }, { 4, 8, 4 }, 21256 /* struct _XkbServerMapRec */ },
+	/* 518 */ { EMU_HL_POINTER, 0, 519, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21280 /* struct _XkbBehavior * */ },
+	/* 519 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 807, 2, { 2, 2, 2 }, { 1, 1, 1 }, 21302 /* struct _XkbBehavior */ },
+	/* 520 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21322 /* unsigned short * */ },
+	/* 521 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, 21339 /* unsigned char[16] */ },
+	/* 522 */ { EMU_HL_POINTER, 0, 523, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21357 /* struct _XkbClientMapRec * */ },
+	/* 523 */ { EMU_HL_STRUCT, 0, 0, 821, 8, { 24, 48, 24 }, { 4, 8, 4 }, 21383 /* struct _XkbClientMapRec */ },
+	/* 524 */ { EMU_HL_POINTER, 0, 525, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21407 /* struct _XkbSymMapRec * */ },
+	/* 525 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 817, 4, { 8, 8, 8 }, { 2, 2, 2 }, 21430 /* struct _XkbSymMapRec */ },
+	/* 526 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 134, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, 21451 /* unsigned char[4] */ },
+	/* 527 */ { EMU_HL_POINTER, 0, 528, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21468 /* struct _XkbIndicatorRec * */ },
+	/* 528 */ { EMU_HL_STRUCT, 0, 0, 829, 2, { 388, 392, 388 }, { 4, 8, 4 }, 21494 /* struct _XkbIndicatorRec */ },
+	/* 529 */ { EMU_HL_POINTER, 0, 530, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21518 /* struct _XkbNamesRec * */ },
+	/* 530 */ { EMU_HL_STRUCT, 0, 0, 834, 15, { 248, 496, 248 }, { 4, 8, 4 }, 21540 /* struct _XkbNamesRec */ },
+	/* 531 */ { EMU_HL_ARRAY, 0, 12, 0, 16, { 64, 128, 64 }, { 4, 8, 4 }, 21560 /* unsigned long[16] */ },
+	/* 532 */ { EMU_HL_ARRAY, 0, 12, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 21578 /* unsigned long[4] */ },
+	/* 533 */ { EMU_HL_POINTER, 0, 534, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21595 /* struct _XkbKeyNameRec * */ },
+	/* 534 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 831, 1, { 4, 4, 4 }, { 1, 1, 1 }, 21619 /* struct _XkbKeyNameRec */ },
+	/* 535 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, 21641 /* char[4] */ },
+	/* 536 */ { EMU_HL_POINTER, 0, 537, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21649 /* struct _XkbKeyAliasRec * */ },
+	/* 537 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 832, 2, { 8, 8, 8 }, { 1, 1, 1 }, 21674 /* struct _XkbKeyAliasRec */ },
+	/* 538 */ { EMU_HL_POINTER, 0, 539, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21697 /* struct _XkbCompatMapRec * */ },
+	/* 539 */ { EMU_HL_STRUCT, 0, 0, 855, 4, { 24, 32, 24 }, { 4, 8, 4 }, 21723 /* struct _XkbCompatMapRec */ },
+	/* 540 */ { EMU_HL_POINTER, 0, 541, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21747 /* struct _XkbSymInterpretRec * */ },
+	/* 541 */ { EMU_HL_STRUCT, 0, 0, 849, 6, { 16, 24, 16 }, { 4, 8, 4 }, 21776 /* struct _XkbSymInterpretRec */ },
+	/* 542 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 485, 0, 4, { 16, 16, 16 }, { 2, 2, 2 }, 21803 /* struct _XkbMods[4] */ },
+	/* 543 */ { EMU_HL_POINTER, 0, 544, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 21822 /* struct _XkbGeometry * */ },
+	/* 544 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 21844 /* struct _XkbGeometry */ },
+	/* 545 */ { EMU_HL_FUNCTION, 0, 1, 1098, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21864 /* int (struct _XkbDesc *, unsigned int, unsigned int) */ },
+	/* 546 */ { EMU_HL_FUNCTION, 0, 1, 1101, 2, { 0, 0, 0 }, { 0, 0, 0 }, 21916 /* int (struct _XkbDesc *, unsigned int) */ },
+	/* 547 */ { EMU_HL_FUNCTION, 0, 486, 1103, 3, { 0, 0, 0 }, { 0, 0, 0 }, 21954 /* struct _XkbDeviceInfo *(unsigned int, unsigned int, unsigned int) */ },
+	/* 548 */ { EMU_HL_FUNCTION, 0, 1, 1106, 1, { 0, 0, 0 }, { 0, 0, 0 }, 22020 /* int (struct _XkbDesc *) */ },
+	/* 549 */ { EMU_HL_FUNCTION, 0, 511, 1107, 0, { 0, 0, 0 }, { 0, 0, 0 }, 22044 /* struct _XkbDesc *(void) */ },
+	/* 550 */ { EMU_HL_FUNCTION, 0, 1, 1107, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22068 /* int (struct _XkbDesc *, unsigned int, int, int) */ },
+	/* 551 */ { EMU_HL_FUNCTION, 0, 1, 1111, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22116 /* int (struct _XkbDesc *, unsigned char, struct _XkbChanges *) */ },
+	/* 552 */ { EMU_HL_POINTER, 0, 553, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22177 /* struct _XkbChanges * */ },
+	/* 553 */ { EMU_HL_STRUCT, 0, 0, 910, 7, { 80, 88, 80 }, { 4, 8, 4 }, 22198 /* struct _XkbChanges */ },
+	/* 554 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 871, 19, { 22, 22, 22 }, { 2, 2, 2 }, 22217 /* struct _XkbMapChanges */ },
+	/* 555 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 890, 3, { 12, 12, 12 }, { 4, 4, 4 }, 22239 /* struct _XkbControlsChanges */ },
+	/* 556 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 893, 2, { 8, 8, 8 }, { 4, 4, 4 }, 22266 /* struct _XkbIndicatorChanges */ },
+	/* 557 */ { EMU_HL_STRUCT, 0, 0, 895, 12, { 24, 32, 24 }, { 4, 8, 4 }, 22294 /* struct _XkbNameChanges */ },
+	/* 558 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 907, 3, { 6, 6, 6 }, { 2, 2, 2 }, 22317 /* struct _XkbCompatChanges */ },
+	/* 559 */ { EMU_HL_FUNCTION, 0, 1, 1114, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22342 /* int (struct _XkbDesc *, unsigned int, struct _XkbChanges *) */ },
+	/* 560 */ { EMU_HL_FUNCTION, 0, 1, 1117, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22402 /* int (struct _XDisplay *, struct _XkbDeviceInfo *, struct _XkbDeviceChanges *) */ },
+	/* 561 */ { EMU_HL_POINTER, 0, 562, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22480 /* struct _XkbDeviceChanges * */ },
+	/* 562 */ { EMU_HL_STRUCT, 0, 0, 921, 4, { 20, 24, 20 }, { 4, 8, 4 }, 22507 /* struct _XkbDeviceChanges */ },
+	/* 563 */ { EMU_HL_STRUCT, 0, 0, 917, 4, { 12, 16, 12 }, { 4, 8, 4 }, 22532 /* struct _XkbDeviceLedChanges */ },
+	/* 564 */ { EMU_HL_POINTER, 0, 563, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22560 /* struct _XkbDeviceLedChanges * */ },
+	/* 565 */ { EMU_HL_FUNCTION, 0, 1, 1120, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22590 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned int) */ },
+	/* 566 */ { EMU_HL_FUNCTION, 0, 1, 1124, 4, { 0, 0, 0 }, { 0, 0, 0 }, 22657 /* int (struct _XkbDesc *, int, int, struct _XkbChanges *) */ },
+	/* 567 */ { EMU_HL_FUNCTION, 0, 1, 1128, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22713 /* int (struct _XDisplay *, struct _XkbDesc *, struct _XkbMapChanges *) */ },
+	/* 568 */ { EMU_HL_POINTER, 0, 554, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22782 /* struct _XkbMapChanges * */ },
+	/* 569 */ { EMU_HL_FUNCTION, 0, 1, 1131, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22806 /* int (struct _XDisplay *, struct _XkbDesc *, struct _XkbNameChanges *) */ },
+	/* 570 */ { EMU_HL_POINTER, 0, 557, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 22876 /* struct _XkbNameChanges * */ },
+	/* 571 */ { EMU_HL_FUNCTION, 0, 1, 1134, 6, { 0, 0, 0 }, { 0, 0, 0 }, 22901 /* int (struct _XkbDesc *, int, int, unsigned int, int *, struct _XkbMapChanges *) */ },
+	/* 572 */ { EMU_HL_FUNCTION, 0, 1, 1140, 3, { 0, 0, 0 }, { 0, 0, 0 }, 22981 /* int (struct _XkbDesc *, struct _XkbKeyType *, unsigned char *) */ },
+	/* 573 */ { EMU_HL_FUNCTION, 0, 1, 1143, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23044 /* int (struct _XkbKeyType *, struct _XkbKeyType *) */ },
+	/* 574 */ { EMU_HL_FUNCTION, 0, 1, 1145, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23093 /* int (struct _XkbKeyType *, struct _XkbKeyType *, int) */ },
+	/* 575 */ { EMU_HL_FUNCTION, 0, 1, 1148, 7, { 0, 0, 0 }, { 0, 0, 0 }, 23147 /* int (struct _XDisplay *, unsigned long, int, int, int, int, unsigned long) */ },
+	/* 576 */ { EMU_HL_FUNCTION, 0, 33, 1155, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23222 /* void (struct _XkbDesc *, unsigned int, int) */ },
+	/* 577 */ { EMU_HL_FUNCTION, 0, 33, 1158, 1, { 0, 0, 0 }, { 0, 0, 0 }, 23266 /* void (struct _XkbComponentList *) */ },
+	/* 578 */ { EMU_HL_POINTER, 0, 579, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23300 /* struct _XkbComponentList * */ },
+	/* 579 */ { EMU_HL_STRUCT, 0, 0, 927, 12, { 48, 72, 48 }, { 4, 8, 4 }, 23327 /* struct _XkbComponentList */ },
+	/* 580 */ { EMU_HL_POINTER, 0, 581, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 23352 /* struct _XkbComponentName * */ },
+	/* 581 */ { EMU_HL_STRUCT, 0, 0, 925, 2, { 8, 16, 8 }, { 4, 8, 4 }, 23379 /* struct _XkbComponentName */ },
+	/* 582 */ { EMU_HL_FUNCTION, 0, 33, 1159, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23404 /* void (struct _XkbDeviceInfo *, unsigned int, int) */ },
+	/* 583 */ { EMU_HL_FUNCTION, 0, 33, 1162, 1, { 0, 0, 0 }, { 0, 0, 0 }, 23454 /* void (struct _XkbDesc *) */ },
+	/* 584 */ { EMU_HL_FUNCTION, 0, 1, 1163, 4, { 0, 0, 0 }, { 0, 0, 0 }, 23479 /* int (struct _XDisplay *, unsigned int, unsigned int *, unsigned int *) */ },
+	/* 585 */ { EMU_HL_FUNCTION, 0, 1, 1167, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23550 /* int (struct _XDisplay *, unsigned int *, unsigned int *) */ },
+	/* 586 */ { EMU_HL_FUNCTION, 0, 1, 1170, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23607 /* int (struct _XDisplay *, unsigned int, struct _XkbDesc *) */ },
+	/* 587 */ { EMU_HL_FUNCTION, 0, 1, 1173, 3, { 0, 0, 0 }, { 0, 0, 0 }, 23665 /* int (struct _XDisplay *, unsigned long, struct _XkbDesc *) */ },
+	/* 588 */ { EMU_HL_FUNCTION, 0, 1, 1176, 2, { 0, 0, 0 }, { 0, 0, 0 }, 23724 /* int (struct _XDisplay *, int *) */ },
+	/* 589 */ { EMU_HL_FUNCTION, 0, 1, 1178, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23756 /* int (struct _XDisplay *, struct _XkbDeviceInfo *, int, unsigned int, unsigned int) */ },
+	/* 590 */ { EMU_HL_FUNCTION, 0, 486, 1183, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23839 /* struct _XkbDeviceInfo *(struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned int) */ },
+	/* 591 */ { EMU_HL_FUNCTION, 0, 1, 1188, 5, { 0, 0, 0 }, { 0, 0, 0 }, 23939 /* int (struct _XDisplay *, struct _XkbDeviceInfo *, unsigned int, unsigned int, unsigned int) */ },
+	/* 592 */ { EMU_HL_FUNCTION, 0, 1, 1193, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24031 /* int (struct _XDisplay *, unsigned int, unsigned int *) */ },
+	/* 593 */ { EMU_HL_FUNCTION, 0, 1, 1196, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24086 /* int (struct _XDisplay *, unsigned int, unsigned int, struct _XkbDesc *) */ },
+	/* 594 */ { EMU_HL_FUNCTION, 0, 511, 1200, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24158 /* struct _XkbDesc *(struct _XDisplay *, unsigned int, unsigned int) */ },
+	/* 595 */ { EMU_HL_FUNCTION, 0, 511, 1203, 6, { 0, 0, 0 }, { 0, 0, 0 }, 24224 /* struct _XkbDesc *(struct _XDisplay *, unsigned int, struct _XkbComponentNames *, unsigned int, unsigned int, int) */ },
+	/* 596 */ { EMU_HL_POINTER, 0, 597, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24338 /* struct _XkbComponentNames * */ },
+	/* 597 */ { EMU_HL_STRUCT, 0, 0, 939, 6, { 24, 48, 24 }, { 4, 8, 4 }, 24366 /* struct _XkbComponentNames */ },
+	/* 598 */ { EMU_HL_FUNCTION, 0, 1, 1209, 9, { 0, 0, 0 }, { 0, 0, 0 }, 24392 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned long, int *, int *, struct _XkbIndicatorMapRec *, int *) */ },
+	/* 599 */ { EMU_HL_POINTER, 0, 484, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24525 /* struct _XkbIndicatorMapRec * */ },
+	/* 600 */ { EMU_HL_FUNCTION, 0, 1, 1218, 6, { 0, 0, 0 }, { 0, 0, 0 }, 24554 /* int (struct _XDisplay *, unsigned long, int *, int *, struct _XkbIndicatorMapRec *, int *) */ },
+	/* 601 */ { EMU_HL_FUNCTION, 0, 1, 1224, 2, { 0, 0, 0 }, { 0, 0, 0 }, 24645 /* int (struct _XDisplay *, unsigned int *) */ },
+	/* 602 */ { EMU_HL_FUNCTION, 0, 1, 1226, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24686 /* int (struct _XDisplay *, unsigned int, struct _XkbStateRec *) */ },
+	/* 603 */ { EMU_HL_POINTER, 0, 604, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 24748 /* struct _XkbStateRec * */ },
+	/* 604 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 945, 14, { 18, 18, 18 }, { 2, 2, 2 }, 24770 /* struct _XkbStateRec */ },
+	/* 605 */ { EMU_HL_FUNCTION, 0, 17, 1229, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24790 /* unsigned int (struct _XDisplay *) */ },
+	/* 606 */ { EMU_HL_FUNCTION, 0, 1, 1230, 1, { 0, 0, 0 }, { 0, 0, 0 }, 24824 /* int (int) */ },
+	/* 607 */ { EMU_HL_FUNCTION, 0, 1, 1231, 3, { 0, 0, 0 }, { 0, 0, 0 }, 24834 /* int (struct _XkbDesc *, unsigned int, int) */ },
+	/* 608 */ { EMU_HL_FUNCTION, 0, 1, 1234, 6, { 0, 0, 0 }, { 0, 0, 0 }, 24877 /* int (struct _XkbDesc *, int, unsigned long *, unsigned int, int *, unsigned long *) */ },
+	/* 609 */ { EMU_HL_FUNCTION, 0, 12, 1240, 4, { 0, 0, 0 }, { 0, 0, 0 }, 24961 /* unsigned long (struct _XDisplay *, unsigned char, int, int) */ },
+	/* 610 */ { EMU_HL_FUNCTION, 0, 17, 1244, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25021 /* unsigned int (struct _XDisplay *, unsigned long) */ },
+	/* 611 */ { EMU_HL_FUNCTION, 0, 1, 1246, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25070 /* int (struct _XDisplay *, unsigned int, unsigned int) */ },
+	/* 612 */ { EMU_HL_FUNCTION, 0, 1, 1249, 2, { 0, 0, 0 }, { 0, 0, 0 }, 25123 /* int (int *, int *) */ },
+	/* 613 */ { EMU_HL_FUNCTION, 0, 578, 1251, 4, { 0, 0, 0 }, { 0, 0, 0 }, 25142 /* struct _XkbComponentList *(struct _XDisplay *, unsigned int, struct _XkbComponentNames *, int *) */ },
+	/* 614 */ { EMU_HL_FUNCTION, 0, 1, 1255, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25239 /* int (struct _XDisplay *, unsigned long, unsigned int, char *, int, int *) */ },
+	/* 615 */ { EMU_HL_FUNCTION, 0, 1, 1261, 5, { 0, 0, 0 }, { 0, 0, 0 }, 25313 /* int (struct _XDisplay *, unsigned char, unsigned int, unsigned int *, unsigned long *) */ },
+	/* 616 */ { EMU_HL_FUNCTION, 0, 33, 1266, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25400 /* void (struct _XkbControlsChanges *, struct _XkbControlsNotify *, unsigned int) */ },
+	/* 617 */ { EMU_HL_POINTER, 0, 555, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25479 /* struct _XkbControlsChanges * */ },
+	/* 618 */ { EMU_HL_POINTER, 0, 619, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25508 /* struct _XkbControlsNotify * */ },
+	/* 619 */ { EMU_HL_STRUCT, 0, 0, 959, 15, { 48, 72, 48 }, { 4, 8, 4 }, 25536 /* struct _XkbControlsNotify */ },
+	/* 620 */ { EMU_HL_FUNCTION, 0, 33, 1269, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25562 /* void (struct _XkbDeviceChanges *, struct _XkbExtensionDeviceNotify *, unsigned int) */ },
+	/* 621 */ { EMU_HL_POINTER, 0, 622, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25646 /* struct _XkbExtensionDeviceNotify * */ },
+	/* 622 */ { EMU_HL_STRUCT, 0, 0, 974, 16, { 64, 88, 64 }, { 4, 8, 4 }, 25681 /* struct _XkbExtensionDeviceNotify */ },
+	/* 623 */ { EMU_HL_FUNCTION, 0, 33, 1272, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25714 /* void (struct _XkbMapChanges *, struct _XkbMapNotifyEvent *, unsigned int) */ },
+	/* 624 */ { EMU_HL_POINTER, 0, 625, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25788 /* struct _XkbMapNotifyEvent * */ },
+	/* 625 */ { EMU_HL_STRUCT, 0, 0, 990, 26, { 80, 104, 80 }, { 4, 8, 4 }, 25816 /* struct _XkbMapNotifyEvent */ },
+	/* 626 */ { EMU_HL_FUNCTION, 0, 33, 1275, 3, { 0, 0, 0 }, { 0, 0, 0 }, 25842 /* void (struct _XkbNameChanges *, struct _XkbNamesNotify *, unsigned int) */ },
+	/* 627 */ { EMU_HL_POINTER, 0, 628, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 25914 /* struct _XkbNamesNotify * */ },
+	/* 628 */ { EMU_HL_STRUCT, 0, 0, 1016, 19, { 76, 96, 76 }, { 4, 8, 4 }, 25939 /* struct _XkbNamesNotify */ },
+	/* 629 */ { EMU_HL_FUNCTION, 0, 2, 1278, 6, { 0, 0, 0 }, { 0, 0, 0 }, 25962 /* struct _XDisplay *(const char *, int *, int *, int *, int *, int *) */ },
+	/* 630 */ { EMU_HL_FUNCTION, 0, 1, 1284, 6, { 0, 0, 0 }, { 0, 0, 0 }, 26030 /* int (struct _XDisplay *, int *, int *, int *, int *, int *) */ },
+	/* 631 */ { EMU_HL_FUNCTION, 0, 1, 1290, 1, { 0, 0, 0 }, { 0, 0, 0 }, 26090 /* int (struct _XkbMapNotifyEvent *) */ },
+	/* 632 */ { EMU_HL_FUNCTION, 0, 1, 1291, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26124 /* int (struct _XkbDeviceInfo *, unsigned int) */ },
+	/* 633 */ { EMU_HL_FUNCTION, 0, 488, 1293, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26168 /* union _XkbAction *(struct _XkbDesc *, int, int) */ },
+	/* 634 */ { EMU_HL_FUNCTION, 0, 54, 1296, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26216 /* unsigned long *(struct _XkbDesc *, int, int) */ },
+	/* 635 */ { EMU_HL_FUNCTION, 0, 1, 1299, 5, { 0, 0, 0 }, { 0, 0, 0 }, 26261 /* int (struct _XkbDesc *, int, int, int, int) */ },
+	/* 636 */ { EMU_HL_FUNCTION, 0, 1, 1304, 5, { 0, 0, 0 }, { 0, 0, 0 }, 26305 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned long, unsigned long) */ },
+	/* 637 */ { EMU_HL_FUNCTION, 0, 33, 1309, 2, { 0, 0, 0 }, { 0, 0, 0 }, 26388 /* void (unsigned long (*)(struct _XDisplay *, const char *, int), char *(*)(struct _XDisplay *, unsigned long)) */ },
+	/* 638 */ { EMU_HL_POINTER, 0, 349, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26498 /* unsigned long (*)(struct _XDisplay *, const char *, int) */ },
+	/* 639 */ { EMU_HL_POINTER, 0, 287, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 26555 /* char *(*)(struct _XDisplay *, unsigned long) */ },
+	/* 640 */ { EMU_HL_FUNCTION, 0, 1, 1311, 4, { 0, 0, 0 }, { 0, 0, 0 }, 26600 /* int (struct _XDisplay *, unsigned int, struct _XkbDesc *, int) */ },
+	/* 641 */ { EMU_HL_FUNCTION, 0, 1, 1315, 8, { 0, 0, 0 }, { 0, 0, 0 }, 26663 /* int (struct _XDisplay *, unsigned int, unsigned int, char *, unsigned int, unsigned int, unsigned int *, unsigned int *) */ },
+	/* 642 */ { EMU_HL_FUNCTION, 0, 1, 1323, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26784 /* int (struct _XDisplay *, int, int *) */ },
+	/* 643 */ { EMU_HL_FUNCTION, 0, 1, 1326, 4, { 0, 0, 0 }, { 0, 0, 0 }, 26821 /* int (struct _XDisplay *, struct _XkbDeviceInfo *, unsigned int, unsigned int) */ },
+	/* 644 */ { EMU_HL_FUNCTION, 0, 1, 1330, 3, { 0, 0, 0 }, { 0, 0, 0 }, 26899 /* int (struct _XDisplay *, unsigned int, struct _XkbDeviceInfo *) */ },
+	/* 645 */ { EMU_HL_FUNCTION, 0, 1, 1333, 6, { 0, 0, 0 }, { 0, 0, 0 }, 26963 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) */ },
+	/* 646 */ { EMU_HL_FUNCTION, 0, 1, 1339, 9, { 0, 0, 0 }, { 0, 0, 0 }, 27058 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, unsigned long, int, int, int, struct _XkbIndicatorMapRec *) */ },
+	/* 647 */ { EMU_HL_FUNCTION, 0, 1, 1348, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27185 /* int (struct _XDisplay *, unsigned long, int, int, int, struct _XkbIndicatorMapRec *) */ },
+	/* 648 */ { EMU_HL_FUNCTION, 0, 1, 1354, 5, { 0, 0, 0 }, { 0, 0, 0 }, 27270 /* int (struct _XDisplay *, unsigned int, unsigned int, unsigned int, struct _XkbDesc *) */ },
+	/* 649 */ { EMU_HL_FUNCTION, 0, 17, 1359, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27356 /* unsigned int (struct _XDisplay *, unsigned int, unsigned int) */ },
+	/* 650 */ { EMU_HL_FUNCTION, 0, 9, 1362, 1, { 0, 0, 0 }, { 0, 0, 0 }, 27418 /* char (char) */ },
+	/* 651 */ { EMU_HL_FUNCTION, 0, 1, 1363, 5, { 0, 0, 0 }, { 0, 0, 0 }, 27430 /* int (struct _XkbDesc *, unsigned char, unsigned int, unsigned int *, unsigned long *) */ },
+	/* 652 */ { EMU_HL_FUNCTION, 0, 1, 1368, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27516 /* int (struct _XDisplay *, unsigned long *, unsigned int, char *, int, int *) */ },
+	/* 653 */ { EMU_HL_FUNCTION, 0, 1, 1374, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27592 /* int (struct _XkbDesc *, union _XkbAction *, unsigned int) */ },
+	/* 654 */ { EMU_HL_FUNCTION, 0, 33, 1377, 4, { 0, 0, 0 }, { 0, 0, 0 }, 27650 /* void (struct _XkbDesc *, struct _XkbKeyType *, unsigned int, struct _XkbChanges *) */ },
+	/* 655 */ { EMU_HL_FUNCTION, 0, 1, 1381, 6, { 0, 0, 0 }, { 0, 0, 0 }, 27733 /* int (struct _XkbDesc *, unsigned char, int, int, unsigned long *, struct _XkbChanges *) */ },
+	/* 656 */ { EMU_HL_FUNCTION, 0, 1, 1387, 3, { 0, 0, 0 }, { 0, 0, 0 }, 27821 /* int (struct _XkbDesc *, unsigned int, unsigned int *) */ },
+	/* 657 */ { EMU_HL_FUNCTION, 0, 17, 1390, 0, { 0, 0, 0 }, { 0, 0, 0 }, 27875 /* unsigned int (void) */ },
+	/* 658 */ { EMU_HL_FUNCTION, 0, 33, 1390, 8, { 0, 0, 0 }, { 0, 0, 0 }, 27895 /* void (struct _XDisplay *, unsigned long, struct _XOC *, struct _XGC *, int, int, const char *, int) */ },
+	/* 659 */ { EMU_HL_FUNCTION, 0, 33, 1398, 7, { 0, 0, 0 }, { 0, 0, 0 }, 27995 /* void (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XmbTextItem *, int) */ },
+	/* 660 */ { EMU_HL_POINTER, 0, 661, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 28081 /* XmbTextItem * */ },
+	/* 661 */ { EMU_HL_STRUCT, 0, 0, 1035, 4, { 16, 24, 16 }, { 4, 8, 4 }, 28095 /* XmbTextItem */ },
+	/* 662 */ { EMU_HL_FUNCTION, 0, 1, 1405, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28107 /* int (struct _XIC *, XKeyEvent *, char *, int, unsigned long *, int *) */ },
+	/* 663 */ { EMU_HL_FUNCTION, 0, 8, 1411, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28177 /* char *(struct _XIC *) */ },
+	/* 664 */ { EMU_HL_FUNCTION, 0, 33, 1412, 9, { 0, 0, 0 }, { 0, 0, 0 }, 28199 /* void (struct _XDisplay *, unsigned long, const char *, const char *, char **, int, XSizeHints *, XWMHints *, XClassHint *) */ },
+	/* 665 */ { EMU_HL_FUNCTION, 0, 1, 1421, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28322 /* int (struct _XOC *, const char *, int) */ },
+	/* 666 */ { EMU_HL_FUNCTION, 0, 1, 1424, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28361 /* int (struct _XOC *, const char *, int, XRectangle *, XRectangle *) */ },
+	/* 667 */ { EMU_HL_FUNCTION, 0, 1, 1429, 5, { 0, 0, 0 }, { 0, 0, 0 }, 28428 /* int (struct _XDisplay *, char **, int, XICCEncodingStyle, XTextProperty *) */ },
+	/* 668 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 28503 /* XICCEncodingStyle */ },
+	/* 669 */ { EMU_HL_FUNCTION, 0, 1, 1434, 9, { 0, 0, 0 }, { 0, 0, 0 }, 28521 /* int (struct _XOC *, const char *, int, XRectangle *, XRectangle *, int, int *, XRectangle *, XRectangle *) */ },
+	/* 670 */ { EMU_HL_FUNCTION, 0, 1, 1443, 4, { 0, 0, 0 }, { 0, 0, 0 }, 28628 /* int (struct _XDisplay *, const XTextProperty *, char ***, int *) */ },
+	/* 671 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 326, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 28693 /* const XTextProperty * */ },
+	/* 672 */ { EMU_HL_FUNCTION, 0, 8, 1447, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28715 /* char *(unsigned int) */ },
+	/* 673 */ { EMU_HL_FUNCTION, 0, 33, 1448, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28736 /* void (struct _XrmHashBucketRec *, struct _XrmHashBucketRec **, int) */ },
+	/* 674 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 28804 /* struct _XrmHashBucketRec ** */ },
+	/* 675 */ { EMU_HL_FUNCTION, 0, 1, 1451, 3, { 0, 0, 0 }, { 0, 0, 0 }, 28832 /* int (const char *, struct _XrmHashBucketRec **, int) */ },
+	/* 676 */ { EMU_HL_FUNCTION, 0, 33, 1454, 1, { 0, 0, 0 }, { 0, 0, 0 }, 28885 /* void (struct _XrmHashBucketRec *) */ },
+	/* 677 */ { EMU_HL_FUNCTION, 0, 1, 1461, 6, { 0, 0, 0 }, { 0, 0, 0 }, 28919 /* int (struct _XrmHashBucketRec *, int *, int *, int, int (*)(struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *), char *) */ },
+	/* 678 */ { EMU_HL_POINTER, 0, 679, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29065 /* int (*)(struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *) */ },
+	/* 679 */ { EMU_HL_FUNCTION, 0, 1, 1455, 6, { 0, 0, 0 }, { 0, 0, 0 }, 29150 /* int (struct _XrmHashBucketRec **, XrmBinding *, int *, int *, XrmValue *, char *) */ },
+	/* 680 */ { EMU_HL_POINTER, 0, 681, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29232 /* XrmBinding * */ },
+	/* 681 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 29245 /* XrmBinding */ },
+	/* 682 */ { EMU_HL_POINTER, 0, 683, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29256 /* XrmValue * */ },
+	/* 683 */ { EMU_HL_STRUCT, 0, 0, 1039, 2, { 8, 16, 8 }, { 4, 8, 4 }, 29267 /* XrmValue */ },
+	/* 684 */ { EMU_HL_FUNCTION, 0, 18, 1467, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29276 /* struct _XrmHashBucketRec *(struct _XDisplay *) */ },
+	/* 685 */ { EMU_HL_FUNCTION, 0, 18, 1468, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29323 /* struct _XrmHashBucketRec *(const char *) */ },
+	/* 686 */ { EMU_HL_FUNCTION, 0, 1, 1469, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29364 /* int (struct _XrmHashBucketRec *, const char *, const char *, char **, XrmValue *) */ },
+	/* 687 */ { EMU_HL_FUNCTION, 0, 33, 1474, 0, { 0, 0, 0 }, { 0, 0, 0 }, 29446 /* void (void) */ },
+	/* 688 */ { EMU_HL_FUNCTION, 0, 60, 1474, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29458 /* const char *(struct _XrmHashBucketRec *) */ },
+	/* 689 */ { EMU_HL_FUNCTION, 0, 33, 1475, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29499 /* void (struct _XrmHashBucketRec *, struct _XrmHashBucketRec **) */ },
+	/* 690 */ { EMU_HL_FUNCTION, 0, 33, 1477, 6, { 0, 0, 0 }, { 0, 0, 0 }, 29562 /* void (struct _XrmHashBucketRec **, XrmOptionDescRec *, int, const char *, int *, char **) */ },
+	/* 691 */ { EMU_HL_POINTER, 0, 692, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 29652 /* XrmOptionDescRec * */ },
+	/* 692 */ { EMU_HL_STRUCT, 0, 0, 1041, 4, { 16, 32, 16 }, { 4, 8, 4 }, 29671 /* XrmOptionDescRec */ },
+	/* 693 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 29688 /* XrmOptionKind */ },
+	/* 694 */ { EMU_HL_FUNCTION, 0, 1, 1483, 1, { 0, 0, 0 }, { 0, 0, 0 }, 29702 /* int (const char *) */ },
+	/* 695 */ { EMU_HL_FUNCTION, 0, 33, 1484, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29721 /* void (struct _XrmHashBucketRec *, const char *) */ },
+	/* 696 */ { EMU_HL_FUNCTION, 0, 33, 1486, 2, { 0, 0, 0 }, { 0, 0, 0 }, 29769 /* void (struct _XrmHashBucketRec **, const char *) */ },
+	/* 697 */ { EMU_HL_FUNCTION, 0, 33, 1488, 4, { 0, 0, 0 }, { 0, 0, 0 }, 29818 /* void (struct _XrmHashBucketRec **, const char *, const char *, XrmValue *) */ },
+	/* 698 */ { EMU_HL_FUNCTION, 0, 33, 1492, 3, { 0, 0, 0 }, { 0, 0, 0 }, 29893 /* void (struct _XrmHashBucketRec **, const char *, const char *) */ },
+	/* 699 */ { EMU_HL_FUNCTION, 0, 1, 1495, 5, { 0, 0, 0 }, { 0, 0, 0 }, 29956 /* int (struct _XrmHashBucketRec *, int *, int *, int *, XrmValue *) */ },
+	/* 700 */ { EMU_HL_FUNCTION, 0, 1, 1500, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30022 /* int (struct _XrmHashBucketRec *, int *, int *, struct _XrmHashBucketRec ***, int) */ },
+	/* 701 */ { EMU_HL_POINTER, 0, 674, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30104 /* struct _XrmHashBucketRec *** */ },
+	/* 702 */ { EMU_HL_FUNCTION, 0, 1, 1505, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30133 /* int (struct _XrmHashBucketRec ***, int, int, int *, XrmValue *) */ },
+	/* 703 */ { EMU_HL_FUNCTION, 0, 33, 1510, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30197 /* void (struct _XrmHashBucketRec **, XrmBinding *, int *, int, XrmValue *) */ },
+	/* 704 */ { EMU_HL_FUNCTION, 0, 33, 1515, 4, { 0, 0, 0 }, { 0, 0, 0 }, 30270 /* void (struct _XrmHashBucketRec **, XrmBinding *, int *, const char *) */ },
+	/* 705 */ { EMU_HL_FUNCTION, 0, 8, 1519, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30340 /* char *(int) */ },
+	/* 706 */ { EMU_HL_FUNCTION, 0, 33, 1520, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30352 /* void (struct _XDisplay *, struct _XrmHashBucketRec *) */ },
+	/* 707 */ { EMU_HL_FUNCTION, 0, 33, 1522, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30406 /* void (const char *, XrmBinding *, int *) */ },
+	/* 708 */ { EMU_HL_FUNCTION, 0, 33, 1525, 2, { 0, 0, 0 }, { 0, 0, 0 }, 30447 /* void (const char *, int *) */ },
+	/* 709 */ { EMU_HL_FUNCTION, 0, 33, 1527, 8, { 0, 0, 0 }, { 0, 0, 0 }, 30474 /* void (struct _XDisplay *, unsigned long, struct _XOC *, struct _XGC *, int, int, const int *, int) */ },
+	/* 710 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 711, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30573 /* const int * */ },
+	/* 711 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 30585 /* const int */ },
+	/* 712 */ { EMU_HL_FUNCTION, 0, 33, 1535, 7, { 0, 0, 0 }, { 0, 0, 0 }, 30595 /* void (struct _XDisplay *, unsigned long, struct _XGC *, int, int, XwcTextItem *, int) */ },
+	/* 713 */ { EMU_HL_POINTER, 0, 714, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 30681 /* XwcTextItem * */ },
+	/* 714 */ { EMU_HL_STRUCT, 0, 0, 1045, 4, { 16, 24, 16 }, { 4, 8, 4 }, 30695 /* XwcTextItem */ },
+	/* 715 */ { EMU_HL_FUNCTION, 0, 33, 1542, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30707 /* void (int **) */ },
+	/* 716 */ { EMU_HL_FUNCTION, 0, 1, 1543, 6, { 0, 0, 0 }, { 0, 0, 0 }, 30721 /* int (struct _XIC *, XKeyEvent *, int *, int, unsigned long *, int *) */ },
+	/* 717 */ { EMU_HL_FUNCTION, 0, 174, 1549, 1, { 0, 0, 0 }, { 0, 0, 0 }, 30790 /* int *(struct _XIC *) */ },
+	/* 718 */ { EMU_HL_FUNCTION, 0, 1, 1550, 3, { 0, 0, 0 }, { 0, 0, 0 }, 30811 /* int (struct _XOC *, const int *, int) */ },
+	/* 719 */ { EMU_HL_FUNCTION, 0, 1, 1553, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30849 /* int (struct _XOC *, const int *, int, XRectangle *, XRectangle *) */ },
+	/* 720 */ { EMU_HL_FUNCTION, 0, 1, 1558, 5, { 0, 0, 0 }, { 0, 0, 0 }, 30915 /* int (struct _XDisplay *, int **, int, XICCEncodingStyle, XTextProperty *) */ },
+	/* 721 */ { EMU_HL_FUNCTION, 0, 1, 1563, 9, { 0, 0, 0 }, { 0, 0, 0 }, 30989 /* int (struct _XOC *, const int *, int, XRectangle *, XRectangle *, int, int *, XRectangle *, XRectangle *) */ },
+	/* 722 */ { EMU_HL_FUNCTION, 0, 1, 1572, 4, { 0, 0, 0 }, { 0, 0, 0 }, 31095 /* int (struct _XDisplay *, const XTextProperty *, int ***, int *) */ },
+	/* 723 */ { EMU_HL_POINTER, 0, 352, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31159 /* int *** */ },
+	/* 724 */ { EMU_HL_FUNCTION, 0, 1, 1576, 2, { 0, 0, 0 }, { 0, 0, 0 }, 31167 /* int (char *, int) */ },
+	/* 725 */ { EMU_HL_FUNCTION, 0, 1, 1578, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31185 /* int (int *, char *, int) */ },
+	/* 726 */ { EMU_HL_POINTER, 0, 727, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31210 /* void (*)(struct _XIM *, char *, char *) */ },
+	/* 727 */ { EMU_HL_FUNCTION, 0, 33, 1581, 3, { 0, 0, 0 }, { 0, 0, 0 }, 31250 /* void (struct _XIM *, char *, char *) */ },
+	/* 728 */ { EMU_HL_STRUCT, 0, 0, 1049, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31287 /* XIMStyles */ },
+	/* 729 */ { EMU_HL_STRUCT, 0, 0, 1051, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31297 /* XIMCallback */ },
+	/* 730 */ { EMU_HL_STRUCT, 0, 0, 1053, 7, { 28, 48, 28 }, { 4, 8, 4 }, 31309 /* struct _XkbAnyEvent */ },
+	/* 731 */ { EMU_HL_STRUCT, 0, 0, 1060, 15, { 56, 80, 56 }, { 4, 8, 4 }, 31329 /* struct _XkbNewKeyboardNotify */ },
+	/* 732 */ { EMU_HL_STRUCT, 0, 0, 1075, 26, { 80, 104, 80 }, { 4, 8, 4 }, 31358 /* struct _XkbStateNotifyEvent */ },
+	/* 733 */ { EMU_HL_STRUCT, 0, 0, 1101, 9, { 36, 56, 36 }, { 4, 8, 4 }, 31386 /* struct _XkbIndicatorNotify */ },
+	/* 734 */ { EMU_HL_STRUCT, 0, 0, 1110, 11, { 44, 64, 44 }, { 4, 8, 4 }, 31413 /* struct _XkbCompatMapNotify */ },
+	/* 735 */ { EMU_HL_STRUCT, 0, 0, 1121, 15, { 60, 96, 60 }, { 4, 8, 4 }, 31440 /* struct _XkbBellNotify */ },
+	/* 736 */ { EMU_HL_STRUCT, 0, 0, 1136, 13, { 56, 80, 56 }, { 4, 8, 4 }, 31462 /* struct _XkbActionMessage */ },
+	/* 737 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 9, 0, 7, { 7, 7, 7 }, { 1, 1, 1 }, 31487 /* char[7] */ },
+	/* 738 */ { EMU_HL_STRUCT, 0, 0, 1149, 11, { 44, 64, 44 }, { 4, 8, 4 }, 31495 /* struct _XkbAccessXNotify */ },
+	/* 739 */ { EMU_HL_UNION, 0, 0, 1160, 14, { 96, 192, 96 }, { 4, 8, 4 }, 31520 /* union _XkbEvent */ },
+	/* 740 */ { EMU_HL_STRUCT, 0, 0, 1174, 15, { 56, 88, 56 }, { 4, 8, 4 }, 31536 /* XRRScreenChangeNotifyEvent */ },
+	/* 741 */ { EMU_HL_STRUCT, 0, 0, 1189, 6, { 24, 48, 24 }, { 4, 8, 4 }, 31563 /* XRRNotifyEvent */ },
+	/* 742 */ { EMU_HL_STRUCT, 0, 0, 1195, 12, { 44, 80, 44 }, { 4, 8, 4 }, 31578 /* XRROutputChangeNotifyEvent */ },
+	/* 743 */ { EMU_HL_STRUCT, 0, 0, 1207, 13, { 52, 88, 52 }, { 4, 8, 4 }, 31605 /* XRRCrtcChangeNotifyEvent */ },
+	/* 744 */ { EMU_HL_STRUCT, 0, 0, 1220, 10, { 40, 80, 40 }, { 4, 8, 4 }, 31630 /* XRROutputPropertyNotifyEvent */ },
+	/* 745 */ { EMU_HL_STRUCT, 0, 0, 1230, 9, { 36, 72, 36 }, { 4, 8, 4 }, 31659 /* XRRProviderChangeNotifyEvent */ },
+	/* 746 */ { EMU_HL_STRUCT, 0, 0, 1239, 10, { 40, 80, 40 }, { 4, 8, 4 }, 31688 /* XRRProviderPropertyNotifyEvent */ },
+	/* 747 */ { EMU_HL_STRUCT, 0, 0, 1249, 7, { 28, 56, 28 }, { 4, 8, 4 }, 31719 /* XRRResourceChangeNotifyEvent */ },
+	/* 748 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1256, 2, { 8, 8, 8 }, { 4, 4, 4 }, 31748 /* XIAnyClassInfo */ },
+	/* 749 */ { EMU_HL_STRUCT, 0, 0, 1260, 5, { 24, 40, 24 }, { 4, 8, 4 }, 31763 /* XIButtonClassInfo */ },
+	/* 750 */ { EMU_HL_STRUCT, 0, 0, 1258, 2, { 8, 16, 8 }, { 4, 8, 4 }, 31781 /* XIButtonState */ },
+	/* 751 */ { EMU_HL_STRUCT, 0, 0, 1265, 4, { 16, 24, 16 }, { 4, 8, 4 }, 31795 /* XIKeyClassInfo */ },
+	/* 752 */ { EMU_HL_STRUCT, 0, 0, 1269, 9, { 48, 56, 48 }, { 4, 8, 4 }, 31810 /* XIValuatorClassInfo */ },
+	/* 753 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 31830 /* double */ },
+	/* 754 */ { EMU_HL_STRUCT, 0, 0, 1278, 6, { 28, 32, 28 }, { 4, 8, 4 }, 31837 /* XIScrollClassInfo */ },
+	/* 755 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1284, 4, { 16, 16, 16 }, { 4, 4, 4 }, 31855 /* XITouchClassInfo */ },
+	/* 756 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1288, 3, { 12, 12, 12 }, { 4, 4, 4 }, 31872 /* XIGestureClassInfo */ },
+	/* 757 */ { EMU_HL_STRUCT, 0, 0, 1296, 10, { 40, 64, 40 }, { 4, 8, 4 }, 31891 /* XIHierarchyEvent */ },
+	/* 758 */ { EMU_HL_POINTER, 0, 759, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31908 /* XIHierarchyInfo * */ },
+	/* 759 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1291, 5, { 20, 20, 20 }, { 4, 4, 4 }, 31926 /* XIHierarchyInfo */ },
+	/* 760 */ { EMU_HL_STRUCT, 0, 0, 1306, 12, { 48, 72, 48 }, { 4, 8, 4 }, 31942 /* XIDeviceChangedEvent */ },
+	/* 761 */ { EMU_HL_POINTER, 0, 762, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31963 /* XIAnyClassInfo ** */ },
+	/* 762 */ { EMU_HL_POINTER, 0, 748, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 31981 /* XIAnyClassInfo * */ },
+	/* 763 */ { EMU_HL_STRUCT, 0, 0, 1325, 22, { 140, 200, 140 }, { 4, 8, 4 }, 31998 /* XIDeviceEvent */ },
+	/* 764 */ { EMU_HL_STRUCT, 0, 0, 1318, 3, { 12, 24, 12 }, { 4, 8, 4 }, 32012 /* XIValuatorState */ },
+	/* 765 */ { EMU_HL_POINTER, 0, 753, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32028 /* double * */ },
+	/* 766 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1321, 4, { 16, 16, 16 }, { 4, 4, 4 }, 32037 /* XIModifierState */ },
+	/* 767 */ { EMU_HL_STRUCT, 0, 0, 1347, 13, { 60, 96, 60 }, { 4, 8, 4 }, 32053 /* XIRawEvent */ },
+	/* 768 */ { EMU_HL_STRUCT, 0, 0, 1360, 23, { 136, 184, 136 }, { 4, 8, 4 }, 32064 /* XIEnterEvent */ },
+	/* 769 */ { EMU_HL_STRUCT, 0, 0, 1383, 10, { 40, 72, 40 }, { 4, 8, 4 }, 32077 /* XIPropertyEvent */ },
+	/* 770 */ { EMU_HL_STRUCT, 0, 0, 1393, 14, { 56, 96, 56 }, { 4, 8, 4 }, 32093 /* XITouchOwnershipEvent */ },
+	/* 771 */ { EMU_HL_STRUCT, 0, 0, 1407, 19, { 92, 128, 92 }, { 4, 8, 4 }, 32115 /* XIBarrierEvent */ },
+	/* 772 */ { EMU_HL_STRUCT, 0, 0, 1426, 26, { 168, 208, 168 }, { 4, 8, 4 }, 32130 /* XIGesturePinchEvent */ },
+	/* 773 */ { EMU_HL_STRUCT, 0, 0, 1452, 24, { 152, 192, 152 }, { 4, 8, 4 }, 32150 /* XIGestureSwipeEvent */ },
+	/* 774 */ { EMU_HL_STRUCT, 0, 0, 1476, 12, { 48, 80, 48 }, { 4, 8, 4 }, 32170 /* XShapeEvent */ },
+	/* 775 */ { EMU_HL_POINTER, 0, 776, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32182 /* int (*)(struct _XIC *, char *, char *) */ },
+	/* 776 */ { EMU_HL_FUNCTION, 0, 1, 1584, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32221 /* int (struct _XIC *, char *, char *) */ },
+	/* 777 */ { EMU_HL_POINTER, 0, 778, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32257 /* void (*)(struct _XIC *, char *, struct _XIMPreeditDrawCallbackStruct *) */ },
+	/* 778 */ { EMU_HL_FUNCTION, 0, 33, 1587, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32329 /* void (struct _XIC *, char *, struct _XIMPreeditDrawCallbackStruct *) */ },
+	/* 779 */ { EMU_HL_POINTER, 0, 780, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32398 /* struct _XIMPreeditDrawCallbackStruct * */ },
+	/* 780 */ { EMU_HL_STRUCT, 0, 0, 1494, 4, { 16, 24, 16 }, { 4, 8, 4 }, 32437 /* struct _XIMPreeditDrawCallbackStruct */ },
+	/* 781 */ { EMU_HL_POINTER, 0, 782, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32474 /* struct _XIMText * */ },
+	/* 782 */ { EMU_HL_STRUCT, 0, 0, 1490, 4, { 16, 32, 16 }, { 4, 8, 4 }, 32492 /* struct _XIMText */ },
+	/* 783 */ { EMU_HL_UNION, 0, 0, 1488, 2, { 4, 8, 4 }, { 4, 8, 4 }, 32508 /* union _XIMText::(unnamed at /usr/include/X11/Xlib.h:1257:5) */ },
+	/* 784 */ { EMU_HL_POINTER, 0, 785, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32568 /* void (*)(struct _XIC *, char *, struct _XIMPreeditCaretCallbackStruct *) */ },
+	/* 785 */ { EMU_HL_FUNCTION, 0, 33, 1590, 3, { 0, 0, 0 }, { 0, 0, 0 }, 32641 /* void (struct _XIC *, char *, struct _XIMPreeditCaretCallbackStruct *) */ },
+	/* 786 */ { EMU_HL_POINTER, 0, 787, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32711 /* struct _XIMPreeditCaretCallbackStruct * */ },
+	/* 787 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 1498, 3, { 12, 12, 12 }, { 4, 4, 4 }, 32751 /* struct _XIMPreeditCaretCallbackStruct */ },
+	/* 788 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 32789 /* XIMCaretDirection */ },
+	/* 789 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 32807 /* XIMCaretStyle */ },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 32820 },
-	{ 4, 0, 0, 0, { 32, 64, 32 }, 32827 },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, 32832 },
-	{ 8, 0, 0, 0, { 96, 192, 96 }, 32845 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 32858 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 32867 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 32873 },
-	{ 1, 0, 0, 0, { 96, 128, 96 }, 32888 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 32858 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 32901 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 32910 },
-	{ 12, 0, 0, 0, { 96, 192, 96 }, 32916 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 32925 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 32936 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 32946 },
-	{ 1, 0, 0, 0, { 224, 416, 224 }, 32959 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 32867 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 32971 },
-	{ 25, 0, EMU_HL_FA_COUNT_FIELD, 1, { 64, 64, 64 }, 32980 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 32858 },
-	{ 2, 0, 0, 0, { 32, 64, 32 }, 32988 },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, 32996 },
-	{ 1, 0, 0, 0, { 96, 192, 96 }, 33001 },
-	{ 1, 0, 0, 0, { 128, 224, 128 }, 33007 },
-	{ 1, 0, 0, 0, { 160, 256, 160 }, 33014 },
-	{ 1, 0, 0, 0, { 192, 288, 192 }, 33021 },
-	{ 1, 0, 0, 0, { 224, 320, 224 }, 33029 },
-	{ 23, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 384, 256 }, 33037 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 33044 },
-	{ 25, 0, 0, 0, { 320, 512, 320 }, 33055 },
-	{ 27, 0, 0, 0, { 352, 576, 352 }, 33067 },
-	{ 12, 0, 0, 0, { 384, 640, 384 }, 33078 },
-	{ 12, 0, 0, 0, { 416, 704, 416 }, 33083 },
-	{ 12, 0, 0, 0, { 448, 768, 448 }, 33095 },
-	{ 1, 0, 0, 0, { 480, 832, 480 }, 33107 },
-	{ 1, 0, 0, 0, { 512, 864, 512 }, 33116 },
-	{ 1, 0, 0, 0, { 544, 896, 544 }, 33125 },
-	{ 1, 0, 0, 0, { 576, 928, 576 }, 33139 },
-	{ 29, 0, 0, 0, { 608, 960, 608 }, 33151 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 32858 },
-	{ 10, 0, 0, 0, { 32, 64, 32 }, 33167 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 33176 },
-	{ 1, 0, 0, 0, { 96, 160, 96 }, 33179 },
-	{ 1, 0, 0, 0, { 128, 192, 128 }, 33188 },
-	{ 1, 0, 0, 0, { 160, 224, 160 }, 33208 },
-	{ 8, 0, 0, 0, { 192, 256, 192 }, 33228 },
-	{ 12, 0, 0, 0, { 224, 320, 224 }, 33235 },
-	{ 12, 0, 0, 0, { 256, 384, 256 }, 33244 },
-	{ 12, 0, 0, 0, { 288, 448, 288 }, 33253 },
-	{ 1, 0, 0, 0, { 320, 512, 320 }, 33262 },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, 33271 },
-	{ 1, 0, 0, 0, { 384, 640, 384 }, 33286 },
-	{ 1, 0, 0, 0, { 416, 672, 416 }, 33297 },
-	{ 1, 0, 0, 0, { 448, 704, 448 }, 33309 },
-	{ 1, 0, 0, 0, { 480, 736, 480 }, 33320 },
-	{ 1, 0, 0, 0, { 512, 768, 512 }, 33337 },
-	{ 15, 0, 0, 0, { 544, 832, 544 }, 33346 },
-	{ 1, 0, 0, 0, { 576, 896, 576 }, 33360 },
-	{ 1, 0, 0, 0, { 608, 928, 608 }, 33369 },
-	{ 10, 0, 0, 0, { 640, 960, 640 }, 33377 },
-	{ 10, 0, 0, 0, { 672, 1024, 672 }, 33386 },
-	{ 1, 0, 0, 0, { 704, 1088, 704 }, 33396 },
-	{ 12, 0, 0, 0, { 736, 1152, 736 }, 33401 },
-	{ 12, 0, 0, 0, { 768, 1216, 768 }, 33419 },
-	{ 8, 0, 0, 0, { 800, 1280, 800 }, 33427 },
-	{ 8, 0, 0, 0, { 832, 1344, 832 }, 33437 },
-	{ 8, 0, 0, 0, { 864, 1408, 864 }, 33447 },
-	{ 8, 0, 0, 0, { 896, 1472, 896 }, 33457 },
-	{ 17, 0, 0, 0, { 928, 1536, 928 }, 33467 },
-	{ 18, 0, 0, 0, { 960, 1600, 960 }, 33484 },
-	{ 20, 0, 0, 0, { 992, 1664, 992 }, 33487 },
-	{ 8, 0, 0, 0, { 1024, 1728, 1024 }, 33497 },
-	{ 1, 0, 0, 0, { 1056, 1792, 1056 }, 33510 },
-	{ 1, 0, 0, 0, { 1088, 1824, 1088 }, 33525 },
-	{ 21, 0, EMU_HL_FA_COUNT_FIELD, 34, { 1120, 1856, 1120 }, 33534 },
-	{ 12, 0, 0, 0, { 1152, 1920, 1152 }, 33542 },
-	{ 12, 0, 0, 0, { 1184, 1984, 1184 }, 33556 },
-	{ 1, 0, 0, 0, { 1216, 2048, 1216 }, 33566 },
-	{ 1, 0, 0, 0, { 1248, 2080, 1248 }, 33578 },
-	{ 8, 0, 0, 0, { 1280, 2112, 1280 }, 33590 },
-	{ 8, 0, 0, 0, { 1312, 2176, 1312 }, 33600 },
-	{ 1, 0, 0, 0, { 1344, 2240, 1344 }, 33610 },
-	{ 8, 0, 0, 0, { 1376, 2304, 1376 }, 33620 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33630 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33640 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 33653 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 33665 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33677 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33684 },
-	{ 8, 0, 0, 0, { 64, 64, 64 }, 33691 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 33699 },
-	{ 8, 0, 0, 0, { 32, 64, 32 }, 33708 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 33718 },
-	{ 52, 0, 0, 0, { 32, 64, 32 }, 33724 },
-	{ 52, 0, 0, 0, { 48, 80, 48 }, 33728 },
-	{ 52, 0, 0, 0, { 64, 96, 64 }, 33734 },
-	{ 9, 0, 0, 0, { 80, 112, 80 }, 33739 },
-	{ 9, 0, 0, 0, { 88, 120, 88 }, 33745 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33749 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33759 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 33770 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 33780 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 33791 },
-	{ 1, 0, 0, 0, { 160, 160, 160 }, 33801 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33812 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33814 },
-	{ 29, 0, 0, 0, { 0, 0, 0 }, 33739 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 33812 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 33814 },
-	{ 1, 0, 0, 0, { 96, 128, 96 }, 33001 },
-	{ 1, 0, 0, 0, { 128, 160, 128 }, 33007 },
-	{ 1, 0, 0, 0, { 160, 192, 160 }, 33749 },
-	{ 1, 0, 0, 0, { 192, 224, 192 }, 33759 },
-	{ 1, 0, 0, 0, { 224, 256, 224 }, 33770 },
-	{ 1, 0, 0, 0, { 256, 288, 256 }, 33780 },
-	{ 1, 0, 0, 0, { 288, 320, 288 }, 33791 },
-	{ 1, 0, 0, 0, { 320, 352, 320 }, 33801 },
-	{ 65, 0, 0, 0, { 352, 384, 352 }, 33816 },
-	{ 65, 0, 0, 0, { 416, 448, 416 }, 33827 },
-	{ 1, 0, 0, 0, { 480, 512, 480 }, 33838 },
-	{ 1, 0, 0, 0, { 512, 544, 512 }, 33849 },
-	{ 1, 0, 0, 0, { 544, 576, 544 }, 33861 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 33873 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 33882 },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, 33890 },
-	{ 12, 0, 0, 0, { 96, 192, 96 }, 33899 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 33909 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 33920 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 33929 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 33939 },
-	{ 12, 0, 0, 0, { 256, 512, 256 }, 32901 },
-	{ 12, 0, 0, 0, { 288, 576, 288 }, 33950 },
-	{ 29, 0, 0, 0, { 0, 0, 0 }, 33739 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 33957 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 33963 },
-	{ 12, 0, 0, 0, { 96, 128, 96 }, 33977 },
-	{ 12, 0, 0, 0, { 128, 192, 128 }, 33989 },
-	{ 1, 0, 0, 0, { 160, 256, 160 }, 34001 },
-	{ 1, 0, 0, 0, { 192, 288, 192 }, 34008 },
-	{ 12, 0, 0, 0, { 224, 320, 224 }, 34015 },
-	{ 12, 0, 0, 0, { 256, 384, 256 }, 34025 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34038 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34047 },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, 34058 },
-	{ 12, 0, 0, 0, { 96, 192, 96 }, 34069 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 34080 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34091 },
-	{ 1, 0, 0, 0, { 192, 320, 192 }, 34102 },
-	{ 1, 0, 0, 0, { 224, 352, 224 }, 34112 },
-	{ 1, 0, 0, 0, { 256, 384, 256 }, 34123 },
-	{ 1, 0, 0, 0, { 288, 416, 288 }, 34134 },
-	{ 1, 0, 0, 0, { 320, 448, 320 }, 34144 },
-	{ 12, 0, 0, 0, { 352, 512, 352 }, 34153 },
-	{ 12, 0, 0, 0, { 384, 576, 384 }, 34158 },
-	{ 1, 0, 0, 0, { 416, 640, 416 }, 34166 },
-	{ 1, 0, 0, 0, { 448, 672, 448 }, 34178 },
-	{ 12, 0, 0, 0, { 480, 704, 480 }, 34190 },
-	{ 1, 0, 0, 0, { 512, 768, 512 }, 34195 },
-	{ 1, 0, 0, 0, { 544, 800, 544 }, 34210 },
-	{ 1, 0, 0, 0, { 576, 832, 576 }, 34229 },
-	{ 1, 0, 0, 0, { 608, 864, 608 }, 34243 },
-	{ 12, 0, 0, 0, { 640, 896, 640 }, 34257 },
-	{ 1, 0, 0, 0, { 672, 960, 672 }, 34267 },
-	{ 9, 0, 0, 0, { 704, 992, 704 }, 34279 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34286 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 34304 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 34317 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 34328 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 34342 },
-	{ 1, 0, 0, 0, { 160, 160, 160 }, 34346 },
-	{ 1, 0, 0, 0, { 192, 192, 192 }, 34355 },
-	{ 1, 0, 0, 0, { 224, 224, 224 }, 34359 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 34376 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34394 },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, 34411 },
-	{ 12, 0, 0, 0, { 96, 192, 96 }, 34425 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 34438 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 33861 },
-	{ 1, 0, 0, 0, { 192, 320, 192 }, 33125 },
-	{ 12, 0, 0, 0, { 224, 384, 224 }, 34450 },
-	{ 12, 0, 0, 0, { 256, 448, 256 }, 34465 },
-	{ 1, 0, 0, 0, { 288, 512, 288 }, 34479 },
-	{ 29, 0, 0, 0, { 320, 576, 320 }, 34490 },
-	{ 29, 0, 0, 0, { 352, 640, 352 }, 34501 },
-	{ 1, 0, 0, 0, { 384, 704, 384 }, 34523 },
-	{ 12, 0, 0, 0, { 416, 768, 416 }, 33873 },
-	{ 12, 0, 0, 0, { 448, 832, 448 }, 34541 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 32996 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34578 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34588 },
-	{ 1, 0, 0, 0, { 256, 512, 256 }, 33812 },
-	{ 1, 0, 0, 0, { 288, 544, 288 }, 33814 },
-	{ 1, 0, 0, 0, { 320, 576, 320 }, 34593 },
-	{ 1, 0, 0, 0, { 352, 608, 352 }, 34600 },
-	{ 17, 0, 0, 0, { 384, 640, 384 }, 34607 },
-	{ 17, 0, 0, 0, { 416, 672, 416 }, 34613 },
-	{ 1, 0, 0, 0, { 448, 704, 448 }, 34621 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 32996 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34578 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34588 },
-	{ 1, 0, 0, 0, { 256, 512, 256 }, 33812 },
-	{ 1, 0, 0, 0, { 288, 544, 288 }, 33814 },
-	{ 1, 0, 0, 0, { 320, 576, 320 }, 34593 },
-	{ 1, 0, 0, 0, { 352, 608, 352 }, 34600 },
-	{ 17, 0, 0, 0, { 384, 640, 384 }, 34607 },
-	{ 17, 0, 0, 0, { 416, 672, 416 }, 34633 },
-	{ 1, 0, 0, 0, { 448, 704, 448 }, 34621 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 32996 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34578 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34588 },
-	{ 1, 0, 0, 0, { 256, 512, 256 }, 33812 },
-	{ 1, 0, 0, 0, { 288, 544, 288 }, 33814 },
-	{ 1, 0, 0, 0, { 320, 576, 320 }, 34593 },
-	{ 1, 0, 0, 0, { 352, 608, 352 }, 34600 },
-	{ 17, 0, 0, 0, { 384, 640, 384 }, 34607 },
-	{ 9, 0, 0, 0, { 416, 672, 416 }, 34640 },
-	{ 1, 0, 0, 0, { 448, 704, 448 }, 34621 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 32996 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34578 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34588 },
-	{ 1, 0, 0, 0, { 256, 512, 256 }, 33812 },
-	{ 1, 0, 0, 0, { 288, 544, 288 }, 33814 },
-	{ 1, 0, 0, 0, { 320, 576, 320 }, 34593 },
-	{ 1, 0, 0, 0, { 352, 608, 352 }, 34600 },
-	{ 1, 0, 0, 0, { 384, 640, 384 }, 34648 },
-	{ 1, 0, 0, 0, { 416, 672, 416 }, 34653 },
-	{ 1, 0, 0, 0, { 448, 704, 448 }, 34621 },
-	{ 1, 0, 0, 0, { 480, 736, 480 }, 34660 },
-	{ 17, 0, 0, 0, { 512, 768, 512 }, 34607 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 34648 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 34653 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 33812 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 33814 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 33001 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 33007 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 34666 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34672 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 33812 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 33814 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 33001 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 33007 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 34666 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 34681 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 34692 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34672 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 34681 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 34692 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 34607 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34703 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 33812 },
-	{ 1, 0, 0, 0, { 224, 416, 224 }, 33814 },
-	{ 1, 0, 0, 0, { 256, 448, 256 }, 33001 },
-	{ 1, 0, 0, 0, { 288, 480, 288 }, 33007 },
-	{ 1, 0, 0, 0, { 320, 512, 320 }, 34710 },
-	{ 1, 0, 0, 0, { 352, 544, 352 }, 34523 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34723 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34723 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 34729 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34723 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 34523 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34703 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34723 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34703 },
-	{ 1, 0, 0, 0, { 224, 448, 224 }, 33812 },
-	{ 1, 0, 0, 0, { 256, 480, 256 }, 33814 },
-	{ 1, 0, 0, 0, { 288, 512, 288 }, 34523 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34723 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 33812 },
-	{ 1, 0, 0, 0, { 224, 416, 224 }, 33814 },
-	{ 1, 0, 0, 0, { 256, 448, 256 }, 33001 },
-	{ 1, 0, 0, 0, { 288, 480, 288 }, 33007 },
-	{ 1, 0, 0, 0, { 320, 512, 320 }, 34710 },
-	{ 12, 0, 0, 0, { 352, 576, 352 }, 34744 },
-	{ 1, 0, 0, 0, { 384, 640, 384 }, 34523 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34723 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 33812 },
-	{ 1, 0, 0, 0, { 224, 416, 224 }, 33814 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 33001 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 33007 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34703 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 33812 },
-	{ 1, 0, 0, 0, { 224, 416, 224 }, 33814 },
-	{ 1, 0, 0, 0, { 256, 448, 256 }, 33001 },
-	{ 1, 0, 0, 0, { 288, 480, 288 }, 33007 },
-	{ 1, 0, 0, 0, { 320, 512, 320 }, 34710 },
-	{ 12, 0, 0, 0, { 352, 576, 352 }, 34744 },
-	{ 1, 0, 0, 0, { 384, 640, 384 }, 34653 },
-	{ 12, 0, 0, 0, { 416, 704, 416 }, 34750 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34723 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 34761 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34703 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34571 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 34761 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34767 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 448, 224 }, 34607 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34772 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34782 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34788 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34772 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34798 },
-	{ 12, 0, 0, 0, { 256, 512, 256 }, 34805 },
-	{ 12, 0, 0, 0, { 288, 576, 288 }, 34588 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34788 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34772 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 34798 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34805 },
-	{ 12, 0, 0, 0, { 256, 512, 256 }, 34588 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 33873 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 34814 },
-	{ 1, 0, 0, 0, { 224, 416, 224 }, 34607 },
-	{ 128, 0, 0, 0, { 0, 0, 0 }, 34818 },
-	{ 129, 0, 0, 0, { 0, 0, 0 }, 34820 },
-	{ 131, 0, 0, 0, { 0, 0, 0 }, 34822 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 34824 },
-	{ 1, 0, 0, 0, { 192, 384, 192 }, 34837 },
-	{ 127, 0, 0, 0, { 224, 448, 224 }, 34844 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 33419 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 34849 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 34666 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 2, 0, 0, 0, { 32, 64, 32 }, 32988 },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, 34863 },
-	{ 12, 0, 0, 0, { 96, 192, 96 }, 34553 },
-	{ 134, 0, 0, 0, { 128, 256, 128 }, 34874 },
-	{ 134, 0, 0, 0, { 136, 264, 136 }, 34885 },
-	{ 134, 0, 0, 0, { 144, 272, 144 }, 34692 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 136, 0, 0, 0, { 160, 320, 160 }, 34898 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 17, 0, 0, 0, { 192, 320, 192 }, 34916 },
-	{ 139, 0, 0, 0, { 224, 384, 224 }, 34844 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 99, 0, 0, 0, { 0, 0, 0 }, 34923 },
-	{ 100, 0, 0, 0, { 0, 0, 0 }, 34928 },
-	{ 101, 0, 0, 0, { 0, 0, 0 }, 34933 },
-	{ 102, 0, 0, 0, { 0, 0, 0 }, 34941 },
-	{ 103, 0, 0, 0, { 0, 0, 0 }, 34949 },
-	{ 104, 0, 0, 0, { 0, 0, 0 }, 34959 },
-	{ 105, 0, 0, 0, { 0, 0, 0 }, 34966 },
-	{ 106, 0, 0, 0, { 0, 0, 0 }, 34974 },
-	{ 107, 0, 0, 0, { 0, 0, 0 }, 34990 },
-	{ 108, 0, 0, 0, { 0, 0, 0 }, 35000 },
-	{ 109, 0, 0, 0, { 0, 0, 0 }, 35012 },
-	{ 110, 0, 0, 0, { 0, 0, 0 }, 35026 },
-	{ 111, 0, 0, 0, { 0, 0, 0 }, 35041 },
-	{ 112, 0, 0, 0, { 0, 0, 0 }, 35048 },
-	{ 113, 0, 0, 0, { 0, 0, 0 }, 35053 },
-	{ 114, 0, 0, 0, { 0, 0, 0 }, 35065 },
-	{ 115, 0, 0, 0, { 0, 0, 0 }, 35075 },
-	{ 116, 0, 0, 0, { 0, 0, 0 }, 35086 },
-	{ 117, 0, 0, 0, { 0, 0, 0 }, 35095 },
-	{ 118, 0, 0, 0, { 0, 0, 0 }, 35110 },
-	{ 119, 0, 0, 0, { 0, 0, 0 }, 35128 },
-	{ 120, 0, 0, 0, { 0, 0, 0 }, 35139 },
-	{ 121, 0, 0, 0, { 0, 0, 0 }, 35157 },
-	{ 122, 0, 0, 0, { 0, 0, 0 }, 35167 },
-	{ 123, 0, 0, 0, { 0, 0, 0 }, 35183 },
-	{ 124, 0, 0, 0, { 0, 0, 0 }, 35201 },
-	{ 125, 0, 0, 0, { 0, 0, 0 }, 35212 },
-	{ 126, 0, 0, 0, { 0, 0, 0 }, 35222 },
-	{ 132, 0, 0, 0, { 0, 0, 0 }, 35230 },
-	{ 133, 0, 0, 0, { 0, 0, 0 }, 35239 },
-	{ 135, 0, 0, 0, { 0, 0, 0 }, 35246 },
-	{ 137, 0, 0, 0, { 0, 0, 0 }, 35254 },
-	{ 138, 0, 0, 0, { 0, 0, 0 }, 35263 },
-	{ 140, 0, 0, 0, { 0, 0, 0 }, 33745 },
-	{ 130, 0, 0, 0, { 0, 0, 0 }, 33812 },
-	{ 130, 0, 0, 0, { 16, 16, 16 }, 33814 },
-	{ 52, 0, 0, 0, { 32, 32, 32 }, 33001 },
-	{ 52, 0, 0, 0, { 48, 48, 48 }, 33007 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33812 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33814 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 33001 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 33007 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 34710 },
-	{ 12, 0, 0, 0, { 160, 192, 160 }, 35271 },
-	{ 1, 0, 0, 0, { 192, 256, 192 }, 35279 },
-	{ 185, 0, 0, 0, { 0, 0, 0 }, 35290 },
-	{ 186, 0, 0, 0, { 32, 64, 32 }, 35303 },
-	{ 188, 0, 0, 0, { 64, 128, 64 }, 35317 },
-	{ 190, 0, 0, 0, { 96, 192, 96 }, 35327 },
-	{ 192, 0, 0, 0, { 128, 256, 128 }, 35337 },
-	{ 194, 0, 0, 0, { 160, 320, 160 }, 35347 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33001 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33007 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 35357 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 34837 },
-	{ 8, 0, 0, 0, { 128, 128, 128 }, 34844 },
-	{ 1, 0, 0, 0, { 160, 192, 160 }, 33286 },
-	{ 1, 0, 0, 0, { 192, 224, 192 }, 33297 },
-	{ 1, 0, 0, 0, { 224, 256, 224 }, 33320 },
-	{ 1, 0, 0, 0, { 256, 288, 256 }, 33309 },
-	{ 1, 0, 0, 0, { 288, 320, 288 }, 32867 },
-	{ 1, 0, 0, 0, { 320, 352, 320 }, 35365 },
-	{ 1, 0, 0, 0, { 352, 384, 352 }, 32873 },
-	{ 12, 0, 0, 0, { 384, 448, 384 }, 32916 },
-	{ 12, 0, 0, 0, { 416, 512, 416 }, 32925 },
-	{ 12, 0, 0, 0, { 448, 576, 448 }, 32936 },
-	{ 8, 0, 0, 0, { 480, 640, 480 }, 35380 },
-	{ 184, 0, 0, 0, { 512, 704, 512 }, 35387 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 35389 },
-	{ 213, 0, 0, 0, { 32, 64, 32 }, 35403 },
-	{ 130, 0, 0, 0, { 0, 0, 0 }, 33812 },
-	{ 130, 0, 0, 0, { 16, 16, 16 }, 33814 },
-	{ 52, 0, 0, 0, { 32, 32, 32 }, 33001 },
-	{ 52, 0, 0, 0, { 48, 48, 48 }, 33007 },
-	{ 130, 0, 0, 0, { 64, 64, 64 }, 35415 },
-	{ 130, 0, 0, 0, { 80, 80, 80 }, 35422 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 35429 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 35435 },
-	{ 130, 0, 0, 0, { 0, 0, 0 }, 33812 },
-	{ 130, 0, 0, 0, { 16, 16, 16 }, 33814 },
-	{ 130, 0, 0, 0, { 0, 0, 0 }, 35441 },
-	{ 130, 0, 0, 0, { 16, 16, 16 }, 35444 },
-	{ 130, 0, 0, 0, { 32, 32, 32 }, 35447 },
-	{ 130, 0, 0, 0, { 48, 48, 48 }, 35450 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 35453 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 35459 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 35466 },
-	{ 12, 0, 0, 0, { 96, 128, 96 }, 34190 },
-	{ 247, 0, 0, 0, { 0, 0, 0 }, 35453 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 35459 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 35466 },
-	{ 12, 0, 0, 0, { 96, 128, 96 }, 34190 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 35472 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 35477 },
-	{ 130, 0, 0, 0, { 0, 0, 0 }, 35484 },
-	{ 130, 0, 0, 0, { 16, 16, 16 }, 35493 },
-	{ 130, 0, 0, 0, { 32, 32, 32 }, 33001 },
-	{ 130, 0, 0, 0, { 48, 48, 48 }, 35502 },
-	{ 130, 0, 0, 0, { 64, 64, 64 }, 35509 },
-	{ 52, 0, 0, 0, { 80, 80, 80 }, 35517 },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 32858 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 35528 },
-	{ 17, 0, 0, 0, { 64, 128, 64 }, 35532 },
-	{ 17, 0, 0, 0, { 96, 160, 96 }, 35542 },
-	{ 17, 0, 0, 0, { 128, 192, 128 }, 35560 },
-	{ 17, 0, 0, 0, { 160, 224, 160 }, 35578 },
-	{ 17, 0, 0, 0, { 192, 256, 192 }, 35588 },
-	{ 1, 0, 0, 0, { 224, 288, 224 }, 35598 },
-	{ 17, 0, 0, 0, { 256, 320, 256 }, 35614 },
-	{ 1, 0, 0, 0, { 288, 352, 288 }, 35627 },
-	{ 252, 0, 0, 0, { 320, 384, 320 }, 35640 },
-	{ 254, 0, 0, 0, { 352, 448, 352 }, 35651 },
-	{ 254, 0, 0, 0, { 448, 544, 448 }, 35662 },
-	{ 255, 0, 0, 0, { 544, 640, 544 }, 35673 },
-	{ 1, 0, 0, 0, { 576, 704, 576 }, 35502 },
-	{ 1, 0, 0, 0, { 608, 736, 608 }, 35509 },
-	{ 2, 0, 0, 0, { 0, 0, 0 }, 32988 },
-	{ 27, 0, 0, 0, { 0, 0, 0 }, 35682 },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, 35685 },
-	{ 21, 0, 0, 0, { 0, 0, 0 }, 35692 },
-	{ 15, 0, 0, 0, { 0, 0, 0 }, 33346 },
-	{ 250, 0, 0, 0, { 0, 0, 0 }, 34190 },
-	{ 152, 0, 0, 0, { 0, 0, 0 }, 35699 },
-	{ 152, 0, 0, 0, { 64, 64, 64 }, 35714 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34286 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 34304 },
-	{ 17, 0, 0, 0, { 64, 64, 64 }, 34317 },
-	{ 17, 0, 0, 0, { 96, 96, 96 }, 34328 },
-	{ 12, 0, 0, 0, { 128, 128, 128 }, 35733 },
-	{ 1, 0, 0, 0, { 160, 192, 160 }, 35742 },
-	{ 136, 0, 0, 0, { 192, 224, 192 }, 35761 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 34588 },
-	{ 130, 0, 0, 0, { 32, 64, 32 }, 33812 },
-	{ 130, 0, 0, 0, { 48, 80, 48 }, 33814 },
-	{ 213, 0, 0, 0, { 0, 0, 0 }, 35774 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 35780 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34837 },
-	{ 12, 0, 0, 0, { 96, 192, 96 }, 35789 },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, 35685 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 32901 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 35692 },
-	{ 1, 0, 0, 0, { 96, 160, 96 }, 32867 },
-	{ 1, 0, 0, 0, { 128, 192, 128 }, 32910 },
-	{ 12, 0, 0, 0, { 160, 256, 160 }, 32916 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 32925 },
-	{ 12, 0, 0, 0, { 224, 384, 224 }, 32936 },
-	{ 1, 0, 0, 0, { 256, 448, 256 }, 35796 },
-	{ 1, 0, 0, 0, { 288, 480, 288 }, 32946 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 33812 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 33814 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 33001 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 33007 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 34710 },
-	{ 1, 0, 0, 0, { 160, 160, 160 }, 32867 },
-	{ 25, 0, 0, 0, { 192, 192, 192 }, 35685 },
-	{ 12, 0, 0, 0, { 224, 256, 224 }, 32996 },
-	{ 1, 0, 0, 0, { 256, 320, 256 }, 32910 },
-	{ 1, 0, 0, 0, { 288, 352, 288 }, 34438 },
-	{ 1, 0, 0, 0, { 320, 384, 320 }, 33861 },
-	{ 1, 0, 0, 0, { 352, 416, 352 }, 33125 },
-	{ 12, 0, 0, 0, { 384, 448, 384 }, 34450 },
-	{ 12, 0, 0, 0, { 416, 512, 416 }, 34465 },
-	{ 1, 0, 0, 0, { 448, 576, 448 }, 34479 },
-	{ 12, 0, 0, 0, { 480, 640, 480 }, 33873 },
-	{ 1, 0, 0, 0, { 512, 704, 512 }, 35810 },
-	{ 1, 0, 0, 0, { 544, 736, 544 }, 35824 },
-	{ 29, 0, 0, 0, { 576, 768, 576 }, 35834 },
-	{ 29, 0, 0, 0, { 608, 832, 608 }, 35850 },
-	{ 29, 0, 0, 0, { 640, 896, 640 }, 34501 },
-	{ 1, 0, 0, 0, { 672, 960, 672 }, 34523 },
-	{ 21, 0, 0, 0, { 704, 1024, 704 }, 35692 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 32867 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 32873 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 32888 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 35866 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 35878 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 35892 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 35897 },
-	{ 52, 0, 0, 0, { 16, 16, 16 }, 35907 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 33739 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 35913 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 35926 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 35933 },
-	{ 485, 0, 0, 0, { 32, 32, 32 }, 35944 },
-	{ 17, 0, 0, 0, { 64, 64, 64 }, 35949 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 35955 },
-	{ 52, 0, 0, 0, { 16, 16, 16 }, 35965 },
-	{ 17, 0, 0, 0, { 32, 32, 32 }, 35972 },
-	{ 17, 0, 0, 0, { 64, 64, 64 }, 35988 },
-	{ 17, 0, 0, 0, { 96, 96, 96 }, 36001 },
-	{ 17, 0, 0, 0, { 128, 128, 128 }, 34607 },
-	{ 482, 0, 0, 0, { 160, 192, 160 }, 36015 },
-	{ 483, 0, 0, 0, { 1184, 2240, 1184 }, 36021 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 491, 0, 0, 0, { 8, 8, 8 }, 34844 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 35892 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 35897 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36026 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36033 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 9, 0, 0, 0, { 16, 16, 16 }, 36040 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 35892 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 35897 },
-	{ 9, 0, 0, 0, { 32, 32, 32 }, 36040 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36050 },
-	{ 134, 0, 0, 0, { 48, 48, 48 }, 36026 },
-	{ 134, 0, 0, 0, { 56, 56, 56 }, 36033 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 36057 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 36066 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36074 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36083 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 34666 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 34633 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 36050 },
-	{ 9, 0, 0, 0, { 24, 24, 24 }, 36091 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 9, 0, 0, 0, { 16, 16, 16 }, 36100 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 36110 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 36117 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36124 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36131 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 501, 0, 0, 0, { 16, 16, 16 }, 36138 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 36146 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 36154 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 35944 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36164 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36176 },
-	{ 134, 0, 0, 0, { 48, 48, 48 }, 36188 },
-	{ 134, 0, 0, 0, { 56, 56, 56 }, 36026 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 33739 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 34666 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 34633 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36195 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 36195 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 36202 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 36210 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36217 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36226 },
-	{ 134, 0, 0, 0, { 48, 48, 48 }, 36234 },
-	{ 134, 0, 0, 0, { 56, 56, 56 }, 36241 },
-	{ 490, 0, 0, 0, { 0, 0, 0 }, 36250 },
-	{ 492, 0, 0, 0, { 0, 0, 0 }, 35944 },
-	{ 493, 0, 0, 0, { 0, 0, 0 }, 36254 },
-	{ 494, 0, 0, 0, { 0, 0, 0 }, 36260 },
-	{ 495, 0, 0, 0, { 0, 0, 0 }, 36264 },
-	{ 496, 0, 0, 0, { 0, 0, 0 }, 36268 },
-	{ 497, 0, 0, 0, { 0, 0, 0 }, 36272 },
-	{ 498, 0, 0, 0, { 0, 0, 0 }, 35692 },
-	{ 499, 0, 0, 0, { 0, 0, 0 }, 35949 },
-	{ 500, 0, 0, 0, { 0, 0, 0 }, 36277 },
-	{ 502, 0, 0, 0, { 0, 0, 0 }, 36281 },
-	{ 503, 0, 0, 0, { 0, 0, 0 }, 36290 },
-	{ 504, 0, 0, 0, { 0, 0, 0 }, 36297 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 35472 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34548 },
-	{ 52, 0, 0, 0, { 64, 128, 64 }, 36304 },
-	{ 1, 0, 0, 0, { 96, 160, 96 }, 36316 },
-	{ 52, 0, 0, 0, { 128, 192, 128 }, 36330 },
-	{ 52, 0, 0, 0, { 144, 208, 144 }, 36340 },
-	{ 52, 0, 0, 0, { 160, 224, 160 }, 36352 },
-	{ 488, 0, 0, 0, { 192, 256, 192 }, 36361 },
-	{ 52, 0, 0, 0, { 224, 320, 224 }, 36370 },
-	{ 52, 0, 0, 0, { 240, 336, 240 }, 36378 },
-	{ 52, 0, 0, 0, { 256, 352, 256 }, 36387 },
-	{ 52, 0, 0, 0, { 272, 368, 272 }, 36399 },
-	{ 480, 0, 0, 0, { 288, 384, 288 }, 36411 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 36416 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36423 },
-	{ 485, 0, 0, 0, { 48, 48, 48 }, 35944 },
-	{ 485, 0, 0, 0, { 0, 0, 0 }, 35944 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36429 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36440 },
-	{ 508, 0, EMU_HL_FA_COUNT_FIELD, 2, { 64, 64, 64 }, 36450 },
-	{ 510, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 128, 96 }, 36454 },
-	{ 12, 0, 0, 0, { 128, 192, 128 }, 35472 },
-	{ 54, 0, 0, 0, { 160, 256, 160 }, 36463 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 36475 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 36487 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 36498 },
-	{ 485, 0, 0, 0, { 32, 32, 32 }, 36510 },
-	{ 485, 0, 0, 0, { 64, 64, 64 }, 36519 },
-	{ 17, 0, 0, 0, { 96, 96, 96 }, 36531 },
-	{ 52, 0, 0, 0, { 128, 128, 128 }, 36545 },
-	{ 52, 0, 0, 0, { 144, 144, 144 }, 36558 },
-	{ 52, 0, 0, 0, { 160, 160, 160 }, 36574 },
-	{ 52, 0, 0, 0, { 176, 176, 176 }, 36590 },
-	{ 52, 0, 0, 0, { 192, 192, 192 }, 36605 },
-	{ 52, 0, 0, 0, { 208, 208, 208 }, 36614 },
-	{ 52, 0, 0, 0, { 224, 224, 224 }, 36626 },
-	{ 52, 0, 0, 0, { 240, 240, 240 }, 36641 },
-	{ 130, 0, 0, 0, { 256, 256, 256 }, 36654 },
-	{ 52, 0, 0, 0, { 272, 272, 272 }, 36663 },
-	{ 52, 0, 0, 0, { 288, 288, 288 }, 36674 },
-	{ 52, 0, 0, 0, { 304, 304, 304 }, 36685 },
-	{ 52, 0, 0, 0, { 320, 320, 320 }, 36699 },
-	{ 17, 0, 0, 0, { 352, 352, 352 }, 36715 },
-	{ 17, 0, 0, 0, { 384, 384, 384 }, 36730 },
-	{ 515, 0, 0, 0, { 416, 416, 416 }, 36747 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 34844 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 36762 },
-	{ 52, 0, 0, 0, { 16, 16, 16 }, 36771 },
-	{ 488, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 36781 },
-	{ 518, 0, 0, 0, { 64, 128, 64 }, 36786 },
-	{ 520, 0, 0, 0, { 96, 192, 96 }, 36796 },
-	{ 213, 0, 0, 0, { 128, 256, 128 }, 36805 },
-	{ 521, 0, 0, 0, { 160, 320, 160 }, 35907 },
-	{ 520, 0, 0, 0, { 288, 448, 288 }, 36814 },
-	{ 526, 0, 0, 0, { 0, 0, 0 }, 36822 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 36831 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 33001 },
-	{ 52, 0, 0, 0, { 48, 48, 48 }, 36842 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 36849 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 36860 },
-	{ 506, 0, EMU_HL_FA_COUNT_FIELD, 1, { 32, 64, 32 }, 36870 },
-	{ 52, 0, 0, 0, { 64, 128, 64 }, 36876 },
-	{ 52, 0, 0, 0, { 80, 144, 80 }, 36886 },
-	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 4, { 96, 192, 96 }, 36895 },
-	{ 524, 0, 0, 0, { 128, 256, 128 }, 36900 },
-	{ 213, 0, 0, 0, { 160, 320, 160 }, 36912 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 35972 },
-	{ 483, 0, 0, 0, { 32, 64, 32 }, 36021 },
-	{ 535, 0, 0, 0, { 0, 0, 0 }, 35472 },
-	{ 535, 0, 0, 0, { 0, 0, 0 }, 36919 },
-	{ 535, 0, 0, 0, { 32, 32, 32 }, 36924 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 36930 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 36939 },
-	{ 12, 0, 0, 0, { 64, 128, 64 }, 36948 },
-	{ 12, 0, 0, 0, { 96, 192, 96 }, 36870 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 36956 },
-	{ 531, 0, 0, 0, { 160, 320, 160 }, 35907 },
-	{ 482, 0, 0, 0, { 672, 1344, 672 }, 36963 },
-	{ 532, 0, 0, 0, { 1696, 3392, 1696 }, 35926 },
-	{ 533, 0, 0, 0, { 1824, 3648, 1824 }, 36974 },
-	{ 536, 0, EMU_HL_FA_COUNT_FIELD, 13, { 1856, 3712, 1856 }, 36979 },
-	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 14, { 1888, 3776, 1888 }, 36991 },
-	{ 12, 0, 0, 0, { 1920, 3840, 1920 }, 37004 },
-	{ 134, 0, 0, 0, { 1952, 3904, 1952 }, 37017 },
-	{ 134, 0, 0, 0, { 1960, 3912, 1960 }, 37026 },
-	{ 52, 0, 0, 0, { 1968, 3920, 1968 }, 37042 },
-	{ 12, 0, 0, 0, { 0, 0, 0 }, 37049 },
-	{ 134, 0, 0, 0, { 32, 64, 32 }, 33739 },
-	{ 134, 0, 0, 0, { 40, 72, 40 }, 37053 },
-	{ 134, 0, 0, 0, { 48, 80, 48 }, 35944 },
-	{ 134, 0, 0, 0, { 56, 88, 56 }, 37059 },
-	{ 490, 0, 0, 0, { 64, 96, 64 }, 37071 },
-	{ 540, 0, EMU_HL_FA_COUNT_FIELD, 2, { 0, 0, 0 }, 37075 },
-	{ 542, 0, 0, 0, { 32, 64, 32 }, 35926 },
-	{ 52, 0, 0, 0, { 160, 192, 160 }, 37089 },
-	{ 52, 0, 0, 0, { 176, 208, 176 }, 37096 },
-	{ 2, 0, 0, 0, { 0, 0, 0 }, 37104 },
-	{ 52, 0, 0, 0, { 32, 64, 32 }, 33739 },
-	{ 52, 0, 0, 0, { 48, 80, 48 }, 36304 },
-	{ 134, 0, 0, 0, { 64, 96, 64 }, 37108 },
-	{ 134, 0, 0, 0, { 72, 104, 72 }, 37121 },
-	{ 513, 0, 0, 0, { 96, 128, 96 }, 35949 },
-	{ 516, 0, 0, 0, { 128, 192, 128 }, 37134 },
-	{ 522, 0, 0, 0, { 160, 256, 160 }, 36450 },
-	{ 527, 0, 0, 0, { 192, 320, 192 }, 36963 },
-	{ 529, 0, 0, 0, { 224, 384, 224 }, 36015 },
-	{ 538, 0, 0, 0, { 256, 448, 256 }, 36956 },
-	{ 543, 0, 0, 0, { 288, 512, 288 }, 37141 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 37146 },
-	{ 134, 0, 0, 0, { 16, 16, 16 }, 37108 },
-	{ 134, 0, 0, 0, { 24, 24, 24 }, 37121 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 37154 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36860 },
-	{ 134, 0, 0, 0, { 48, 48, 48 }, 37165 },
-	{ 134, 0, 0, 0, { 56, 56, 56 }, 37179 },
-	{ 134, 0, 0, 0, { 64, 64, 64 }, 37192 },
-	{ 134, 0, 0, 0, { 72, 72, 72 }, 37206 },
-	{ 134, 0, 0, 0, { 80, 80, 80 }, 37219 },
-	{ 134, 0, 0, 0, { 88, 88, 88 }, 37238 },
-	{ 134, 0, 0, 0, { 96, 96, 96 }, 37256 },
-	{ 134, 0, 0, 0, { 104, 104, 104 }, 37275 },
-	{ 134, 0, 0, 0, { 112, 112, 112 }, 37292 },
-	{ 134, 0, 0, 0, { 120, 120, 120 }, 37309 },
-	{ 134, 0, 0, 0, { 128, 128, 128 }, 37325 },
-	{ 134, 0, 0, 0, { 136, 136, 136 }, 37343 },
-	{ 134, 0, 0, 0, { 144, 144, 144 }, 33745 },
-	{ 52, 0, 0, 0, { 160, 160, 160 }, 35907 },
-	{ 17, 0, 0, 0, { 0, 0, 0 }, 37360 },
-	{ 17, 0, 0, 0, { 32, 32, 32 }, 37374 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 37396 },
-	{ 17, 0, 0, 0, { 0, 0, 0 }, 37415 },
-	{ 17, 0, 0, 0, { 32, 32, 32 }, 37429 },
-	{ 17, 0, 0, 0, { 0, 0, 0 }, 37146 },
-	{ 134, 0, 0, 0, { 32, 32, 32 }, 37154 },
-	{ 134, 0, 0, 0, { 40, 40, 40 }, 36860 },
-	{ 134, 0, 0, 0, { 48, 48, 48 }, 37441 },
-	{ 134, 0, 0, 0, { 56, 56, 56 }, 37451 },
-	{ 134, 0, 0, 0, { 64, 64, 64 }, 37460 },
-	{ 134, 0, 0, 0, { 72, 72, 72 }, 37042 },
-	{ 134, 0, 0, 0, { 80, 80, 80 }, 37472 },
-	{ 134, 0, 0, 0, { 88, 88, 88 }, 37017 },
-	{ 52, 0, 0, 0, { 96, 96, 96 }, 37482 },
-	{ 12, 0, 0, 0, { 128, 128, 128 }, 37496 },
-	{ 134, 0, 0, 0, { 160, 192, 160 }, 37515 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 37515 },
-	{ 52, 0, 0, 0, { 16, 16, 16 }, 37530 },
-	{ 52, 0, 0, 0, { 32, 32, 32 }, 37089 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 36304 },
-	{ 52, 0, 0, 0, { 16, 16, 16 }, 37415 },
-	{ 554, 0, 0, 0, { 32, 32, 32 }, 36450 },
-	{ 555, 0, 0, 0, { 224, 224, 224 }, 35949 },
-	{ 556, 0, 0, 0, { 320, 320, 320 }, 36963 },
-	{ 557, 0, 0, 0, { 384, 384, 384 }, 36015 },
-	{ 558, 0, 0, 0, { 576, 640, 576 }, 36956 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 35955 },
-	{ 52, 0, 0, 0, { 16, 16, 16 }, 35965 },
-	{ 17, 0, 0, 0, { 32, 32, 32 }, 37539 },
-	{ 564, 0, 0, 0, { 64, 64, 64 }, 32827 },
-	{ 17, 0, 0, 0, { 0, 0, 0 }, 37146 },
-	{ 52, 0, 0, 0, { 32, 32, 32 }, 37547 },
-	{ 52, 0, 0, 0, { 48, 48, 48 }, 36352 },
-	{ 563, 0, 0, 0, { 64, 64, 64 }, 36411 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 33739 },
-	{ 8, 0, 0, 0, { 32, 64, 32 }, 35472 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 37557 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 37569 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 36860 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 37582 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 37593 },
-	{ 1, 0, 0, 0, { 160, 160, 160 }, 37605 },
-	{ 580, 0, 0, 0, { 192, 192, 192 }, 37618 },
-	{ 580, 0, 0, 0, { 224, 256, 224 }, 36930 },
-	{ 580, 0, 0, 0, { 256, 320, 256 }, 36870 },
-	{ 580, 0, 0, 0, { 288, 384, 288 }, 36956 },
-	{ 580, 0, 0, 0, { 320, 448, 320 }, 36948 },
-	{ 580, 0, 0, 0, { 352, 512, 352 }, 36939 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 37626 },
-	{ 8, 0, 0, 0, { 32, 64, 32 }, 36930 },
-	{ 8, 0, 0, 0, { 64, 128, 64 }, 36870 },
-	{ 8, 0, 0, 0, { 96, 192, 96 }, 36956 },
-	{ 8, 0, 0, 0, { 128, 256, 128 }, 36948 },
-	{ 8, 0, 0, 0, { 160, 320, 160 }, 36939 },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, 36254 },
-	{ 134, 0, 0, 0, { 8, 8, 8 }, 37633 },
-	{ 52, 0, 0, 0, { 16, 16, 16 }, 37646 },
-	{ 52, 0, 0, 0, { 32, 32, 32 }, 37657 },
-	{ 134, 0, 0, 0, { 48, 48, 48 }, 35944 },
-	{ 134, 0, 0, 0, { 56, 56, 56 }, 37671 },
-	{ 134, 0, 0, 0, { 64, 64, 64 }, 37681 },
-	{ 134, 0, 0, 0, { 72, 72, 72 }, 37694 },
-	{ 134, 0, 0, 0, { 80, 80, 80 }, 37706 },
-	{ 134, 0, 0, 0, { 88, 88, 88 }, 37719 },
-	{ 134, 0, 0, 0, { 96, 96, 96 }, 37729 },
-	{ 134, 0, 0, 0, { 104, 104, 104 }, 37746 },
-	{ 134, 0, 0, 0, { 112, 112, 112 }, 37758 },
-	{ 52, 0, 0, 0, { 128, 128, 128 }, 37777 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 17, 0, 0, 0, { 224, 384, 224 }, 37360 },
-	{ 17, 0, 0, 0, { 256, 416, 256 }, 36531 },
-	{ 17, 0, 0, 0, { 288, 448, 288 }, 37798 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 36487 },
-	{ 134, 0, 0, 0, { 352, 512, 352 }, 34613 },
-	{ 9, 0, 0, 0, { 360, 520, 360 }, 37819 },
-	{ 9, 0, 0, 0, { 368, 528, 368 }, 37830 },
-	{ 9, 0, 0, 0, { 376, 536, 376 }, 37840 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 17, 0, 0, 0, { 224, 384, 224 }, 37850 },
-	{ 17, 0, 0, 0, { 256, 416, 256 }, 36330 },
-	{ 17, 0, 0, 0, { 288, 448, 288 }, 36340 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 37547 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 36352 },
-	{ 17, 0, 0, 0, { 384, 544, 384 }, 37857 },
-	{ 17, 0, 0, 0, { 416, 576, 416 }, 37870 },
-	{ 1, 0, 0, 0, { 448, 608, 448 }, 35955 },
-	{ 1, 0, 0, 0, { 480, 640, 480 }, 35965 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 17, 0, 0, 0, { 224, 384, 224 }, 37146 },
-	{ 17, 0, 0, 0, { 256, 416, 256 }, 33739 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 37154 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 36860 },
-	{ 134, 0, 0, 0, { 352, 512, 352 }, 37108 },
-	{ 134, 0, 0, 0, { 360, 520, 360 }, 37121 },
-	{ 134, 0, 0, 0, { 368, 528, 368 }, 37165 },
-	{ 134, 0, 0, 0, { 376, 536, 376 }, 37192 },
-	{ 134, 0, 0, 0, { 384, 544, 384 }, 37219 },
-	{ 134, 0, 0, 0, { 392, 552, 392 }, 37256 },
-	{ 134, 0, 0, 0, { 400, 560, 400 }, 37292 },
-	{ 134, 0, 0, 0, { 408, 568, 408 }, 37325 },
-	{ 1, 0, 0, 0, { 416, 576, 416 }, 37179 },
-	{ 1, 0, 0, 0, { 448, 608, 448 }, 37206 },
-	{ 1, 0, 0, 0, { 480, 640, 480 }, 37238 },
-	{ 1, 0, 0, 0, { 512, 672, 512 }, 37275 },
-	{ 1, 0, 0, 0, { 544, 704, 544 }, 37309 },
-	{ 1, 0, 0, 0, { 576, 736, 576 }, 37343 },
-	{ 17, 0, 0, 0, { 608, 768, 608 }, 35907 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 17, 0, 0, 0, { 224, 384, 224 }, 37146 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 37154 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 36860 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 37441 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 37451 },
-	{ 1, 0, 0, 0, { 384, 544, 384 }, 37460 },
-	{ 1, 0, 0, 0, { 416, 576, 416 }, 37880 },
-	{ 17, 0, 0, 0, { 448, 608, 448 }, 37482 },
-	{ 17, 0, 0, 0, { 480, 640, 480 }, 37515 },
-	{ 17, 0, 0, 0, { 512, 672, 512 }, 37496 },
-	{ 1, 0, 0, 0, { 544, 704, 544 }, 37472 },
-	{ 1, 0, 0, 0, { 576, 736, 576 }, 37017 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 35453 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 35459 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 35466 },
-	{ 74, 0, 0, 0, { 96, 128, 96 }, 37897 },
-	{ 17, 0, 0, 0, { 0, 0, 0 }, 37906 },
-	{ 8, 0, 0, 0, { 32, 64, 32 }, 37911 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 37916 },
-	{ 8, 0, 0, 0, { 32, 64, 32 }, 37923 },
-	{ 693, 0, 0, 0, { 64, 128, 64 }, 37933 },
-	{ 8, 0, 0, 0, { 96, 192, 96 }, 35774 },
-	{ 174, 0, 0, 0, { 0, 0, 0 }, 35453 },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, 35459 },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, 35466 },
-	{ 74, 0, 0, 0, { 96, 128, 96 }, 37897 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 37941 },
-	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 37954 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 37971 },
-	{ 726, 0, 0, 0, { 32, 64, 32 }, 37983 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 17, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 37992 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 37108 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 37121 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 38003 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 38020 },
-	{ 17, 0, 0, 0, { 384, 544, 384 }, 37146 },
-	{ 9, 0, 0, 0, { 416, 576, 416 }, 37830 },
-	{ 9, 0, 0, 0, { 424, 584, 424 }, 37840 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 17, 0, 0, 0, { 224, 384, 224 }, 37146 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 36254 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 37646 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 37657 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 37633 },
-	{ 17, 0, 0, 0, { 384, 544, 384 }, 35944 },
-	{ 17, 0, 0, 0, { 416, 576, 416 }, 37671 },
-	{ 17, 0, 0, 0, { 448, 608, 448 }, 37681 },
-	{ 17, 0, 0, 0, { 480, 640, 480 }, 37694 },
-	{ 1, 0, 0, 0, { 512, 672, 512 }, 37706 },
-	{ 134, 0, 0, 0, { 544, 704, 544 }, 37719 },
-	{ 134, 0, 0, 0, { 552, 712, 552 }, 37729 },
-	{ 134, 0, 0, 0, { 560, 720, 560 }, 37746 },
-	{ 134, 0, 0, 0, { 568, 728, 568 }, 37758 },
-	{ 1, 0, 0, 0, { 576, 736, 576 }, 37777 },
-	{ 134, 0, 0, 0, { 608, 768, 608 }, 34613 },
-	{ 9, 0, 0, 0, { 616, 776, 616 }, 37819 },
-	{ 9, 0, 0, 0, { 624, 784, 624 }, 37830 },
-	{ 9, 0, 0, 0, { 632, 792, 632 }, 37840 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 17, 0, 0, 0, { 224, 384, 224 }, 37146 },
-	{ 17, 0, 0, 0, { 256, 416, 256 }, 34607 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 17, 0, 0, 0, { 224, 384, 224 }, 37515 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 37530 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 37089 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 38037 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38050 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38058 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 38064 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 38073 },
-	{ 1, 0, 0, 0, { 352, 512, 352 }, 38084 },
-	{ 12, 0, 0, 0, { 384, 576, 384 }, 35472 },
-	{ 12, 0, 0, 0, { 416, 640, 416 }, 34571 },
-	{ 1, 0, 0, 0, { 448, 704, 448 }, 38092 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 134, 0, 0, 0, { 224, 384, 224 }, 34613 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38103 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 38109 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 36254 },
-	{ 17, 0, 0, 0, { 352, 512, 352 }, 35944 },
-	{ 737, 0, 0, 0, { 384, 544, 384 }, 36138 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34588 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 37789 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 36195 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 34653 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 34613 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 38127 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 36590 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 730, 0, 0, 0, { 0, 0, 0 }, 36250 },
-	{ 731, 0, 0, 0, { 0, 0, 0 }, 38136 },
-	{ 625, 0, 0, 0, { 0, 0, 0 }, 36450 },
-	{ 732, 0, 0, 0, { 0, 0, 0 }, 34607 },
-	{ 619, 0, 0, 0, { 0, 0, 0 }, 35949 },
-	{ 733, 0, 0, 0, { 0, 0, 0 }, 36963 },
-	{ 628, 0, 0, 0, { 0, 0, 0 }, 36015 },
-	{ 734, 0, 0, 0, { 0, 0, 0 }, 36956 },
-	{ 735, 0, 0, 0, { 0, 0, 0 }, 38144 },
-	{ 736, 0, 0, 0, { 0, 0, 0 }, 36138 },
-	{ 738, 0, 0, 0, { 0, 0, 0 }, 38149 },
-	{ 622, 0, 0, 0, { 0, 0, 0 }, 36195 },
-	{ 98, 0, 0, 0, { 0, 0, 0 }, 38157 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 12, 0, 0, 0, { 160, 320, 160 }, 32996 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 38162 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 38172 },
-	{ 52, 0, 0, 0, { 256, 512, 256 }, 38189 },
-	{ 52, 0, 0, 0, { 272, 528, 272 }, 38200 },
-	{ 52, 0, 0, 0, { 288, 544, 288 }, 38215 },
-	{ 1, 0, 0, 0, { 320, 576, 320 }, 33001 },
-	{ 1, 0, 0, 0, { 352, 608, 352 }, 33007 },
-	{ 1, 0, 0, 0, { 384, 640, 384 }, 33014 },
-	{ 1, 0, 0, 0, { 416, 672, 416 }, 33021 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38224 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38224 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 38232 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 38239 },
-	{ 12, 0, 0, 0, { 256, 512, 256 }, 34648 },
-	{ 52, 0, 0, 0, { 288, 576, 288 }, 38215 },
-	{ 52, 0, 0, 0, { 304, 592, 304 }, 38244 },
-	{ 52, 0, 0, 0, { 320, 608, 320 }, 38200 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38224 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 38239 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34648 },
-	{ 52, 0, 0, 0, { 256, 512, 256 }, 38215 },
-	{ 1, 0, 0, 0, { 288, 544, 288 }, 33812 },
-	{ 1, 0, 0, 0, { 320, 576, 320 }, 33814 },
-	{ 17, 0, 0, 0, { 352, 608, 352 }, 33001 },
-	{ 17, 0, 0, 0, { 384, 640, 384 }, 33007 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38224 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 38232 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34805 },
-	{ 12, 0, 0, 0, { 256, 512, 256 }, 38162 },
-	{ 1, 0, 0, 0, { 288, 576, 288 }, 34607 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38224 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 38255 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 38162 },
-	{ 17, 0, 0, 0, { 256, 512, 256 }, 38264 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38224 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 38255 },
-	{ 12, 0, 0, 0, { 224, 448, 224 }, 34805 },
-	{ 12, 0, 0, 0, { 256, 512, 256 }, 38162 },
-	{ 1, 0, 0, 0, { 288, 576, 288 }, 34607 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38224 },
-	{ 12, 0, 0, 0, { 192, 384, 192 }, 38162 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38277 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38286 },
-	{ 213, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 35892 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38277 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 38295 },
-	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 128, 96 }, 38307 },
-	{ 750, 0, 0, 0, { 128, 192, 128 }, 34607 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38277 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 37569 },
-	{ 174, 0, 0, 0, { 96, 128, 96 }, 36930 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38277 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 32820 },
-	{ 12, 0, 0, 0, { 96, 128, 96 }, 38314 },
-	{ 753, 0, 0, 0, { 128, 192, 128 }, 38320 },
-	{ 753, 0, 0, 0, { 192, 256, 192 }, 38324 },
-	{ 753, 0, 0, 0, { 256, 320, 256 }, 35774 },
-	{ 1, 0, 0, 0, { 320, 384, 320 }, 38328 },
-	{ 1, 0, 0, 0, { 352, 416, 352 }, 34648 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38277 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 32820 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 38339 },
-	{ 753, 0, 0, 0, { 128, 128, 128 }, 38351 },
-	{ 1, 0, 0, 0, { 192, 192, 192 }, 33739 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38277 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 34648 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 38361 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38277 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 38361 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38373 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38382 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 38393 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 38397 },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, 33739 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 33739 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38405 },
-	{ 758, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 448, 288 }, 38414 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 37850 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 38419 },
-	{ 761, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 512, 352 }, 38431 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38286 },
-	{ 213, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 35892 },
-	{ 765, 0, 0, 0, { 64, 128, 64 }, 38439 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38446 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38451 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 38459 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 38466 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 34653 },
-	{ 12, 0, 0, 0, { 320, 512, 320 }, 32996 },
-	{ 12, 0, 0, 0, { 352, 576, 352 }, 34723 },
-	{ 12, 0, 0, 0, { 384, 640, 384 }, 38476 },
-	{ 753, 0, 0, 0, { 416, 704, 416 }, 38482 },
-	{ 753, 0, 0, 0, { 480, 768, 480 }, 38489 },
-	{ 753, 0, 0, 0, { 544, 832, 544 }, 38496 },
-	{ 753, 0, 0, 0, { 608, 896, 608 }, 38504 },
-	{ 1, 0, 0, 0, { 672, 960, 672 }, 33739 },
-	{ 750, 0, 0, 0, { 704, 1024, 704 }, 38512 },
-	{ 764, 0, 0, 0, { 768, 1152, 768 }, 38520 },
-	{ 766, 0, 0, 0, { 864, 1344, 864 }, 35944 },
-	{ 766, 0, 0, 0, { 992, 1472, 992 }, 36254 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 34653 },
-	{ 1, 0, 0, 0, { 320, 480, 320 }, 33739 },
-	{ 764, 0, 0, 0, { 352, 512, 352 }, 38520 },
-	{ 765, 0, 0, 0, { 448, 704, 448 }, 38530 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 34653 },
-	{ 12, 0, 0, 0, { 320, 512, 320 }, 32996 },
-	{ 12, 0, 0, 0, { 352, 576, 352 }, 34723 },
-	{ 12, 0, 0, 0, { 384, 640, 384 }, 38476 },
-	{ 753, 0, 0, 0, { 416, 704, 416 }, 38482 },
-	{ 753, 0, 0, 0, { 480, 768, 480 }, 38489 },
-	{ 753, 0, 0, 0, { 544, 832, 544 }, 38496 },
-	{ 753, 0, 0, 0, { 608, 896, 608 }, 38504 },
-	{ 1, 0, 0, 0, { 672, 960, 672 }, 34648 },
-	{ 1, 0, 0, 0, { 704, 992, 704 }, 34660 },
-	{ 1, 0, 0, 0, { 736, 1024, 736 }, 34621 },
-	{ 750, 0, 0, 0, { 768, 1088, 768 }, 38512 },
-	{ 766, 0, 0, 0, { 832, 1216, 832 }, 35944 },
-	{ 766, 0, 0, 0, { 960, 1344, 960 }, 36254 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 12, 0, 0, 0, { 256, 448, 256 }, 34805 },
-	{ 1, 0, 0, 0, { 288, 512, 288 }, 38541 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 17, 0, 0, 0, { 288, 448, 288 }, 38546 },
-	{ 12, 0, 0, 0, { 320, 512, 320 }, 32996 },
-	{ 12, 0, 0, 0, { 352, 576, 352 }, 34723 },
-	{ 12, 0, 0, 0, { 384, 640, 384 }, 38476 },
-	{ 1, 0, 0, 0, { 416, 704, 416 }, 33739 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 12, 0, 0, 0, { 288, 448, 288 }, 34723 },
-	{ 12, 0, 0, 0, { 320, 512, 320 }, 32996 },
-	{ 753, 0, 0, 0, { 352, 576, 352 }, 38482 },
-	{ 753, 0, 0, 0, { 416, 640, 416 }, 38489 },
-	{ 753, 0, 0, 0, { 480, 704, 480 }, 38554 },
-	{ 753, 0, 0, 0, { 544, 768, 544 }, 38557 },
-	{ 1, 0, 0, 0, { 608, 832, 608 }, 38560 },
-	{ 1, 0, 0, 0, { 640, 864, 640 }, 33739 },
-	{ 12, 0, 0, 0, { 672, 896, 672 }, 38566 },
-	{ 17, 0, 0, 0, { 704, 960, 704 }, 38574 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 34653 },
-	{ 12, 0, 0, 0, { 320, 512, 320 }, 32996 },
-	{ 12, 0, 0, 0, { 352, 576, 352 }, 34723 },
-	{ 12, 0, 0, 0, { 384, 640, 384 }, 38476 },
-	{ 753, 0, 0, 0, { 416, 704, 416 }, 38482 },
-	{ 753, 0, 0, 0, { 480, 768, 480 }, 38489 },
-	{ 753, 0, 0, 0, { 544, 832, 544 }, 38496 },
-	{ 753, 0, 0, 0, { 608, 896, 608 }, 38504 },
-	{ 753, 0, 0, 0, { 672, 960, 672 }, 38582 },
-	{ 753, 0, 0, 0, { 736, 1024, 736 }, 38590 },
-	{ 753, 0, 0, 0, { 800, 1088, 800 }, 38598 },
-	{ 753, 0, 0, 0, { 864, 1152, 864 }, 38614 },
-	{ 753, 0, 0, 0, { 928, 1216, 928 }, 38630 },
-	{ 753, 0, 0, 0, { 992, 1280, 992 }, 38636 },
-	{ 1, 0, 0, 0, { 1056, 1344, 1056 }, 33739 },
-	{ 766, 0, 0, 0, { 1088, 1376, 1088 }, 35944 },
-	{ 766, 0, 0, 0, { 1216, 1504, 1216 }, 36254 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 1, 0, 0, 0, { 128, 256, 128 }, 33630 },
-	{ 1, 0, 0, 0, { 160, 288, 160 }, 34909 },
-	{ 12, 0, 0, 0, { 192, 320, 192 }, 34588 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 38373 },
-	{ 1, 0, 0, 0, { 256, 416, 256 }, 38277 },
-	{ 1, 0, 0, 0, { 288, 448, 288 }, 34653 },
-	{ 12, 0, 0, 0, { 320, 512, 320 }, 32996 },
-	{ 12, 0, 0, 0, { 352, 576, 352 }, 34723 },
-	{ 12, 0, 0, 0, { 384, 640, 384 }, 38476 },
-	{ 753, 0, 0, 0, { 416, 704, 416 }, 38482 },
-	{ 753, 0, 0, 0, { 480, 768, 480 }, 38489 },
-	{ 753, 0, 0, 0, { 544, 832, 544 }, 38496 },
-	{ 753, 0, 0, 0, { 608, 896, 608 }, 38504 },
-	{ 753, 0, 0, 0, { 672, 960, 672 }, 38582 },
-	{ 753, 0, 0, 0, { 736, 1024, 736 }, 38590 },
-	{ 753, 0, 0, 0, { 800, 1088, 800 }, 38598 },
-	{ 753, 0, 0, 0, { 864, 1152, 864 }, 38614 },
-	{ 1, 0, 0, 0, { 928, 1216, 928 }, 33739 },
-	{ 766, 0, 0, 0, { 960, 1248, 960 }, 35944 },
-	{ 766, 0, 0, 0, { 1088, 1376, 1088 }, 36254 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 34548 },
-	{ 12, 0, 0, 0, { 32, 64, 32 }, 34553 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 34560 },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, 32988 },
-	{ 12, 0, 0, 0, { 128, 256, 128 }, 34571 },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, 38648 },
-	{ 1, 0, 0, 0, { 192, 352, 192 }, 33812 },
-	{ 1, 0, 0, 0, { 224, 384, 224 }, 33814 },
-	{ 17, 0, 0, 0, { 256, 416, 256 }, 33001 },
-	{ 17, 0, 0, 0, { 288, 448, 288 }, 33007 },
-	{ 12, 0, 0, 0, { 320, 512, 320 }, 34588 },
-	{ 1, 0, 0, 0, { 352, 576, 352 }, 38653 },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, 38660 },
-	{ 174, 0, 0, 0, { 0, 0, 0 }, 38671 },
-	{ 52, 0, 0, 0, { 0, 0, 0 }, 33684 },
-	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 38681 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 38690 },
-	{ 783, 0, 0, 0, { 96, 192, 96 }, 38708 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38715 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 38721 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 38731 },
-	{ 781, 0, 0, 0, { 96, 128, 96 }, 38742 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 38747 },
-	{ 788, 0, 0, 0, { 32, 32, 32 }, 35532 },
-	{ 789, 0, 0, 0, { 64, 64, 64 }, 38756 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 32821 /* number */ },
+	{ 4, 0, 0, 0, { 32, 64, 32 }, 32828 /* next */ },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 32833 /* free_private */ },
+	{ 8, 0, 0, 0, { 96, 192, 96 }, 32846 /* private_data */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 32859 /* ext_data */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 32868 /* depth */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 32874 /* bits_per_pixel */ },
+	{ 1, 0, 0, 0, { 96, 128, 96 }, 32889 /* scanline_pad */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 32859 /* ext_data */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 32902 /* visualid */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 32911 /* class */ },
+	{ 12, 0, 0, 0, { 96, 192, 96 }, 32917 /* red_mask */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 32926 /* green_mask */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 32937 /* blue_mask */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 32947 /* bits_per_rgb */ },
+	{ 1, 0, 0, 0, { 224, 416, 224 }, 32960 /* map_entries */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 32868 /* depth */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 32972 /* nvisuals */ },
+	{ 25, 0, EMU_HL_FA_COUNT_FIELD, 1, { 64, 64, 64 }, 32981 /* visuals */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 32859 /* ext_data */ },
+	{ 2, 0, 0, 0, { 32, 64, 32 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 32997 /* root */ },
+	{ 1, 0, 0, 0, { 96, 192, 96 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 128, 224, 128 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 160, 256, 160 }, 33015 /* mwidth */ },
+	{ 1, 0, 0, 0, { 192, 288, 192 }, 33022 /* mheight */ },
+	{ 1, 0, 0, 0, { 224, 320, 224 }, 33030 /* ndepths */ },
+	{ 23, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 384, 256 }, 33038 /* depths */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 33045 /* root_depth */ },
+	{ 25, 0, 0, 0, { 320, 512, 320 }, 33056 /* root_visual */ },
+	{ 27, 0, 0, 0, { 352, 576, 352 }, 33068 /* default_gc */ },
+	{ 12, 0, 0, 0, { 384, 640, 384 }, 33079 /* cmap */ },
+	{ 12, 0, 0, 0, { 416, 704, 416 }, 33084 /* white_pixel */ },
+	{ 12, 0, 0, 0, { 448, 768, 448 }, 33096 /* black_pixel */ },
+	{ 1, 0, 0, 0, { 480, 832, 480 }, 33108 /* max_maps */ },
+	{ 1, 0, 0, 0, { 512, 864, 512 }, 33117 /* min_maps */ },
+	{ 1, 0, 0, 0, { 544, 896, 544 }, 33126 /* backing_store */ },
+	{ 1, 0, 0, 0, { 576, 928, 576 }, 33140 /* save_unders */ },
+	{ 29, 0, 0, 0, { 608, 960, 608 }, 33152 /* root_input_mask */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 32859 /* ext_data */ },
+	{ 10, 0, 0, 0, { 32, 64, 32 }, 33168 /* private1 */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 33177 /* fd */ },
+	{ 1, 0, 0, 0, { 96, 160, 96 }, 33180 /* private2 */ },
+	{ 1, 0, 0, 0, { 128, 192, 128 }, 33189 /* proto_major_version */ },
+	{ 1, 0, 0, 0, { 160, 224, 160 }, 33209 /* proto_minor_version */ },
+	{ 8, 0, 0, 0, { 192, 256, 192 }, 33229 /* vendor */ },
+	{ 12, 0, 0, 0, { 224, 320, 224 }, 33236 /* private3 */ },
+	{ 12, 0, 0, 0, { 256, 384, 256 }, 33245 /* private4 */ },
+	{ 12, 0, 0, 0, { 288, 448, 288 }, 33254 /* private5 */ },
+	{ 1, 0, 0, 0, { 320, 512, 320 }, 33263 /* private6 */ },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 33272 /* resource_alloc */ },
+	{ 1, 0, 0, 0, { 384, 640, 384 }, 33287 /* byte_order */ },
+	{ 1, 0, 0, 0, { 416, 672, 416 }, 33298 /* bitmap_unit */ },
+	{ 1, 0, 0, 0, { 448, 704, 448 }, 33310 /* bitmap_pad */ },
+	{ 1, 0, 0, 0, { 480, 736, 480 }, 33321 /* bitmap_bit_order */ },
+	{ 1, 0, 0, 0, { 512, 768, 512 }, 33338 /* nformats */ },
+	{ 15, 0, 0, 0, { 544, 832, 544 }, 33347 /* pixmap_format */ },
+	{ 1, 0, 0, 0, { 576, 896, 576 }, 33361 /* private8 */ },
+	{ 1, 0, 0, 0, { 608, 928, 608 }, 33370 /* release */ },
+	{ 10, 0, 0, 0, { 640, 960, 640 }, 33378 /* private9 */ },
+	{ 10, 0, 0, 0, { 672, 1024, 672 }, 33387 /* private10 */ },
+	{ 1, 0, 0, 0, { 704, 1088, 704 }, 33397 /* qlen */ },
+	{ 12, 0, 0, 0, { 736, 1152, 736 }, 33402 /* last_request_read */ },
+	{ 12, 0, 0, 0, { 768, 1216, 768 }, 33420 /* request */ },
+	{ 8, 0, 0, 0, { 800, 1280, 800 }, 33428 /* private11 */ },
+	{ 8, 0, 0, 0, { 832, 1344, 832 }, 33438 /* private12 */ },
+	{ 8, 0, 0, 0, { 864, 1408, 864 }, 33448 /* private13 */ },
+	{ 8, 0, 0, 0, { 896, 1472, 896 }, 33458 /* private14 */ },
+	{ 17, 0, 0, 0, { 928, 1536, 928 }, 33468 /* max_request_size */ },
+	{ 18, 0, 0, 0, { 960, 1600, 960 }, 33485 /* db */ },
+	{ 20, 0, 0, 0, { 992, 1664, 992 }, 33488 /* private15 */ },
+	{ 8, 0, 0, 0, { 1024, 1728, 1024 }, 33498 /* display_name */ },
+	{ 1, 0, 0, 0, { 1056, 1792, 1056 }, 33511 /* default_screen */ },
+	{ 1, 0, 0, 0, { 1088, 1824, 1088 }, 33526 /* nscreens */ },
+	{ 21, 0, EMU_HL_FA_COUNT_FIELD, 34, { 1120, 1856, 1120 }, 33535 /* screens */ },
+	{ 12, 0, 0, 0, { 1152, 1920, 1152 }, 33543 /* motion_buffer */ },
+	{ 12, 0, 0, 0, { 1184, 1984, 1184 }, 33557 /* private16 */ },
+	{ 1, 0, 0, 0, { 1216, 2048, 1216 }, 33567 /* min_keycode */ },
+	{ 1, 0, 0, 0, { 1248, 2080, 1248 }, 33579 /* max_keycode */ },
+	{ 8, 0, 0, 0, { 1280, 2112, 1280 }, 33591 /* private17 */ },
+	{ 8, 0, 0, 0, { 1312, 2176, 1312 }, 33601 /* private18 */ },
+	{ 1, 0, 0, 0, { 1344, 2240, 1344 }, 33611 /* private19 */ },
+	{ 8, 0, 0, 0, { 1376, 2304, 1376 }, 33621 /* xdefaults */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33641 /* major_opcode */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 33654 /* first_event */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 33666 /* first_error */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33678 /* family */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33685 /* length */ },
+	{ 8, 0, 0, 0, { 64, 64, 64 }, 33692 /* address */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 33700 /* res_name */ },
+	{ 8, 0, 0, 0, { 32, 64, 32 }, 33709 /* res_class */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 33719 /* pixel */ },
+	{ 52, 0, 0, 0, { 32, 64, 32 }, 33725 /* red */ },
+	{ 52, 0, 0, 0, { 48, 80, 48 }, 33729 /* green */ },
+	{ 52, 0, 0, 0, { 64, 96, 64 }, 33735 /* blue */ },
+	{ 9, 0, 0, 0, { 80, 112, 80 }, 33740 /* flags */ },
+	{ 9, 0, 0, 0, { 88, 120, 88 }, 33746 /* pad */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33750 /* min_width */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33760 /* min_height */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 33771 /* max_width */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 33781 /* max_height */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 33792 /* width_inc */ },
+	{ 1, 0, 0, 0, { 160, 160, 160 }, 33802 /* height_inc */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33815 /* y */ },
+	{ 29, 0, 0, 0, { 0, 0, 0 }, 33740 /* flags */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 96, 128, 96 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 128, 160, 128 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 160, 192, 160 }, 33750 /* min_width */ },
+	{ 1, 0, 0, 0, { 192, 224, 192 }, 33760 /* min_height */ },
+	{ 1, 0, 0, 0, { 224, 256, 224 }, 33771 /* max_width */ },
+	{ 1, 0, 0, 0, { 256, 288, 256 }, 33781 /* max_height */ },
+	{ 1, 0, 0, 0, { 288, 320, 288 }, 33792 /* width_inc */ },
+	{ 1, 0, 0, 0, { 320, 352, 320 }, 33802 /* height_inc */ },
+	{ 65, 0, 0, 0, { 352, 384, 352 }, 33817 /* min_aspect */ },
+	{ 65, 0, 0, 0, { 416, 448, 416 }, 33828 /* max_aspect */ },
+	{ 1, 0, 0, 0, { 480, 512, 480 }, 33839 /* base_width */ },
+	{ 1, 0, 0, 0, { 512, 544, 512 }, 33850 /* base_height */ },
+	{ 1, 0, 0, 0, { 544, 576, 544 }, 33862 /* win_gravity */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 33874 /* colormap */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 33883 /* red_max */ },
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 33891 /* red_mult */ },
+	{ 12, 0, 0, 0, { 96, 192, 96 }, 33900 /* green_max */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 33910 /* green_mult */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 33921 /* blue_max */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 33930 /* blue_mult */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 33940 /* base_pixel */ },
+	{ 12, 0, 0, 0, { 256, 512, 256 }, 32902 /* visualid */ },
+	{ 12, 0, 0, 0, { 288, 576, 288 }, 33951 /* killid */ },
+	{ 29, 0, 0, 0, { 0, 0, 0 }, 33740 /* flags */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 33958 /* input */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 33964 /* initial_state */ },
+	{ 12, 0, 0, 0, { 96, 128, 96 }, 33978 /* icon_pixmap */ },
+	{ 12, 0, 0, 0, { 128, 192, 128 }, 33990 /* icon_window */ },
+	{ 1, 0, 0, 0, { 160, 256, 160 }, 34002 /* icon_x */ },
+	{ 1, 0, 0, 0, { 192, 288, 192 }, 34009 /* icon_y */ },
+	{ 12, 0, 0, 0, { 224, 320, 224 }, 34016 /* icon_mask */ },
+	{ 12, 0, 0, 0, { 256, 384, 256 }, 34026 /* window_group */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34039 /* function */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34048 /* plane_mask */ },
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 34059 /* foreground */ },
+	{ 12, 0, 0, 0, { 96, 192, 96 }, 34070 /* background */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 34081 /* line_width */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34092 /* line_style */ },
+	{ 1, 0, 0, 0, { 192, 320, 192 }, 34103 /* cap_style */ },
+	{ 1, 0, 0, 0, { 224, 352, 224 }, 34113 /* join_style */ },
+	{ 1, 0, 0, 0, { 256, 384, 256 }, 34124 /* fill_style */ },
+	{ 1, 0, 0, 0, { 288, 416, 288 }, 34135 /* fill_rule */ },
+	{ 1, 0, 0, 0, { 320, 448, 320 }, 34145 /* arc_mode */ },
+	{ 12, 0, 0, 0, { 352, 512, 352 }, 34154 /* tile */ },
+	{ 12, 0, 0, 0, { 384, 576, 384 }, 34159 /* stipple */ },
+	{ 1, 0, 0, 0, { 416, 640, 416 }, 34167 /* ts_x_origin */ },
+	{ 1, 0, 0, 0, { 448, 672, 448 }, 34179 /* ts_y_origin */ },
+	{ 12, 0, 0, 0, { 480, 704, 480 }, 34191 /* font */ },
+	{ 1, 0, 0, 0, { 512, 768, 512 }, 34196 /* subwindow_mode */ },
+	{ 1, 0, 0, 0, { 544, 800, 544 }, 34211 /* graphics_exposures */ },
+	{ 1, 0, 0, 0, { 576, 832, 576 }, 34230 /* clip_x_origin */ },
+	{ 1, 0, 0, 0, { 608, 864, 608 }, 34244 /* clip_y_origin */ },
+	{ 12, 0, 0, 0, { 640, 896, 640 }, 34258 /* clip_mask */ },
+	{ 1, 0, 0, 0, { 672, 960, 672 }, 34268 /* dash_offset */ },
+	{ 9, 0, 0, 0, { 704, 992, 704 }, 34280 /* dashes */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34287 /* key_click_percent */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 34305 /* bell_percent */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 34318 /* bell_pitch */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 34329 /* bell_duration */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 34343 /* led */ },
+	{ 1, 0, 0, 0, { 160, 160, 160 }, 34347 /* led_mode */ },
+	{ 1, 0, 0, 0, { 192, 192, 192 }, 34356 /* key */ },
+	{ 1, 0, 0, 0, { 224, 224, 224 }, 34360 /* auto_repeat_mode */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 34377 /* background_pixmap */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34395 /* background_pixel */ },
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 34412 /* border_pixmap */ },
+	{ 12, 0, 0, 0, { 96, 192, 96 }, 34426 /* border_pixel */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 34439 /* bit_gravity */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 33862 /* win_gravity */ },
+	{ 1, 0, 0, 0, { 192, 320, 192 }, 33126 /* backing_store */ },
+	{ 12, 0, 0, 0, { 224, 384, 224 }, 34451 /* backing_planes */ },
+	{ 12, 0, 0, 0, { 256, 448, 256 }, 34466 /* backing_pixel */ },
+	{ 1, 0, 0, 0, { 288, 512, 288 }, 34480 /* save_under */ },
+	{ 29, 0, 0, 0, { 320, 576, 320 }, 34491 /* event_mask */ },
+	{ 29, 0, 0, 0, { 352, 640, 352 }, 34502 /* do_not_propagate_mask */ },
+	{ 1, 0, 0, 0, { 384, 704, 384 }, 34524 /* override_redirect */ },
+	{ 12, 0, 0, 0, { 416, 768, 416 }, 33874 /* colormap */ },
+	{ 12, 0, 0, 0, { 448, 832, 448 }, 34542 /* cursor */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34579 /* subwindow */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 256, 512, 256 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 288, 544, 288 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 320, 576, 320 }, 34594 /* x_root */ },
+	{ 1, 0, 0, 0, { 352, 608, 352 }, 34601 /* y_root */ },
+	{ 17, 0, 0, 0, { 384, 640, 384 }, 34608 /* state */ },
+	{ 17, 0, 0, 0, { 416, 672, 416 }, 34614 /* keycode */ },
+	{ 1, 0, 0, 0, { 448, 704, 448 }, 34622 /* same_screen */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34579 /* subwindow */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 256, 512, 256 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 288, 544, 288 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 320, 576, 320 }, 34594 /* x_root */ },
+	{ 1, 0, 0, 0, { 352, 608, 352 }, 34601 /* y_root */ },
+	{ 17, 0, 0, 0, { 384, 640, 384 }, 34608 /* state */ },
+	{ 17, 0, 0, 0, { 416, 672, 416 }, 34634 /* button */ },
+	{ 1, 0, 0, 0, { 448, 704, 448 }, 34622 /* same_screen */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34579 /* subwindow */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 256, 512, 256 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 288, 544, 288 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 320, 576, 320 }, 34594 /* x_root */ },
+	{ 1, 0, 0, 0, { 352, 608, 352 }, 34601 /* y_root */ },
+	{ 17, 0, 0, 0, { 384, 640, 384 }, 34608 /* state */ },
+	{ 9, 0, 0, 0, { 416, 672, 416 }, 34641 /* is_hint */ },
+	{ 1, 0, 0, 0, { 448, 704, 448 }, 34622 /* same_screen */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34579 /* subwindow */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 256, 512, 256 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 288, 544, 288 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 320, 576, 320 }, 34594 /* x_root */ },
+	{ 1, 0, 0, 0, { 352, 608, 352 }, 34601 /* y_root */ },
+	{ 1, 0, 0, 0, { 384, 640, 384 }, 34649 /* mode */ },
+	{ 1, 0, 0, 0, { 416, 672, 416 }, 34654 /* detail */ },
+	{ 1, 0, 0, 0, { 448, 704, 448 }, 34622 /* same_screen */ },
+	{ 1, 0, 0, 0, { 480, 736, 480 }, 34661 /* focus */ },
+	{ 17, 0, 0, 0, { 512, 768, 512 }, 34608 /* state */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 34649 /* mode */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 34654 /* detail */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 34667 /* count */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34673 /* drawable */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 34667 /* count */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 34682 /* major_code */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 34693 /* minor_code */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34673 /* drawable */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 34682 /* major_code */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 34693 /* minor_code */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 34608 /* state */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34704 /* parent */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 224, 416, 224 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 256, 448, 256 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 288, 480, 288 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 320, 512, 320 }, 34711 /* border_width */ },
+	{ 1, 0, 0, 0, { 352, 544, 352 }, 34524 /* override_redirect */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 34730 /* from_configure */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 34524 /* override_redirect */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34704 /* parent */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34704 /* parent */ },
+	{ 1, 0, 0, 0, { 224, 448, 224 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 256, 480, 256 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 288, 512, 288 }, 34524 /* override_redirect */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 224, 416, 224 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 256, 448, 256 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 288, 480, 288 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 320, 512, 320 }, 34711 /* border_width */ },
+	{ 12, 0, 0, 0, { 352, 576, 352 }, 34745 /* above */ },
+	{ 1, 0, 0, 0, { 384, 640, 384 }, 34524 /* override_redirect */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 224, 416, 224 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34704 /* parent */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 224, 416, 224 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 256, 448, 256 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 288, 480, 288 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 320, 512, 320 }, 34711 /* border_width */ },
+	{ 12, 0, 0, 0, { 352, 576, 352 }, 34745 /* above */ },
+	{ 1, 0, 0, 0, { 384, 640, 384 }, 34654 /* detail */ },
+	{ 12, 0, 0, 0, { 416, 704, 416 }, 34751 /* value_mask */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 34762 /* place */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34704 /* parent */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 34762 /* place */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34768 /* atom */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 448, 224 }, 34608 /* state */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34773 /* selection */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34783 /* owner */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34789 /* requestor */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34773 /* selection */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34799 /* target */ },
+	{ 12, 0, 0, 0, { 256, 512, 256 }, 34806 /* property */ },
+	{ 12, 0, 0, 0, { 288, 576, 288 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34789 /* requestor */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34773 /* selection */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 34799 /* target */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34806 /* property */ },
+	{ 12, 0, 0, 0, { 256, 512, 256 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 33874 /* colormap */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 34815 /* new */ },
+	{ 1, 0, 0, 0, { 224, 416, 224 }, 34608 /* state */ },
+	{ 128, 0, 0, 0, { 0, 0, 0 }, 34819 /* b */ },
+	{ 129, 0, 0, 0, { 0, 0, 0 }, 34821 /* s */ },
+	{ 131, 0, 0, 0, { 0, 0, 0 }, 34823 /* l */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 34825 /* message_type */ },
+	{ 1, 0, 0, 0, { 192, 384, 192 }, 34838 /* format */ },
+	{ 127, 0, 0, 0, { 224, 448, 224 }, 34845 /* data */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 33420 /* request */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 34850 /* first_keycode */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 34667 /* count */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 2, 0, 0, 0, { 32, 64, 32 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 34864 /* resourceid */ },
+	{ 12, 0, 0, 0, { 96, 192, 96 }, 34554 /* serial */ },
+	{ 134, 0, 0, 0, { 128, 256, 128 }, 34875 /* error_code */ },
+	{ 134, 0, 0, 0, { 136, 264, 136 }, 34886 /* request_code */ },
+	{ 134, 0, 0, 0, { 144, 272, 144 }, 34693 /* minor_code */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 136, 0, 0, 0, { 160, 320, 160 }, 34899 /* key_vector */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 17, 0, 0, 0, { 192, 320, 192 }, 34917 /* cookie */ },
+	{ 139, 0, 0, 0, { 224, 384, 224 }, 34845 /* data */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 99, 0, 0, 0, { 0, 0, 0 }, 34924 /* xany */ },
+	{ 100, 0, 0, 0, { 0, 0, 0 }, 34929 /* xkey */ },
+	{ 101, 0, 0, 0, { 0, 0, 0 }, 34934 /* xbutton */ },
+	{ 102, 0, 0, 0, { 0, 0, 0 }, 34942 /* xmotion */ },
+	{ 103, 0, 0, 0, { 0, 0, 0 }, 34950 /* xcrossing */ },
+	{ 104, 0, 0, 0, { 0, 0, 0 }, 34960 /* xfocus */ },
+	{ 105, 0, 0, 0, { 0, 0, 0 }, 34967 /* xexpose */ },
+	{ 106, 0, 0, 0, { 0, 0, 0 }, 34975 /* xgraphicsexpose */ },
+	{ 107, 0, 0, 0, { 0, 0, 0 }, 34991 /* xnoexpose */ },
+	{ 108, 0, 0, 0, { 0, 0, 0 }, 35001 /* xvisibility */ },
+	{ 109, 0, 0, 0, { 0, 0, 0 }, 35013 /* xcreatewindow */ },
+	{ 110, 0, 0, 0, { 0, 0, 0 }, 35027 /* xdestroywindow */ },
+	{ 111, 0, 0, 0, { 0, 0, 0 }, 35042 /* xunmap */ },
+	{ 112, 0, 0, 0, { 0, 0, 0 }, 35049 /* xmap */ },
+	{ 113, 0, 0, 0, { 0, 0, 0 }, 35054 /* xmaprequest */ },
+	{ 114, 0, 0, 0, { 0, 0, 0 }, 35066 /* xreparent */ },
+	{ 115, 0, 0, 0, { 0, 0, 0 }, 35076 /* xconfigure */ },
+	{ 116, 0, 0, 0, { 0, 0, 0 }, 35087 /* xgravity */ },
+	{ 117, 0, 0, 0, { 0, 0, 0 }, 35096 /* xresizerequest */ },
+	{ 118, 0, 0, 0, { 0, 0, 0 }, 35111 /* xconfigurerequest */ },
+	{ 119, 0, 0, 0, { 0, 0, 0 }, 35129 /* xcirculate */ },
+	{ 120, 0, 0, 0, { 0, 0, 0 }, 35140 /* xcirculaterequest */ },
+	{ 121, 0, 0, 0, { 0, 0, 0 }, 35158 /* xproperty */ },
+	{ 122, 0, 0, 0, { 0, 0, 0 }, 35168 /* xselectionclear */ },
+	{ 123, 0, 0, 0, { 0, 0, 0 }, 35184 /* xselectionrequest */ },
+	{ 124, 0, 0, 0, { 0, 0, 0 }, 35202 /* xselection */ },
+	{ 125, 0, 0, 0, { 0, 0, 0 }, 35213 /* xcolormap */ },
+	{ 126, 0, 0, 0, { 0, 0, 0 }, 35223 /* xclient */ },
+	{ 132, 0, 0, 0, { 0, 0, 0 }, 35231 /* xmapping */ },
+	{ 133, 0, 0, 0, { 0, 0, 0 }, 35240 /* xerror */ },
+	{ 135, 0, 0, 0, { 0, 0, 0 }, 35247 /* xkeymap */ },
+	{ 137, 0, 0, 0, { 0, 0, 0 }, 35255 /* xgeneric */ },
+	{ 138, 0, 0, 0, { 0, 0, 0 }, 35264 /* xcookie */ },
+	{ 140, 0, 0, 0, { 0, 0, 0 }, 33746 /* pad */ },
+	{ 130, 0, 0, 0, { 0, 0, 0 }, 33813 /* x */ },
+	{ 130, 0, 0, 0, { 16, 16, 16 }, 33815 /* y */ },
+	{ 52, 0, 0, 0, { 32, 32, 32 }, 33002 /* width */ },
+	{ 52, 0, 0, 0, { 48, 48, 48 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 34711 /* border_width */ },
+	{ 12, 0, 0, 0, { 160, 192, 160 }, 35272 /* sibling */ },
+	{ 1, 0, 0, 0, { 192, 256, 192 }, 35280 /* stack_mode */ },
+	{ 185, 0, 0, 0, { 0, 0, 0 }, 35291 /* create_image */ },
+	{ 186, 0, 0, 0, { 32, 64, 32 }, 35304 /* destroy_image */ },
+	{ 188, 0, 0, 0, { 64, 128, 64 }, 35318 /* get_pixel */ },
+	{ 190, 0, 0, 0, { 96, 192, 96 }, 35328 /* put_pixel */ },
+	{ 192, 0, 0, 0, { 128, 256, 128 }, 35338 /* sub_image */ },
+	{ 194, 0, 0, 0, { 160, 320, 160 }, 35348 /* add_pixel */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 35358 /* xoffset */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 34838 /* format */ },
+	{ 8, 0, 0, 0, { 128, 128, 128 }, 34845 /* data */ },
+	{ 1, 0, 0, 0, { 160, 192, 160 }, 33287 /* byte_order */ },
+	{ 1, 0, 0, 0, { 192, 224, 192 }, 33298 /* bitmap_unit */ },
+	{ 1, 0, 0, 0, { 224, 256, 224 }, 33321 /* bitmap_bit_order */ },
+	{ 1, 0, 0, 0, { 256, 288, 256 }, 33310 /* bitmap_pad */ },
+	{ 1, 0, 0, 0, { 288, 320, 288 }, 32868 /* depth */ },
+	{ 1, 0, 0, 0, { 320, 352, 320 }, 35366 /* bytes_per_line */ },
+	{ 1, 0, 0, 0, { 352, 384, 352 }, 32874 /* bits_per_pixel */ },
+	{ 12, 0, 0, 0, { 384, 448, 384 }, 32917 /* red_mask */ },
+	{ 12, 0, 0, 0, { 416, 512, 416 }, 32926 /* green_mask */ },
+	{ 12, 0, 0, 0, { 448, 576, 448 }, 32937 /* blue_mask */ },
+	{ 8, 0, 0, 0, { 480, 640, 480 }, 35381 /* obdata */ },
+	{ 184, 0, 0, 0, { 512, 704, 512 }, 35388 /* f */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 35390 /* max_keypermod */ },
+	{ 213, 0, 0, 0, { 32, 64, 32 }, 35404 /* modifiermap */ },
+	{ 130, 0, 0, 0, { 0, 0, 0 }, 33813 /* x */ },
+	{ 130, 0, 0, 0, { 16, 16, 16 }, 33815 /* y */ },
+	{ 52, 0, 0, 0, { 32, 32, 32 }, 33002 /* width */ },
+	{ 52, 0, 0, 0, { 48, 48, 48 }, 33008 /* height */ },
+	{ 130, 0, 0, 0, { 64, 64, 64 }, 35416 /* angle1 */ },
+	{ 130, 0, 0, 0, { 80, 80, 80 }, 35423 /* angle2 */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 35430 /* byte1 */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 35436 /* byte2 */ },
+	{ 130, 0, 0, 0, { 0, 0, 0 }, 33813 /* x */ },
+	{ 130, 0, 0, 0, { 16, 16, 16 }, 33815 /* y */ },
+	{ 130, 0, 0, 0, { 0, 0, 0 }, 35442 /* x1 */ },
+	{ 130, 0, 0, 0, { 16, 16, 16 }, 35445 /* y1 */ },
+	{ 130, 0, 0, 0, { 32, 32, 32 }, 35448 /* x2 */ },
+	{ 130, 0, 0, 0, { 48, 48, 48 }, 35451 /* y2 */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 35454 /* chars */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 35460 /* nchars */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 35467 /* delta */ },
+	{ 12, 0, 0, 0, { 96, 128, 96 }, 34191 /* font */ },
+	{ 247, 0, 0, 0, { 0, 0, 0 }, 35454 /* chars */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 35460 /* nchars */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 35467 /* delta */ },
+	{ 12, 0, 0, 0, { 96, 128, 96 }, 34191 /* font */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 35473 /* name */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 35478 /* card32 */ },
+	{ 130, 0, 0, 0, { 0, 0, 0 }, 35485 /* lbearing */ },
+	{ 130, 0, 0, 0, { 16, 16, 16 }, 35494 /* rbearing */ },
+	{ 130, 0, 0, 0, { 32, 32, 32 }, 33002 /* width */ },
+	{ 130, 0, 0, 0, { 48, 48, 48 }, 35503 /* ascent */ },
+	{ 130, 0, 0, 0, { 64, 64, 64 }, 35510 /* descent */ },
+	{ 52, 0, 0, 0, { 80, 80, 80 }, 35518 /* attributes */ },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 32859 /* ext_data */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 35529 /* fid */ },
+	{ 17, 0, 0, 0, { 64, 128, 64 }, 35533 /* direction */ },
+	{ 17, 0, 0, 0, { 96, 160, 96 }, 35543 /* min_char_or_byte2 */ },
+	{ 17, 0, 0, 0, { 128, 192, 128 }, 35561 /* max_char_or_byte2 */ },
+	{ 17, 0, 0, 0, { 160, 224, 160 }, 35579 /* min_byte1 */ },
+	{ 17, 0, 0, 0, { 192, 256, 192 }, 35589 /* max_byte1 */ },
+	{ 1, 0, 0, 0, { 224, 288, 224 }, 35599 /* all_chars_exist */ },
+	{ 17, 0, 0, 0, { 256, 320, 256 }, 35615 /* default_char */ },
+	{ 1, 0, 0, 0, { 288, 352, 288 }, 35628 /* n_properties */ },
+	{ 252, 0, 0, 0, { 320, 384, 320 }, 35641 /* properties */ },
+	{ 254, 0, 0, 0, { 352, 448, 352 }, 35652 /* min_bounds */ },
+	{ 254, 0, 0, 0, { 448, 544, 448 }, 35663 /* max_bounds */ },
+	{ 255, 0, 0, 0, { 544, 640, 544 }, 35674 /* per_char */ },
+	{ 1, 0, 0, 0, { 576, 704, 576 }, 35503 /* ascent */ },
+	{ 1, 0, 0, 0, { 608, 736, 608 }, 35510 /* descent */ },
+	{ 2, 0, 0, 0, { 0, 0, 0 }, 32989 /* display */ },
+	{ 27, 0, 0, 0, { 0, 0, 0 }, 35683 /* gc */ },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 35686 /* visual */ },
+	{ 21, 0, 0, 0, { 0, 0, 0 }, 35693 /* screen */ },
+	{ 15, 0, 0, 0, { 0, 0, 0 }, 33347 /* pixmap_format */ },
+	{ 250, 0, 0, 0, { 0, 0, 0 }, 34191 /* font */ },
+	{ 152, 0, 0, 0, { 0, 0, 0 }, 35700 /* max_ink_extent */ },
+	{ 152, 0, 0, 0, { 64, 64, 64 }, 35715 /* max_logical_extent */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34287 /* key_click_percent */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 34305 /* bell_percent */ },
+	{ 17, 0, 0, 0, { 64, 64, 64 }, 34318 /* bell_pitch */ },
+	{ 17, 0, 0, 0, { 96, 96, 96 }, 34329 /* bell_duration */ },
+	{ 12, 0, 0, 0, { 128, 128, 128 }, 35734 /* led_mask */ },
+	{ 1, 0, 0, 0, { 160, 192, 160 }, 35743 /* global_auto_repeat */ },
+	{ 136, 0, 0, 0, { 192, 224, 192 }, 35762 /* auto_repeats */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 34589 /* time */ },
+	{ 130, 0, 0, 0, { 32, 64, 32 }, 33813 /* x */ },
+	{ 130, 0, 0, 0, { 48, 80, 48 }, 33815 /* y */ },
+	{ 213, 0, 0, 0, { 0, 0, 0 }, 35775 /* value */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 35781 /* encoding */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34838 /* format */ },
+	{ 12, 0, 0, 0, { 96, 192, 96 }, 35790 /* nitems */ },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 35686 /* visual */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 32902 /* visualid */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 35693 /* screen */ },
+	{ 1, 0, 0, 0, { 96, 160, 96 }, 32868 /* depth */ },
+	{ 1, 0, 0, 0, { 128, 192, 128 }, 32911 /* class */ },
+	{ 12, 0, 0, 0, { 160, 256, 160 }, 32917 /* red_mask */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 32926 /* green_mask */ },
+	{ 12, 0, 0, 0, { 224, 384, 224 }, 32937 /* blue_mask */ },
+	{ 1, 0, 0, 0, { 256, 448, 256 }, 35797 /* colormap_size */ },
+	{ 1, 0, 0, 0, { 288, 480, 288 }, 32947 /* bits_per_rgb */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 33815 /* y */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 34711 /* border_width */ },
+	{ 1, 0, 0, 0, { 160, 160, 160 }, 32868 /* depth */ },
+	{ 25, 0, 0, 0, { 192, 192, 192 }, 35686 /* visual */ },
+	{ 12, 0, 0, 0, { 224, 256, 224 }, 32997 /* root */ },
+	{ 1, 0, 0, 0, { 256, 320, 256 }, 32911 /* class */ },
+	{ 1, 0, 0, 0, { 288, 352, 288 }, 34439 /* bit_gravity */ },
+	{ 1, 0, 0, 0, { 320, 384, 320 }, 33862 /* win_gravity */ },
+	{ 1, 0, 0, 0, { 352, 416, 352 }, 33126 /* backing_store */ },
+	{ 12, 0, 0, 0, { 384, 448, 384 }, 34451 /* backing_planes */ },
+	{ 12, 0, 0, 0, { 416, 512, 416 }, 34466 /* backing_pixel */ },
+	{ 1, 0, 0, 0, { 448, 576, 448 }, 34480 /* save_under */ },
+	{ 12, 0, 0, 0, { 480, 640, 480 }, 33874 /* colormap */ },
+	{ 1, 0, 0, 0, { 512, 704, 512 }, 35811 /* map_installed */ },
+	{ 1, 0, 0, 0, { 544, 736, 544 }, 35825 /* map_state */ },
+	{ 29, 0, 0, 0, { 576, 768, 576 }, 35835 /* all_event_masks */ },
+	{ 29, 0, 0, 0, { 608, 832, 608 }, 35851 /* your_event_mask */ },
+	{ 29, 0, 0, 0, { 640, 896, 640 }, 34502 /* do_not_propagate_mask */ },
+	{ 1, 0, 0, 0, { 672, 960, 672 }, 34524 /* override_redirect */ },
+	{ 21, 0, 0, 0, { 704, 1024, 704 }, 35693 /* screen */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 32868 /* depth */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 32874 /* bits_per_pixel */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 32889 /* scanline_pad */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 35867 /* compose_ptr */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 35879 /* chars_matched */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 35893 /* mask */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 35898 /* real_mods */ },
+	{ 52, 0, 0, 0, { 16, 16, 16 }, 35908 /* vmods */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 35914 /* which_groups */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 35927 /* groups */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 35934 /* which_mods */ },
+	{ 485, 0, 0, 0, { 32, 32, 32 }, 35945 /* mods */ },
+	{ 17, 0, 0, 0, { 64, 64, 64 }, 35950 /* ctrls */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 35956 /* led_class */ },
+	{ 52, 0, 0, 0, { 16, 16, 16 }, 35966 /* led_id */ },
+	{ 17, 0, 0, 0, { 32, 32, 32 }, 35973 /* phys_indicators */ },
+	{ 17, 0, 0, 0, { 64, 64, 64 }, 35989 /* maps_present */ },
+	{ 17, 0, 0, 0, { 96, 96, 96 }, 36002 /* names_present */ },
+	{ 17, 0, 0, 0, { 128, 128, 128 }, 34608 /* state */ },
+	{ 482, 0, 0, 0, { 160, 192, 160 }, 36016 /* names */ },
+	{ 483, 0, 0, 0, { 1184, 2240, 1184 }, 36022 /* maps */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 491, 0, 0, 0, { 8, 8, 8 }, 34845 /* data */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 35893 /* mask */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 35898 /* real_mods */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36027 /* vmods1 */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36034 /* vmods2 */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 9, 0, 0, 0, { 16, 16, 16 }, 36041 /* group_XXX */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 35893 /* mask */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 35898 /* real_mods */ },
+	{ 9, 0, 0, 0, { 32, 32, 32 }, 36041 /* group_XXX */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36051 /* affect */ },
+	{ 134, 0, 0, 0, { 48, 48, 48 }, 36027 /* vmods1 */ },
+	{ 134, 0, 0, 0, { 56, 56, 56 }, 36034 /* vmods2 */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 36058 /* high_XXX */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 36067 /* low_XXX */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36075 /* high_YYY */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36084 /* low_YYY */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 34667 /* count */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 34634 /* button */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 36051 /* affect */ },
+	{ 9, 0, 0, 0, { 24, 24, 24 }, 36092 /* valueXXX */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 9, 0, 0, 0, { 16, 16, 16 }, 36101 /* screenXXX */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 36111 /* ctrls3 */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 36118 /* ctrls2 */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36125 /* ctrls1 */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36132 /* ctrls0 */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 501, 0, 0, 0, { 16, 16, 16 }, 36139 /* message */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 36147 /* new_key */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 36155 /* mods_mask */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 35945 /* mods */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36165 /* vmods_mask0 */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36177 /* vmods_mask1 */ },
+	{ 134, 0, 0, 0, { 48, 48, 48 }, 36189 /* vmods0 */ },
+	{ 134, 0, 0, 0, { 56, 56, 56 }, 36027 /* vmods1 */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 34667 /* count */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 34634 /* button */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36196 /* device */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 36196 /* device */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 36203 /* v1_what */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 36211 /* v1_ndx */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36218 /* v1_value */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36227 /* v2_what */ },
+	{ 134, 0, 0, 0, { 48, 48, 48 }, 36235 /* v2_ndx */ },
+	{ 134, 0, 0, 0, { 56, 56, 56 }, 36242 /* v2_value */ },
+	{ 490, 0, 0, 0, { 0, 0, 0 }, 36251 /* any */ },
+	{ 492, 0, 0, 0, { 0, 0, 0 }, 35945 /* mods */ },
+	{ 493, 0, 0, 0, { 0, 0, 0 }, 36255 /* group */ },
+	{ 494, 0, 0, 0, { 0, 0, 0 }, 36261 /* iso */ },
+	{ 495, 0, 0, 0, { 0, 0, 0 }, 36265 /* ptr */ },
+	{ 496, 0, 0, 0, { 0, 0, 0 }, 36269 /* btn */ },
+	{ 497, 0, 0, 0, { 0, 0, 0 }, 36273 /* dflt */ },
+	{ 498, 0, 0, 0, { 0, 0, 0 }, 35693 /* screen */ },
+	{ 499, 0, 0, 0, { 0, 0, 0 }, 35950 /* ctrls */ },
+	{ 500, 0, 0, 0, { 0, 0, 0 }, 36278 /* msg */ },
+	{ 502, 0, 0, 0, { 0, 0, 0 }, 36282 /* redirect */ },
+	{ 503, 0, 0, 0, { 0, 0, 0 }, 36291 /* devbtn */ },
+	{ 504, 0, 0, 0, { 0, 0, 0 }, 36298 /* devval */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 35473 /* name */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34549 /* type */ },
+	{ 52, 0, 0, 0, { 64, 128, 64 }, 36305 /* device_spec */ },
+	{ 1, 0, 0, 0, { 96, 160, 96 }, 36317 /* has_own_state */ },
+	{ 52, 0, 0, 0, { 128, 192, 128 }, 36331 /* supported */ },
+	{ 52, 0, 0, 0, { 144, 208, 144 }, 36341 /* unsupported */ },
+	{ 52, 0, 0, 0, { 160, 224, 160 }, 36353 /* num_btns */ },
+	{ 488, 0, 0, 0, { 192, 256, 192 }, 36362 /* btn_acts */ },
+	{ 52, 0, 0, 0, { 224, 320, 224 }, 36371 /* sz_leds */ },
+	{ 52, 0, 0, 0, { 240, 336, 240 }, 36379 /* num_leds */ },
+	{ 52, 0, 0, 0, { 256, 352, 256 }, 36388 /* dflt_kbd_fb */ },
+	{ 52, 0, 0, 0, { 272, 368, 272 }, 36400 /* dflt_led_fb */ },
+	{ 480, 0, 0, 0, { 288, 384, 288 }, 36412 /* leds */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 36417 /* active */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36424 /* level */ },
+	{ 485, 0, 0, 0, { 48, 48, 48 }, 35945 /* mods */ },
+	{ 485, 0, 0, 0, { 0, 0, 0 }, 35945 /* mods */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36430 /* num_levels */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36441 /* map_count */ },
+	{ 508, 0, EMU_HL_FA_COUNT_FIELD, 2, { 64, 64, 64 }, 36451 /* map */ },
+	{ 510, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 128, 96 }, 36455 /* preserve */ },
+	{ 12, 0, 0, 0, { 128, 192, 128 }, 35473 /* name */ },
+	{ 54, 0, 0, 0, { 160, 256, 160 }, 36464 /* level_names */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 36476 /* mk_dflt_btn */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 36488 /* num_groups */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 36499 /* groups_wrap */ },
+	{ 485, 0, 0, 0, { 32, 32, 32 }, 36511 /* internal */ },
+	{ 485, 0, 0, 0, { 64, 64, 64 }, 36520 /* ignore_lock */ },
+	{ 17, 0, 0, 0, { 96, 96, 96 }, 36532 /* enabled_ctrls */ },
+	{ 52, 0, 0, 0, { 128, 128, 128 }, 36546 /* repeat_delay */ },
+	{ 52, 0, 0, 0, { 144, 144, 144 }, 36559 /* repeat_interval */ },
+	{ 52, 0, 0, 0, { 160, 160, 160 }, 36575 /* slow_keys_delay */ },
+	{ 52, 0, 0, 0, { 176, 176, 176 }, 36591 /* debounce_delay */ },
+	{ 52, 0, 0, 0, { 192, 192, 192 }, 36606 /* mk_delay */ },
+	{ 52, 0, 0, 0, { 208, 208, 208 }, 36615 /* mk_interval */ },
+	{ 52, 0, 0, 0, { 224, 224, 224 }, 36627 /* mk_time_to_max */ },
+	{ 52, 0, 0, 0, { 240, 240, 240 }, 36642 /* mk_max_speed */ },
+	{ 130, 0, 0, 0, { 256, 256, 256 }, 36655 /* mk_curve */ },
+	{ 52, 0, 0, 0, { 272, 272, 272 }, 36664 /* ax_options */ },
+	{ 52, 0, 0, 0, { 288, 288, 288 }, 36675 /* ax_timeout */ },
+	{ 52, 0, 0, 0, { 304, 304, 304 }, 36686 /* axt_opts_mask */ },
+	{ 52, 0, 0, 0, { 320, 320, 320 }, 36700 /* axt_opts_values */ },
+	{ 17, 0, 0, 0, { 352, 352, 352 }, 36716 /* axt_ctrls_mask */ },
+	{ 17, 0, 0, 0, { 384, 384, 384 }, 36731 /* axt_ctrls_values */ },
+	{ 515, 0, 0, 0, { 416, 416, 416 }, 36748 /* per_key_repeat */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 34845 /* data */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 36763 /* num_acts */ },
+	{ 52, 0, 0, 0, { 16, 16, 16 }, 36772 /* size_acts */ },
+	{ 488, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 36782 /* acts */ },
+	{ 518, 0, 0, 0, { 64, 128, 64 }, 36787 /* behaviors */ },
+	{ 520, 0, 0, 0, { 96, 192, 96 }, 36797 /* key_acts */ },
+	{ 213, 0, 0, 0, { 128, 256, 128 }, 36806 /* explicit */ },
+	{ 521, 0, 0, 0, { 160, 320, 160 }, 35908 /* vmods */ },
+	{ 520, 0, 0, 0, { 288, 448, 288 }, 36815 /* vmodmap */ },
+	{ 526, 0, 0, 0, { 0, 0, 0 }, 36823 /* kt_index */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 36832 /* group_info */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 33002 /* width */ },
+	{ 52, 0, 0, 0, { 48, 48, 48 }, 36843 /* offset */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 36850 /* size_types */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 36861 /* num_types */ },
+	{ 506, 0, EMU_HL_FA_COUNT_FIELD, 1, { 32, 64, 32 }, 36871 /* types */ },
+	{ 52, 0, 0, 0, { 64, 128, 64 }, 36877 /* size_syms */ },
+	{ 52, 0, 0, 0, { 80, 144, 80 }, 36887 /* num_syms */ },
+	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 4, { 96, 192, 96 }, 36896 /* syms */ },
+	{ 524, 0, 0, 0, { 128, 256, 128 }, 36901 /* key_sym_map */ },
+	{ 213, 0, 0, 0, { 160, 320, 160 }, 36913 /* modmap */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 35973 /* phys_indicators */ },
+	{ 483, 0, 0, 0, { 32, 64, 32 }, 36022 /* maps */ },
+	{ 535, 0, 0, 0, { 0, 0, 0 }, 35473 /* name */ },
+	{ 535, 0, 0, 0, { 0, 0, 0 }, 36920 /* real */ },
+	{ 535, 0, 0, 0, { 32, 32, 32 }, 36925 /* alias */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 36931 /* keycodes */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 36940 /* geometry */ },
+	{ 12, 0, 0, 0, { 64, 128, 64 }, 36949 /* symbols */ },
+	{ 12, 0, 0, 0, { 96, 192, 96 }, 36871 /* types */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 36957 /* compat */ },
+	{ 531, 0, 0, 0, { 160, 320, 160 }, 35908 /* vmods */ },
+	{ 482, 0, 0, 0, { 672, 1344, 672 }, 36964 /* indicators */ },
+	{ 532, 0, 0, 0, { 1696, 3392, 1696 }, 35927 /* groups */ },
+	{ 533, 0, 0, 0, { 1824, 3648, 1824 }, 36975 /* keys */ },
+	{ 536, 0, EMU_HL_FA_COUNT_FIELD, 13, { 1856, 3712, 1856 }, 36980 /* key_aliases */ },
+	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 14, { 1888, 3776, 1888 }, 36992 /* radio_groups */ },
+	{ 12, 0, 0, 0, { 1920, 3840, 1920 }, 37005 /* phys_symbols */ },
+	{ 134, 0, 0, 0, { 1952, 3904, 1952 }, 37018 /* num_keys */ },
+	{ 134, 0, 0, 0, { 1960, 3912, 1960 }, 37027 /* num_key_aliases */ },
+	{ 52, 0, 0, 0, { 1968, 3920, 1968 }, 37043 /* num_rg */ },
+	{ 12, 0, 0, 0, { 0, 0, 0 }, 37050 /* sym */ },
+	{ 134, 0, 0, 0, { 32, 64, 32 }, 33740 /* flags */ },
+	{ 134, 0, 0, 0, { 40, 72, 40 }, 37054 /* match */ },
+	{ 134, 0, 0, 0, { 48, 80, 48 }, 35945 /* mods */ },
+	{ 134, 0, 0, 0, { 56, 88, 56 }, 37060 /* virtual_mod */ },
+	{ 490, 0, 0, 0, { 64, 96, 64 }, 37072 /* act */ },
+	{ 540, 0, EMU_HL_FA_COUNT_FIELD, 2, { 0, 0, 0 }, 37076 /* sym_interpret */ },
+	{ 542, 0, 0, 0, { 32, 64, 32 }, 35927 /* groups */ },
+	{ 52, 0, 0, 0, { 160, 192, 160 }, 37090 /* num_si */ },
+	{ 52, 0, 0, 0, { 176, 208, 176 }, 37097 /* size_si */ },
+	{ 2, 0, 0, 0, { 0, 0, 0 }, 37105 /* dpy */ },
+	{ 52, 0, 0, 0, { 32, 64, 32 }, 33740 /* flags */ },
+	{ 52, 0, 0, 0, { 48, 80, 48 }, 36305 /* device_spec */ },
+	{ 134, 0, 0, 0, { 64, 96, 64 }, 37109 /* min_key_code */ },
+	{ 134, 0, 0, 0, { 72, 104, 72 }, 37122 /* max_key_code */ },
+	{ 513, 0, 0, 0, { 96, 128, 96 }, 35950 /* ctrls */ },
+	{ 516, 0, 0, 0, { 128, 192, 128 }, 37135 /* server */ },
+	{ 522, 0, 0, 0, { 160, 256, 160 }, 36451 /* map */ },
+	{ 527, 0, 0, 0, { 192, 320, 192 }, 36964 /* indicators */ },
+	{ 529, 0, 0, 0, { 224, 384, 224 }, 36016 /* names */ },
+	{ 538, 0, 0, 0, { 256, 448, 256 }, 36957 /* compat */ },
+	{ 543, 0, 0, 0, { 288, 512, 288 }, 37142 /* geom */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 37147 /* changed */ },
+	{ 134, 0, 0, 0, { 16, 16, 16 }, 37109 /* min_key_code */ },
+	{ 134, 0, 0, 0, { 24, 24, 24 }, 37122 /* max_key_code */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 37155 /* first_type */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36861 /* num_types */ },
+	{ 134, 0, 0, 0, { 48, 48, 48 }, 37166 /* first_key_sym */ },
+	{ 134, 0, 0, 0, { 56, 56, 56 }, 37180 /* num_key_syms */ },
+	{ 134, 0, 0, 0, { 64, 64, 64 }, 37193 /* first_key_act */ },
+	{ 134, 0, 0, 0, { 72, 72, 72 }, 37207 /* num_key_acts */ },
+	{ 134, 0, 0, 0, { 80, 80, 80 }, 37220 /* first_key_behavior */ },
+	{ 134, 0, 0, 0, { 88, 88, 88 }, 37239 /* num_key_behaviors */ },
+	{ 134, 0, 0, 0, { 96, 96, 96 }, 37257 /* first_key_explicit */ },
+	{ 134, 0, 0, 0, { 104, 104, 104 }, 37276 /* num_key_explicit */ },
+	{ 134, 0, 0, 0, { 112, 112, 112 }, 37293 /* first_modmap_key */ },
+	{ 134, 0, 0, 0, { 120, 120, 120 }, 37310 /* num_modmap_keys */ },
+	{ 134, 0, 0, 0, { 128, 128, 128 }, 37326 /* first_vmodmap_key */ },
+	{ 134, 0, 0, 0, { 136, 136, 136 }, 37344 /* num_vmodmap_keys */ },
+	{ 134, 0, 0, 0, { 144, 144, 144 }, 33746 /* pad */ },
+	{ 52, 0, 0, 0, { 160, 160, 160 }, 35908 /* vmods */ },
+	{ 17, 0, 0, 0, { 0, 0, 0 }, 37361 /* changed_ctrls */ },
+	{ 17, 0, 0, 0, { 32, 32, 32 }, 37375 /* enabled_ctrls_changes */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 37397 /* num_groups_changed */ },
+	{ 17, 0, 0, 0, { 0, 0, 0 }, 37416 /* state_changes */ },
+	{ 17, 0, 0, 0, { 32, 32, 32 }, 37430 /* map_changes */ },
+	{ 17, 0, 0, 0, { 0, 0, 0 }, 37147 /* changed */ },
+	{ 134, 0, 0, 0, { 32, 32, 32 }, 37155 /* first_type */ },
+	{ 134, 0, 0, 0, { 40, 40, 40 }, 36861 /* num_types */ },
+	{ 134, 0, 0, 0, { 48, 48, 48 }, 37442 /* first_lvl */ },
+	{ 134, 0, 0, 0, { 56, 56, 56 }, 37452 /* num_lvls */ },
+	{ 134, 0, 0, 0, { 64, 64, 64 }, 37461 /* num_aliases */ },
+	{ 134, 0, 0, 0, { 72, 72, 72 }, 37043 /* num_rg */ },
+	{ 134, 0, 0, 0, { 80, 80, 80 }, 37473 /* first_key */ },
+	{ 134, 0, 0, 0, { 88, 88, 88 }, 37018 /* num_keys */ },
+	{ 52, 0, 0, 0, { 96, 96, 96 }, 37483 /* changed_vmods */ },
+	{ 12, 0, 0, 0, { 128, 128, 128 }, 37497 /* changed_indicators */ },
+	{ 134, 0, 0, 0, { 160, 192, 160 }, 37516 /* changed_groups */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 37516 /* changed_groups */ },
+	{ 52, 0, 0, 0, { 16, 16, 16 }, 37531 /* first_si */ },
+	{ 52, 0, 0, 0, { 32, 32, 32 }, 37090 /* num_si */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 36305 /* device_spec */ },
+	{ 52, 0, 0, 0, { 16, 16, 16 }, 37416 /* state_changes */ },
+	{ 554, 0, 0, 0, { 32, 32, 32 }, 36451 /* map */ },
+	{ 555, 0, 0, 0, { 224, 224, 224 }, 35950 /* ctrls */ },
+	{ 556, 0, 0, 0, { 320, 320, 320 }, 36964 /* indicators */ },
+	{ 557, 0, 0, 0, { 384, 384, 384 }, 36016 /* names */ },
+	{ 558, 0, 0, 0, { 576, 640, 576 }, 36957 /* compat */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 35956 /* led_class */ },
+	{ 52, 0, 0, 0, { 16, 16, 16 }, 35966 /* led_id */ },
+	{ 17, 0, 0, 0, { 32, 32, 32 }, 37540 /* defined */ },
+	{ 564, 0, 0, 0, { 64, 64, 64 }, 32828 /* next */ },
+	{ 17, 0, 0, 0, { 0, 0, 0 }, 37147 /* changed */ },
+	{ 52, 0, 0, 0, { 32, 32, 32 }, 37548 /* first_btn */ },
+	{ 52, 0, 0, 0, { 48, 48, 48 }, 36353 /* num_btns */ },
+	{ 563, 0, 0, 0, { 64, 64, 64 }, 36412 /* leds */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 33740 /* flags */ },
+	{ 8, 0, 0, 0, { 32, 64, 32 }, 35473 /* name */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 37558 /* num_keymaps */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 37570 /* num_keycodes */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 36861 /* num_types */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 37583 /* num_compat */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 37594 /* num_symbols */ },
+	{ 1, 0, 0, 0, { 160, 160, 160 }, 37606 /* num_geometry */ },
+	{ 580, 0, 0, 0, { 192, 192, 192 }, 37619 /* keymaps */ },
+	{ 580, 0, 0, 0, { 224, 256, 224 }, 36931 /* keycodes */ },
+	{ 580, 0, 0, 0, { 256, 320, 256 }, 36871 /* types */ },
+	{ 580, 0, 0, 0, { 288, 384, 288 }, 36957 /* compat */ },
+	{ 580, 0, 0, 0, { 320, 448, 320 }, 36949 /* symbols */ },
+	{ 580, 0, 0, 0, { 352, 512, 352 }, 36940 /* geometry */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 37627 /* keymap */ },
+	{ 8, 0, 0, 0, { 32, 64, 32 }, 36931 /* keycodes */ },
+	{ 8, 0, 0, 0, { 64, 128, 64 }, 36871 /* types */ },
+	{ 8, 0, 0, 0, { 96, 192, 96 }, 36957 /* compat */ },
+	{ 8, 0, 0, 0, { 128, 256, 128 }, 36949 /* symbols */ },
+	{ 8, 0, 0, 0, { 160, 320, 160 }, 36940 /* geometry */ },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 36255 /* group */ },
+	{ 134, 0, 0, 0, { 8, 8, 8 }, 37634 /* locked_group */ },
+	{ 52, 0, 0, 0, { 16, 16, 16 }, 37647 /* base_group */ },
+	{ 52, 0, 0, 0, { 32, 32, 32 }, 37658 /* latched_group */ },
+	{ 134, 0, 0, 0, { 48, 48, 48 }, 35945 /* mods */ },
+	{ 134, 0, 0, 0, { 56, 56, 56 }, 37672 /* base_mods */ },
+	{ 134, 0, 0, 0, { 64, 64, 64 }, 37682 /* latched_mods */ },
+	{ 134, 0, 0, 0, { 72, 72, 72 }, 37695 /* locked_mods */ },
+	{ 134, 0, 0, 0, { 80, 80, 80 }, 37707 /* compat_state */ },
+	{ 134, 0, 0, 0, { 88, 88, 88 }, 37720 /* grab_mods */ },
+	{ 134, 0, 0, 0, { 96, 96, 96 }, 37730 /* compat_grab_mods */ },
+	{ 134, 0, 0, 0, { 104, 104, 104 }, 37747 /* lookup_mods */ },
+	{ 134, 0, 0, 0, { 112, 112, 112 }, 37759 /* compat_lookup_mods */ },
+	{ 52, 0, 0, 0, { 128, 128, 128 }, 37778 /* ptr_buttons */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 17, 0, 0, 0, { 224, 384, 224 }, 37361 /* changed_ctrls */ },
+	{ 17, 0, 0, 0, { 256, 416, 256 }, 36532 /* enabled_ctrls */ },
+	{ 17, 0, 0, 0, { 288, 448, 288 }, 37799 /* enabled_ctrl_changes */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 36488 /* num_groups */ },
+	{ 134, 0, 0, 0, { 352, 512, 352 }, 34614 /* keycode */ },
+	{ 9, 0, 0, 0, { 360, 520, 360 }, 37820 /* event_type */ },
+	{ 9, 0, 0, 0, { 368, 528, 368 }, 37831 /* req_major */ },
+	{ 9, 0, 0, 0, { 376, 536, 376 }, 37841 /* req_minor */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 17, 0, 0, 0, { 224, 384, 224 }, 37851 /* reason */ },
+	{ 17, 0, 0, 0, { 256, 416, 256 }, 36331 /* supported */ },
+	{ 17, 0, 0, 0, { 288, 448, 288 }, 36341 /* unsupported */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 37548 /* first_btn */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 36353 /* num_btns */ },
+	{ 17, 0, 0, 0, { 384, 544, 384 }, 37858 /* leds_defined */ },
+	{ 17, 0, 0, 0, { 416, 576, 416 }, 37871 /* led_state */ },
+	{ 1, 0, 0, 0, { 448, 608, 448 }, 35956 /* led_class */ },
+	{ 1, 0, 0, 0, { 480, 640, 480 }, 35966 /* led_id */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 17, 0, 0, 0, { 224, 384, 224 }, 37147 /* changed */ },
+	{ 17, 0, 0, 0, { 256, 416, 256 }, 33740 /* flags */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 37155 /* first_type */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 36861 /* num_types */ },
+	{ 134, 0, 0, 0, { 352, 512, 352 }, 37109 /* min_key_code */ },
+	{ 134, 0, 0, 0, { 360, 520, 360 }, 37122 /* max_key_code */ },
+	{ 134, 0, 0, 0, { 368, 528, 368 }, 37166 /* first_key_sym */ },
+	{ 134, 0, 0, 0, { 376, 536, 376 }, 37193 /* first_key_act */ },
+	{ 134, 0, 0, 0, { 384, 544, 384 }, 37220 /* first_key_behavior */ },
+	{ 134, 0, 0, 0, { 392, 552, 392 }, 37257 /* first_key_explicit */ },
+	{ 134, 0, 0, 0, { 400, 560, 400 }, 37293 /* first_modmap_key */ },
+	{ 134, 0, 0, 0, { 408, 568, 408 }, 37326 /* first_vmodmap_key */ },
+	{ 1, 0, 0, 0, { 416, 576, 416 }, 37180 /* num_key_syms */ },
+	{ 1, 0, 0, 0, { 448, 608, 448 }, 37207 /* num_key_acts */ },
+	{ 1, 0, 0, 0, { 480, 640, 480 }, 37239 /* num_key_behaviors */ },
+	{ 1, 0, 0, 0, { 512, 672, 512 }, 37276 /* num_key_explicit */ },
+	{ 1, 0, 0, 0, { 544, 704, 544 }, 37310 /* num_modmap_keys */ },
+	{ 1, 0, 0, 0, { 576, 736, 576 }, 37344 /* num_vmodmap_keys */ },
+	{ 17, 0, 0, 0, { 608, 768, 608 }, 35908 /* vmods */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 17, 0, 0, 0, { 224, 384, 224 }, 37147 /* changed */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 37155 /* first_type */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 36861 /* num_types */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 37442 /* first_lvl */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 37452 /* num_lvls */ },
+	{ 1, 0, 0, 0, { 384, 544, 384 }, 37461 /* num_aliases */ },
+	{ 1, 0, 0, 0, { 416, 576, 416 }, 37881 /* num_radio_groups */ },
+	{ 17, 0, 0, 0, { 448, 608, 448 }, 37483 /* changed_vmods */ },
+	{ 17, 0, 0, 0, { 480, 640, 480 }, 37516 /* changed_groups */ },
+	{ 17, 0, 0, 0, { 512, 672, 512 }, 37497 /* changed_indicators */ },
+	{ 1, 0, 0, 0, { 544, 704, 544 }, 37473 /* first_key */ },
+	{ 1, 0, 0, 0, { 576, 736, 576 }, 37018 /* num_keys */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 35454 /* chars */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 35460 /* nchars */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 35467 /* delta */ },
+	{ 74, 0, 0, 0, { 96, 128, 96 }, 37898 /* font_set */ },
+	{ 17, 0, 0, 0, { 0, 0, 0 }, 37907 /* size */ },
+	{ 8, 0, 0, 0, { 32, 64, 32 }, 37912 /* addr */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 37917 /* option */ },
+	{ 8, 0, 0, 0, { 32, 64, 32 }, 37924 /* specifier */ },
+	{ 693, 0, 0, 0, { 64, 128, 64 }, 37934 /* argKind */ },
+	{ 8, 0, 0, 0, { 96, 192, 96 }, 35775 /* value */ },
+	{ 174, 0, 0, 0, { 0, 0, 0 }, 35454 /* chars */ },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 35460 /* nchars */ },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 35467 /* delta */ },
+	{ 74, 0, 0, 0, { 96, 128, 96 }, 37898 /* font_set */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 37942 /* count_styles */ },
+	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 37955 /* supported_styles */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 37972 /* client_data */ },
+	{ 726, 0, 0, 0, { 32, 64, 32 }, 37984 /* callback */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 17, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 37993 /* old_device */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 37109 /* min_key_code */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 37122 /* max_key_code */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 38004 /* old_min_key_code */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 38021 /* old_max_key_code */ },
+	{ 17, 0, 0, 0, { 384, 544, 384 }, 37147 /* changed */ },
+	{ 9, 0, 0, 0, { 416, 576, 416 }, 37831 /* req_major */ },
+	{ 9, 0, 0, 0, { 424, 584, 424 }, 37841 /* req_minor */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 17, 0, 0, 0, { 224, 384, 224 }, 37147 /* changed */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 36255 /* group */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 37647 /* base_group */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 37658 /* latched_group */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 37634 /* locked_group */ },
+	{ 17, 0, 0, 0, { 384, 544, 384 }, 35945 /* mods */ },
+	{ 17, 0, 0, 0, { 416, 576, 416 }, 37672 /* base_mods */ },
+	{ 17, 0, 0, 0, { 448, 608, 448 }, 37682 /* latched_mods */ },
+	{ 17, 0, 0, 0, { 480, 640, 480 }, 37695 /* locked_mods */ },
+	{ 1, 0, 0, 0, { 512, 672, 512 }, 37707 /* compat_state */ },
+	{ 134, 0, 0, 0, { 544, 704, 544 }, 37720 /* grab_mods */ },
+	{ 134, 0, 0, 0, { 552, 712, 552 }, 37730 /* compat_grab_mods */ },
+	{ 134, 0, 0, 0, { 560, 720, 560 }, 37747 /* lookup_mods */ },
+	{ 134, 0, 0, 0, { 568, 728, 568 }, 37759 /* compat_lookup_mods */ },
+	{ 1, 0, 0, 0, { 576, 736, 576 }, 37778 /* ptr_buttons */ },
+	{ 134, 0, 0, 0, { 608, 768, 608 }, 34614 /* keycode */ },
+	{ 9, 0, 0, 0, { 616, 776, 616 }, 37820 /* event_type */ },
+	{ 9, 0, 0, 0, { 624, 784, 624 }, 37831 /* req_major */ },
+	{ 9, 0, 0, 0, { 632, 792, 632 }, 37841 /* req_minor */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 17, 0, 0, 0, { 224, 384, 224 }, 37147 /* changed */ },
+	{ 17, 0, 0, 0, { 256, 416, 256 }, 34608 /* state */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 17, 0, 0, 0, { 224, 384, 224 }, 37516 /* changed_groups */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 37531 /* first_si */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 37090 /* num_si */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 38038 /* num_total_si */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38051 /* percent */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38059 /* pitch */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 38065 /* duration */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 38074 /* bell_class */ },
+	{ 1, 0, 0, 0, { 352, 512, 352 }, 38085 /* bell_id */ },
+	{ 12, 0, 0, 0, { 384, 576, 384 }, 35473 /* name */ },
+	{ 12, 0, 0, 0, { 416, 640, 416 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 448, 704, 448 }, 38093 /* event_only */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 134, 0, 0, 0, { 224, 384, 224 }, 34614 /* keycode */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38104 /* press */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 38110 /* key_event_follows */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 36255 /* group */ },
+	{ 17, 0, 0, 0, { 352, 512, 352 }, 35945 /* mods */ },
+	{ 737, 0, 0, 0, { 384, 544, 384 }, 36139 /* message */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 37790 /* xkb_type */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 36196 /* device */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 34654 /* detail */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 34614 /* keycode */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 38128 /* sk_delay */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 36591 /* debounce_delay */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 730, 0, 0, 0, { 0, 0, 0 }, 36251 /* any */ },
+	{ 731, 0, 0, 0, { 0, 0, 0 }, 38137 /* new_kbd */ },
+	{ 625, 0, 0, 0, { 0, 0, 0 }, 36451 /* map */ },
+	{ 732, 0, 0, 0, { 0, 0, 0 }, 34608 /* state */ },
+	{ 619, 0, 0, 0, { 0, 0, 0 }, 35950 /* ctrls */ },
+	{ 733, 0, 0, 0, { 0, 0, 0 }, 36964 /* indicators */ },
+	{ 628, 0, 0, 0, { 0, 0, 0 }, 36016 /* names */ },
+	{ 734, 0, 0, 0, { 0, 0, 0 }, 36957 /* compat */ },
+	{ 735, 0, 0, 0, { 0, 0, 0 }, 38145 /* bell */ },
+	{ 736, 0, 0, 0, { 0, 0, 0 }, 36139 /* message */ },
+	{ 738, 0, 0, 0, { 0, 0, 0 }, 38150 /* accessx */ },
+	{ 622, 0, 0, 0, { 0, 0, 0 }, 36196 /* device */ },
+	{ 98, 0, 0, 0, { 0, 0, 0 }, 38158 /* core */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 12, 0, 0, 0, { 160, 320, 160 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 38163 /* timestamp */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 38173 /* config_timestamp */ },
+	{ 52, 0, 0, 0, { 256, 512, 256 }, 38190 /* size_index */ },
+	{ 52, 0, 0, 0, { 272, 528, 272 }, 38201 /* subpixel_order */ },
+	{ 52, 0, 0, 0, { 288, 544, 288 }, 38216 /* rotation */ },
+	{ 1, 0, 0, 0, { 320, 576, 320 }, 33002 /* width */ },
+	{ 1, 0, 0, 0, { 352, 608, 352 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 384, 640, 384 }, 33015 /* mwidth */ },
+	{ 1, 0, 0, 0, { 416, 672, 416 }, 33022 /* mheight */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38225 /* subtype */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38225 /* subtype */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 38233 /* output */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 38240 /* crtc */ },
+	{ 12, 0, 0, 0, { 256, 512, 256 }, 34649 /* mode */ },
+	{ 52, 0, 0, 0, { 288, 576, 288 }, 38216 /* rotation */ },
+	{ 52, 0, 0, 0, { 304, 592, 304 }, 38245 /* connection */ },
+	{ 52, 0, 0, 0, { 320, 608, 320 }, 38201 /* subpixel_order */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38225 /* subtype */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 38240 /* crtc */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34649 /* mode */ },
+	{ 52, 0, 0, 0, { 256, 512, 256 }, 38216 /* rotation */ },
+	{ 1, 0, 0, 0, { 288, 544, 288 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 320, 576, 320 }, 33815 /* y */ },
+	{ 17, 0, 0, 0, { 352, 608, 352 }, 33002 /* width */ },
+	{ 17, 0, 0, 0, { 384, 640, 384 }, 33008 /* height */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38225 /* subtype */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 38233 /* output */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34806 /* property */ },
+	{ 12, 0, 0, 0, { 256, 512, 256 }, 38163 /* timestamp */ },
+	{ 1, 0, 0, 0, { 288, 576, 288 }, 34608 /* state */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38225 /* subtype */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 38256 /* provider */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 38163 /* timestamp */ },
+	{ 17, 0, 0, 0, { 256, 512, 256 }, 38265 /* current_role */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38225 /* subtype */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 38256 /* provider */ },
+	{ 12, 0, 0, 0, { 224, 448, 224 }, 34806 /* property */ },
+	{ 12, 0, 0, 0, { 256, 512, 256 }, 38163 /* timestamp */ },
+	{ 1, 0, 0, 0, { 288, 576, 288 }, 34608 /* state */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38225 /* subtype */ },
+	{ 12, 0, 0, 0, { 192, 384, 192 }, 38163 /* timestamp */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38287 /* mask_len */ },
+	{ 213, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 35893 /* mask */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 38296 /* num_buttons */ },
+	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 128, 96 }, 38308 /* labels */ },
+	{ 750, 0, 0, 0, { 128, 192, 128 }, 34608 /* state */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 37570 /* num_keycodes */ },
+	{ 174, 0, 0, 0, { 96, 128, 96 }, 36931 /* keycodes */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 32821 /* number */ },
+	{ 12, 0, 0, 0, { 96, 128, 96 }, 38315 /* label */ },
+	{ 753, 0, 0, 0, { 128, 192, 128 }, 38321 /* min */ },
+	{ 753, 0, 0, 0, { 192, 256, 192 }, 38325 /* max */ },
+	{ 753, 0, 0, 0, { 256, 320, 256 }, 35775 /* value */ },
+	{ 1, 0, 0, 0, { 320, 384, 320 }, 38329 /* resolution */ },
+	{ 1, 0, 0, 0, { 352, 416, 352 }, 34649 /* mode */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 32821 /* number */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 38340 /* scroll_type */ },
+	{ 753, 0, 0, 0, { 128, 128, 128 }, 38352 /* increment */ },
+	{ 1, 0, 0, 0, { 192, 192, 192 }, 33740 /* flags */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 34649 /* mode */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 38362 /* num_touches */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 38362 /* num_touches */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38383 /* attachment */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 38394 /* use */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 38398 /* enabled */ },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 33740 /* flags */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 33740 /* flags */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38406 /* num_info */ },
+	{ 758, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 448, 288 }, 38415 /* info */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 37851 /* reason */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 38420 /* num_classes */ },
+	{ 761, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 512, 352 }, 38432 /* classes */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38287 /* mask_len */ },
+	{ 213, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 35893 /* mask */ },
+	{ 765, 0, 0, 0, { 64, 128, 64 }, 38440 /* values */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38447 /* base */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38452 /* latched */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 38460 /* locked */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 38467 /* effective */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 34654 /* detail */ },
+	{ 12, 0, 0, 0, { 320, 512, 320 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 352, 576, 352 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 384, 640, 384 }, 38477 /* child */ },
+	{ 753, 0, 0, 0, { 416, 704, 416 }, 38483 /* root_x */ },
+	{ 753, 0, 0, 0, { 480, 768, 480 }, 38490 /* root_y */ },
+	{ 753, 0, 0, 0, { 544, 832, 544 }, 38497 /* event_x */ },
+	{ 753, 0, 0, 0, { 608, 896, 608 }, 38505 /* event_y */ },
+	{ 1, 0, 0, 0, { 672, 960, 672 }, 33740 /* flags */ },
+	{ 750, 0, 0, 0, { 704, 1024, 704 }, 38513 /* buttons */ },
+	{ 764, 0, 0, 0, { 768, 1152, 768 }, 38521 /* valuators */ },
+	{ 766, 0, 0, 0, { 864, 1344, 864 }, 35945 /* mods */ },
+	{ 766, 0, 0, 0, { 992, 1472, 992 }, 36255 /* group */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 34654 /* detail */ },
+	{ 1, 0, 0, 0, { 320, 480, 320 }, 33740 /* flags */ },
+	{ 764, 0, 0, 0, { 352, 512, 352 }, 38521 /* valuators */ },
+	{ 765, 0, 0, 0, { 448, 704, 448 }, 38531 /* raw_values */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 34654 /* detail */ },
+	{ 12, 0, 0, 0, { 320, 512, 320 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 352, 576, 352 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 384, 640, 384 }, 38477 /* child */ },
+	{ 753, 0, 0, 0, { 416, 704, 416 }, 38483 /* root_x */ },
+	{ 753, 0, 0, 0, { 480, 768, 480 }, 38490 /* root_y */ },
+	{ 753, 0, 0, 0, { 544, 832, 544 }, 38497 /* event_x */ },
+	{ 753, 0, 0, 0, { 608, 896, 608 }, 38505 /* event_y */ },
+	{ 1, 0, 0, 0, { 672, 960, 672 }, 34649 /* mode */ },
+	{ 1, 0, 0, 0, { 704, 992, 704 }, 34661 /* focus */ },
+	{ 1, 0, 0, 0, { 736, 1024, 736 }, 34622 /* same_screen */ },
+	{ 750, 0, 0, 0, { 768, 1088, 768 }, 38513 /* buttons */ },
+	{ 766, 0, 0, 0, { 832, 1216, 832 }, 35945 /* mods */ },
+	{ 766, 0, 0, 0, { 960, 1344, 960 }, 36255 /* group */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 12, 0, 0, 0, { 256, 448, 256 }, 34806 /* property */ },
+	{ 1, 0, 0, 0, { 288, 512, 288 }, 38542 /* what */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 17, 0, 0, 0, { 288, 448, 288 }, 38547 /* touchid */ },
+	{ 12, 0, 0, 0, { 320, 512, 320 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 352, 576, 352 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 384, 640, 384 }, 38477 /* child */ },
+	{ 1, 0, 0, 0, { 416, 704, 416 }, 33740 /* flags */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 12, 0, 0, 0, { 288, 448, 288 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 320, 512, 320 }, 32997 /* root */ },
+	{ 753, 0, 0, 0, { 352, 576, 352 }, 38483 /* root_x */ },
+	{ 753, 0, 0, 0, { 416, 640, 416 }, 38490 /* root_y */ },
+	{ 753, 0, 0, 0, { 480, 704, 480 }, 38555 /* dx */ },
+	{ 753, 0, 0, 0, { 544, 768, 544 }, 38558 /* dy */ },
+	{ 1, 0, 0, 0, { 608, 832, 608 }, 38561 /* dtime */ },
+	{ 1, 0, 0, 0, { 640, 864, 640 }, 33740 /* flags */ },
+	{ 12, 0, 0, 0, { 672, 896, 672 }, 38567 /* barrier */ },
+	{ 17, 0, 0, 0, { 704, 960, 704 }, 38575 /* eventid */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 34654 /* detail */ },
+	{ 12, 0, 0, 0, { 320, 512, 320 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 352, 576, 352 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 384, 640, 384 }, 38477 /* child */ },
+	{ 753, 0, 0, 0, { 416, 704, 416 }, 38483 /* root_x */ },
+	{ 753, 0, 0, 0, { 480, 768, 480 }, 38490 /* root_y */ },
+	{ 753, 0, 0, 0, { 544, 832, 544 }, 38497 /* event_x */ },
+	{ 753, 0, 0, 0, { 608, 896, 608 }, 38505 /* event_y */ },
+	{ 753, 0, 0, 0, { 672, 960, 672 }, 38583 /* delta_x */ },
+	{ 753, 0, 0, 0, { 736, 1024, 736 }, 38591 /* delta_y */ },
+	{ 753, 0, 0, 0, { 800, 1088, 800 }, 38599 /* delta_unaccel_x */ },
+	{ 753, 0, 0, 0, { 864, 1152, 864 }, 38615 /* delta_unaccel_y */ },
+	{ 753, 0, 0, 0, { 928, 1216, 928 }, 38631 /* scale */ },
+	{ 753, 0, 0, 0, { 992, 1280, 992 }, 38637 /* delta_angle */ },
+	{ 1, 0, 0, 0, { 1056, 1344, 1056 }, 33740 /* flags */ },
+	{ 766, 0, 0, 0, { 1088, 1376, 1088 }, 35945 /* mods */ },
+	{ 766, 0, 0, 0, { 1216, 1504, 1216 }, 36255 /* group */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 1, 0, 0, 0, { 128, 256, 128 }, 33631 /* extension */ },
+	{ 1, 0, 0, 0, { 160, 288, 160 }, 34910 /* evtype */ },
+	{ 12, 0, 0, 0, { 192, 320, 192 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 38374 /* deviceid */ },
+	{ 1, 0, 0, 0, { 256, 416, 256 }, 38278 /* sourceid */ },
+	{ 1, 0, 0, 0, { 288, 448, 288 }, 34654 /* detail */ },
+	{ 12, 0, 0, 0, { 320, 512, 320 }, 32997 /* root */ },
+	{ 12, 0, 0, 0, { 352, 576, 352 }, 34724 /* event */ },
+	{ 12, 0, 0, 0, { 384, 640, 384 }, 38477 /* child */ },
+	{ 753, 0, 0, 0, { 416, 704, 416 }, 38483 /* root_x */ },
+	{ 753, 0, 0, 0, { 480, 768, 480 }, 38490 /* root_y */ },
+	{ 753, 0, 0, 0, { 544, 832, 544 }, 38497 /* event_x */ },
+	{ 753, 0, 0, 0, { 608, 896, 608 }, 38505 /* event_y */ },
+	{ 753, 0, 0, 0, { 672, 960, 672 }, 38583 /* delta_x */ },
+	{ 753, 0, 0, 0, { 736, 1024, 736 }, 38591 /* delta_y */ },
+	{ 753, 0, 0, 0, { 800, 1088, 800 }, 38599 /* delta_unaccel_x */ },
+	{ 753, 0, 0, 0, { 864, 1152, 864 }, 38615 /* delta_unaccel_y */ },
+	{ 1, 0, 0, 0, { 928, 1216, 928 }, 33740 /* flags */ },
+	{ 766, 0, 0, 0, { 960, 1248, 960 }, 35945 /* mods */ },
+	{ 766, 0, 0, 0, { 1088, 1376, 1088 }, 36255 /* group */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 34549 /* type */ },
+	{ 12, 0, 0, 0, { 32, 64, 32 }, 34554 /* serial */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 34561 /* send_event */ },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 32989 /* display */ },
+	{ 12, 0, 0, 0, { 128, 256, 128 }, 34572 /* window */ },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 38649 /* kind */ },
+	{ 1, 0, 0, 0, { 192, 352, 192 }, 33813 /* x */ },
+	{ 1, 0, 0, 0, { 224, 384, 224 }, 33815 /* y */ },
+	{ 17, 0, 0, 0, { 256, 416, 256 }, 33002 /* width */ },
+	{ 17, 0, 0, 0, { 288, 448, 288 }, 33008 /* height */ },
+	{ 12, 0, 0, 0, { 320, 512, 320 }, 34589 /* time */ },
+	{ 1, 0, 0, 0, { 352, 576, 352 }, 38654 /* shaped */ },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 38661 /* multi_byte */ },
+	{ 174, 0, 0, 0, { 0, 0, 0 }, 38672 /* wide_char */ },
+	{ 52, 0, 0, 0, { 0, 0, 0 }, 33685 /* length */ },
+	{ 54, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 38682 /* feedback */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 38691 /* encoding_is_wchar */ },
+	{ 783, 0, 0, 0, { 96, 192, 96 }, 38709 /* string */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38716 /* caret */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 38722 /* chg_first */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 38732 /* chg_length */ },
+	{ 781, 0, 0, 0, { 96, 128, 96 }, 38743 /* text */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 38748 /* position */ },
+	{ 788, 0, 0, 0, { 32, 32, 32 }, 35533 /* direction */ },
+	{ 789, 0, 0, 0, { 64, 64, 64 }, 38757 /* style */ },
 };
 
 static const uint16_t params[] = {
@@ -4619,688 +4621,688 @@ static const struct emu_hl_ann anns[] = {
 };
 
 static const struct emu_hl_named named[] = {
-	{ 38762, 98 },
-	{ 31747, 748 },
-	{ 32114, 771 },
-	{ 31762, 749 },
-	{ 31941, 760 },
-	{ 31997, 763 },
-	{ 32063, 768 },
-	{ 31871, 756 },
-	{ 32129, 772 },
-	{ 32149, 773 },
-	{ 31890, 757 },
-	{ 31794, 751 },
-	{ 31296, 729 },
-	{ 38769, 726 },
-	{ 31286, 728 },
-	{ 32076, 769 },
-	{ 32052, 767 },
-	{ 31836, 754 },
-	{ 31854, 755 },
-	{ 32092, 770 },
-	{ 31809, 752 },
-	{ 31604, 743 },
-	{ 31562, 741 },
-	{ 31577, 742 },
-	{ 31629, 744 },
-	{ 31658, 745 },
-	{ 31687, 746 },
-	{ 31718, 747 },
-	{ 31535, 740 },
-	{ 32169, 774 },
-	{ 38777, 738 },
-	{ 38799, 736 },
-	{ 38821, 730 },
-	{ 38833, 735 },
-	{ 38852, 734 },
-	{ 38876, 619 },
-	{ 38899, 739 },
-	{ 38908, 622 },
-	{ 38938, 733 },
-	{ 38962, 625 },
-	{ 38980, 628 },
-	{ 39000, 731 },
-	{ 39026, 732 },
-	{ 39046, 784 },
-	{ 39070, 777 },
-	{ 39093, 775 },
+	{ 38763 /* XEvent */, 98 },
+	{ 31748 /* XIAnyClassInfo */, 748 },
+	{ 32115 /* XIBarrierEvent */, 771 },
+	{ 31763 /* XIButtonClassInfo */, 749 },
+	{ 31942 /* XIDeviceChangedEvent */, 760 },
+	{ 31998 /* XIDeviceEvent */, 763 },
+	{ 32064 /* XIEnterEvent */, 768 },
+	{ 31872 /* XIGestureClassInfo */, 756 },
+	{ 32130 /* XIGesturePinchEvent */, 772 },
+	{ 32150 /* XIGestureSwipeEvent */, 773 },
+	{ 31891 /* XIHierarchyEvent */, 757 },
+	{ 31795 /* XIKeyClassInfo */, 751 },
+	{ 31297 /* XIMCallback */, 729 },
+	{ 38770 /* XIMProc */, 726 },
+	{ 31287 /* XIMStyles */, 728 },
+	{ 32077 /* XIPropertyEvent */, 769 },
+	{ 32053 /* XIRawEvent */, 767 },
+	{ 31837 /* XIScrollClassInfo */, 754 },
+	{ 31855 /* XITouchClassInfo */, 755 },
+	{ 32093 /* XITouchOwnershipEvent */, 770 },
+	{ 31810 /* XIValuatorClassInfo */, 752 },
+	{ 31605 /* XRRCrtcChangeNotifyEvent */, 743 },
+	{ 31563 /* XRRNotifyEvent */, 741 },
+	{ 31578 /* XRROutputChangeNotifyEvent */, 742 },
+	{ 31630 /* XRROutputPropertyNotifyEvent */, 744 },
+	{ 31659 /* XRRProviderChangeNotifyEvent */, 745 },
+	{ 31688 /* XRRProviderPropertyNotifyEvent */, 746 },
+	{ 31719 /* XRRResourceChangeNotifyEvent */, 747 },
+	{ 31536 /* XRRScreenChangeNotifyEvent */, 740 },
+	{ 32170 /* XShapeEvent */, 774 },
+	{ 38778 /* XkbAccessXNotifyEvent */, 738 },
+	{ 38800 /* XkbActionMessageEvent */, 736 },
+	{ 38822 /* XkbAnyEvent */, 730 },
+	{ 38834 /* XkbBellNotifyEvent */, 735 },
+	{ 38853 /* XkbCompatMapNotifyEvent */, 734 },
+	{ 38877 /* XkbControlsNotifyEvent */, 619 },
+	{ 38900 /* XkbEvent */, 739 },
+	{ 38909 /* XkbExtensionDeviceNotifyEvent */, 622 },
+	{ 38939 /* XkbIndicatorNotifyEvent */, 733 },
+	{ 38963 /* XkbMapNotifyEvent */, 625 },
+	{ 38981 /* XkbNamesNotifyEvent */, 628 },
+	{ 39001 /* XkbNewKeyboardNotifyEvent */, 731 },
+	{ 39027 /* XkbStateNotifyEvent */, 732 },
+	{ 39047 /* emu_XIMPreeditCaretProc */, 784 },
+	{ 39071 /* emu_XIMPreeditDrawProc */, 777 },
+	{ 39094 /* emu_XIMPreeditStartProc */, 775 },
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ 39117, 0, 0, 0 },
-	{ 39138, 30, 0, 0 },
-	{ 39158, 35, 0, 0 },
-	{ 39172, 38, 0, 0 },
-	{ 39181, 41, 0, 2 },
-	{ 39191, 42, 2, 0 },
-	{ 39211, 44, 2, 0 },
-	{ 39225, 45, 2, 0 },
-	{ 39236, 46, 2, 0 },
-	{ 39252, 49, 2, 0 },
-	{ 39264, 53, 2, 4 },
-	{ 39281, 55, 6, 2 },
-	{ 39299, 56, 8, 0 },
-	{ 39314, 59, 8, 0 },
-	{ 39331, 62, 8, 0 },
-	{ 39347, 66, 8, 0 },
-	{ 39370, 69, 8, 0 },
-	{ 39384, 72, 8, 0 },
-	{ 39397, 0, 8, 0 },
-	{ 39412, 0, 8, 0 },
-	{ 39426, 73, 8, 0 },
-	{ 39453, 76, 8, 0 },
-	{ 39459, 0, 8, 0 },
-	{ 39475, 0, 8, 0 },
-	{ 39486, 0, 8, 0 },
-	{ 39498, 77, 8, 0 },
-	{ 39510, 78, 8, 0 },
-	{ 39530, 79, 8, 0 },
-	{ 39545, 80, 8, 0 },
-	{ 39570, 81, 8, 0 },
-	{ 39580, 84, 8, 0 },
-	{ 39603, 87, 8, 3 },
-	{ 39626, 88, 11, 0 },
-	{ 39648, 89, 11, 0 },
-	{ 39664, 92, 11, 0 },
-	{ 39679, 93, 11, 0 },
-	{ 39703, 96, 11, 1 },
-	{ 39717, 143, 12, 1 },
-	{ 39733, 144, 13, 1 },
-	{ 39750, 145, 14, 1 },
-	{ 39773, 146, 15, 1 },
-	{ 39791, 92, 16, 0 },
-	{ 39812, 44, 16, 0 },
-	{ 39837, 44, 16, 0 },
-	{ 39860, 147, 16, 0 },
-	{ 39871, 44, 16, 0 },
-	{ 39884, 148, 16, 0 },
-	{ 39893, 0, 16, 0 },
-	{ 39907, 153, 16, 0 },
-	{ 39916, 156, 16, 0 },
-	{ 39925, 159, 16, 0 },
-	{ 39942, 0, 16, 0 },
-	{ 39960, 162, 16, 0 },
-	{ 39985, 162, 16, 0 },
-	{ 40004, 163, 16, 0 },
-	{ 40017, 164, 16, 0 },
-	{ 40035, 165, 16, 0 },
-	{ 40045, 166, 16, 0 },
-	{ 40066, 167, 16, 0 },
-	{ 40074, 168, 16, 0 },
-	{ 40085, 169, 16, 0 },
-	{ 40107, 170, 16, 0 },
-	{ 40123, 171, 16, 0 },
-	{ 40141, 172, 16, 0 },
-	{ 40156, 175, 16, 0 },
-	{ 40166, 176, 16, 0 },
-	{ 40185, 178, 16, 1 },
-	{ 40195, 181, 17, 0 },
-	{ 40208, 196, 17, 1 },
-	{ 40218, 197, 18, 0 },
-	{ 40232, 198, 18, 0 },
-	{ 40252, 199, 18, 0 },
-	{ 40280, 200, 18, 0 },
-	{ 40294, 201, 18, 0 },
-	{ 40314, 202, 18, 0 },
-	{ 40328, 77, 18, 0 },
-	{ 40345, 78, 18, 0 },
-	{ 40370, 76, 18, 0 },
-	{ 40384, 79, 18, 0 },
-	{ 40406, 203, 18, 0 },
-	{ 40417, 204, 18, 0 },
-	{ 40436, 14, 18, 0 },
-	{ 40455, 0, 18, 0 },
-	{ 40470, 205, 18, 0 },
-	{ 40494, 206, 18, 0 },
-	{ 40509, 207, 18, 0 },
-	{ 40524, 208, 18, 0 },
-	{ 40547, 209, 18, 0 },
-	{ 40561, 92, 18, 0 },
-	{ 40576, 210, 18, 0 },
-	{ 40600, 209, 18, 0 },
-	{ 40616, 214, 18, 0 },
-	{ 40627, 215, 18, 0 },
-	{ 40638, 216, 18, 0 },
-	{ 40653, 44, 18, 0 },
-	{ 40672, 44, 18, 0 },
-	{ 40687, 162, 18, 0 },
-	{ 40716, 0, 18, 0 },
-	{ 40738, 76, 18, 0 },
-	{ 40752, 76, 18, 0 },
-	{ 40767, 76, 18, 0 },
-	{ 40784, 217, 18, 0 },
-	{ 40801, 14, 18, 0 },
-	{ 40826, 218, 18, 0 },
-	{ 40839, 219, 18, 0 },
-	{ 40852, 220, 18, 0 },
-	{ 40865, 221, 18, 0 },
-	{ 40882, 76, 18, 0 },
-	{ 40897, 222, 18, 0 },
-	{ 40912, 76, 18, 0 },
-	{ 40926, 76, 18, 0 },
-	{ 40942, 79, 18, 0 },
-	{ 40960, 79, 18, 0 },
-	{ 40976, 223, 18, 0 },
-	{ 40985, 224, 18, 2 },
-	{ 40995, 227, 20, 0 },
-	{ 41012, 228, 20, 0 },
-	{ 41031, 231, 20, 0 },
-	{ 41041, 232, 20, 2 },
-	{ 41052, 235, 22, 0 },
-	{ 41063, 232, 22, 2 },
-	{ 41075, 236, 24, 0 },
-	{ 41090, 237, 24, 2 },
-	{ 41106, 238, 26, 2 },
-	{ 41120, 227, 28, 0 },
-	{ 41132, 228, 28, 0 },
-	{ 41146, 241, 28, 2 },
-	{ 41156, 244, 30, 2 },
-	{ 41168, 248, 32, 0 },
-	{ 41190, 216, 32, 0 },
-	{ 41203, 0, 32, 0 },
-	{ 41224, 256, 32, 0 },
-	{ 41237, 257, 32, 0 },
-	{ 41256, 76, 32, 0 },
-	{ 41270, 258, 32, 0 },
-	{ 41294, 259, 32, 0 },
-	{ 41312, 262, 32, 0 },
-	{ 41325, 263, 32, 0 },
-	{ 41337, 264, 32, 1 },
-	{ 41348, 223, 33, 0 },
-	{ 41357, 224, 33, 2 },
-	{ 41367, 265, 35, 2 },
-	{ 41380, 236, 37, 0 },
-	{ 41395, 237, 37, 2 },
-	{ 41411, 266, 39, 1 },
-	{ 41424, 267, 40, 0 },
-	{ 41437, 268, 40, 0 },
-	{ 41458, 0, 40, 0 },
-	{ 41465, 269, 40, 0 },
-	{ 41474, 270, 40, 0 },
-	{ 41490, 76, 40, 0 },
-	{ 41508, 273, 40, 0 },
-	{ 41514, 44, 40, 0 },
-	{ 41528, 274, 40, 2 },
-	{ 41540, 44, 42, 0 },
-	{ 41552, 275, 42, 0 },
-	{ 41567, 277, 42, 0 },
-	{ 41586, 278, 42, 0 },
-	{ 41596, 279, 42, 0 },
-	{ 41610, 277, 42, 0 },
-	{ 41625, 277, 42, 0 },
-	{ 41639, 280, 42, 0 },
-	{ 41652, 281, 42, 0 },
-	{ 41660, 282, 42, 0 },
-	{ 41677, 44, 42, 0 },
-	{ 41689, 283, 42, 0 },
-	{ 41705, 284, 42, 0 },
-	{ 41718, 285, 42, 0 },
-	{ 41734, 286, 42, 0 },
-	{ 41744, 287, 42, 0 },
-	{ 41757, 288, 42, 4 },
-	{ 41771, 289, 46, 1 },
-	{ 41785, 290, 47, 0 },
-	{ 41797, 291, 47, 0 },
-	{ 41809, 292, 47, 0 },
-	{ 41831, 293, 47, 0 },
-	{ 41845, 294, 47, 0 },
-	{ 41859, 295, 47, 0 },
-	{ 41872, 296, 47, 0 },
-	{ 41889, 81, 47, 0 },
-	{ 41902, 297, 47, 1 },
-	{ 41915, 299, 48, 1 },
-	{ 41928, 300, 49, 1 },
-	{ 41941, 264, 50, 0 },
-	{ 41954, 301, 50, 0 },
-	{ 41968, 303, 50, 0 },
-	{ 41978, 304, 50, 1 },
-	{ 41993, 305, 51, 0 },
-	{ 42013, 308, 51, 0 },
-	{ 42033, 309, 51, 0 },
-	{ 42053, 310, 51, 0 },
-	{ 42070, 313, 51, 0 },
-	{ 42086, 314, 51, 1 },
-	{ 42099, 315, 52, 1 },
-	{ 42112, 316, 53, 0 },
-	{ 42131, 317, 53, 0 },
-	{ 42150, 318, 53, 0 },
-	{ 42167, 320, 53, 0 },
-	{ 42183, 166, 53, 0 },
-	{ 42202, 321, 53, 0 },
-	{ 42216, 322, 53, 0 },
-	{ 42237, 323, 53, 0 },
-	{ 42250, 324, 53, 1 },
-	{ 42267, 327, 54, 0 },
-	{ 42288, 328, 54, 2 },
-	{ 42303, 331, 56, 1 },
-	{ 42323, 332, 57, 0 },
-	{ 42345, 334, 57, 0 },
-	{ 42357, 331, 57, 0 },
-	{ 42372, 331, 57, 1 },
-	{ 42383, 335, 58, 0 },
-	{ 42401, 332, 58, 2 },
-	{ 42417, 337, 60, 0 },
-	{ 42433, 338, 60, 1 },
-	{ 42454, 341, 61, 0 },
-	{ 42473, 313, 61, 0 },
-	{ 42487, 343, 61, 0 },
-	{ 42499, 344, 61, 0 },
-	{ 42508, 345, 61, 0 },
-	{ 42522, 346, 61, 0 },
-	{ 42535, 0, 61, 0 },
-	{ 42547, 79, 61, 0 },
-	{ 42565, 79, 61, 0 },
-	{ 42581, 347, 61, 0 },
-	{ 42589, 92, 61, 0 },
-	{ 42604, 96, 61, 1 },
-	{ 42613, 0, 62, 0 },
-	{ 42629, 348, 62, 0 },
-	{ 42644, 187, 62, 0 },
-	{ 42655, 284, 62, 0 },
-	{ 42668, 210, 62, 0 },
-	{ 42692, 44, 62, 0 },
-	{ 42709, 349, 62, 0 },
-	{ 42721, 350, 62, 4 },
-	{ 42734, 351, 66, 0 },
-	{ 42761, 353, 66, 0 },
-	{ 42778, 354, 66, 0 },
-	{ 42795, 355, 66, 0 },
-	{ 42812, 356, 66, 0 },
-	{ 42828, 44, 66, 0 },
-	{ 42840, 14, 66, 0 },
-	{ 42867, 357, 66, 0 },
-	{ 42879, 295, 66, 0 },
-	{ 42895, 358, 66, 0 },
-	{ 42906, 359, 66, 0 },
-	{ 42925, 360, 66, 0 },
-	{ 42936, 361, 66, 0 },
-	{ 42960, 362, 66, 1 },
-	{ 42979, 361, 67, 0 },
-	{ 42995, 365, 67, 0 },
-	{ 43005, 366, 67, 0 },
-	{ 43020, 73, 67, 0 },
-	{ 43037, 367, 67, 0 },
-	{ 43049, 368, 67, 0 },
-	{ 43061, 369, 67, 0 },
-	{ 43074, 59, 67, 0 },
-	{ 43087, 370, 67, 0 },
-	{ 43101, 372, 67, 2 },
-	{ 43115, 44, 69, 0 },
-	{ 43128, 44, 69, 0 },
-	{ 43139, 44, 69, 0 },
-	{ 43154, 44, 69, 0 },
-	{ 43165, 143, 69, 1 },
-	{ 43176, 375, 70, 0 },
-	{ 43193, 79, 70, 0 },
-	{ 43211, 258, 70, 0 },
-	{ 43227, 79, 70, 0 },
-	{ 43245, 376, 70, 0 },
-	{ 43263, 377, 70, 0 },
-	{ 43275, 378, 70, 0 },
-	{ 43291, 379, 70, 1 },
-	{ 43302, 14, 71, 0 },
-	{ 43315, 0, 71, 0 },
-	{ 43321, 380, 71, 0 },
-	{ 43329, 381, 71, 0 },
-	{ 43343, 382, 71, 0 },
-	{ 43356, 383, 71, 0 },
-	{ 43364, 384, 71, 0 },
-	{ 43372, 385, 71, 0 },
-	{ 43384, 386, 71, 0 },
-	{ 43399, 379, 71, 1 },
-	{ 43410, 96, 72, 1 },
-	{ 43423, 0, 73, 0 },
-	{ 43432, 79, 73, 0 },
-	{ 43448, 381, 73, 0 },
-	{ 43463, 387, 73, 2 },
-	{ 43478, 388, 75, 0 },
-	{ 43505, 0, 75, 0 },
-	{ 43523, 0, 75, 0 },
-	{ 43540, 379, 75, 1 },
-	{ 43554, 389, 76, 0 },
-	{ 43564, 0, 76, 0 },
-	{ 43573, 390, 76, 0 },
-	{ 43590, 391, 76, 0 },
-	{ 43605, 390, 76, 0 },
-	{ 43623, 390, 76, 0 },
-	{ 43638, 49, 76, 0 },
-	{ 43650, 392, 76, 2 },
-	{ 43663, 393, 78, 0 },
-	{ 43679, 394, 78, 0 },
-	{ 43690, 395, 78, 0 },
-	{ 43703, 396, 78, 2 },
-	{ 43717, 397, 80, 0 },
-	{ 43735, 398, 80, 0 },
-	{ 43755, 399, 80, 4 },
-	{ 43766, 44, 84, 0 },
-	{ 43779, 400, 84, 0 },
-	{ 43795, 401, 84, 0 },
-	{ 43815, 402, 84, 2 },
-	{ 43829, 403, 86, 0 },
-	{ 43844, 404, 86, 0 },
-	{ 43865, 405, 86, 0 },
-	{ 43879, 406, 86, 0 },
-	{ 43903, 408, 86, 0 },
-	{ 43934, 411, 86, 0 },
-	{ 43957, 44, 86, 0 },
-	{ 43976, 38, 86, 0 },
-	{ 43988, 41, 86, 2 },
-	{ 44001, 412, 88, 0 },
-	{ 44017, 0, 88, 0 },
-	{ 44035, 413, 88, 0 },
-	{ 44049, 222, 88, 0 },
-	{ 44072, 414, 88, 2 },
-	{ 44088, 77, 90, 0 },
-	{ 44100, 78, 90, 0 },
-	{ 44120, 76, 90, 0 },
-	{ 44135, 415, 90, 2 },
-	{ 44159, 416, 92, 0 },
-	{ 44172, 0, 92, 0 },
-	{ 44185, 79, 92, 0 },
-	{ 44207, 417, 92, 0 },
-	{ 44224, 418, 92, 0 },
-	{ 44246, 419, 92, 0 },
-	{ 44259, 420, 92, 1 },
-	{ 44270, 222, 93, 0 },
-	{ 44284, 76, 93, 0 },
-	{ 44302, 421, 93, 0 },
-	{ 44320, 422, 93, 0 },
-	{ 44332, 423, 93, 0 },
-	{ 44350, 424, 93, 0 },
-	{ 44365, 289, 93, 1 },
-	{ 44379, 424, 94, 0 },
-	{ 44392, 425, 94, 0 },
-	{ 44407, 426, 94, 2 },
-	{ 44426, 76, 96, 0 },
-	{ 44444, 427, 96, 0 },
-	{ 44456, 428, 96, 0 },
-	{ 44467, 429, 96, 0 },
-	{ 44484, 422, 96, 0 },
-	{ 44497, 422, 96, 0 },
-	{ 44511, 424, 96, 0 },
-	{ 44520, 433, 96, 0 },
-	{ 44533, 424, 96, 0 },
-	{ 44548, 422, 96, 0 },
-	{ 44561, 422, 96, 0 },
-	{ 44583, 214, 96, 0 },
-	{ 44595, 299, 96, 1 },
-	{ 44608, 300, 97, 1 },
-	{ 44621, 434, 98, 0 },
-	{ 44644, 437, 98, 0 },
-	{ 44663, 438, 98, 0 },
-	{ 44676, 439, 98, 2 },
-	{ 44690, 440, 100, 0 },
-	{ 44705, 441, 100, 0 },
-	{ 44724, 218, 100, 0 },
-	{ 44744, 442, 100, 0 },
-	{ 44764, 313, 100, 0 },
-	{ 44780, 314, 100, 1 },
-	{ 44793, 315, 101, 1 },
-	{ 44806, 424, 102, 0 },
-	{ 44820, 443, 102, 0 },
-	{ 44839, 444, 102, 2 },
-	{ 44856, 445, 104, 0 },
-	{ 44867, 446, 104, 0 },
-	{ 44883, 447, 104, 0 },
-	{ 44902, 321, 104, 0 },
-	{ 44916, 448, 104, 0 },
-	{ 44937, 449, 104, 0 },
-	{ 44960, 450, 104, 0 },
-	{ 44970, 424, 104, 0 },
-	{ 44982, 422, 104, 0 },
-	{ 45000, 425, 104, 0 },
-	{ 45013, 451, 104, 1 },
-	{ 45030, 424, 105, 0 },
-	{ 45039, 209, 105, 0 },
-	{ 45060, 452, 105, 1 },
-	{ 45080, 453, 106, 2 },
-	{ 45102, 454, 108, 1 },
-	{ 45114, 452, 109, 0 },
-	{ 45129, 452, 109, 1 },
-	{ 45140, 455, 110, 1 },
-	{ 45158, 456, 111, 0 },
-	{ 45175, 453, 111, 2 },
-	{ 45191, 457, 113, 1 },
-	{ 45207, 209, 114, 0 },
-	{ 45228, 209, 114, 0 },
-	{ 45255, 209, 114, 0 },
-	{ 45272, 209, 114, 0 },
-	{ 45295, 458, 114, 0 },
-	{ 45317, 209, 114, 0 },
-	{ 45336, 313, 114, 0 },
-	{ 45350, 381, 114, 0 },
-	{ 45364, 459, 114, 0 },
-	{ 45377, 460, 114, 0 },
-	{ 45389, 49, 114, 0 },
-	{ 45401, 392, 114, 2 },
-	{ 45414, 438, 116, 0 },
-	{ 45425, 461, 116, 0 },
-	{ 45442, 462, 116, 3 },
-	{ 45468, 463, 119, 0 },
-	{ 45484, 353, 119, 0 },
-	{ 45500, 284, 119, 0 },
-	{ 45516, 76, 119, 0 },
-	{ 45522, 464, 119, 0 },
-	{ 45535, 465, 119, 0 },
-	{ 45548, 466, 119, 0 },
-	{ 45563, 467, 119, 0 },
-	{ 45589, 468, 119, 0 },
-	{ 45600, 469, 119, 0 },
-	{ 45613, 470, 119, 1 },
-	{ 45635, 44, 120, 0 },
-	{ 45651, 471, 120, 0 },
-	{ 45665, 472, 120, 0 },
-	{ 45676, 44, 120, 0 },
-	{ 45692, 44, 120, 0 },
-	{ 45707, 0, 120, 0 },
-	{ 45721, 44, 120, 0 },
-	{ 45740, 473, 120, 0 },
-	{ 45761, 353, 120, 0 },
-	{ 45774, 44, 120, 0 },
-	{ 45786, 369, 120, 0 },
-	{ 45801, 44, 120, 0 },
-	{ 45818, 44, 120, 0 },
-	{ 45831, 408, 120, 0 },
-	{ 45864, 214, 120, 0 },
-	{ 45878, 474, 120, 1 },
-	{ 45898, 0, 121, 0 },
-	{ 45913, 475, 121, 0 },
-	{ 45933, 476, 121, 0 },
-	{ 45945, 477, 121, 0 },
-	{ 45958, 77, 121, 0 },
-	{ 45970, 78, 121, 0 },
-	{ 45990, 79, 121, 0 },
-	{ 46007, 79, 121, 0 },
-	{ 46022, 146, 121, 1 },
-	{ 46035, 92, 122, 0 },
-	{ 46051, 478, 122, 0 },
-	{ 46068, 353, 122, 0 },
-	{ 46079, 479, 122, 0 },
-	{ 46099, 505, 122, 0 },
-	{ 46113, 545, 122, 0 },
-	{ 46131, 545, 122, 0 },
-	{ 46149, 546, 122, 0 },
-	{ 46166, 547, 122, 0 },
-	{ 46185, 548, 122, 0 },
-	{ 46207, 549, 122, 0 },
-	{ 46224, 550, 122, 0 },
-	{ 46238, 545, 122, 0 },
-	{ 46256, 551, 122, 0 },
-	{ 46279, 559, 122, 0 },
-	{ 46305, 440, 122, 0 },
-	{ 46313, 440, 122, 0 },
-	{ 46326, 560, 122, 0 },
-	{ 46346, 565, 122, 0 },
-	{ 46371, 566, 122, 0 },
-	{ 46393, 567, 122, 0 },
-	{ 46406, 569, 122, 0 },
-	{ 46421, 571, 122, 0 },
-	{ 46441, 572, 122, 0 },
-	{ 46464, 573, 122, 0 },
-	{ 46479, 574, 122, 0 },
-	{ 46495, 575, 122, 0 },
-	{ 46509, 575, 122, 0 },
-	{ 46528, 76, 122, 0 },
-	{ 46541, 446, 122, 0 },
-	{ 46560, 576, 122, 0 },
-	{ 46577, 576, 122, 0 },
-	{ 46594, 577, 122, 0 },
-	{ 46615, 576, 122, 0 },
-	{ 46631, 582, 122, 0 },
-	{ 46649, 583, 122, 0 },
-	{ 46670, 576, 122, 0 },
-	{ 46686, 576, 122, 0 },
-	{ 46699, 576, 122, 0 },
-	{ 46716, 584, 122, 0 },
-	{ 46737, 585, 122, 0 },
-	{ 46761, 586, 122, 0 },
-	{ 46777, 587, 122, 0 },
-	{ 46792, 588, 122, 0 },
-	{ 46819, 589, 122, 0 },
-	{ 46845, 590, 122, 0 },
-	{ 46862, 560, 122, 0 },
-	{ 46886, 591, 122, 0 },
-	{ 46906, 587, 122, 0 },
-	{ 46925, 592, 122, 0 },
-	{ 46946, 593, 122, 0 },
-	{ 46963, 593, 122, 0 },
-	{ 46982, 593, 122, 0 },
-	{ 47010, 593, 122, 0 },
-	{ 47031, 593, 122, 0 },
-	{ 47045, 593, 122, 0 },
-	{ 47060, 593, 122, 0 },
-	{ 47083, 594, 122, 0 },
-	{ 47098, 595, 122, 0 },
-	{ 47119, 594, 122, 0 },
-	{ 47129, 567, 122, 0 },
-	{ 47146, 598, 122, 0 },
-	{ 47173, 600, 122, 0 },
-	{ 47194, 586, 122, 0 },
-	{ 47206, 601, 122, 0 },
-	{ 47230, 602, 122, 0 },
-	{ 47242, 586, 122, 0 },
-	{ 47259, 586, 122, 0 },
-	{ 47277, 605, 122, 0 },
-	{ 47296, 606, 122, 0 },
-	{ 47315, 607, 122, 0 },
-	{ 47340, 608, 122, 0 },
-	{ 47366, 609, 122, 0 },
-	{ 47385, 610, 122, 0 },
-	{ 47406, 611, 122, 0 },
-	{ 47420, 565, 122, 0 },
-	{ 47438, 612, 122, 0 },
-	{ 47456, 613, 122, 0 },
-	{ 47474, 611, 122, 0 },
-	{ 47487, 565, 122, 0 },
-	{ 47504, 614, 122, 0 },
-	{ 47524, 615, 122, 0 },
-	{ 47540, 616, 122, 0 },
-	{ 47563, 620, 122, 0 },
-	{ 47584, 623, 122, 0 },
-	{ 47602, 626, 122, 0 },
-	{ 47621, 629, 122, 0 },
-	{ 47636, 630, 122, 0 },
-	{ 47654, 631, 122, 0 },
-	{ 47680, 632, 122, 0 },
-	{ 47709, 633, 122, 0 },
-	{ 47729, 634, 122, 0 },
-	{ 47746, 635, 122, 0 },
-	{ 47763, 636, 122, 0 },
-	{ 47785, 565, 122, 0 },
-	{ 47801, 637, 122, 0 },
-	{ 47817, 565, 122, 0 },
-	{ 47838, 584, 122, 0 },
-	{ 47862, 640, 122, 0 },
-	{ 47878, 587, 122, 0 },
-	{ 47893, 641, 122, 0 },
-	{ 47914, 642, 122, 0 },
-	{ 47941, 643, 122, 0 },
-	{ 47967, 644, 122, 0 },
-	{ 47984, 591, 122, 0 },
-	{ 48004, 645, 122, 0 },
-	{ 48025, 587, 122, 0 },
-	{ 48044, 586, 122, 0 },
-	{ 48054, 646, 122, 0 },
-	{ 48081, 647, 122, 0 },
-	{ 48102, 648, 122, 0 },
-	{ 48114, 592, 122, 0 },
-	{ 48138, 645, 122, 0 },
-	{ 48163, 649, 122, 0 },
-	{ 48182, 650, 122, 0 },
-	{ 48195, 651, 122, 1 },
-	{ 48215, 652, 123, 0 },
-	{ 48234, 653, 123, 0 },
-	{ 48261, 654, 123, 0 },
-	{ 48289, 655, 123, 0 },
-	{ 48310, 217, 123, 0 },
-	{ 48326, 656, 123, 0 },
-	{ 48347, 657, 123, 0 },
-	{ 48374, 658, 123, 0 },
-	{ 48393, 658, 123, 0 },
-	{ 48407, 659, 123, 2 },
-	{ 48419, 662, 125, 2 },
-	{ 48435, 663, 127, 0 },
-	{ 48446, 664, 127, 0 },
-	{ 48465, 665, 127, 0 },
-	{ 48483, 666, 127, 0 },
-	{ 48498, 667, 127, 0 },
-	{ 48524, 669, 127, 7 },
-	{ 48546, 670, 134, 0 },
-	{ 48572, 672, 134, 0 },
-	{ 48583, 673, 134, 0 },
-	{ 48602, 675, 134, 0 },
-	{ 48625, 676, 134, 0 },
-	{ 48644, 677, 134, 0 },
-	{ 48665, 684, 134, 0 },
-	{ 48680, 685, 134, 0 },
-	{ 48699, 686, 134, 0 },
-	{ 48714, 685, 134, 0 },
-	{ 48735, 687, 134, 0 },
-	{ 48749, 688, 134, 0 },
-	{ 48769, 689, 134, 0 },
-	{ 48787, 690, 134, 0 },
-	{ 48803, 694, 134, 0 },
-	{ 48824, 695, 134, 0 },
-	{ 48843, 696, 134, 0 },
-	{ 48862, 697, 134, 0 },
-	{ 48877, 698, 134, 0 },
-	{ 48898, 699, 134, 0 },
-	{ 48914, 700, 134, 0 },
-	{ 48932, 702, 134, 0 },
-	{ 48954, 703, 134, 0 },
-	{ 48970, 704, 134, 0 },
-	{ 48992, 705, 134, 0 },
-	{ 49009, 706, 134, 0 },
-	{ 49024, 707, 134, 0 },
-	{ 49052, 694, 134, 0 },
-	{ 49069, 708, 134, 0 },
-	{ 49090, 284, 134, 0 },
-	{ 49105, 658, 134, 0 },
-	{ 49126, 658, 134, 0 },
-	{ 49142, 659, 134, 2 },
-	{ 49156, 662, 136, 2 },
-	{ 49174, 663, 138, 0 },
-	{ 49187, 664, 138, 0 },
-	{ 49208, 665, 138, 0 },
-	{ 49228, 666, 138, 0 },
-	{ 49245, 667, 138, 0 },
-	{ 49273, 669, 138, 7 },
-	{ 49297, 670, 145, 0 },
-	{ 49325, 709, 145, 2 },
-	{ 49344, 709, 147, 2 },
-	{ 49358, 712, 149, 2 },
-	{ 49370, 715, 151, 0 },
-	{ 49388, 716, 151, 4 },
-	{ 49404, 717, 155, 0 },
-	{ 49415, 718, 155, 2 },
-	{ 49433, 719, 157, 4 },
-	{ 49448, 720, 161, 0 },
-	{ 49474, 721, 161, 9 },
-	{ 49496, 722, 170, 0 },
-	{ 49522, 724, 170, 0 },
-	{ 49530, 725, 170, 0 },
-	{ 49539, 724, 170, 0 },
+	{ 39118 /* XActivateScreenSaver */, 0, 0, 0 },
+	{ 39139 /* XAddConnectionWatch */, 30, 0, 0 },
+	{ 39159 /* XAddExtension */, 35, 0, 0 },
+	{ 39173 /* XAddHost */, 38, 0, 0 },
+	{ 39182 /* XAddHosts */, 41, 0, 2 },
+	{ 39192 /* XAddToExtensionList */, 42, 2, 0 },
+	{ 39212 /* XAddToSaveSet */, 44, 2, 0 },
+	{ 39226 /* XAllPlanes */, 45, 2, 0 },
+	{ 39237 /* XAllocClassHint */, 46, 2, 0 },
+	{ 39253 /* XAllocColor */, 49, 2, 0 },
+	{ 39265 /* XAllocColorCells */, 53, 2, 4 },
+	{ 39282 /* XAllocColorPlanes */, 55, 6, 2 },
+	{ 39300 /* XAllocIconSize */, 56, 8, 0 },
+	{ 39315 /* XAllocNamedColor */, 59, 8, 0 },
+	{ 39332 /* XAllocSizeHints */, 62, 8, 0 },
+	{ 39348 /* XAllocStandardColormap */, 66, 8, 0 },
+	{ 39371 /* XAllocWMHints */, 69, 8, 0 },
+	{ 39385 /* XAllowEvents */, 72, 8, 0 },
+	{ 39398 /* XAutoRepeatOff */, 0, 8, 0 },
+	{ 39413 /* XAutoRepeatOn */, 0, 8, 0 },
+	{ 39427 /* XBaseFontNameListOfFontSet */, 73, 8, 0 },
+	{ 39454 /* XBell */, 76, 8, 0 },
+	{ 39460 /* XBitmapBitOrder */, 0, 8, 0 },
+	{ 39476 /* XBitmapPad */, 0, 8, 0 },
+	{ 39487 /* XBitmapUnit */, 0, 8, 0 },
+	{ 39499 /* XBlackPixel */, 77, 8, 0 },
+	{ 39511 /* XBlackPixelOfScreen */, 78, 8, 0 },
+	{ 39531 /* XCellsOfScreen */, 79, 8, 0 },
+	{ 39546 /* XChangeActivePointerGrab */, 80, 8, 0 },
+	{ 39571 /* XChangeGC */, 81, 8, 0 },
+	{ 39581 /* XChangeKeyboardControl */, 84, 8, 0 },
+	{ 39604 /* XChangeKeyboardMapping */, 87, 8, 3 },
+	{ 39627 /* XChangePointerControl */, 88, 11, 0 },
+	{ 39649 /* XChangeProperty */, 89, 11, 0 },
+	{ 39665 /* XChangeSaveSet */, 92, 11, 0 },
+	{ 39680 /* XChangeWindowAttributes */, 93, 11, 0 },
+	{ 39704 /* XCheckIfEvent */, 96, 11, 1 },
+	{ 39718 /* XCheckMaskEvent */, 143, 12, 1 },
+	{ 39734 /* XCheckTypedEvent */, 144, 13, 1 },
+	{ 39751 /* XCheckTypedWindowEvent */, 145, 14, 1 },
+	{ 39774 /* XCheckWindowEvent */, 146, 15, 1 },
+	{ 39792 /* XCirculateSubwindows */, 92, 16, 0 },
+	{ 39813 /* XCirculateSubwindowsDown */, 44, 16, 0 },
+	{ 39838 /* XCirculateSubwindowsUp */, 44, 16, 0 },
+	{ 39861 /* XClearArea */, 147, 16, 0 },
+	{ 39872 /* XClearWindow */, 44, 16, 0 },
+	{ 39885 /* XClipBox */, 148, 16, 0 },
+	{ 39894 /* XCloseDisplay */, 0, 16, 0 },
+	{ 39908 /* XCloseIM */, 153, 16, 0 },
+	{ 39917 /* XCloseOM */, 156, 16, 0 },
+	{ 39926 /* XConfigureWindow */, 159, 16, 0 },
+	{ 39943 /* XConnectionNumber */, 0, 16, 0 },
+	{ 39961 /* XContextDependentDrawing */, 162, 16, 0 },
+	{ 39986 /* XContextualDrawing */, 162, 16, 0 },
+	{ 40005 /* XConvertCase */, 163, 16, 0 },
+	{ 40018 /* XConvertSelection */, 164, 16, 0 },
+	{ 40036 /* XCopyArea */, 165, 16, 0 },
+	{ 40046 /* XCopyColormapAndFree */, 166, 16, 0 },
+	{ 40067 /* XCopyGC */, 167, 16, 0 },
+	{ 40075 /* XCopyPlane */, 168, 16, 0 },
+	{ 40086 /* XCreateBitmapFromData */, 169, 16, 0 },
+	{ 40108 /* XCreateColormap */, 170, 16, 0 },
+	{ 40124 /* XCreateFontCursor */, 171, 16, 0 },
+	{ 40142 /* XCreateFontSet */, 172, 16, 0 },
+	{ 40157 /* XCreateGC */, 175, 16, 0 },
+	{ 40167 /* XCreateGlyphCursor */, 176, 16, 0 },
+	{ 40186 /* XCreateIC */, 178, 16, 1 },
+	{ 40196 /* XCreateImage */, 181, 17, 0 },
+	{ 40209 /* XCreateOC */, 196, 17, 1 },
+	{ 40219 /* XCreatePixmap */, 197, 18, 0 },
+	{ 40233 /* XCreatePixmapCursor */, 198, 18, 0 },
+	{ 40253 /* XCreatePixmapFromBitmapData */, 199, 18, 0 },
+	{ 40281 /* XCreateRegion */, 200, 18, 0 },
+	{ 40295 /* XCreateSimpleWindow */, 201, 18, 0 },
+	{ 40315 /* XCreateWindow */, 202, 18, 0 },
+	{ 40329 /* XDefaultColormap */, 77, 18, 0 },
+	{ 40346 /* XDefaultColormapOfScreen */, 78, 18, 0 },
+	{ 40371 /* XDefaultDepth */, 76, 18, 0 },
+	{ 40385 /* XDefaultDepthOfScreen */, 79, 18, 0 },
+	{ 40407 /* XDefaultGC */, 203, 18, 0 },
+	{ 40418 /* XDefaultGCOfScreen */, 204, 18, 0 },
+	{ 40437 /* XDefaultRootWindow */, 14, 18, 0 },
+	{ 40456 /* XDefaultScreen */, 0, 18, 0 },
+	{ 40471 /* XDefaultScreenOfDisplay */, 205, 18, 0 },
+	{ 40495 /* XDefaultString */, 206, 18, 0 },
+	{ 40510 /* XDefaultVisual */, 207, 18, 0 },
+	{ 40525 /* XDefaultVisualOfScreen */, 208, 18, 0 },
+	{ 40548 /* XDefineCursor */, 209, 18, 0 },
+	{ 40562 /* XDeleteContext */, 92, 18, 0 },
+	{ 40577 /* XDeleteModifiermapEntry */, 210, 18, 0 },
+	{ 40601 /* XDeleteProperty */, 209, 18, 0 },
+	{ 40617 /* XDestroyIC */, 214, 18, 0 },
+	{ 40628 /* XDestroyOC */, 215, 18, 0 },
+	{ 40639 /* XDestroyRegion */, 216, 18, 0 },
+	{ 40654 /* XDestroySubwindows */, 44, 18, 0 },
+	{ 40673 /* XDestroyWindow */, 44, 18, 0 },
+	{ 40688 /* XDirectionalDependentDrawing */, 162, 18, 0 },
+	{ 40717 /* XDisableAccessControl */, 0, 18, 0 },
+	{ 40739 /* XDisplayCells */, 76, 18, 0 },
+	{ 40753 /* XDisplayHeight */, 76, 18, 0 },
+	{ 40768 /* XDisplayHeightMM */, 76, 18, 0 },
+	{ 40785 /* XDisplayKeycodes */, 217, 18, 0 },
+	{ 40802 /* XDisplayMotionBufferSize */, 14, 18, 0 },
+	{ 40827 /* XDisplayName */, 218, 18, 0 },
+	{ 40840 /* XDisplayOfIM */, 219, 18, 0 },
+	{ 40853 /* XDisplayOfOM */, 220, 18, 0 },
+	{ 40866 /* XDisplayOfScreen */, 221, 18, 0 },
+	{ 40883 /* XDisplayPlanes */, 76, 18, 0 },
+	{ 40898 /* XDisplayString */, 222, 18, 0 },
+	{ 40913 /* XDisplayWidth */, 76, 18, 0 },
+	{ 40927 /* XDisplayWidthMM */, 76, 18, 0 },
+	{ 40943 /* XDoesBackingStore */, 79, 18, 0 },
+	{ 40961 /* XDoesSaveUnders */, 79, 18, 0 },
+	{ 40977 /* XDrawArc */, 223, 18, 0 },
+	{ 40986 /* XDrawArcs */, 224, 18, 2 },
+	{ 40996 /* XDrawImageString */, 227, 20, 0 },
+	{ 41013 /* XDrawImageString16 */, 228, 20, 0 },
+	{ 41032 /* XDrawLine */, 231, 20, 0 },
+	{ 41042 /* XDrawLines */, 232, 20, 2 },
+	{ 41053 /* XDrawPoint */, 235, 22, 0 },
+	{ 41064 /* XDrawPoints */, 232, 22, 2 },
+	{ 41076 /* XDrawRectangle */, 236, 24, 0 },
+	{ 41091 /* XDrawRectangles */, 237, 24, 2 },
+	{ 41107 /* XDrawSegments */, 238, 26, 2 },
+	{ 41121 /* XDrawString */, 227, 28, 0 },
+	{ 41133 /* XDrawString16 */, 228, 28, 0 },
+	{ 41147 /* XDrawText */, 241, 28, 2 },
+	{ 41157 /* XDrawText16 */, 244, 30, 2 },
+	{ 41169 /* XEHeadOfExtensionList */, 248, 32, 0 },
+	{ 41191 /* XEmptyRegion */, 216, 32, 0 },
+	{ 41204 /* XEnableAccessControl */, 0, 32, 0 },
+	{ 41225 /* XEqualRegion */, 256, 32, 0 },
+	{ 41238 /* XEventMaskOfScreen */, 257, 32, 0 },
+	{ 41257 /* XEventsQueued */, 76, 32, 0 },
+	{ 41271 /* XExtendedMaxRequestSize */, 258, 32, 0 },
+	{ 41295 /* XExtentsOfFontSet */, 259, 32, 0 },
+	{ 41313 /* XFetchBuffer */, 262, 32, 0 },
+	{ 41326 /* XFetchBytes */, 263, 32, 0 },
+	{ 41338 /* XFetchName */, 264, 32, 1 },
+	{ 41349 /* XFillArc */, 223, 33, 0 },
+	{ 41358 /* XFillArcs */, 224, 33, 2 },
+	{ 41368 /* XFillPolygon */, 265, 35, 2 },
+	{ 41381 /* XFillRectangle */, 236, 37, 0 },
+	{ 41396 /* XFillRectangles */, 237, 37, 2 },
+	{ 41412 /* XFilterEvent */, 266, 39, 1 },
+	{ 41425 /* XFindContext */, 267, 40, 0 },
+	{ 41438 /* XFindOnExtensionList */, 268, 40, 0 },
+	{ 41459 /* XFlush */, 0, 40, 0 },
+	{ 41466 /* XFlushGC */, 269, 40, 0 },
+	{ 41475 /* XFontsOfFontSet */, 270, 40, 0 },
+	{ 41491 /* XForceScreenSaver */, 76, 40, 0 },
+	{ 41509 /* XFree */, 273, 40, 0 },
+	{ 41515 /* XFreeColormap */, 44, 40, 0 },
+	{ 41529 /* XFreeColors */, 274, 40, 2 },
+	{ 41541 /* XFreeCursor */, 44, 42, 0 },
+	{ 41553 /* XFreeEventData */, 275, 42, 0 },
+	{ 41568 /* XFreeExtensionList */, 277, 42, 0 },
+	{ 41587 /* XFreeFont */, 278, 42, 0 },
+	{ 41597 /* XFreeFontInfo */, 279, 42, 0 },
+	{ 41611 /* XFreeFontNames */, 277, 42, 0 },
+	{ 41626 /* XFreeFontPath */, 277, 42, 0 },
+	{ 41640 /* XFreeFontSet */, 280, 42, 0 },
+	{ 41653 /* XFreeGC */, 281, 42, 0 },
+	{ 41661 /* XFreeModifiermap */, 282, 42, 0 },
+	{ 41678 /* XFreePixmap */, 44, 42, 0 },
+	{ 41690 /* XFreeStringList */, 283, 42, 0 },
+	{ 41706 /* XFreeThreads */, 284, 42, 0 },
+	{ 41719 /* XGContextFromGC */, 285, 42, 0 },
+	{ 41735 /* XGeometry */, 286, 42, 0 },
+	{ 41745 /* XGetAtomName */, 287, 42, 0 },
+	{ 41758 /* XGetAtomNames */, 288, 42, 4 },
+	{ 41772 /* XGetClassHint */, 289, 46, 1 },
+	{ 41786 /* XGetCommand */, 290, 47, 0 },
+	{ 41798 /* XGetDefault */, 291, 47, 0 },
+	{ 41810 /* XGetErrorDatabaseText */, 292, 47, 0 },
+	{ 41832 /* XGetErrorText */, 293, 47, 0 },
+	{ 41846 /* XGetEventData */, 294, 47, 0 },
+	{ 41860 /* XGetFontPath */, 295, 47, 0 },
+	{ 41873 /* XGetFontProperty */, 296, 47, 0 },
+	{ 41890 /* XGetGCValues */, 81, 47, 0 },
+	{ 41903 /* XGetGeometry */, 297, 47, 1 },
+	{ 41916 /* XGetICValues */, 299, 48, 1 },
+	{ 41929 /* XGetIMValues */, 300, 49, 1 },
+	{ 41942 /* XGetIconName */, 264, 50, 0 },
+	{ 41955 /* XGetIconSizes */, 301, 50, 0 },
+	{ 41969 /* XGetImage */, 303, 50, 0 },
+	{ 41979 /* XGetInputFocus */, 304, 50, 1 },
+	{ 41994 /* XGetKeyboardControl */, 305, 51, 0 },
+	{ 42014 /* XGetKeyboardMapping */, 308, 51, 0 },
+	{ 42034 /* XGetModifierMapping */, 309, 51, 0 },
+	{ 42054 /* XGetMotionEvents */, 310, 51, 0 },
+	{ 42071 /* XGetNormalHints */, 313, 51, 0 },
+	{ 42087 /* XGetOCValues */, 314, 51, 1 },
+	{ 42100 /* XGetOMValues */, 315, 52, 1 },
+	{ 42113 /* XGetPointerControl */, 316, 53, 0 },
+	{ 42132 /* XGetPointerMapping */, 317, 53, 0 },
+	{ 42151 /* XGetRGBColormaps */, 318, 53, 0 },
+	{ 42168 /* XGetScreenSaver */, 320, 53, 0 },
+	{ 42184 /* XGetSelectionOwner */, 166, 53, 0 },
+	{ 42203 /* XGetSizeHints */, 321, 53, 0 },
+	{ 42217 /* XGetStandardColormap */, 322, 53, 0 },
+	{ 42238 /* XGetSubImage */, 323, 53, 0 },
+	{ 42251 /* XGetTextProperty */, 324, 53, 1 },
+	{ 42268 /* XGetTransientForHint */, 327, 54, 0 },
+	{ 42289 /* XGetVisualInfo */, 328, 54, 2 },
+	{ 42304 /* XGetWMClientMachine */, 331, 56, 1 },
+	{ 42324 /* XGetWMColormapWindows */, 332, 57, 0 },
+	{ 42346 /* XGetWMHints */, 334, 57, 0 },
+	{ 42358 /* XGetWMIconName */, 331, 57, 0 },
+	{ 42373 /* XGetWMName */, 331, 57, 1 },
+	{ 42384 /* XGetWMNormalHints */, 335, 58, 0 },
+	{ 42402 /* XGetWMProtocols */, 332, 58, 2 },
+	{ 42418 /* XGetWMSizeHints */, 337, 60, 0 },
+	{ 42434 /* XGetWindowAttributes */, 338, 60, 1 },
+	{ 42455 /* XGetWindowProperty */, 341, 61, 0 },
+	{ 42474 /* XGetZoomHints */, 313, 61, 0 },
+	{ 42488 /* XGrabButton */, 343, 61, 0 },
+	{ 42500 /* XGrabKey */, 344, 61, 0 },
+	{ 42509 /* XGrabKeyboard */, 345, 61, 0 },
+	{ 42523 /* XGrabPointer */, 346, 61, 0 },
+	{ 42536 /* XGrabServer */, 0, 61, 0 },
+	{ 42548 /* XHeightMMOfScreen */, 79, 61, 0 },
+	{ 42566 /* XHeightOfScreen */, 79, 61, 0 },
+	{ 42582 /* XIMOfIC */, 347, 61, 0 },
+	{ 42590 /* XIconifyWindow */, 92, 61, 0 },
+	{ 42605 /* XIfEvent */, 96, 61, 1 },
+	{ 42614 /* XImageByteOrder */, 0, 62, 0 },
+	{ 42630 /* XInitExtension */, 348, 62, 0 },
+	{ 42645 /* XInitImage */, 187, 62, 0 },
+	{ 42656 /* XInitThreads */, 284, 62, 0 },
+	{ 42669 /* XInsertModifiermapEntry */, 210, 62, 0 },
+	{ 42693 /* XInstallColormap */, 44, 62, 0 },
+	{ 42710 /* XInternAtom */, 349, 62, 0 },
+	{ 42722 /* XInternAtoms */, 350, 62, 4 },
+	{ 42735 /* XInternalConnectionNumbers */, 351, 66, 0 },
+	{ 42762 /* XIntersectRegion */, 353, 66, 0 },
+	{ 42779 /* XKeycodeToKeysym */, 354, 66, 0 },
+	{ 42796 /* XKeysymToKeycode */, 355, 66, 0 },
+	{ 42813 /* XKeysymToString */, 356, 66, 0 },
+	{ 42829 /* XKillClient */, 44, 66, 0 },
+	{ 42841 /* XLastKnownRequestProcessed */, 14, 66, 0 },
+	{ 42868 /* XListDepths */, 357, 66, 0 },
+	{ 42880 /* XListExtensions */, 295, 66, 0 },
+	{ 42896 /* XListFonts */, 358, 66, 0 },
+	{ 42907 /* XListFontsWithInfo */, 359, 66, 0 },
+	{ 42926 /* XListHosts */, 360, 66, 0 },
+	{ 42937 /* XListInstalledColormaps */, 361, 66, 0 },
+	{ 42961 /* XListPixmapFormats */, 362, 66, 1 },
+	{ 42980 /* XListProperties */, 361, 67, 0 },
+	{ 42996 /* XLoadFont */, 365, 67, 0 },
+	{ 43006 /* XLoadQueryFont */, 366, 67, 0 },
+	{ 43021 /* XLocaleOfFontSet */, 73, 67, 0 },
+	{ 43038 /* XLocaleOfIM */, 367, 67, 0 },
+	{ 43050 /* XLocaleOfOM */, 368, 67, 0 },
+	{ 43062 /* XLockDisplay */, 369, 67, 0 },
+	{ 43075 /* XLookupColor */, 59, 67, 0 },
+	{ 43088 /* XLookupKeysym */, 370, 67, 0 },
+	{ 43102 /* XLookupString */, 372, 67, 2 },
+	{ 43116 /* XLowerWindow */, 44, 69, 0 },
+	{ 43129 /* XMapRaised */, 44, 69, 0 },
+	{ 43140 /* XMapSubwindows */, 44, 69, 0 },
+	{ 43155 /* XMapWindow */, 44, 69, 0 },
+	{ 43166 /* XMaskEvent */, 143, 69, 1 },
+	{ 43177 /* XMatchVisualInfo */, 375, 70, 0 },
+	{ 43194 /* XMaxCmapsOfScreen */, 79, 70, 0 },
+	{ 43212 /* XMaxRequestSize */, 258, 70, 0 },
+	{ 43228 /* XMinCmapsOfScreen */, 79, 70, 0 },
+	{ 43246 /* XMoveResizeWindow */, 376, 70, 0 },
+	{ 43264 /* XMoveWindow */, 377, 70, 0 },
+	{ 43276 /* XNewModifiermap */, 378, 70, 0 },
+	{ 43292 /* XNextEvent */, 379, 70, 1 },
+	{ 43303 /* XNextRequest */, 14, 71, 0 },
+	{ 43316 /* XNoOp */, 0, 71, 0 },
+	{ 43322 /* XOMOfOC */, 380, 71, 0 },
+	{ 43330 /* XOffsetRegion */, 381, 71, 0 },
+	{ 43344 /* XOpenDisplay */, 382, 71, 0 },
+	{ 43357 /* XOpenIM */, 383, 71, 0 },
+	{ 43365 /* XOpenOM */, 384, 71, 0 },
+	{ 43373 /* XParseColor */, 385, 71, 0 },
+	{ 43385 /* XParseGeometry */, 386, 71, 0 },
+	{ 43400 /* XPeekEvent */, 379, 71, 1 },
+	{ 43411 /* XPeekIfEvent */, 96, 72, 1 },
+	{ 43424 /* XPending */, 0, 73, 0 },
+	{ 43433 /* XPlanesOfScreen */, 79, 73, 0 },
+	{ 43449 /* XPointInRegion */, 381, 73, 0 },
+	{ 43464 /* XPolygonRegion */, 387, 73, 2 },
+	{ 43479 /* XProcessInternalConnection */, 388, 75, 0 },
+	{ 43506 /* XProtocolRevision */, 0, 75, 0 },
+	{ 43524 /* XProtocolVersion */, 0, 75, 0 },
+	{ 43541 /* XPutBackEvent */, 379, 75, 1 },
+	{ 43555 /* XPutImage */, 389, 76, 0 },
+	{ 43565 /* XQLength */, 0, 76, 0 },
+	{ 43574 /* XQueryBestCursor */, 390, 76, 0 },
+	{ 43591 /* XQueryBestSize */, 391, 76, 0 },
+	{ 43606 /* XQueryBestStipple */, 390, 76, 0 },
+	{ 43624 /* XQueryBestTile */, 390, 76, 0 },
+	{ 43639 /* XQueryColor */, 49, 76, 0 },
+	{ 43651 /* XQueryColors */, 392, 76, 2 },
+	{ 43664 /* XQueryExtension */, 393, 78, 0 },
+	{ 43680 /* XQueryFont */, 394, 78, 0 },
+	{ 43691 /* XQueryKeymap */, 395, 78, 0 },
+	{ 43704 /* XQueryPointer */, 396, 78, 2 },
+	{ 43718 /* XQueryTextExtents */, 397, 80, 0 },
+	{ 43736 /* XQueryTextExtents16 */, 398, 80, 0 },
+	{ 43756 /* XQueryTree */, 399, 80, 4 },
+	{ 43767 /* XRaiseWindow */, 44, 84, 0 },
+	{ 43780 /* XReadBitmapFile */, 400, 84, 0 },
+	{ 43796 /* XReadBitmapFileData */, 401, 84, 0 },
+	{ 43816 /* XRebindKeysym */, 402, 84, 2 },
+	{ 43830 /* XRecolorCursor */, 403, 86, 0 },
+	{ 43845 /* XReconfigureWMWindow */, 404, 86, 0 },
+	{ 43866 /* XRectInRegion */, 405, 86, 0 },
+	{ 43880 /* XRefreshKeyboardMapping */, 406, 86, 0 },
+	{ 43904 /* XRegisterIMInstantiateCallback */, 408, 86, 0 },
+	{ 43935 /* XRemoveConnectionWatch */, 411, 86, 0 },
+	{ 43958 /* XRemoveFromSaveSet */, 44, 86, 0 },
+	{ 43977 /* XRemoveHost */, 38, 86, 0 },
+	{ 43989 /* XRemoveHosts */, 41, 86, 2 },
+	{ 44002 /* XReparentWindow */, 412, 88, 0 },
+	{ 44018 /* XResetScreenSaver */, 0, 88, 0 },
+	{ 44036 /* XResizeWindow */, 413, 88, 0 },
+	{ 44050 /* XResourceManagerString */, 222, 88, 0 },
+	{ 44073 /* XRestackWindows */, 414, 88, 2 },
+	{ 44089 /* XRootWindow */, 77, 90, 0 },
+	{ 44101 /* XRootWindowOfScreen */, 78, 90, 0 },
+	{ 44121 /* XRotateBuffers */, 76, 90, 0 },
+	{ 44136 /* XRotateWindowProperties */, 415, 90, 2 },
+	{ 44160 /* XSaveContext */, 416, 92, 0 },
+	{ 44173 /* XScreenCount */, 0, 92, 0 },
+	{ 44186 /* XScreenNumberOfScreen */, 79, 92, 0 },
+	{ 44208 /* XScreenOfDisplay */, 417, 92, 0 },
+	{ 44225 /* XScreenResourceString */, 418, 92, 0 },
+	{ 44247 /* XSelectInput */, 419, 92, 0 },
+	{ 44260 /* XSendEvent */, 420, 92, 1 },
+	{ 44271 /* XServerVendor */, 222, 93, 0 },
+	{ 44285 /* XSetAccessControl */, 76, 93, 0 },
+	{ 44303 /* XSetAfterFunction */, 421, 93, 0 },
+	{ 44321 /* XSetArcMode */, 422, 93, 0 },
+	{ 44333 /* XSetAuthorization */, 423, 93, 0 },
+	{ 44351 /* XSetBackground */, 424, 93, 0 },
+	{ 44366 /* XSetClassHint */, 289, 93, 1 },
+	{ 44380 /* XSetClipMask */, 424, 94, 0 },
+	{ 44393 /* XSetClipOrigin */, 425, 94, 0 },
+	{ 44408 /* XSetClipRectangles */, 426, 94, 2 },
+	{ 44427 /* XSetCloseDownMode */, 76, 96, 0 },
+	{ 44445 /* XSetCommand */, 427, 96, 0 },
+	{ 44457 /* XSetDashes */, 428, 96, 0 },
+	{ 44468 /* XSetErrorHandler */, 429, 96, 0 },
+	{ 44485 /* XSetFillRule */, 422, 96, 0 },
+	{ 44498 /* XSetFillStyle */, 422, 96, 0 },
+	{ 44512 /* XSetFont */, 424, 96, 0 },
+	{ 44521 /* XSetFontPath */, 433, 96, 0 },
+	{ 44534 /* XSetForeground */, 424, 96, 0 },
+	{ 44549 /* XSetFunction */, 422, 96, 0 },
+	{ 44562 /* XSetGraphicsExposures */, 422, 96, 0 },
+	{ 44584 /* XSetICFocus */, 214, 96, 0 },
+	{ 44596 /* XSetICValues */, 299, 96, 1 },
+	{ 44609 /* XSetIMValues */, 300, 97, 1 },
+	{ 44622 /* XSetIOErrorExitHandler */, 434, 98, 0 },
+	{ 44645 /* XSetIOErrorHandler */, 437, 98, 0 },
+	{ 44664 /* XSetIconName */, 438, 98, 0 },
+	{ 44677 /* XSetIconSizes */, 439, 98, 2 },
+	{ 44691 /* XSetInputFocus */, 440, 100, 0 },
+	{ 44706 /* XSetLineAttributes */, 441, 100, 0 },
+	{ 44725 /* XSetLocaleModifiers */, 218, 100, 0 },
+	{ 44745 /* XSetModifierMapping */, 442, 100, 0 },
+	{ 44765 /* XSetNormalHints */, 313, 100, 0 },
+	{ 44781 /* XSetOCValues */, 314, 100, 1 },
+	{ 44794 /* XSetOMValues */, 315, 101, 1 },
+	{ 44807 /* XSetPlaneMask */, 424, 102, 0 },
+	{ 44821 /* XSetPointerMapping */, 443, 102, 0 },
+	{ 44840 /* XSetRGBColormaps */, 444, 102, 2 },
+	{ 44857 /* XSetRegion */, 445, 104, 0 },
+	{ 44868 /* XSetScreenSaver */, 446, 104, 0 },
+	{ 44884 /* XSetSelectionOwner */, 447, 104, 0 },
+	{ 44903 /* XSetSizeHints */, 321, 104, 0 },
+	{ 44917 /* XSetStandardColormap */, 448, 104, 0 },
+	{ 44938 /* XSetStandardProperties */, 449, 104, 0 },
+	{ 44961 /* XSetState */, 450, 104, 0 },
+	{ 44971 /* XSetStipple */, 424, 104, 0 },
+	{ 44983 /* XSetSubwindowMode */, 422, 104, 0 },
+	{ 45001 /* XSetTSOrigin */, 425, 104, 0 },
+	{ 45014 /* XSetTextProperty */, 451, 104, 1 },
+	{ 45031 /* XSetTile */, 424, 105, 0 },
+	{ 45040 /* XSetTransientForHint */, 209, 105, 0 },
+	{ 45061 /* XSetWMClientMachine */, 452, 105, 1 },
+	{ 45081 /* XSetWMColormapWindows */, 453, 106, 2 },
+	{ 45103 /* XSetWMHints */, 454, 108, 1 },
+	{ 45115 /* XSetWMIconName */, 452, 109, 0 },
+	{ 45130 /* XSetWMName */, 452, 109, 1 },
+	{ 45141 /* XSetWMNormalHints */, 455, 110, 1 },
+	{ 45159 /* XSetWMProperties */, 456, 111, 0 },
+	{ 45176 /* XSetWMProtocols */, 453, 111, 2 },
+	{ 45192 /* XSetWMSizeHints */, 457, 113, 1 },
+	{ 45208 /* XSetWindowBackground */, 209, 114, 0 },
+	{ 45229 /* XSetWindowBackgroundPixmap */, 209, 114, 0 },
+	{ 45256 /* XSetWindowBorder */, 209, 114, 0 },
+	{ 45273 /* XSetWindowBorderPixmap */, 209, 114, 0 },
+	{ 45296 /* XSetWindowBorderWidth */, 458, 114, 0 },
+	{ 45318 /* XSetWindowColormap */, 209, 114, 0 },
+	{ 45337 /* XSetZoomHints */, 313, 114, 0 },
+	{ 45351 /* XShrinkRegion */, 381, 114, 0 },
+	{ 45365 /* XStoreBuffer */, 459, 114, 0 },
+	{ 45378 /* XStoreBytes */, 460, 114, 0 },
+	{ 45390 /* XStoreColor */, 49, 114, 0 },
+	{ 45402 /* XStoreColors */, 392, 114, 2 },
+	{ 45415 /* XStoreName */, 438, 116, 0 },
+	{ 45426 /* XStoreNamedColor */, 461, 116, 0 },
+	{ 45443 /* XStringListToTextProperty */, 462, 116, 3 },
+	{ 45469 /* XStringToKeysym */, 463, 119, 0 },
+	{ 45485 /* XSubtractRegion */, 353, 119, 0 },
+	{ 45501 /* XSupportsLocale */, 284, 119, 0 },
+	{ 45517 /* XSync */, 76, 119, 0 },
+	{ 45523 /* XSynchronize */, 464, 119, 0 },
+	{ 45536 /* XTextExtents */, 465, 119, 0 },
+	{ 45549 /* XTextExtents16 */, 466, 119, 0 },
+	{ 45564 /* XTextPropertyToStringList */, 467, 119, 0 },
+	{ 45590 /* XTextWidth */, 468, 119, 0 },
+	{ 45601 /* XTextWidth16 */, 469, 119, 0 },
+	{ 45614 /* XTranslateCoordinates */, 470, 119, 1 },
+	{ 45636 /* XUndefineCursor */, 44, 120, 0 },
+	{ 45652 /* XUngrabButton */, 471, 120, 0 },
+	{ 45666 /* XUngrabKey */, 472, 120, 0 },
+	{ 45677 /* XUngrabKeyboard */, 44, 120, 0 },
+	{ 45693 /* XUngrabPointer */, 44, 120, 0 },
+	{ 45708 /* XUngrabServer */, 0, 120, 0 },
+	{ 45722 /* XUninstallColormap */, 44, 120, 0 },
+	{ 45741 /* XUnionRectWithRegion */, 473, 120, 0 },
+	{ 45762 /* XUnionRegion */, 353, 120, 0 },
+	{ 45775 /* XUnloadFont */, 44, 120, 0 },
+	{ 45787 /* XUnlockDisplay */, 369, 120, 0 },
+	{ 45802 /* XUnmapSubwindows */, 44, 120, 0 },
+	{ 45819 /* XUnmapWindow */, 44, 120, 0 },
+	{ 45832 /* XUnregisterIMInstantiateCallback */, 408, 120, 0 },
+	{ 45865 /* XUnsetICFocus */, 214, 120, 0 },
+	{ 45879 /* XVaCreateNestedList */, 474, 120, 1 },
+	{ 45899 /* XVendorRelease */, 0, 121, 0 },
+	{ 45914 /* XVisualIDFromVisual */, 475, 121, 0 },
+	{ 45934 /* XWMGeometry */, 476, 121, 0 },
+	{ 45946 /* XWarpPointer */, 477, 121, 0 },
+	{ 45959 /* XWhitePixel */, 77, 121, 0 },
+	{ 45971 /* XWhitePixelOfScreen */, 78, 121, 0 },
+	{ 45991 /* XWidthMMOfScreen */, 79, 121, 0 },
+	{ 46008 /* XWidthOfScreen */, 79, 121, 0 },
+	{ 46023 /* XWindowEvent */, 146, 121, 1 },
+	{ 46036 /* XWithdrawWindow */, 92, 122, 0 },
+	{ 46052 /* XWriteBitmapFile */, 478, 122, 0 },
+	{ 46069 /* XXorRegion */, 353, 122, 0 },
+	{ 46080 /* XkbAddDeviceLedInfo */, 479, 122, 0 },
+	{ 46100 /* XkbAddKeyType */, 505, 122, 0 },
+	{ 46114 /* XkbAllocClientMap */, 545, 122, 0 },
+	{ 46132 /* XkbAllocCompatMap */, 545, 122, 0 },
+	{ 46150 /* XkbAllocControls */, 546, 122, 0 },
+	{ 46167 /* XkbAllocDeviceInfo */, 547, 122, 0 },
+	{ 46186 /* XkbAllocIndicatorMaps */, 548, 122, 0 },
+	{ 46208 /* XkbAllocKeyboard */, 549, 122, 0 },
+	{ 46225 /* XkbAllocNames */, 550, 122, 0 },
+	{ 46239 /* XkbAllocServerMap */, 545, 122, 0 },
+	{ 46257 /* XkbApplyCompatMapToKey */, 551, 122, 0 },
+	{ 46280 /* XkbApplyVirtualModChanges */, 559, 122, 0 },
+	{ 46306 /* XkbBell */, 440, 122, 0 },
+	{ 46314 /* XkbBellEvent */, 440, 122, 0 },
+	{ 46327 /* XkbChangeDeviceInfo */, 560, 122, 0 },
+	{ 46347 /* XkbChangeEnabledControls */, 565, 122, 0 },
+	{ 46372 /* XkbChangeKeycodeRange */, 566, 122, 0 },
+	{ 46394 /* XkbChangeMap */, 567, 122, 0 },
+	{ 46407 /* XkbChangeNames */, 569, 122, 0 },
+	{ 46422 /* XkbChangeTypesOfKey */, 571, 122, 0 },
+	{ 46442 /* XkbComputeEffectiveMap */, 572, 122, 0 },
+	{ 46465 /* XkbCopyKeyType */, 573, 122, 0 },
+	{ 46480 /* XkbCopyKeyTypes */, 574, 122, 0 },
+	{ 46496 /* XkbDeviceBell */, 575, 122, 0 },
+	{ 46510 /* XkbDeviceBellEvent */, 575, 122, 0 },
+	{ 46529 /* XkbForceBell */, 76, 122, 0 },
+	{ 46542 /* XkbForceDeviceBell */, 446, 122, 0 },
+	{ 46561 /* XkbFreeClientMap */, 576, 122, 0 },
+	{ 46578 /* XkbFreeCompatMap */, 576, 122, 0 },
+	{ 46595 /* XkbFreeComponentList */, 577, 122, 0 },
+	{ 46616 /* XkbFreeControls */, 576, 122, 0 },
+	{ 46632 /* XkbFreeDeviceInfo */, 582, 122, 0 },
+	{ 46650 /* XkbFreeIndicatorMaps */, 583, 122, 0 },
+	{ 46671 /* XkbFreeKeyboard */, 576, 122, 0 },
+	{ 46687 /* XkbFreeNames */, 576, 122, 0 },
+	{ 46700 /* XkbFreeServerMap */, 576, 122, 0 },
+	{ 46717 /* XkbGetAutoRepeatRate */, 584, 122, 0 },
+	{ 46738 /* XkbGetAutoResetControls */, 585, 122, 0 },
+	{ 46762 /* XkbGetCompatMap */, 586, 122, 0 },
+	{ 46778 /* XkbGetControls */, 587, 122, 0 },
+	{ 46793 /* XkbGetDetectableAutoRepeat */, 588, 122, 0 },
+	{ 46820 /* XkbGetDeviceButtonActions */, 589, 122, 0 },
+	{ 46846 /* XkbGetDeviceInfo */, 590, 122, 0 },
+	{ 46863 /* XkbGetDeviceInfoChanges */, 560, 122, 0 },
+	{ 46887 /* XkbGetDeviceLedInfo */, 591, 122, 0 },
+	{ 46907 /* XkbGetIndicatorMap */, 587, 122, 0 },
+	{ 46926 /* XkbGetIndicatorState */, 592, 122, 0 },
+	{ 46947 /* XkbGetKeyActions */, 593, 122, 0 },
+	{ 46964 /* XkbGetKeyBehaviors */, 593, 122, 0 },
+	{ 46983 /* XkbGetKeyExplicitComponents */, 593, 122, 0 },
+	{ 47011 /* XkbGetKeyModifierMap */, 593, 122, 0 },
+	{ 47032 /* XkbGetKeySyms */, 593, 122, 0 },
+	{ 47046 /* XkbGetKeyTypes */, 593, 122, 0 },
+	{ 47061 /* XkbGetKeyVirtualModMap */, 593, 122, 0 },
+	{ 47084 /* XkbGetKeyboard */, 594, 122, 0 },
+	{ 47099 /* XkbGetKeyboardByName */, 595, 122, 0 },
+	{ 47120 /* XkbGetMap */, 594, 122, 0 },
+	{ 47130 /* XkbGetMapChanges */, 567, 122, 0 },
+	{ 47147 /* XkbGetNamedDeviceIndicator */, 598, 122, 0 },
+	{ 47174 /* XkbGetNamedIndicator */, 600, 122, 0 },
+	{ 47195 /* XkbGetNames */, 586, 122, 0 },
+	{ 47207 /* XkbGetPerClientControls */, 601, 122, 0 },
+	{ 47231 /* XkbGetState */, 602, 122, 0 },
+	{ 47243 /* XkbGetUpdatedMap */, 586, 122, 0 },
+	{ 47260 /* XkbGetVirtualMods */, 586, 122, 0 },
+	{ 47278 /* XkbGetXlibControls */, 605, 122, 0 },
+	{ 47297 /* XkbIgnoreExtension */, 606, 122, 0 },
+	{ 47316 /* XkbInitCanonicalKeyTypes */, 607, 122, 0 },
+	{ 47341 /* XkbKeyTypesForCoreSymbols */, 608, 122, 0 },
+	{ 47367 /* XkbKeycodeToKeysym */, 609, 122, 0 },
+	{ 47386 /* XkbKeysymToModifiers */, 610, 122, 0 },
+	{ 47407 /* XkbLatchGroup */, 611, 122, 0 },
+	{ 47421 /* XkbLatchModifiers */, 565, 122, 0 },
+	{ 47439 /* XkbLibraryVersion */, 612, 122, 0 },
+	{ 47457 /* XkbListComponents */, 613, 122, 0 },
+	{ 47475 /* XkbLockGroup */, 611, 122, 0 },
+	{ 47488 /* XkbLockModifiers */, 565, 122, 0 },
+	{ 47505 /* XkbLookupKeyBinding */, 614, 122, 0 },
+	{ 47525 /* XkbLookupKeySym */, 615, 122, 0 },
+	{ 47541 /* XkbNoteControlsChanges */, 616, 122, 0 },
+	{ 47564 /* XkbNoteDeviceChanges */, 620, 122, 0 },
+	{ 47585 /* XkbNoteMapChanges */, 623, 122, 0 },
+	{ 47603 /* XkbNoteNameChanges */, 626, 122, 0 },
+	{ 47622 /* XkbOpenDisplay */, 629, 122, 0 },
+	{ 47637 /* XkbQueryExtension */, 630, 122, 0 },
+	{ 47655 /* XkbRefreshKeyboardMapping */, 631, 122, 0 },
+	{ 47681 /* XkbResizeDeviceButtonActions */, 632, 122, 0 },
+	{ 47710 /* XkbResizeKeyActions */, 633, 122, 0 },
+	{ 47730 /* XkbResizeKeySyms */, 634, 122, 0 },
+	{ 47747 /* XkbResizeKeyType */, 635, 122, 0 },
+	{ 47764 /* XkbSelectEventDetails */, 636, 122, 0 },
+	{ 47786 /* XkbSelectEvents */, 565, 122, 0 },
+	{ 47802 /* XkbSetAtomFuncs */, 637, 122, 0 },
+	{ 47818 /* XkbSetAutoRepeatRate */, 565, 122, 0 },
+	{ 47839 /* XkbSetAutoResetControls */, 584, 122, 0 },
+	{ 47863 /* XkbSetCompatMap */, 640, 122, 0 },
+	{ 47879 /* XkbSetControls */, 587, 122, 0 },
+	{ 47894 /* XkbSetDebuggingFlags */, 641, 122, 0 },
+	{ 47915 /* XkbSetDetectableAutoRepeat */, 642, 122, 0 },
+	{ 47942 /* XkbSetDeviceButtonActions */, 643, 122, 0 },
+	{ 47968 /* XkbSetDeviceInfo */, 644, 122, 0 },
+	{ 47985 /* XkbSetDeviceLedInfo */, 591, 122, 0 },
+	{ 48005 /* XkbSetIgnoreLockMods */, 645, 122, 0 },
+	{ 48026 /* XkbSetIndicatorMap */, 587, 122, 0 },
+	{ 48045 /* XkbSetMap */, 586, 122, 0 },
+	{ 48055 /* XkbSetNamedDeviceIndicator */, 646, 122, 0 },
+	{ 48082 /* XkbSetNamedIndicator */, 647, 122, 0 },
+	{ 48103 /* XkbSetNames */, 648, 122, 0 },
+	{ 48115 /* XkbSetPerClientControls */, 592, 122, 0 },
+	{ 48139 /* XkbSetServerInternalMods */, 645, 122, 0 },
+	{ 48164 /* XkbSetXlibControls */, 649, 122, 0 },
+	{ 48183 /* XkbToControl */, 650, 122, 0 },
+	{ 48196 /* XkbTranslateKeyCode */, 651, 122, 1 },
+	{ 48216 /* XkbTranslateKeySym */, 652, 123, 0 },
+	{ 48235 /* XkbUpdateActionVirtualMods */, 653, 123, 0 },
+	{ 48262 /* XkbUpdateKeyTypeVirtualMods */, 654, 123, 0 },
+	{ 48290 /* XkbUpdateMapFromCore */, 655, 123, 0 },
+	{ 48311 /* XkbUseExtension */, 217, 123, 0 },
+	{ 48327 /* XkbVirtualModsToReal */, 656, 123, 0 },
+	{ 48348 /* XkbXlibControlsImplemented */, 657, 123, 0 },
+	{ 48375 /* XmbDrawImageString */, 658, 123, 0 },
+	{ 48394 /* XmbDrawString */, 658, 123, 0 },
+	{ 48408 /* XmbDrawText */, 659, 123, 2 },
+	{ 48420 /* XmbLookupString */, 662, 125, 2 },
+	{ 48436 /* XmbResetIC */, 663, 127, 0 },
+	{ 48447 /* XmbSetWMProperties */, 664, 127, 0 },
+	{ 48466 /* XmbTextEscapement */, 665, 127, 0 },
+	{ 48484 /* XmbTextExtents */, 666, 127, 0 },
+	{ 48499 /* XmbTextListToTextProperty */, 667, 127, 0 },
+	{ 48525 /* XmbTextPerCharExtents */, 669, 127, 7 },
+	{ 48547 /* XmbTextPropertyToTextList */, 670, 134, 0 },
+	{ 48573 /* Xpermalloc */, 672, 134, 0 },
+	{ 48584 /* XrmCombineDatabase */, 673, 134, 0 },
+	{ 48603 /* XrmCombineFileDatabase */, 675, 134, 0 },
+	{ 48626 /* XrmDestroyDatabase */, 676, 134, 0 },
+	{ 48645 /* XrmEnumerateDatabase */, 677, 134, 0 },
+	{ 48666 /* XrmGetDatabase */, 684, 134, 0 },
+	{ 48681 /* XrmGetFileDatabase */, 685, 134, 0 },
+	{ 48700 /* XrmGetResource */, 686, 134, 0 },
+	{ 48715 /* XrmGetStringDatabase */, 685, 134, 0 },
+	{ 48736 /* XrmInitialize */, 687, 134, 0 },
+	{ 48750 /* XrmLocaleOfDatabase */, 688, 134, 0 },
+	{ 48770 /* XrmMergeDatabases */, 689, 134, 0 },
+	{ 48788 /* XrmParseCommand */, 690, 134, 0 },
+	{ 48804 /* XrmPermStringToQuark */, 694, 134, 0 },
+	{ 48825 /* XrmPutFileDatabase */, 695, 134, 0 },
+	{ 48844 /* XrmPutLineResource */, 696, 134, 0 },
+	{ 48863 /* XrmPutResource */, 697, 134, 0 },
+	{ 48878 /* XrmPutStringResource */, 698, 134, 0 },
+	{ 48899 /* XrmQGetResource */, 699, 134, 0 },
+	{ 48915 /* XrmQGetSearchList */, 700, 134, 0 },
+	{ 48933 /* XrmQGetSearchResource */, 702, 134, 0 },
+	{ 48955 /* XrmQPutResource */, 703, 134, 0 },
+	{ 48971 /* XrmQPutStringResource */, 704, 134, 0 },
+	{ 48993 /* XrmQuarkToString */, 705, 134, 0 },
+	{ 49010 /* XrmSetDatabase */, 706, 134, 0 },
+	{ 49025 /* XrmStringToBindingQuarkList */, 707, 134, 0 },
+	{ 49053 /* XrmStringToQuark */, 694, 134, 0 },
+	{ 49070 /* XrmStringToQuarkList */, 708, 134, 0 },
+	{ 49091 /* XrmUniqueQuark */, 284, 134, 0 },
+	{ 49106 /* Xutf8DrawImageString */, 658, 134, 0 },
+	{ 49127 /* Xutf8DrawString */, 658, 134, 0 },
+	{ 49143 /* Xutf8DrawText */, 659, 134, 2 },
+	{ 49157 /* Xutf8LookupString */, 662, 136, 2 },
+	{ 49175 /* Xutf8ResetIC */, 663, 138, 0 },
+	{ 49188 /* Xutf8SetWMProperties */, 664, 138, 0 },
+	{ 49209 /* Xutf8TextEscapement */, 665, 138, 0 },
+	{ 49229 /* Xutf8TextExtents */, 666, 138, 0 },
+	{ 49246 /* Xutf8TextListToTextProperty */, 667, 138, 0 },
+	{ 49274 /* Xutf8TextPerCharExtents */, 669, 138, 7 },
+	{ 49298 /* Xutf8TextPropertyToTextList */, 670, 145, 0 },
+	{ 49326 /* XwcDrawImageString */, 709, 145, 2 },
+	{ 49345 /* XwcDrawString */, 709, 147, 2 },
+	{ 49359 /* XwcDrawText */, 712, 149, 2 },
+	{ 49371 /* XwcFreeStringList */, 715, 151, 0 },
+	{ 49389 /* XwcLookupString */, 716, 151, 4 },
+	{ 49405 /* XwcResetIC */, 717, 155, 0 },
+	{ 49416 /* XwcTextEscapement */, 718, 155, 2 },
+	{ 49434 /* XwcTextExtents */, 719, 157, 4 },
+	{ 49449 /* XwcTextListToTextProperty */, 720, 161, 0 },
+	{ 49475 /* XwcTextPerCharExtents */, 721, 161, 9 },
+	{ 49497 /* XwcTextPropertyToTextList */, 722, 170, 0 },
+	{ 49523 /* _Xmblen */, 724, 170, 0 },
+	{ 49531 /* _Xmbtowc */, 725, 170, 0 },
+	{ 49540 /* _Xwctomb */, 724, 170, 0 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -5573,8 +5575,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 };
 
 const struct emu_hl_library emu_hl_lib_X11 = {
-	"X11", "libX11.so.6",
-	strings,
+	"X11", "libX11.so.6", strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

@@ -1,5 +1,7 @@
 project(AVFoundation)
-darling_use_pipewire()
+if (HAVE_PIPEWIRE)
+    darling_use_pipewire()
+endif ()
 
 remove_sdk_framework(AVFoundation)
 
@@ -29,6 +31,7 @@ add_framework(AVFoundation
 
     SOURCES
         src/AVFoundation.m
+        src/AVCaptureDeviceRotationCoordinator.m
         src/AVPlayerLayerIntermediateLayer.m
         src/AVPlayerLayerInternal.m
         src/AVPlayerLayer.m

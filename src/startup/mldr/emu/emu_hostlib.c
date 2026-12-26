@@ -49,6 +49,7 @@ extern const struct emu_hl_library emu_hl_lib_wayland_egl;
 extern const struct emu_hl_library emu_hl_lib_xkbcommon;
 extern const struct emu_hl_library emu_hl_lib_pulse;
 extern const struct emu_hl_library emu_hl_lib_pipewire;
+extern const struct emu_hl_library emu_hl_lib_pwclient;
 extern const struct emu_hl_library emu_hl_lib_ffmpeg;
 extern const struct emu_hl_library emu_hl_lib_heif;
 extern const struct emu_hl_library emu_hl_lib_ffmpeg_7;
@@ -81,6 +82,7 @@ const struct emu_hl_library* const emu_hl_libraries[] = {
 	&emu_hl_lib_xkbcommon,
 	&emu_hl_lib_pulse,
 	&emu_hl_lib_pipewire,
+	&emu_hl_lib_pwclient,
 	&emu_hl_lib_ffmpeg,
 	&emu_hl_lib_ffmpeg_7,
 	&emu_hl_lib_ffmpeg_6,
@@ -93,19 +95,19 @@ const struct emu_hl_library* const emu_hl_libraries[] = {
 };
 const size_t emu_hl_library_count = sizeof(emu_hl_libraries) / sizeof(emu_hl_libraries[0]);
 
-// lib's function `name` (funcs is sorted by name)
+// The function `name` of lib; NULL if it has none
 static const struct emu_hl_func* find_func(const struct emu_hl_library* lib, const char* name)
 {
-	size_t lo = 0, hi = lib->nfuncs;
-	while (lo < hi) {
-		const size_t mid = lo + (hi - lo) / 2;
-		const int c = strcmp(name, emu_hl_str(lib, lib->funcs[mid].name));
-		if (c == 0)
+	size_t low = 0, high = lib->nfuncs;
+	while (low < high) {
+		const size_t mid = low + (high - low) / 2;
+		const int order = strcmp(name, emu_hl_name(lib, lib->funcs[mid].name));
+		if (order == 0)
 			return &lib->funcs[mid];
-		if (c < 0)
-			hi = mid;
+		if (order < 0)
+			high = mid;
 		else
-			lo = mid + 1;
+			low = mid + 1;
 	}
 	return NULL;
 }
@@ -206,18 +208,11 @@ int emu_hl_type_named(const struct emu_hl_library* lib, const char* name)
 {
 	if (lib == NULL || name == NULL)
 		return -1;
-	for (size_t lo = 0, hi = lib->nnamed; lo < hi; ) {  // named is sorted by name
-		const size_t mid = lo + (hi - lo) / 2;
-		const int c = strcmp(name, emu_hl_str(lib, lib->named[mid].name));
-		if (c == 0)
-			return lib->named[mid].type;
-		if (c < 0)
-			hi = mid;
-		else
-			lo = mid + 1;
-	}
+	for (size_t i = 0; i < lib->nnamed; i++)
+		if (strcmp(emu_hl_name(lib, lib->named[i].name), name) == 0)
+			return lib->named[i].type;
 	for (size_t i = 0; i < lib->ntypes; i++)
-		if (strcmp(emu_hl_str(lib, lib->types[i].name), name) == 0)
+		if (strcmp(emu_hl_name(lib, lib->types[i].name), name) == 0)
 			return (int)i;
 	return -1;
 }
@@ -228,7 +223,7 @@ int emu_hl_field_type(const struct emu_hl_library* lib, uint16_t type, const cha
 	if (t->kind != EMU_HL_STRUCT && t->kind != EMU_HL_UNION)
 		return -1;
 	for (uint32_t i = 0; i < t->count; i++)
-		if (strcmp(emu_hl_str(lib, lib->fields[t->first + i].name), field) == 0)
+		if (strcmp(emu_hl_name(lib, lib->fields[t->first + i].name), field) == 0)
 			return lib->fields[t->first + i].type;
 	return -1;
 }
@@ -249,7 +244,7 @@ bool emu_hl_read_field(const struct emu_hl_library* lib, uint16_t type, const ch
 		return false;
 	for (uint32_t i = 0; i < t->count; i++) {
 		const struct emu_hl_field* f = &lib->fields[t->first + i];
-		if (strcmp(emu_hl_str(lib, f->name), field) != 0 || f->bits != 0)
+		if (strcmp(emu_hl_name(lib, f->name), field) != 0 || f->bits != 0)
 			continue;
 		const struct emu_hl_type* ft = &lib->types[f->type];
 		const uint8_t* p = base + f->offset_bits[abi] / 8;

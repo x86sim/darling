@@ -237,12 +237,20 @@ function(_darling_swift_compile name out_var)
 		# frontend takes that option as it is and refuses -Xfrontend.
 		set(frontend_flags ${C_COMMON})
 		list(REMOVE_ITEM frontend_flags -Xfrontend)
+		# The driver emits <Module>.abi.json implicitly; -frontend only emits it when passed this flag.
+		set(abi_flags)
+		set(abi_output)
+		if (C_MODULE MATCHES "\\.swiftmodule$")
+			string(REGEX REPLACE "\\.swiftmodule$" ".abi.json" abi_json "${C_MODULE}")
+			set(abi_flags -emit-abi-descriptor-path "${abi_json}")
+			set(abi_output "${abi_json}")
+		endif()
 		_darling_swift_depfile("${C_OBJECT}.d" "${C_OBJECT}" "${C_OBJECT}.swiftdeps.d")
 		add_custom_command(
-			OUTPUT "${C_OBJECT}" "${C_MODULE}"
+			OUTPUT "${C_OBJECT}" "${C_MODULE}" ${abi_output}
 			COMMAND "${SWIFT_COMPILER}" -frontend -c ${C_SOURCES} ${frontend_flags}
 				-plugin-path "${SWIFT_TOOLCHAIN_USR}/lib/swift/host/plugins"
-				-emit-module-path "${C_MODULE}" -o "${C_OBJECT}"
+				-emit-module-path "${C_MODULE}" ${abi_flags} -o "${C_OBJECT}"
 				-emit-dependencies-path "${C_OBJECT}.swiftdeps.d" -track-system-dependencies
 			${_darling_swift_depfile_command}
 			${_darling_swift_depfile_args}
@@ -254,14 +262,16 @@ function(_darling_swift_compile name out_var)
 	endif()
 endfunction()
 
-# add_darling_swift_object(<Module> SOURCES <swift sources> [FLAGS ...] [MODULES ...] [MODULE_SUBDIR <dir>])
+# add_darling_swift_object(<Module> SOURCES <swift sources> [FLAGS ...] [MODULES ...] [MODULE_SUBDIR <dir>]
+#     [SUBDIR_MODULES <dir>/<Module> ...])
 #
 # Compiles an implementation-detail Swift module that is not shipped as a dylib: no library evolution, no autolink
 # entries. Sets <Module>_OBJECT in the caller's scope to the object file, to pass to add_darling_swift_library(OBJECTS),
 # and emits <Module>.swiftmodule into ${DARLING_SWIFT_MODULE_DIR}, or into its MODULE_SUBDIR for a module that the
-# other builds must not see (their canImport() would find it).
+# other builds must not see (their canImport() would find it). SUBDIR_MODULES names the modules it imports from such
+# directories, which are searched first.
 function(add_darling_swift_object module)
-	cmake_parse_arguments(SWIFTOBJ "" "MODULE_SUBDIR" "SOURCES;FLAGS;MODULES" ${ARGN})
+	cmake_parse_arguments(SWIFTOBJ "" "MODULE_SUBDIR" "SOURCES;FLAGS;MODULES;SUBDIR_MODULES" ${ARGN})
 	if (NOT SWIFT_TOOLCHAIN_FOUND OR NOT BUILD_TARGET_64BIT)
 		return()
 	endif()
@@ -286,13 +296,20 @@ function(add_darling_swift_object module)
 		foreach(dep IN LISTS SWIFTOBJ_MODULES)
 			list(APPEND module_deps "${module_dir}/${dep}.swiftmodule")
 		endforeach()
+		set(subdir_flags)
+		foreach(dep IN LISTS SWIFTOBJ_SUBDIR_MODULES)
+			get_filename_component(subdir "${dep}" DIRECTORY)
+			get_filename_component(dep "${dep}" NAME)
+			list(APPEND subdir_flags -I "${DARLING_SWIFT_MODULE_DIR}/${subdir}/${arch}")
+			list(APPEND module_deps "${DARLING_SWIFT_MODULE_DIR}/${subdir}/${arch}/${dep}.swiftmodule")
+		endforeach()
 		_darling_swift_compile("${module}.${arch}" objects_${arch}
 			OBJECT "${CMAKE_CURRENT_BINARY_DIR}/${module}.${arch}.swift.o"
 			MODULE "${output_dir}/${module}.swiftmodule" SOURCES ${sources} DEPENDS ${module_deps}
 			COMMON
 				-target "${arch}-apple-macosx${DARLING_SWIFT_DEPLOYMENT_TARGET}"
 				-sdk "${DARLING_SWIFT_SDK}" -resource-dir "${resource_dir}"
-				-I "${module_dir}" -I "${DARLING_SWIFT_STDLIB_MODULES}"
+				${subdir_flags} -I "${module_dir}" -I "${DARLING_SWIFT_STDLIB_MODULES}"
 				-module-cache-path "${DARLING_SWIFT_MODULE_CACHE}"
 				-swift-version 5 -module-name "${module}" -parse-as-library -O
 				${DARLING_SWIFT_SDK_SUBFRAMEWORKS}
@@ -348,6 +365,13 @@ function(add_darling_swift_library module)
 	if (SWIFTLIB_NO_LIBRARY_EVOLUTION)
 		set(evolution_flags)
 	endif()
+	# A library in /usr/lib/swift is force-loaded by its clients, which the module's "swift<Module>" autolink entry
+	# resolves. A framework has no such library to autolink, so a force-load reference to it cannot be resolved: its
+	# clients link the framework itself, as on macOS.
+	set(force_load_flags -autolink-force-load)
+	if (SWIFTLIB_FRAMEWORK OR SWIFTLIB_PRIVATE_FRAMEWORK)
+		set(force_load_flags)
+	endif()
 	_darling_swift_archs(swift_archs)
 	foreach(arch IN LISTS swift_archs)
 		_darling_swift_cpu_flags(cpu_flags ${arch})
@@ -365,7 +389,7 @@ function(add_darling_swift_library module)
 				-sdk "${DARLING_SWIFT_SDK}" -resource-dir "${resource_dir}"
 				-I "${module_dir}" -I "${DARLING_SWIFT_STDLIB_MODULES}"
 				-module-cache-path "${DARLING_SWIFT_MODULE_CACHE}"
-				-swift-version 5 -module-name "${module}" -module-link-name "swift${module}" -autolink-force-load
+				-swift-version 5 -module-name "${module}" -module-link-name "swift${module}" ${force_load_flags}
 				${evolution_flags} -parse-as-library -O
 				-define-availability "SwiftStdlib 5.7:macOS 13.0"
 				${DARLING_SWIFT_SDK_SUBFRAMEWORKS}
@@ -424,9 +448,12 @@ function(add_darling_swift_library module)
 	# target is older than that.
 	set_property(TARGET swift${module} APPEND_STRING PROPERTY LINK_FLAGS
 		" -mmacosx-version-min=${DARLING_SWIFT_DEPLOYMENT_TARGET}")
-	# The objects' autolink entries name the runtime and the overlays this one imports.
+	# The objects' autolink entries name the runtime and the overlays this one imports. The build directories come
+	# first: the source directory keeps x86_64-only prebuilt libraries of overlays that are now built from source
+	# (Metal, CoreMedia, Observation, ...), and an autolinked -lswiftMetal that found the prebuilt left the arm64
+	# slice without __swift_FORCE_LOAD_$_swiftMetal.
 	set_property(TARGET swift${module} APPEND_STRING PROPERTY LINK_FLAGS
-		" -Wl,-L,\"${DARLING_SWIFT_RUNTIME_DIR}\" -Wl,-L,\"${CMAKE_CURRENT_BINARY_DIR}\"")
+		" -Wl,-L,\"${CMAKE_CURRENT_BINARY_DIR}\" -Wl,-L,\"${CMAKE_BINARY_DIR}/src/external/swift\" -Wl,-L,\"${DARLING_SWIFT_RUNTIME_DIR}\"")
 	target_link_libraries(swift${module} system objc "${DARLING_SWIFT_RUNTIME_DIR}/libswiftCore.dylib"
 		${module_libs} ${SWIFTLIB_LIBRARIES})
 	foreach(dep IN LISTS SWIFTLIB_MODULES SWIFTLIB_WEAK_MODULES)

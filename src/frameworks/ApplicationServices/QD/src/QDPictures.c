@@ -390,7 +390,7 @@ static Boolean quicktime_image(struct reader *r, struct QDPort *port, const stru
 	GWorldPtr tmp = NULL;
 	Rect bounds;
 	SetRect(&bounds, 0, 0, width, height);
-	if (NewGWorld(&tmp, 32, &bounds, NULL, NULL, 0) != noErr) { DisposeHandle(desc); return false; }
+	if (_QDNewSystemGWorld(&tmp, 32, &bounds) != noErr) { DisposeHandle(desc); return false; }
 	struct QDPort *t = PORT_FROM(tmp);
 	CGrafPtr savedPort;
 	GDHandle savedDevice;
@@ -596,7 +596,8 @@ static QDErr play(const uint8_t *data, size_t size, const Rect *dstRect)
 				skip(&r, n);
 				if (r.bad) break;
 				if (gStats) QDPictStatsComment(gStats, kind);
-				Handle h = NewHandle((Size) n);
+				// the comment's data goes to the program's comment procedure, which reads it
+				Handle h = _RecordNewMMHandle(n);
 				if (!h) return cNoMemErr;
 				if (n) memcpy(*h, bytes, n);
 				if (procs && procs->commentProc) procs->commentProc(kind, (short) n, h);
@@ -696,7 +697,7 @@ QDErr QDPictPlayForStats(PicHandle pic, struct QDPictStats *s)
 		return paramErr;
 	GWorldPtr scratch = NULL;
 	Rect bounds = { 0, 0, 1, 1 };
-	if (NewGWorld(&scratch, 32, &bounds, NULL, NULL, 0) != noErr)
+	if (_QDNewSystemGWorld(&scratch, 32, &bounds) != noErr)
 		return cNoMemErr;
 	GrafPtr saved = gCurrentPort;
 	QDErr savedError = gQDError;
@@ -725,7 +726,7 @@ short _QDPictureGetPixelDepth(QDPicHandle pic)
 		return 0;
 	GWorldPtr scratch = NULL;
 	Rect bounds = { 0, 0, height, width };
-	if (NewGWorld(&scratch, 32, &bounds, NULL, NULL, 0) != noErr)
+	if (_QDNewSystemGWorld(&scratch, 32, &bounds) != noErr)
 		return 0;
 	GrafPtr saved = gCurrentPort;
 	QDErr savedError = gQDError;
