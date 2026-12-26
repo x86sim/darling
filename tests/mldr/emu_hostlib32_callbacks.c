@@ -40,18 +40,18 @@ enum { T_VOID, T_INT, T_LL, T_DOUBLE, T_FLOAT, T_SHORT, T_INT_PTR, T_CB_MIXED, T
 
 #define SZ(i386, host, ppc) { i386, host, ppc }
 #define SCALAR(k, sz, nm) { .kind = (k), .flags = EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, .size = SZ(sz, sz, sz), \
-	.align = SZ(sz, sz, sz), .name = (nm) }
+	.align = SZ(sz, sz, sz), .name = EMU_HL_NAME(nm) }
 #define FUNC(res, first_param, n, nm) { .kind = EMU_HL_FUNCTION, .ref = (res), .first = (first_param), .count = (n), \
-	.name = (nm) }
+	.name = EMU_HL_NAME(nm) }
 
 static const struct emu_hl_type g_types[T_COUNT] = {
-	[T_VOID] = { .kind = EMU_HL_VOID, .name = "void" },
+	[T_VOID] = { .kind = EMU_HL_VOID, .name = EMU_HL_NAME("void") },
 	[T_INT] = SCALAR(EMU_HL_SINT, 4, "int"),
 	[T_LL] = SCALAR(EMU_HL_SINT, 8, "long long"),
 	[T_DOUBLE] = SCALAR(EMU_HL_FLOAT, 8, "double"),
 	[T_FLOAT] = SCALAR(EMU_HL_FLOAT, 4, "float"),
 	[T_SHORT] = SCALAR(EMU_HL_SINT, 2, "short"),
-	[T_INT_PTR] = { .kind = EMU_HL_POINTER, .ref = T_INT, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = "int *" },
+	[T_INT_PTR] = { .kind = EMU_HL_POINTER, .ref = T_INT, .size = SZ(4, 8, 4), .align = SZ(4, 8, 4), .name = EMU_HL_NAME("int *") },
 	[T_CB_MIXED] = FUNC(T_INT, 0, 6, "cb_mixed"),
 	[T_CB_MANY] = FUNC(T_INT, 6, 20, "cb_many"),
 	[T_CB_DOUBLE] = FUNC(T_DOUBLE, 26, 2, "cb_double"),

@@ -3,18 +3,35 @@
 
 #include "../../emu_hostlib.h"
 
+static const char strings[] =
+	"struct wl_egl_window *(struct wl_surface *, int, int)" "\0"
+	"struct wl_egl_window *" "\0"
+	"struct wl_egl_window" "\0"
+	"struct wl_surface *" "\0"
+	"struct wl_surface" "\0"
+	"int" "\0"
+	"void (struct wl_egl_window *)" "\0"
+	"void" "\0"
+	"void (struct wl_egl_window *, int *, int *)" "\0"
+	"int *" "\0"
+	"void (struct wl_egl_window *, int, int, int, int)" "\0"
+	"wl_egl_window_create" "\0"
+	"wl_egl_window_destroy" "\0"
+	"wl_egl_window_get_attached_size" "\0"
+	"wl_egl_window_resize" "\0";
+
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct wl_egl_window *(struct wl_surface *, int, int)" },
-	/* 1 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct wl_egl_window *" },
-	/* 2 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct wl_egl_window" },
-	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct wl_surface *" },
-	/* 4 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct wl_surface" },
-	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 6 */ { EMU_HL_FUNCTION, 0, 7, 3, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct wl_egl_window *)" },
-	/* 7 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 8 */ { EMU_HL_FUNCTION, 0, 7, 4, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct wl_egl_window *, int *, int *)" },
-	/* 9 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 10 */ { EMU_HL_FUNCTION, 0, 7, 7, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct wl_egl_window *, int, int, int, int)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 3, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
+	/* 1 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 54 },
+	/* 2 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 77 },
+	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 98 },
+	/* 4 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 118 },
+	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 136 },
+	/* 6 */ { EMU_HL_FUNCTION, 0, 7, 3, 1, { 0, 0, 0 }, { 0, 0, 0 }, 140 },
+	/* 7 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 170 },
+	/* 8 */ { EMU_HL_FUNCTION, 0, 7, 4, 3, { 0, 0, 0 }, { 0, 0, 0 }, 175 },
+	/* 9 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 219 },
+	/* 10 */ { EMU_HL_FUNCTION, 0, 7, 7, 5, { 0, 0, 0 }, { 0, 0, 0 }, 225 },
 };
 
 static const struct emu_hl_field fields[] = {
@@ -34,10 +51,10 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "wl_egl_window_create", 0, 0, 0 },
-	{ "wl_egl_window_destroy", 6, 0, 0 },
-	{ "wl_egl_window_get_attached_size", 8, 0, 0 },
-	{ "wl_egl_window_resize", 10, 0, 0 },
+	{ 275, 0, 0, 0 },
+	{ 296, 6, 0, 0 },
+	{ 318, 8, 0, 0 },
+	{ 350, 10, 0, 0 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -56,6 +73,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 
 const struct emu_hl_library emu_hl_lib_wayland_egl = {
 	"wayland_egl", "libwayland-egl.so.1",
+	strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

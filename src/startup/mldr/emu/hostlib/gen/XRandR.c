@@ -3,1271 +3,1959 @@
 
 #include "../../emu_hostlib.h"
 
+static const char strings[] =
+	"void (struct _XDisplay *, unsigned long, unsigned long)" "\0"
+	"void" "\0"
+	"struct _XDisplay *" "\0"
+	"struct _XDisplay" "\0"
+	"struct _XExtData *" "\0"
+	"struct _XExtData" "\0"
+	"int" "\0"
+	"int (*)(struct _XExtData *)" "\0"
+	"int (struct _XExtData *)" "\0"
+	"char *" "\0"
+	"char" "\0"
+	"struct _XPrivate *" "\0"
+	"struct _XPrivate" "\0"
+	"unsigned long" "\0"
+	"unsigned long (*)(struct _XDisplay *)" "\0"
+	"unsigned long (struct _XDisplay *)" "\0"
+	"ScreenFormat *" "\0"
+	"ScreenFormat" "\0"
+	"unsigned int" "\0"
+	"struct _XrmHashBucketRec *" "\0"
+	"struct _XrmHashBucketRec" "\0"
+	"int (*)(struct _XDisplay *)" "\0"
+	"int (struct _XDisplay *)" "\0"
+	"Screen *" "\0"
+	"Screen" "\0"
+	"Depth *" "\0"
+	"Depth" "\0"
+	"Visual *" "\0"
+	"Visual" "\0"
+	"struct _XGC *" "\0"
+	"struct _XGC" "\0"
+	"long" "\0"
+	"struct _XRRCrtcGamma *(int)" "\0"
+	"struct _XRRCrtcGamma *" "\0"
+	"struct _XRRCrtcGamma" "\0"
+	"unsigned short *" "\0"
+	"unsigned short" "\0"
+	"struct _XRRModeInfo *(const char *, int)" "\0"
+	"struct _XRRModeInfo *" "\0"
+	"struct _XRRModeInfo" "\0"
+	"const char *" "\0"
+	"const char" "\0"
+	"struct _XRRMonitorInfo *(struct _XDisplay *, int)" "\0"
+	"struct _XRRMonitorInfo *" "\0"
+	"struct _XRRMonitorInfo" "\0"
+	"unsigned long *" "\0"
+	"void (struct _XDisplay *, unsigned long, unsigned long, unsigned long, int, int, const unsigned char *, int)" "\0"
+	"const unsigned char *" "\0"
+	"const unsigned char" "\0"
+	"unsigned short (struct _XRRScreenConfiguration *, unsigned short *)" "\0"
+	"struct _XRRScreenConfiguration *" "\0"
+	"struct _XRRScreenConfiguration" "\0"
+	"short (struct _XRRScreenConfiguration *)" "\0"
+	"short" "\0"
+	"short *(struct _XRRScreenConfiguration *, int, int *)" "\0"
+	"short *" "\0"
+	"int *" "\0"
+	"XRRScreenSize *(struct _XRRScreenConfiguration *, int *)" "\0"
+	"XRRScreenSize *" "\0"
+	"XRRScreenSize" "\0"
+	"unsigned long (struct _XRRScreenConfiguration *, unsigned long *)" "\0"
+	"void (struct _XDisplay *, unsigned long, unsigned long, int, int, int, long *)" "\0"
+	"long *" "\0"
+	"unsigned long (struct _XDisplay *, unsigned long, struct _XRRModeInfo *)" "\0"
+	"void (struct _XDisplay *, unsigned long)" "\0"
+	"void (struct _XRRCrtcInfo *)" "\0"
+	"struct _XRRCrtcInfo *" "\0"
+	"struct _XRRCrtcInfo" "\0"
+	"void (struct _XRRCrtcGamma *)" "\0"
+	"void (struct _XRRModeInfo *)" "\0"
+	"void (struct _XRRMonitorInfo *)" "\0"
+	"void (struct _XRROutputInfo *)" "\0"
+	"struct _XRROutputInfo *" "\0"
+	"struct _XRROutputInfo" "\0"
+	"void (struct _XRRPanning *)" "\0"
+	"struct _XRRPanning *" "\0"
+	"struct _XRRPanning" "\0"
+	"void (struct _XRRProviderInfo *)" "\0"
+	"struct _XRRProviderInfo *" "\0"
+	"struct _XRRProviderInfo" "\0"
+	"unsigned int *" "\0"
+	"void (struct _XRRProviderResources *)" "\0"
+	"struct _XRRProviderResources *" "\0"
+	"struct _XRRProviderResources" "\0"
+	"void (struct _XRRScreenConfiguration *)" "\0"
+	"void (struct _XRRScreenResources *)" "\0"
+	"struct _XRRScreenResources *" "\0"
+	"struct _XRRScreenResources" "\0"
+	"struct _XRRCrtcGamma *(struct _XDisplay *, unsigned long)" "\0"
+	"int (struct _XDisplay *, unsigned long)" "\0"
+	"struct _XRRCrtcInfo *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" "\0"
+	"int (struct _XDisplay *, unsigned long, struct _XRRCrtcTransformAttributes **)" "\0"
+	"struct _XRRCrtcTransformAttributes **" "\0"
+	"struct _XRRCrtcTransformAttributes *" "\0"
+	"struct _XRRCrtcTransformAttributes" "\0"
+	"struct _XTransform" "\0"
+	"int[3][3]" "\0"
+	"int[3]" "\0"
+	"struct _XRRMonitorInfo *(struct _XDisplay *, unsigned long, int, int *)" "\0"
+	"struct _XRROutputInfo *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" "\0"
+	"unsigned long (struct _XDisplay *, unsigned long)" "\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long, long, long, int, int, unsigned long, unsigned long *, int *, unsigned long *, unsigned long *, unsigned char **)" "\0"
+	"unsigned char **" "\0"
+	"unsigned char *" "\0"
+	"unsigned char" "\0"
+	"struct _XRRPanning *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" "\0"
+	"struct _XRRProviderInfo *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" "\0"
+	"struct _XRRProviderResources *(struct _XDisplay *, unsigned long)" "\0"
+	"struct _XRRScreenConfiguration *(struct _XDisplay *, unsigned long)" "\0"
+	"struct _XRRScreenResources *(struct _XDisplay *, unsigned long)" "\0"
+	"int (struct _XDisplay *, unsigned long, int *, int *, int *, int *)" "\0"
+	"unsigned long *(struct _XDisplay *, unsigned long, int *)" "\0"
+	"int (struct _XDisplay *, int *, int *)" "\0"
+	"XRRPropertyInfo *(struct _XDisplay *, unsigned long, unsigned long)" "\0"
+	"XRRPropertyInfo *" "\0"
+	"XRRPropertyInfo" "\0"
+	"short *(struct _XDisplay *, int, int, int *)" "\0"
+	"unsigned short (struct _XDisplay *, int, unsigned short *)" "\0"
+	"void (struct _XDisplay *, unsigned long, int)" "\0"
+	"int (struct _XDisplay *, struct _XRRScreenResources *, unsigned long, unsigned long, int, int, unsigned long, unsigned short, unsigned long *, int)" "\0"
+	"void (struct _XDisplay *, unsigned long, struct _XRRCrtcGamma *)" "\0"
+	"void (struct _XDisplay *, unsigned long, struct _XTransform *, const char *, int *, int)" "\0"
+	"struct _XTransform *" "\0"
+	"void (struct _XDisplay *, unsigned long, struct _XRRMonitorInfo *)" "\0"
+	"int (struct _XDisplay *, struct _XRRScreenResources *, unsigned long, struct _XRRPanning *)" "\0"
+	"int (struct _XDisplay *, unsigned long, unsigned long)" "\0"
+	"int (struct _XDisplay *, struct _XRRScreenConfiguration *, unsigned long, int, unsigned short, unsigned long)" "\0"
+	"int (struct _XDisplay *, struct _XRRScreenConfiguration *, unsigned long, int, unsigned short, short, unsigned long)" "\0"
+	"void (struct _XDisplay *, unsigned long, int, int, int, int)" "\0"
+	"XRRScreenSize *(struct _XDisplay *, int, int *)" "\0"
+	"unsigned long (struct _XDisplay *, int, unsigned long *)" "\0"
+	"int (union _XEvent *)" "\0"
+	"union _XEvent *" "\0"
+	"union _XEvent" "\0"
+	"XAnyEvent" "\0"
+	"XKeyEvent" "\0"
+	"XButtonEvent" "\0"
+	"XMotionEvent" "\0"
+	"XCrossingEvent" "\0"
+	"XFocusChangeEvent" "\0"
+	"XExposeEvent" "\0"
+	"XGraphicsExposeEvent" "\0"
+	"XNoExposeEvent" "\0"
+	"XVisibilityEvent" "\0"
+	"XCreateWindowEvent" "\0"
+	"XDestroyWindowEvent" "\0"
+	"XUnmapEvent" "\0"
+	"XMapEvent" "\0"
+	"XMapRequestEvent" "\0"
+	"XReparentEvent" "\0"
+	"XConfigureEvent" "\0"
+	"XGravityEvent" "\0"
+	"XResizeRequestEvent" "\0"
+	"XConfigureRequestEvent" "\0"
+	"XCirculateEvent" "\0"
+	"XCirculateRequestEvent" "\0"
+	"XPropertyEvent" "\0"
+	"XSelectionClearEvent" "\0"
+	"XSelectionRequestEvent" "\0"
+	"XSelectionEvent" "\0"
+	"XColormapEvent" "\0"
+	"XClientMessageEvent" "\0"
+	"union XClientMessageEvent::(unnamed at /usr/include/X11/Xlib.h:901:2)" "\0"
+	"char[20]" "\0"
+	"short[10]" "\0"
+	"long[5]" "\0"
+	"XMappingEvent" "\0"
+	"XErrorEvent" "\0"
+	"XKeymapEvent" "\0"
+	"char[32]" "\0"
+	"XGenericEvent" "\0"
+	"XGenericEventCookie" "\0"
+	"void *" "\0"
+	"long[24]" "\0"
+	"struct _XkbAnyEvent" "\0"
+	"struct _XkbNewKeyboardNotify" "\0"
+	"struct _XkbMapNotifyEvent" "\0"
+	"struct _XkbStateNotifyEvent" "\0"
+	"struct _XkbControlsNotify" "\0"
+	"struct _XkbIndicatorNotify" "\0"
+	"struct _XkbNamesNotify" "\0"
+	"struct _XkbCompatMapNotify" "\0"
+	"struct _XkbBellNotify" "\0"
+	"struct _XkbActionMessage" "\0"
+	"char[7]" "\0"
+	"struct _XkbAccessXNotify" "\0"
+	"struct _XkbExtensionDeviceNotify" "\0"
+	"union _XkbEvent" "\0"
+	"XRRScreenChangeNotifyEvent" "\0"
+	"XRRNotifyEvent" "\0"
+	"XRROutputChangeNotifyEvent" "\0"
+	"XRRCrtcChangeNotifyEvent" "\0"
+	"XRROutputPropertyNotifyEvent" "\0"
+	"XRRProviderChangeNotifyEvent" "\0"
+	"XRRProviderPropertyNotifyEvent" "\0"
+	"XRRResourceChangeNotifyEvent" "\0"
+	"XIAnyClassInfo" "\0"
+	"XIButtonClassInfo" "\0"
+	"XIButtonState" "\0"
+	"XIKeyClassInfo" "\0"
+	"XIValuatorClassInfo" "\0"
+	"double" "\0"
+	"XIScrollClassInfo" "\0"
+	"XITouchClassInfo" "\0"
+	"XIGestureClassInfo" "\0"
+	"XIHierarchyEvent" "\0"
+	"XIHierarchyInfo *" "\0"
+	"XIHierarchyInfo" "\0"
+	"XIDeviceChangedEvent" "\0"
+	"XIAnyClassInfo **" "\0"
+	"XIAnyClassInfo *" "\0"
+	"XIDeviceEvent" "\0"
+	"XIValuatorState" "\0"
+	"double *" "\0"
+	"XIModifierState" "\0"
+	"XIRawEvent" "\0"
+	"XIEnterEvent" "\0"
+	"XIPropertyEvent" "\0"
+	"XITouchOwnershipEvent" "\0"
+	"XIBarrierEvent" "\0"
+	"XIGesturePinchEvent" "\0"
+	"XIGestureSwipeEvent" "\0"
+	"XShapeEvent" "\0"
+	"number" "\0"
+	"next" "\0"
+	"free_private" "\0"
+	"private_data" "\0"
+	"ext_data" "\0"
+	"depth" "\0"
+	"bits_per_pixel" "\0"
+	"scanline_pad" "\0"
+	"visualid" "\0"
+	"class" "\0"
+	"red_mask" "\0"
+	"green_mask" "\0"
+	"blue_mask" "\0"
+	"bits_per_rgb" "\0"
+	"map_entries" "\0"
+	"nvisuals" "\0"
+	"visuals" "\0"
+	"display" "\0"
+	"root" "\0"
+	"width" "\0"
+	"height" "\0"
+	"mwidth" "\0"
+	"mheight" "\0"
+	"ndepths" "\0"
+	"depths" "\0"
+	"root_depth" "\0"
+	"root_visual" "\0"
+	"default_gc" "\0"
+	"cmap" "\0"
+	"white_pixel" "\0"
+	"black_pixel" "\0"
+	"max_maps" "\0"
+	"min_maps" "\0"
+	"backing_store" "\0"
+	"save_unders" "\0"
+	"root_input_mask" "\0"
+	"private1" "\0"
+	"fd" "\0"
+	"private2" "\0"
+	"proto_major_version" "\0"
+	"proto_minor_version" "\0"
+	"vendor" "\0"
+	"private3" "\0"
+	"private4" "\0"
+	"private5" "\0"
+	"private6" "\0"
+	"resource_alloc" "\0"
+	"byte_order" "\0"
+	"bitmap_unit" "\0"
+	"bitmap_pad" "\0"
+	"bitmap_bit_order" "\0"
+	"nformats" "\0"
+	"pixmap_format" "\0"
+	"private8" "\0"
+	"release" "\0"
+	"private9" "\0"
+	"private10" "\0"
+	"qlen" "\0"
+	"last_request_read" "\0"
+	"request" "\0"
+	"private11" "\0"
+	"private12" "\0"
+	"private13" "\0"
+	"private14" "\0"
+	"max_request_size" "\0"
+	"db" "\0"
+	"private15" "\0"
+	"display_name" "\0"
+	"default_screen" "\0"
+	"nscreens" "\0"
+	"screens" "\0"
+	"motion_buffer" "\0"
+	"private16" "\0"
+	"min_keycode" "\0"
+	"max_keycode" "\0"
+	"private17" "\0"
+	"private18" "\0"
+	"private19" "\0"
+	"xdefaults" "\0"
+	"size" "\0"
+	"red" "\0"
+	"green" "\0"
+	"blue" "\0"
+	"id" "\0"
+	"dotClock" "\0"
+	"hSyncStart" "\0"
+	"hSyncEnd" "\0"
+	"hTotal" "\0"
+	"hSkew" "\0"
+	"vSyncStart" "\0"
+	"vSyncEnd" "\0"
+	"vTotal" "\0"
+	"name" "\0"
+	"nameLength" "\0"
+	"modeFlags" "\0"
+	"primary" "\0"
+	"automatic" "\0"
+	"noutput" "\0"
+	"x" "\0"
+	"y" "\0"
+	"outputs" "\0"
+	"timestamp" "\0"
+	"mode" "\0"
+	"rotation" "\0"
+	"rotations" "\0"
+	"npossible" "\0"
+	"possible" "\0"
+	"crtc" "\0"
+	"nameLen" "\0"
+	"mm_width" "\0"
+	"mm_height" "\0"
+	"connection" "\0"
+	"subpixel_order" "\0"
+	"ncrtc" "\0"
+	"crtcs" "\0"
+	"nclone" "\0"
+	"clones" "\0"
+	"nmode" "\0"
+	"npreferred" "\0"
+	"modes" "\0"
+	"left" "\0"
+	"top" "\0"
+	"track_left" "\0"
+	"track_top" "\0"
+	"track_width" "\0"
+	"track_height" "\0"
+	"border_left" "\0"
+	"border_top" "\0"
+	"border_right" "\0"
+	"border_bottom" "\0"
+	"capabilities" "\0"
+	"ncrtcs" "\0"
+	"noutputs" "\0"
+	"nassociatedproviders" "\0"
+	"associated_providers" "\0"
+	"associated_capability" "\0"
+	"nproviders" "\0"
+	"providers" "\0"
+	"configTimestamp" "\0"
+	"matrix" "\0"
+	"pendingTransform" "\0"
+	"pendingFilter" "\0"
+	"pendingNparams" "\0"
+	"pendingParams" "\0"
+	"currentTransform" "\0"
+	"currentFilter" "\0"
+	"currentNparams" "\0"
+	"currentParams" "\0"
+	"pending" "\0"
+	"range" "\0"
+	"immutable" "\0"
+	"num_values" "\0"
+	"values" "\0"
+	"type" "\0"
+	"serial" "\0"
+	"send_event" "\0"
+	"window" "\0"
+	"subwindow" "\0"
+	"time" "\0"
+	"x_root" "\0"
+	"y_root" "\0"
+	"state" "\0"
+	"keycode" "\0"
+	"same_screen" "\0"
+	"button" "\0"
+	"is_hint" "\0"
+	"detail" "\0"
+	"focus" "\0"
+	"count" "\0"
+	"drawable" "\0"
+	"major_code" "\0"
+	"minor_code" "\0"
+	"parent" "\0"
+	"border_width" "\0"
+	"override_redirect" "\0"
+	"event" "\0"
+	"from_configure" "\0"
+	"above" "\0"
+	"value_mask" "\0"
+	"place" "\0"
+	"atom" "\0"
+	"selection" "\0"
+	"owner" "\0"
+	"requestor" "\0"
+	"target" "\0"
+	"property" "\0"
+	"colormap" "\0"
+	"new" "\0"
+	"b" "\0"
+	"s" "\0"
+	"l" "\0"
+	"message_type" "\0"
+	"format" "\0"
+	"data" "\0"
+	"first_keycode" "\0"
+	"resourceid" "\0"
+	"error_code" "\0"
+	"request_code" "\0"
+	"key_vector" "\0"
+	"extension" "\0"
+	"evtype" "\0"
+	"cookie" "\0"
+	"xany" "\0"
+	"xkey" "\0"
+	"xbutton" "\0"
+	"xmotion" "\0"
+	"xcrossing" "\0"
+	"xfocus" "\0"
+	"xexpose" "\0"
+	"xgraphicsexpose" "\0"
+	"xnoexpose" "\0"
+	"xvisibility" "\0"
+	"xcreatewindow" "\0"
+	"xdestroywindow" "\0"
+	"xunmap" "\0"
+	"xmap" "\0"
+	"xmaprequest" "\0"
+	"xreparent" "\0"
+	"xconfigure" "\0"
+	"xgravity" "\0"
+	"xresizerequest" "\0"
+	"xconfigurerequest" "\0"
+	"xcirculate" "\0"
+	"xcirculaterequest" "\0"
+	"xproperty" "\0"
+	"xselectionclear" "\0"
+	"xselectionrequest" "\0"
+	"xselection" "\0"
+	"xcolormap" "\0"
+	"xclient" "\0"
+	"xmapping" "\0"
+	"xerror" "\0"
+	"xkeymap" "\0"
+	"xgeneric" "\0"
+	"xcookie" "\0"
+	"pad" "\0"
+	"xkb_type" "\0"
+	"device" "\0"
+	"old_device" "\0"
+	"min_key_code" "\0"
+	"max_key_code" "\0"
+	"old_min_key_code" "\0"
+	"old_max_key_code" "\0"
+	"changed" "\0"
+	"req_major" "\0"
+	"req_minor" "\0"
+	"flags" "\0"
+	"first_type" "\0"
+	"num_types" "\0"
+	"first_key_sym" "\0"
+	"first_key_act" "\0"
+	"first_key_behavior" "\0"
+	"first_key_explicit" "\0"
+	"first_modmap_key" "\0"
+	"first_vmodmap_key" "\0"
+	"num_key_syms" "\0"
+	"num_key_acts" "\0"
+	"num_key_behaviors" "\0"
+	"num_key_explicit" "\0"
+	"num_modmap_keys" "\0"
+	"num_vmodmap_keys" "\0"
+	"vmods" "\0"
+	"group" "\0"
+	"base_group" "\0"
+	"latched_group" "\0"
+	"locked_group" "\0"
+	"mods" "\0"
+	"base_mods" "\0"
+	"latched_mods" "\0"
+	"locked_mods" "\0"
+	"compat_state" "\0"
+	"grab_mods" "\0"
+	"compat_grab_mods" "\0"
+	"lookup_mods" "\0"
+	"compat_lookup_mods" "\0"
+	"ptr_buttons" "\0"
+	"event_type" "\0"
+	"changed_ctrls" "\0"
+	"enabled_ctrls" "\0"
+	"enabled_ctrl_changes" "\0"
+	"num_groups" "\0"
+	"first_lvl" "\0"
+	"num_lvls" "\0"
+	"num_aliases" "\0"
+	"num_radio_groups" "\0"
+	"changed_vmods" "\0"
+	"changed_groups" "\0"
+	"changed_indicators" "\0"
+	"first_key" "\0"
+	"num_keys" "\0"
+	"first_si" "\0"
+	"num_si" "\0"
+	"num_total_si" "\0"
+	"percent" "\0"
+	"pitch" "\0"
+	"duration" "\0"
+	"bell_class" "\0"
+	"bell_id" "\0"
+	"event_only" "\0"
+	"press" "\0"
+	"key_event_follows" "\0"
+	"message" "\0"
+	"sk_delay" "\0"
+	"debounce_delay" "\0"
+	"reason" "\0"
+	"supported" "\0"
+	"unsupported" "\0"
+	"first_btn" "\0"
+	"num_btns" "\0"
+	"leds_defined" "\0"
+	"led_state" "\0"
+	"led_class" "\0"
+	"led_id" "\0"
+	"any" "\0"
+	"new_kbd" "\0"
+	"map" "\0"
+	"ctrls" "\0"
+	"indicators" "\0"
+	"names" "\0"
+	"compat" "\0"
+	"bell" "\0"
+	"accessx" "\0"
+	"core" "\0"
+	"config_timestamp" "\0"
+	"size_index" "\0"
+	"subtype" "\0"
+	"output" "\0"
+	"provider" "\0"
+	"current_role" "\0"
+	"sourceid" "\0"
+	"mask_len" "\0"
+	"mask" "\0"
+	"num_buttons" "\0"
+	"labels" "\0"
+	"num_keycodes" "\0"
+	"keycodes" "\0"
+	"label" "\0"
+	"min" "\0"
+	"max" "\0"
+	"value" "\0"
+	"resolution" "\0"
+	"scroll_type" "\0"
+	"increment" "\0"
+	"num_touches" "\0"
+	"deviceid" "\0"
+	"attachment" "\0"
+	"use" "\0"
+	"enabled" "\0"
+	"num_info" "\0"
+	"info" "\0"
+	"num_classes" "\0"
+	"classes" "\0"
+	"base" "\0"
+	"latched" "\0"
+	"locked" "\0"
+	"effective" "\0"
+	"child" "\0"
+	"root_x" "\0"
+	"root_y" "\0"
+	"event_x" "\0"
+	"event_y" "\0"
+	"buttons" "\0"
+	"valuators" "\0"
+	"raw_values" "\0"
+	"what" "\0"
+	"touchid" "\0"
+	"dx" "\0"
+	"dy" "\0"
+	"dtime" "\0"
+	"barrier" "\0"
+	"eventid" "\0"
+	"delta_x" "\0"
+	"delta_y" "\0"
+	"delta_unaccel_x" "\0"
+	"delta_unaccel_y" "\0"
+	"scale" "\0"
+	"delta_angle" "\0"
+	"kind" "\0"
+	"shaped" "\0"
+	"XEvent" "\0"
+	"XkbAccessXNotifyEvent" "\0"
+	"XkbActionMessageEvent" "\0"
+	"XkbAnyEvent" "\0"
+	"XkbBellNotifyEvent" "\0"
+	"XkbCompatMapNotifyEvent" "\0"
+	"XkbControlsNotifyEvent" "\0"
+	"XkbEvent" "\0"
+	"XkbExtensionDeviceNotifyEvent" "\0"
+	"XkbIndicatorNotifyEvent" "\0"
+	"XkbMapNotifyEvent" "\0"
+	"XkbNamesNotifyEvent" "\0"
+	"XkbNewKeyboardNotifyEvent" "\0"
+	"XkbStateNotifyEvent" "\0"
+	"XRRAddOutputMode" "\0"
+	"XRRAllocGamma" "\0"
+	"XRRAllocModeInfo" "\0"
+	"XRRAllocateMonitor" "\0"
+	"XRRChangeOutputProperty" "\0"
+	"XRRChangeProviderProperty" "\0"
+	"XRRConfigCurrentConfiguration" "\0"
+	"XRRConfigCurrentRate" "\0"
+	"XRRConfigRates" "\0"
+	"XRRConfigRotations" "\0"
+	"XRRConfigSizes" "\0"
+	"XRRConfigTimes" "\0"
+	"XRRConfigureOutputProperty" "\0"
+	"XRRConfigureProviderProperty" "\0"
+	"XRRCreateMode" "\0"
+	"XRRDeleteMonitor" "\0"
+	"XRRDeleteOutputMode" "\0"
+	"XRRDeleteOutputProperty" "\0"
+	"XRRDeleteProviderProperty" "\0"
+	"XRRDestroyMode" "\0"
+	"XRRFreeCrtcInfo" "\0"
+	"XRRFreeGamma" "\0"
+	"XRRFreeModeInfo" "\0"
+	"XRRFreeMonitors" "\0"
+	"XRRFreeOutputInfo" "\0"
+	"XRRFreePanning" "\0"
+	"XRRFreeProviderInfo" "\0"
+	"XRRFreeProviderResources" "\0"
+	"XRRFreeScreenConfigInfo" "\0"
+	"XRRFreeScreenResources" "\0"
+	"XRRGetCrtcGamma" "\0"
+	"XRRGetCrtcGammaSize" "\0"
+	"XRRGetCrtcInfo" "\0"
+	"XRRGetCrtcTransform" "\0"
+	"XRRGetMonitors" "\0"
+	"XRRGetOutputInfo" "\0"
+	"XRRGetOutputPrimary" "\0"
+	"XRRGetOutputProperty" "\0"
+	"XRRGetPanning" "\0"
+	"XRRGetProviderInfo" "\0"
+	"XRRGetProviderProperty" "\0"
+	"XRRGetProviderResources" "\0"
+	"XRRGetScreenInfo" "\0"
+	"XRRGetScreenResources" "\0"
+	"XRRGetScreenResourcesCurrent" "\0"
+	"XRRGetScreenSizeRange" "\0"
+	"XRRListOutputProperties" "\0"
+	"XRRListProviderProperties" "\0"
+	"XRRQueryExtension" "\0"
+	"XRRQueryOutputProperty" "\0"
+	"XRRQueryProviderProperty" "\0"
+	"XRRQueryVersion" "\0"
+	"XRRRates" "\0"
+	"XRRRootToScreen" "\0"
+	"XRRRotations" "\0"
+	"XRRSelectInput" "\0"
+	"XRRSetCrtcConfig" "\0"
+	"XRRSetCrtcGamma" "\0"
+	"XRRSetCrtcTransform" "\0"
+	"XRRSetMonitor" "\0"
+	"XRRSetOutputPrimary" "\0"
+	"XRRSetPanning" "\0"
+	"XRRSetProviderOffloadSink" "\0"
+	"XRRSetProviderOutputSource" "\0"
+	"XRRSetScreenConfig" "\0"
+	"XRRSetScreenConfigAndRate" "\0"
+	"XRRSetScreenSize" "\0"
+	"XRRSizes" "\0"
+	"XRRTimes" "\0"
+	"XRRUpdateConfiguration" "\0";
+
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 3, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, unsigned long)" },
-	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XDisplay *" },
-	/* 3 */ { EMU_HL_STRUCT, EMU_HL_F_HOSTOWNED, 0, 39, 44, { 176, 296, 176 }, { 4, 8, 4 }, "struct _XDisplay" },
-	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XExtData *" },
-	/* 5 */ { EMU_HL_STRUCT, 0, 0, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, "struct _XExtData" },
-	/* 6 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 7 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct _XExtData *)" },
-	/* 8 */ { EMU_HL_FUNCTION, 0, 6, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XExtData *)" },
-	/* 9 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 10 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XPrivate *" },
-	/* 12 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XPrivate" },
-	/* 13 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long (*)(struct _XDisplay *)" },
-	/* 15 */ { EMU_HL_FUNCTION, 0, 13, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct _XDisplay *)" },
-	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "ScreenFormat *" },
-	/* 17 */ { EMU_HL_STRUCT, 0, 0, 4, 4, { 16, 24, 16 }, { 4, 8, 4 }, "ScreenFormat" },
-	/* 18 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XrmHashBucketRec *" },
-	/* 20 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XrmHashBucketRec" },
-	/* 21 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct _XDisplay *)" },
-	/* 22 */ { EMU_HL_FUNCTION, 0, 6, 2, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *)" },
-	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "Screen *" },
-	/* 24 */ { EMU_HL_STRUCT, 0, 0, 19, 20, { 80, 128, 80 }, { 4, 8, 4 }, "Screen" },
-	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "Depth *" },
-	/* 26 */ { EMU_HL_STRUCT, 0, 0, 16, 3, { 12, 16, 12 }, { 4, 8, 4 }, "Depth" },
-	/* 27 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "Visual *" },
-	/* 28 */ { EMU_HL_STRUCT, 0, 0, 8, 8, { 32, 56, 32 }, { 4, 8, 4 }, "Visual" },
-	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XGC *" },
-	/* 30 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XGC" },
-	/* 31 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 32 */ { EMU_HL_FUNCTION, 0, 33, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRCrtcGamma *(int)" },
-	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRCrtcGamma *" },
-	/* 34 */ { EMU_HL_STRUCT, 0, 0, 83, 4, { 16, 32, 16 }, { 4, 8, 4 }, "struct _XRRCrtcGamma" },
-	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short *" },
-	/* 36 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "unsigned short" },
-	/* 37 */ { EMU_HL_FUNCTION, 0, 38, 7, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRModeInfo *(const char *, int)" },
-	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRModeInfo *" },
-	/* 39 */ { EMU_HL_STRUCT, 0, 0, 87, 14, { 56, 80, 56 }, { 4, 8, 4 }, "struct _XRRModeInfo" },
-	/* 40 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 41 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 43, 9, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRMonitorInfo *(struct _XDisplay *, int)" },
-	/* 43 */ { EMU_HL_POINTER, 0, 44, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRMonitorInfo *" },
-	/* 44 */ { EMU_HL_STRUCT, 0, 0, 101, 11, { 44, 56, 44 }, { 4, 8, 4 }, "struct _XRRMonitorInfo" },
-	/* 45 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long *" },
-	/* 46 */ { EMU_HL_FUNCTION, 0, 1, 11, 8, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, unsigned long, unsigned long, int, int, const unsigned char *, int)" },
-	/* 47 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 48, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char *" },
-	/* 48 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const unsigned char" },
-	/* 49 */ { EMU_HL_FUNCTION, 0, 36, 19, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned short (struct _XRRScreenConfiguration *, unsigned short *)" },
-	/* 50 */ { EMU_HL_POINTER, 0, 51, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRScreenConfiguration *" },
-	/* 51 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRScreenConfiguration" },
-	/* 52 */ { EMU_HL_FUNCTION, 0, 53, 21, 1, { 0, 0, 0 }, { 0, 0, 0 }, "short (struct _XRRScreenConfiguration *)" },
-	/* 53 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "short" },
-	/* 54 */ { EMU_HL_FUNCTION, 0, 55, 22, 3, { 0, 0, 0 }, { 0, 0, 0 }, "short *(struct _XRRScreenConfiguration *, int, int *)" },
-	/* 55 */ { EMU_HL_POINTER, 0, 53, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "short *" },
-	/* 56 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 57 */ { EMU_HL_FUNCTION, 0, 58, 25, 2, { 0, 0, 0 }, { 0, 0, 0 }, "XRRScreenSize *(struct _XRRScreenConfiguration *, int *)" },
-	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "XRRScreenSize *" },
-	/* 59 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 112, 4, { 16, 16, 16 }, { 4, 4, 4 }, "XRRScreenSize" },
-	/* 60 */ { EMU_HL_FUNCTION, 0, 13, 27, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct _XRRScreenConfiguration *, unsigned long *)" },
-	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 29, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, unsigned long, int, int, int, long *)" },
-	/* 62 */ { EMU_HL_POINTER, 0, 31, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long *" },
-	/* 63 */ { EMU_HL_FUNCTION, 0, 13, 36, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct _XDisplay *, unsigned long, struct _XRRModeInfo *)" },
-	/* 64 */ { EMU_HL_FUNCTION, 0, 1, 39, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long)" },
-	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 41, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRCrtcInfo *)" },
-	/* 66 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRCrtcInfo *" },
-	/* 67 */ { EMU_HL_STRUCT, 0, 0, 116, 12, { 48, 64, 48 }, { 4, 8, 4 }, "struct _XRRCrtcInfo" },
-	/* 68 */ { EMU_HL_FUNCTION, 0, 1, 42, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRCrtcGamma *)" },
-	/* 69 */ { EMU_HL_FUNCTION, 0, 1, 43, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRModeInfo *)" },
-	/* 70 */ { EMU_HL_FUNCTION, 0, 1, 44, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRMonitorInfo *)" },
-	/* 71 */ { EMU_HL_FUNCTION, 0, 1, 45, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRROutputInfo *)" },
-	/* 72 */ { EMU_HL_POINTER, 0, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRROutputInfo *" },
-	/* 73 */ { EMU_HL_STRUCT, 0, 0, 128, 15, { 56, 96, 56 }, { 4, 8, 4 }, "struct _XRROutputInfo" },
-	/* 74 */ { EMU_HL_FUNCTION, 0, 1, 46, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRPanning *)" },
-	/* 75 */ { EMU_HL_POINTER, 0, 76, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRPanning *" },
-	/* 76 */ { EMU_HL_STRUCT, 0, 0, 143, 13, { 52, 56, 52 }, { 4, 8, 4 }, "struct _XRRPanning" },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 47, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRProviderInfo *)" },
-	/* 78 */ { EMU_HL_POINTER, 0, 79, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRProviderInfo *" },
-	/* 79 */ { EMU_HL_STRUCT, 0, 0, 156, 10, { 40, 72, 40 }, { 4, 8, 4 }, "struct _XRRProviderInfo" },
-	/* 80 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int *" },
-	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 48, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRProviderResources *)" },
-	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRProviderResources *" },
-	/* 83 */ { EMU_HL_STRUCT, 0, 0, 166, 3, { 12, 24, 12 }, { 4, 8, 4 }, "struct _XRRProviderResources" },
-	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRScreenConfiguration *)" },
-	/* 85 */ { EMU_HL_FUNCTION, 0, 1, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XRRScreenResources *)" },
-	/* 86 */ { EMU_HL_POINTER, 0, 87, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRScreenResources *" },
-	/* 87 */ { EMU_HL_STRUCT, 0, 0, 169, 8, { 32, 64, 32 }, { 4, 8, 4 }, "struct _XRRScreenResources" },
-	/* 88 */ { EMU_HL_FUNCTION, 0, 33, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRCrtcGamma *(struct _XDisplay *, unsigned long)" },
-	/* 89 */ { EMU_HL_FUNCTION, 0, 6, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, unsigned long)" },
-	/* 90 */ { EMU_HL_FUNCTION, 0, 66, 55, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRCrtcInfo *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" },
-	/* 91 */ { EMU_HL_FUNCTION, 0, 6, 58, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, unsigned long, struct _XRRCrtcTransformAttributes **)" },
-	/* 92 */ { EMU_HL_POINTER, 0, 93, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRCrtcTransformAttributes **" },
-	/* 93 */ { EMU_HL_POINTER, 0, 94, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XRRCrtcTransformAttributes *" },
-	/* 94 */ { EMU_HL_STRUCT, 0, 0, 178, 8, { 96, 128, 96 }, { 4, 8, 4 }, "struct _XRRCrtcTransformAttributes" },
-	/* 95 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 177, 1, { 36, 36, 36 }, { 4, 4, 4 }, "struct _XTransform" },
-	/* 96 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 97, 0, 3, { 36, 36, 36 }, { 4, 4, 4 }, "int[3][3]" },
-	/* 97 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 6, 0, 3, { 12, 12, 12 }, { 4, 4, 4 }, "int[3]" },
-	/* 98 */ { EMU_HL_FUNCTION, 0, 43, 61, 4, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRMonitorInfo *(struct _XDisplay *, unsigned long, int, int *)" },
-	/* 99 */ { EMU_HL_FUNCTION, 0, 72, 65, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRROutputInfo *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" },
-	/* 100 */ { EMU_HL_FUNCTION, 0, 13, 68, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct _XDisplay *, unsigned long)" },
-	/* 101 */ { EMU_HL_FUNCTION, 0, 6, 70, 13, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, unsigned long, unsigned long, long, long, int, int, unsigned long, unsigned long *, int *, unsigned long *, unsigned long *, unsigned char **)" },
-	/* 102 */ { EMU_HL_POINTER, 0, 103, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char **" },
-	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char *" },
-	/* 104 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "unsigned char" },
-	/* 105 */ { EMU_HL_FUNCTION, 0, 75, 83, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRPanning *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" },
-	/* 106 */ { EMU_HL_FUNCTION, 0, 78, 86, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRProviderInfo *(struct _XDisplay *, struct _XRRScreenResources *, unsigned long)" },
-	/* 107 */ { EMU_HL_FUNCTION, 0, 82, 89, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRProviderResources *(struct _XDisplay *, unsigned long)" },
-	/* 108 */ { EMU_HL_FUNCTION, 0, 50, 91, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRScreenConfiguration *(struct _XDisplay *, unsigned long)" },
-	/* 109 */ { EMU_HL_FUNCTION, 0, 86, 93, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct _XRRScreenResources *(struct _XDisplay *, unsigned long)" },
-	/* 110 */ { EMU_HL_FUNCTION, 0, 6, 95, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, unsigned long, int *, int *, int *, int *)" },
-	/* 111 */ { EMU_HL_FUNCTION, 0, 45, 101, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long *(struct _XDisplay *, unsigned long, int *)" },
-	/* 112 */ { EMU_HL_FUNCTION, 0, 6, 104, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, int *, int *)" },
-	/* 113 */ { EMU_HL_FUNCTION, 0, 114, 107, 3, { 0, 0, 0 }, { 0, 0, 0 }, "XRRPropertyInfo *(struct _XDisplay *, unsigned long, unsigned long)" },
-	/* 114 */ { EMU_HL_POINTER, 0, 115, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "XRRPropertyInfo *" },
-	/* 115 */ { EMU_HL_STRUCT, 0, 0, 186, 5, { 20, 24, 20 }, { 4, 8, 4 }, "XRRPropertyInfo" },
-	/* 116 */ { EMU_HL_FUNCTION, 0, 55, 110, 4, { 0, 0, 0 }, { 0, 0, 0 }, "short *(struct _XDisplay *, int, int, int *)" },
-	/* 117 */ { EMU_HL_FUNCTION, 0, 36, 114, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned short (struct _XDisplay *, int, unsigned short *)" },
-	/* 118 */ { EMU_HL_FUNCTION, 0, 1, 117, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, int)" },
-	/* 119 */ { EMU_HL_FUNCTION, 0, 6, 120, 10, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, struct _XRRScreenResources *, unsigned long, unsigned long, int, int, unsigned long, unsigned short, unsigned long *, int)" },
-	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 130, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, struct _XRRCrtcGamma *)" },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 1, 133, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, struct _XTransform *, const char *, int *, int)" },
-	/* 122 */ { EMU_HL_POINTER, 0, 95, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _XTransform *" },
-	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 139, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, struct _XRRMonitorInfo *)" },
-	/* 124 */ { EMU_HL_FUNCTION, 0, 6, 142, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, struct _XRRScreenResources *, unsigned long, struct _XRRPanning *)" },
-	/* 125 */ { EMU_HL_FUNCTION, 0, 6, 146, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, unsigned long, unsigned long)" },
-	/* 126 */ { EMU_HL_FUNCTION, 0, 6, 149, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, struct _XRRScreenConfiguration *, unsigned long, int, unsigned short, unsigned long)" },
-	/* 127 */ { EMU_HL_FUNCTION, 0, 6, 155, 7, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _XDisplay *, struct _XRRScreenConfiguration *, unsigned long, int, unsigned short, short, unsigned long)" },
-	/* 128 */ { EMU_HL_FUNCTION, 0, 1, 162, 6, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _XDisplay *, unsigned long, int, int, int, int)" },
-	/* 129 */ { EMU_HL_FUNCTION, 0, 58, 168, 3, { 0, 0, 0 }, { 0, 0, 0 }, "XRRScreenSize *(struct _XDisplay *, int, int *)" },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 13, 171, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct _XDisplay *, int, unsigned long *)" },
-	/* 131 */ { EMU_HL_FUNCTION, 0, 6, 174, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (union _XEvent *)" },
-	/* 132 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "union _XEvent *" },
-	/* 133 */ { EMU_HL_UNION, 0, 0, 492, 35, { 96, 192, 96 }, { 4, 8, 4 }, "union _XEvent" },
-	/* 134 */ { EMU_HL_STRUCT, 0, 0, 191, 5, { 20, 40, 20 }, { 4, 8, 4 }, "XAnyEvent" },
-	/* 135 */ { EMU_HL_STRUCT, 0, 0, 196, 15, { 60, 96, 60 }, { 4, 8, 4 }, "XKeyEvent" },
-	/* 136 */ { EMU_HL_STRUCT, 0, 0, 211, 15, { 60, 96, 60 }, { 4, 8, 4 }, "XButtonEvent" },
-	/* 137 */ { EMU_HL_STRUCT, 0, 0, 226, 15, { 60, 96, 60 }, { 4, 8, 4 }, "XMotionEvent" },
-	/* 138 */ { EMU_HL_STRUCT, 0, 0, 241, 17, { 68, 104, 68 }, { 4, 8, 4 }, "XCrossingEvent" },
-	/* 139 */ { EMU_HL_STRUCT, 0, 0, 258, 7, { 28, 48, 28 }, { 4, 8, 4 }, "XFocusChangeEvent" },
-	/* 140 */ { EMU_HL_STRUCT, 0, 0, 265, 10, { 40, 64, 40 }, { 4, 8, 4 }, "XExposeEvent" },
-	/* 141 */ { EMU_HL_STRUCT, 0, 0, 275, 12, { 48, 72, 48 }, { 4, 8, 4 }, "XGraphicsExposeEvent" },
-	/* 142 */ { EMU_HL_STRUCT, 0, 0, 287, 7, { 28, 48, 28 }, { 4, 8, 4 }, "XNoExposeEvent" },
-	/* 143 */ { EMU_HL_STRUCT, 0, 0, 294, 6, { 24, 48, 24 }, { 4, 8, 4 }, "XVisibilityEvent" },
-	/* 144 */ { EMU_HL_STRUCT, 0, 0, 300, 12, { 48, 72, 48 }, { 4, 8, 4 }, "XCreateWindowEvent" },
-	/* 145 */ { EMU_HL_STRUCT, 0, 0, 312, 6, { 24, 48, 24 }, { 4, 8, 4 }, "XDestroyWindowEvent" },
-	/* 146 */ { EMU_HL_STRUCT, 0, 0, 318, 7, { 28, 56, 28 }, { 4, 8, 4 }, "XUnmapEvent" },
-	/* 147 */ { EMU_HL_STRUCT, 0, 0, 325, 7, { 28, 56, 28 }, { 4, 8, 4 }, "XMapEvent" },
-	/* 148 */ { EMU_HL_STRUCT, 0, 0, 332, 6, { 24, 48, 24 }, { 4, 8, 4 }, "XMapRequestEvent" },
-	/* 149 */ { EMU_HL_STRUCT, 0, 0, 338, 10, { 40, 72, 40 }, { 4, 8, 4 }, "XReparentEvent" },
-	/* 150 */ { EMU_HL_STRUCT, 0, 0, 348, 13, { 52, 88, 52 }, { 4, 8, 4 }, "XConfigureEvent" },
-	/* 151 */ { EMU_HL_STRUCT, 0, 0, 361, 8, { 32, 56, 32 }, { 4, 8, 4 }, "XGravityEvent" },
-	/* 152 */ { EMU_HL_STRUCT, 0, 0, 369, 7, { 28, 48, 28 }, { 4, 8, 4 }, "XResizeRequestEvent" },
-	/* 153 */ { EMU_HL_STRUCT, 0, 0, 376, 14, { 56, 96, 56 }, { 4, 8, 4 }, "XConfigureRequestEvent" },
-	/* 154 */ { EMU_HL_STRUCT, 0, 0, 390, 7, { 28, 56, 28 }, { 4, 8, 4 }, "XCirculateEvent" },
-	/* 155 */ { EMU_HL_STRUCT, 0, 0, 397, 7, { 28, 56, 28 }, { 4, 8, 4 }, "XCirculateRequestEvent" },
-	/* 156 */ { EMU_HL_STRUCT, 0, 0, 404, 8, { 32, 64, 32 }, { 4, 8, 4 }, "XPropertyEvent" },
-	/* 157 */ { EMU_HL_STRUCT, 0, 0, 412, 7, { 28, 56, 28 }, { 4, 8, 4 }, "XSelectionClearEvent" },
-	/* 158 */ { EMU_HL_STRUCT, 0, 0, 419, 10, { 40, 80, 40 }, { 4, 8, 4 }, "XSelectionRequestEvent" },
-	/* 159 */ { EMU_HL_STRUCT, 0, 0, 429, 9, { 36, 72, 36 }, { 4, 8, 4 }, "XSelectionEvent" },
-	/* 160 */ { EMU_HL_STRUCT, 0, 0, 438, 8, { 32, 56, 32 }, { 4, 8, 4 }, "XColormapEvent" },
-	/* 161 */ { EMU_HL_STRUCT, 0, 0, 449, 8, { 48, 96, 48 }, { 4, 8, 4 }, "XClientMessageEvent" },
-	/* 162 */ { EMU_HL_UNION, 0, 0, 446, 3, { 20, 40, 20 }, { 4, 8, 4 }, "union XClientMessageEvent::(unnamed at /usr/include/X11/Xlib.h:901:2)" },
-	/* 163 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 10, 0, 20, { 20, 20, 20 }, { 1, 1, 1 }, "char[20]" },
-	/* 164 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 53, 0, 10, { 20, 20, 20 }, { 2, 2, 2 }, "short[10]" },
-	/* 165 */ { EMU_HL_ARRAY, 0, 31, 0, 5, { 20, 40, 20 }, { 4, 8, 4 }, "long[5]" },
-	/* 166 */ { EMU_HL_STRUCT, 0, 0, 457, 8, { 32, 56, 32 }, { 4, 8, 4 }, "XMappingEvent" },
-	/* 167 */ { EMU_HL_STRUCT, 0, 0, 465, 7, { 20, 40, 20 }, { 4, 8, 4 }, "XErrorEvent" },
-	/* 168 */ { EMU_HL_STRUCT, 0, 0, 472, 6, { 52, 72, 52 }, { 4, 8, 4 }, "XKeymapEvent" },
-	/* 169 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 10, 0, 32, { 32, 32, 32 }, { 1, 1, 1 }, "char[32]" },
-	/* 170 */ { EMU_HL_STRUCT, 0, 0, 478, 6, { 24, 40, 24 }, { 4, 8, 4 }, "XGenericEvent" },
-	/* 171 */ { EMU_HL_STRUCT, 0, 0, 484, 8, { 32, 56, 32 }, { 4, 8, 4 }, "XGenericEventCookie" },
-	/* 172 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 173 */ { EMU_HL_ARRAY, 0, 31, 0, 24, { 96, 192, 96 }, { 4, 8, 4 }, "long[24]" },
-	/* 174 */ { EMU_HL_STRUCT, 0, 0, 527, 7, { 28, 48, 28 }, { 4, 8, 4 }, "struct _XkbAnyEvent" },
-	/* 175 */ { EMU_HL_STRUCT, 0, 0, 534, 15, { 56, 80, 56 }, { 4, 8, 4 }, "struct _XkbNewKeyboardNotify" },
-	/* 176 */ { EMU_HL_STRUCT, 0, 0, 549, 26, { 80, 104, 80 }, { 4, 8, 4 }, "struct _XkbMapNotifyEvent" },
-	/* 177 */ { EMU_HL_STRUCT, 0, 0, 575, 26, { 80, 104, 80 }, { 4, 8, 4 }, "struct _XkbStateNotifyEvent" },
-	/* 178 */ { EMU_HL_STRUCT, 0, 0, 601, 15, { 48, 72, 48 }, { 4, 8, 4 }, "struct _XkbControlsNotify" },
-	/* 179 */ { EMU_HL_STRUCT, 0, 0, 616, 9, { 36, 56, 36 }, { 4, 8, 4 }, "struct _XkbIndicatorNotify" },
-	/* 180 */ { EMU_HL_STRUCT, 0, 0, 625, 19, { 76, 96, 76 }, { 4, 8, 4 }, "struct _XkbNamesNotify" },
-	/* 181 */ { EMU_HL_STRUCT, 0, 0, 644, 11, { 44, 64, 44 }, { 4, 8, 4 }, "struct _XkbCompatMapNotify" },
-	/* 182 */ { EMU_HL_STRUCT, 0, 0, 655, 15, { 60, 96, 60 }, { 4, 8, 4 }, "struct _XkbBellNotify" },
-	/* 183 */ { EMU_HL_STRUCT, 0, 0, 670, 13, { 56, 80, 56 }, { 4, 8, 4 }, "struct _XkbActionMessage" },
-	/* 184 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 10, 0, 7, { 7, 7, 7 }, { 1, 1, 1 }, "char[7]" },
-	/* 185 */ { EMU_HL_STRUCT, 0, 0, 683, 11, { 44, 64, 44 }, { 4, 8, 4 }, "struct _XkbAccessXNotify" },
-	/* 186 */ { EMU_HL_STRUCT, 0, 0, 694, 16, { 64, 88, 64 }, { 4, 8, 4 }, "struct _XkbExtensionDeviceNotify" },
-	/* 187 */ { EMU_HL_UNION, 0, 0, 710, 14, { 96, 192, 96 }, { 4, 8, 4 }, "union _XkbEvent" },
-	/* 188 */ { EMU_HL_STRUCT, 0, 0, 724, 15, { 56, 88, 56 }, { 4, 8, 4 }, "XRRScreenChangeNotifyEvent" },
-	/* 189 */ { EMU_HL_STRUCT, 0, 0, 739, 6, { 24, 48, 24 }, { 4, 8, 4 }, "XRRNotifyEvent" },
-	/* 190 */ { EMU_HL_STRUCT, 0, 0, 745, 12, { 44, 80, 44 }, { 4, 8, 4 }, "XRROutputChangeNotifyEvent" },
-	/* 191 */ { EMU_HL_STRUCT, 0, 0, 757, 13, { 52, 88, 52 }, { 4, 8, 4 }, "XRRCrtcChangeNotifyEvent" },
-	/* 192 */ { EMU_HL_STRUCT, 0, 0, 770, 10, { 40, 80, 40 }, { 4, 8, 4 }, "XRROutputPropertyNotifyEvent" },
-	/* 193 */ { EMU_HL_STRUCT, 0, 0, 780, 9, { 36, 72, 36 }, { 4, 8, 4 }, "XRRProviderChangeNotifyEvent" },
-	/* 194 */ { EMU_HL_STRUCT, 0, 0, 789, 10, { 40, 80, 40 }, { 4, 8, 4 }, "XRRProviderPropertyNotifyEvent" },
-	/* 195 */ { EMU_HL_STRUCT, 0, 0, 799, 7, { 28, 56, 28 }, { 4, 8, 4 }, "XRRResourceChangeNotifyEvent" },
-	/* 196 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 806, 2, { 8, 8, 8 }, { 4, 4, 4 }, "XIAnyClassInfo" },
-	/* 197 */ { EMU_HL_STRUCT, 0, 0, 810, 5, { 24, 40, 24 }, { 4, 8, 4 }, "XIButtonClassInfo" },
-	/* 198 */ { EMU_HL_STRUCT, 0, 0, 808, 2, { 8, 16, 8 }, { 4, 8, 4 }, "XIButtonState" },
-	/* 199 */ { EMU_HL_STRUCT, 0, 0, 815, 4, { 16, 24, 16 }, { 4, 8, 4 }, "XIKeyClassInfo" },
-	/* 200 */ { EMU_HL_STRUCT, 0, 0, 819, 9, { 48, 56, 48 }, { 4, 8, 4 }, "XIValuatorClassInfo" },
-	/* 201 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "double" },
-	/* 202 */ { EMU_HL_STRUCT, 0, 0, 828, 6, { 28, 32, 28 }, { 4, 8, 4 }, "XIScrollClassInfo" },
-	/* 203 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 834, 4, { 16, 16, 16 }, { 4, 4, 4 }, "XITouchClassInfo" },
-	/* 204 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 838, 3, { 12, 12, 12 }, { 4, 4, 4 }, "XIGestureClassInfo" },
-	/* 205 */ { EMU_HL_STRUCT, 0, 0, 846, 10, { 40, 64, 40 }, { 4, 8, 4 }, "XIHierarchyEvent" },
-	/* 206 */ { EMU_HL_POINTER, 0, 207, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "XIHierarchyInfo *" },
-	/* 207 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 841, 5, { 20, 20, 20 }, { 4, 4, 4 }, "XIHierarchyInfo" },
-	/* 208 */ { EMU_HL_STRUCT, 0, 0, 856, 12, { 48, 72, 48 }, { 4, 8, 4 }, "XIDeviceChangedEvent" },
-	/* 209 */ { EMU_HL_POINTER, 0, 210, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "XIAnyClassInfo **" },
-	/* 210 */ { EMU_HL_POINTER, 0, 196, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "XIAnyClassInfo *" },
-	/* 211 */ { EMU_HL_STRUCT, 0, 0, 875, 22, { 140, 200, 140 }, { 4, 8, 4 }, "XIDeviceEvent" },
-	/* 212 */ { EMU_HL_STRUCT, 0, 0, 868, 3, { 12, 24, 12 }, { 4, 8, 4 }, "XIValuatorState" },
-	/* 213 */ { EMU_HL_POINTER, 0, 201, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "double *" },
-	/* 214 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 871, 4, { 16, 16, 16 }, { 4, 4, 4 }, "XIModifierState" },
-	/* 215 */ { EMU_HL_STRUCT, 0, 0, 897, 13, { 60, 96, 60 }, { 4, 8, 4 }, "XIRawEvent" },
-	/* 216 */ { EMU_HL_STRUCT, 0, 0, 910, 23, { 136, 184, 136 }, { 4, 8, 4 }, "XIEnterEvent" },
-	/* 217 */ { EMU_HL_STRUCT, 0, 0, 933, 10, { 40, 72, 40 }, { 4, 8, 4 }, "XIPropertyEvent" },
-	/* 218 */ { EMU_HL_STRUCT, 0, 0, 943, 14, { 56, 96, 56 }, { 4, 8, 4 }, "XITouchOwnershipEvent" },
-	/* 219 */ { EMU_HL_STRUCT, 0, 0, 957, 19, { 92, 128, 92 }, { 4, 8, 4 }, "XIBarrierEvent" },
-	/* 220 */ { EMU_HL_STRUCT, 0, 0, 976, 26, { 168, 208, 168 }, { 4, 8, 4 }, "XIGesturePinchEvent" },
-	/* 221 */ { EMU_HL_STRUCT, 0, 0, 1002, 24, { 152, 192, 152 }, { 4, 8, 4 }, "XIGestureSwipeEvent" },
-	/* 222 */ { EMU_HL_STRUCT, 0, 0, 1026, 12, { 48, 80, 48 }, { 4, 8, 4 }, "XShapeEvent" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 3, 3, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
+	/* 1 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 56 },
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 61 },
+	/* 3 */ { EMU_HL_STRUCT, EMU_HL_F_HOSTOWNED, 0, 39, 44, { 176, 296, 176 }, { 4, 8, 4 }, 80 },
+	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 97 },
+	/* 5 */ { EMU_HL_STRUCT, 0, 0, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 116 },
+	/* 6 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 133 },
+	/* 7 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 137 },
+	/* 8 */ { EMU_HL_FUNCTION, 0, 6, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 165 },
+	/* 9 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 190 },
+	/* 10 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 197 },
+	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 202 },
+	/* 12 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 221 },
+	/* 13 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 238 },
+	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 252 },
+	/* 15 */ { EMU_HL_FUNCTION, 0, 13, 1, 1, { 0, 0, 0 }, { 0, 0, 0 }, 290 },
+	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 325 },
+	/* 17 */ { EMU_HL_STRUCT, 0, 0, 4, 4, { 16, 24, 16 }, { 4, 8, 4 }, 340 },
+	/* 18 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 353 },
+	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 366 },
+	/* 20 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 393 },
+	/* 21 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 418 },
+	/* 22 */ { EMU_HL_FUNCTION, 0, 6, 2, 1, { 0, 0, 0 }, { 0, 0, 0 }, 446 },
+	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 471 },
+	/* 24 */ { EMU_HL_STRUCT, 0, 0, 19, 20, { 80, 128, 80 }, { 4, 8, 4 }, 480 },
+	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 487 },
+	/* 26 */ { EMU_HL_STRUCT, 0, 0, 16, 3, { 12, 16, 12 }, { 4, 8, 4 }, 495 },
+	/* 27 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 501 },
+	/* 28 */ { EMU_HL_STRUCT, 0, 0, 8, 8, { 32, 56, 32 }, { 4, 8, 4 }, 510 },
+	/* 29 */ { EMU_HL_POINTER, 0, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 517 },
+	/* 30 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 531 },
+	/* 31 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 543 },
+	/* 32 */ { EMU_HL_FUNCTION, 0, 33, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, 548 },
+	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 576 },
+	/* 34 */ { EMU_HL_STRUCT, 0, 0, 83, 4, { 16, 32, 16 }, { 4, 8, 4 }, 599 },
+	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 620 },
+	/* 36 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 637 },
+	/* 37 */ { EMU_HL_FUNCTION, 0, 38, 7, 2, { 0, 0, 0 }, { 0, 0, 0 }, 652 },
+	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 693 },
+	/* 39 */ { EMU_HL_STRUCT, 0, 0, 87, 14, { 56, 80, 56 }, { 4, 8, 4 }, 715 },
+	/* 40 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 735 },
+	/* 41 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 748 },
+	/* 42 */ { EMU_HL_FUNCTION, 0, 43, 9, 2, { 0, 0, 0 }, { 0, 0, 0 }, 759 },
+	/* 43 */ { EMU_HL_POINTER, 0, 44, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 809 },
+	/* 44 */ { EMU_HL_STRUCT, 0, 0, 101, 11, { 44, 56, 44 }, { 4, 8, 4 }, 834 },
+	/* 45 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 857 },
+	/* 46 */ { EMU_HL_FUNCTION, 0, 1, 11, 8, { 0, 0, 0 }, { 0, 0, 0 }, 873 },
+	/* 47 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 48, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 982 },
+	/* 48 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1004 },
+	/* 49 */ { EMU_HL_FUNCTION, 0, 36, 19, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1024 },
+	/* 50 */ { EMU_HL_POINTER, 0, 51, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1092 },
+	/* 51 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1125 },
+	/* 52 */ { EMU_HL_FUNCTION, 0, 53, 21, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1156 },
+	/* 53 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 1197 },
+	/* 54 */ { EMU_HL_FUNCTION, 0, 55, 22, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1203 },
+	/* 55 */ { EMU_HL_POINTER, 0, 53, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1257 },
+	/* 56 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1265 },
+	/* 57 */ { EMU_HL_FUNCTION, 0, 58, 25, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1271 },
+	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1328 },
+	/* 59 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 112, 4, { 16, 16, 16 }, { 4, 4, 4 }, 1344 },
+	/* 60 */ { EMU_HL_FUNCTION, 0, 13, 27, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1358 },
+	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 29, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1424 },
+	/* 62 */ { EMU_HL_POINTER, 0, 31, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1503 },
+	/* 63 */ { EMU_HL_FUNCTION, 0, 13, 36, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1510 },
+	/* 64 */ { EMU_HL_FUNCTION, 0, 1, 39, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1583 },
+	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 41, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1624 },
+	/* 66 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1653 },
+	/* 67 */ { EMU_HL_STRUCT, 0, 0, 116, 12, { 48, 64, 48 }, { 4, 8, 4 }, 1675 },
+	/* 68 */ { EMU_HL_FUNCTION, 0, 1, 42, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1695 },
+	/* 69 */ { EMU_HL_FUNCTION, 0, 1, 43, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1725 },
+	/* 70 */ { EMU_HL_FUNCTION, 0, 1, 44, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1754 },
+	/* 71 */ { EMU_HL_FUNCTION, 0, 1, 45, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1786 },
+	/* 72 */ { EMU_HL_POINTER, 0, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1817 },
+	/* 73 */ { EMU_HL_STRUCT, 0, 0, 128, 15, { 56, 96, 56 }, { 4, 8, 4 }, 1841 },
+	/* 74 */ { EMU_HL_FUNCTION, 0, 1, 46, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1863 },
+	/* 75 */ { EMU_HL_POINTER, 0, 76, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1891 },
+	/* 76 */ { EMU_HL_STRUCT, 0, 0, 143, 13, { 52, 56, 52 }, { 4, 8, 4 }, 1912 },
+	/* 77 */ { EMU_HL_FUNCTION, 0, 1, 47, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1931 },
+	/* 78 */ { EMU_HL_POINTER, 0, 79, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1964 },
+	/* 79 */ { EMU_HL_STRUCT, 0, 0, 156, 10, { 40, 72, 40 }, { 4, 8, 4 }, 1990 },
+	/* 80 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2014 },
+	/* 81 */ { EMU_HL_FUNCTION, 0, 1, 48, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2029 },
+	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2067 },
+	/* 83 */ { EMU_HL_STRUCT, 0, 0, 166, 3, { 12, 24, 12 }, { 4, 8, 4 }, 2098 },
+	/* 84 */ { EMU_HL_FUNCTION, 0, 1, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2127 },
+	/* 85 */ { EMU_HL_FUNCTION, 0, 1, 50, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2167 },
+	/* 86 */ { EMU_HL_POINTER, 0, 87, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2203 },
+	/* 87 */ { EMU_HL_STRUCT, 0, 0, 169, 8, { 32, 64, 32 }, { 4, 8, 4 }, 2232 },
+	/* 88 */ { EMU_HL_FUNCTION, 0, 33, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2259 },
+	/* 89 */ { EMU_HL_FUNCTION, 0, 6, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2317 },
+	/* 90 */ { EMU_HL_FUNCTION, 0, 66, 55, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2357 },
+	/* 91 */ { EMU_HL_FUNCTION, 0, 6, 58, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2444 },
+	/* 92 */ { EMU_HL_POINTER, 0, 93, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2523 },
+	/* 93 */ { EMU_HL_POINTER, 0, 94, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2561 },
+	/* 94 */ { EMU_HL_STRUCT, 0, 0, 178, 8, { 96, 128, 96 }, { 4, 8, 4 }, 2598 },
+	/* 95 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 177, 1, { 36, 36, 36 }, { 4, 4, 4 }, 2633 },
+	/* 96 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 97, 0, 3, { 36, 36, 36 }, { 4, 4, 4 }, 2652 },
+	/* 97 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 6, 0, 3, { 12, 12, 12 }, { 4, 4, 4 }, 2662 },
+	/* 98 */ { EMU_HL_FUNCTION, 0, 43, 61, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2669 },
+	/* 99 */ { EMU_HL_FUNCTION, 0, 72, 65, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2741 },
+	/* 100 */ { EMU_HL_FUNCTION, 0, 13, 68, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2830 },
+	/* 101 */ { EMU_HL_FUNCTION, 0, 6, 70, 13, { 0, 0, 0 }, { 0, 0, 0 }, 2880 },
+	/* 102 */ { EMU_HL_POINTER, 0, 103, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3048 },
+	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3065 },
+	/* 104 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 3081 },
+	/* 105 */ { EMU_HL_FUNCTION, 0, 75, 83, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3095 },
+	/* 106 */ { EMU_HL_FUNCTION, 0, 78, 86, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3181 },
+	/* 107 */ { EMU_HL_FUNCTION, 0, 82, 89, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3272 },
+	/* 108 */ { EMU_HL_FUNCTION, 0, 50, 91, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3338 },
+	/* 109 */ { EMU_HL_FUNCTION, 0, 86, 93, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3406 },
+	/* 110 */ { EMU_HL_FUNCTION, 0, 6, 95, 6, { 0, 0, 0 }, { 0, 0, 0 }, 3470 },
+	/* 111 */ { EMU_HL_FUNCTION, 0, 45, 101, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3538 },
+	/* 112 */ { EMU_HL_FUNCTION, 0, 6, 104, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3596 },
+	/* 113 */ { EMU_HL_FUNCTION, 0, 114, 107, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3635 },
+	/* 114 */ { EMU_HL_POINTER, 0, 115, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3703 },
+	/* 115 */ { EMU_HL_STRUCT, 0, 0, 186, 5, { 20, 24, 20 }, { 4, 8, 4 }, 3721 },
+	/* 116 */ { EMU_HL_FUNCTION, 0, 55, 110, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3737 },
+	/* 117 */ { EMU_HL_FUNCTION, 0, 36, 114, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3782 },
+	/* 118 */ { EMU_HL_FUNCTION, 0, 1, 117, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3841 },
+	/* 119 */ { EMU_HL_FUNCTION, 0, 6, 120, 10, { 0, 0, 0 }, { 0, 0, 0 }, 3887 },
+	/* 120 */ { EMU_HL_FUNCTION, 0, 1, 130, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4035 },
+	/* 121 */ { EMU_HL_FUNCTION, 0, 1, 133, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4100 },
+	/* 122 */ { EMU_HL_POINTER, 0, 95, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4189 },
+	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 139, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4210 },
+	/* 124 */ { EMU_HL_FUNCTION, 0, 6, 142, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4277 },
+	/* 125 */ { EMU_HL_FUNCTION, 0, 6, 146, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4369 },
+	/* 126 */ { EMU_HL_FUNCTION, 0, 6, 149, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4424 },
+	/* 127 */ { EMU_HL_FUNCTION, 0, 6, 155, 7, { 0, 0, 0 }, { 0, 0, 0 }, 4534 },
+	/* 128 */ { EMU_HL_FUNCTION, 0, 1, 162, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4651 },
+	/* 129 */ { EMU_HL_FUNCTION, 0, 58, 168, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4712 },
+	/* 130 */ { EMU_HL_FUNCTION, 0, 13, 171, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4760 },
+	/* 131 */ { EMU_HL_FUNCTION, 0, 6, 174, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4817 },
+	/* 132 */ { EMU_HL_POINTER, 0, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4839 },
+	/* 133 */ { EMU_HL_UNION, 0, 0, 492, 35, { 96, 192, 96 }, { 4, 8, 4 }, 4855 },
+	/* 134 */ { EMU_HL_STRUCT, 0, 0, 191, 5, { 20, 40, 20 }, { 4, 8, 4 }, 4869 },
+	/* 135 */ { EMU_HL_STRUCT, 0, 0, 196, 15, { 60, 96, 60 }, { 4, 8, 4 }, 4879 },
+	/* 136 */ { EMU_HL_STRUCT, 0, 0, 211, 15, { 60, 96, 60 }, { 4, 8, 4 }, 4889 },
+	/* 137 */ { EMU_HL_STRUCT, 0, 0, 226, 15, { 60, 96, 60 }, { 4, 8, 4 }, 4902 },
+	/* 138 */ { EMU_HL_STRUCT, 0, 0, 241, 17, { 68, 104, 68 }, { 4, 8, 4 }, 4915 },
+	/* 139 */ { EMU_HL_STRUCT, 0, 0, 258, 7, { 28, 48, 28 }, { 4, 8, 4 }, 4930 },
+	/* 140 */ { EMU_HL_STRUCT, 0, 0, 265, 10, { 40, 64, 40 }, { 4, 8, 4 }, 4948 },
+	/* 141 */ { EMU_HL_STRUCT, 0, 0, 275, 12, { 48, 72, 48 }, { 4, 8, 4 }, 4961 },
+	/* 142 */ { EMU_HL_STRUCT, 0, 0, 287, 7, { 28, 48, 28 }, { 4, 8, 4 }, 4982 },
+	/* 143 */ { EMU_HL_STRUCT, 0, 0, 294, 6, { 24, 48, 24 }, { 4, 8, 4 }, 4997 },
+	/* 144 */ { EMU_HL_STRUCT, 0, 0, 300, 12, { 48, 72, 48 }, { 4, 8, 4 }, 5014 },
+	/* 145 */ { EMU_HL_STRUCT, 0, 0, 312, 6, { 24, 48, 24 }, { 4, 8, 4 }, 5033 },
+	/* 146 */ { EMU_HL_STRUCT, 0, 0, 318, 7, { 28, 56, 28 }, { 4, 8, 4 }, 5053 },
+	/* 147 */ { EMU_HL_STRUCT, 0, 0, 325, 7, { 28, 56, 28 }, { 4, 8, 4 }, 5065 },
+	/* 148 */ { EMU_HL_STRUCT, 0, 0, 332, 6, { 24, 48, 24 }, { 4, 8, 4 }, 5075 },
+	/* 149 */ { EMU_HL_STRUCT, 0, 0, 338, 10, { 40, 72, 40 }, { 4, 8, 4 }, 5092 },
+	/* 150 */ { EMU_HL_STRUCT, 0, 0, 348, 13, { 52, 88, 52 }, { 4, 8, 4 }, 5107 },
+	/* 151 */ { EMU_HL_STRUCT, 0, 0, 361, 8, { 32, 56, 32 }, { 4, 8, 4 }, 5123 },
+	/* 152 */ { EMU_HL_STRUCT, 0, 0, 369, 7, { 28, 48, 28 }, { 4, 8, 4 }, 5137 },
+	/* 153 */ { EMU_HL_STRUCT, 0, 0, 376, 14, { 56, 96, 56 }, { 4, 8, 4 }, 5157 },
+	/* 154 */ { EMU_HL_STRUCT, 0, 0, 390, 7, { 28, 56, 28 }, { 4, 8, 4 }, 5180 },
+	/* 155 */ { EMU_HL_STRUCT, 0, 0, 397, 7, { 28, 56, 28 }, { 4, 8, 4 }, 5196 },
+	/* 156 */ { EMU_HL_STRUCT, 0, 0, 404, 8, { 32, 64, 32 }, { 4, 8, 4 }, 5219 },
+	/* 157 */ { EMU_HL_STRUCT, 0, 0, 412, 7, { 28, 56, 28 }, { 4, 8, 4 }, 5234 },
+	/* 158 */ { EMU_HL_STRUCT, 0, 0, 419, 10, { 40, 80, 40 }, { 4, 8, 4 }, 5255 },
+	/* 159 */ { EMU_HL_STRUCT, 0, 0, 429, 9, { 36, 72, 36 }, { 4, 8, 4 }, 5278 },
+	/* 160 */ { EMU_HL_STRUCT, 0, 0, 438, 8, { 32, 56, 32 }, { 4, 8, 4 }, 5294 },
+	/* 161 */ { EMU_HL_STRUCT, 0, 0, 449, 8, { 48, 96, 48 }, { 4, 8, 4 }, 5309 },
+	/* 162 */ { EMU_HL_UNION, 0, 0, 446, 3, { 20, 40, 20 }, { 4, 8, 4 }, 5329 },
+	/* 163 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 10, 0, 20, { 20, 20, 20 }, { 1, 1, 1 }, 5399 },
+	/* 164 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 53, 0, 10, { 20, 20, 20 }, { 2, 2, 2 }, 5408 },
+	/* 165 */ { EMU_HL_ARRAY, 0, 31, 0, 5, { 20, 40, 20 }, { 4, 8, 4 }, 5418 },
+	/* 166 */ { EMU_HL_STRUCT, 0, 0, 457, 8, { 32, 56, 32 }, { 4, 8, 4 }, 5426 },
+	/* 167 */ { EMU_HL_STRUCT, 0, 0, 465, 7, { 20, 40, 20 }, { 4, 8, 4 }, 5440 },
+	/* 168 */ { EMU_HL_STRUCT, 0, 0, 472, 6, { 52, 72, 52 }, { 4, 8, 4 }, 5452 },
+	/* 169 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 10, 0, 32, { 32, 32, 32 }, { 1, 1, 1 }, 5465 },
+	/* 170 */ { EMU_HL_STRUCT, 0, 0, 478, 6, { 24, 40, 24 }, { 4, 8, 4 }, 5474 },
+	/* 171 */ { EMU_HL_STRUCT, 0, 0, 484, 8, { 32, 56, 32 }, { 4, 8, 4 }, 5488 },
+	/* 172 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5508 },
+	/* 173 */ { EMU_HL_ARRAY, 0, 31, 0, 24, { 96, 192, 96 }, { 4, 8, 4 }, 5515 },
+	/* 174 */ { EMU_HL_STRUCT, 0, 0, 527, 7, { 28, 48, 28 }, { 4, 8, 4 }, 5524 },
+	/* 175 */ { EMU_HL_STRUCT, 0, 0, 534, 15, { 56, 80, 56 }, { 4, 8, 4 }, 5544 },
+	/* 176 */ { EMU_HL_STRUCT, 0, 0, 549, 26, { 80, 104, 80 }, { 4, 8, 4 }, 5573 },
+	/* 177 */ { EMU_HL_STRUCT, 0, 0, 575, 26, { 80, 104, 80 }, { 4, 8, 4 }, 5599 },
+	/* 178 */ { EMU_HL_STRUCT, 0, 0, 601, 15, { 48, 72, 48 }, { 4, 8, 4 }, 5627 },
+	/* 179 */ { EMU_HL_STRUCT, 0, 0, 616, 9, { 36, 56, 36 }, { 4, 8, 4 }, 5653 },
+	/* 180 */ { EMU_HL_STRUCT, 0, 0, 625, 19, { 76, 96, 76 }, { 4, 8, 4 }, 5680 },
+	/* 181 */ { EMU_HL_STRUCT, 0, 0, 644, 11, { 44, 64, 44 }, { 4, 8, 4 }, 5703 },
+	/* 182 */ { EMU_HL_STRUCT, 0, 0, 655, 15, { 60, 96, 60 }, { 4, 8, 4 }, 5730 },
+	/* 183 */ { EMU_HL_STRUCT, 0, 0, 670, 13, { 56, 80, 56 }, { 4, 8, 4 }, 5752 },
+	/* 184 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 10, 0, 7, { 7, 7, 7 }, { 1, 1, 1 }, 5777 },
+	/* 185 */ { EMU_HL_STRUCT, 0, 0, 683, 11, { 44, 64, 44 }, { 4, 8, 4 }, 5785 },
+	/* 186 */ { EMU_HL_STRUCT, 0, 0, 694, 16, { 64, 88, 64 }, { 4, 8, 4 }, 5810 },
+	/* 187 */ { EMU_HL_UNION, 0, 0, 710, 14, { 96, 192, 96 }, { 4, 8, 4 }, 5843 },
+	/* 188 */ { EMU_HL_STRUCT, 0, 0, 724, 15, { 56, 88, 56 }, { 4, 8, 4 }, 5859 },
+	/* 189 */ { EMU_HL_STRUCT, 0, 0, 739, 6, { 24, 48, 24 }, { 4, 8, 4 }, 5886 },
+	/* 190 */ { EMU_HL_STRUCT, 0, 0, 745, 12, { 44, 80, 44 }, { 4, 8, 4 }, 5901 },
+	/* 191 */ { EMU_HL_STRUCT, 0, 0, 757, 13, { 52, 88, 52 }, { 4, 8, 4 }, 5928 },
+	/* 192 */ { EMU_HL_STRUCT, 0, 0, 770, 10, { 40, 80, 40 }, { 4, 8, 4 }, 5953 },
+	/* 193 */ { EMU_HL_STRUCT, 0, 0, 780, 9, { 36, 72, 36 }, { 4, 8, 4 }, 5982 },
+	/* 194 */ { EMU_HL_STRUCT, 0, 0, 789, 10, { 40, 80, 40 }, { 4, 8, 4 }, 6011 },
+	/* 195 */ { EMU_HL_STRUCT, 0, 0, 799, 7, { 28, 56, 28 }, { 4, 8, 4 }, 6042 },
+	/* 196 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 806, 2, { 8, 8, 8 }, { 4, 4, 4 }, 6071 },
+	/* 197 */ { EMU_HL_STRUCT, 0, 0, 810, 5, { 24, 40, 24 }, { 4, 8, 4 }, 6086 },
+	/* 198 */ { EMU_HL_STRUCT, 0, 0, 808, 2, { 8, 16, 8 }, { 4, 8, 4 }, 6104 },
+	/* 199 */ { EMU_HL_STRUCT, 0, 0, 815, 4, { 16, 24, 16 }, { 4, 8, 4 }, 6118 },
+	/* 200 */ { EMU_HL_STRUCT, 0, 0, 819, 9, { 48, 56, 48 }, { 4, 8, 4 }, 6133 },
+	/* 201 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 6153 },
+	/* 202 */ { EMU_HL_STRUCT, 0, 0, 828, 6, { 28, 32, 28 }, { 4, 8, 4 }, 6160 },
+	/* 203 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 834, 4, { 16, 16, 16 }, { 4, 4, 4 }, 6178 },
+	/* 204 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 838, 3, { 12, 12, 12 }, { 4, 4, 4 }, 6195 },
+	/* 205 */ { EMU_HL_STRUCT, 0, 0, 846, 10, { 40, 64, 40 }, { 4, 8, 4 }, 6214 },
+	/* 206 */ { EMU_HL_POINTER, 0, 207, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6231 },
+	/* 207 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 841, 5, { 20, 20, 20 }, { 4, 4, 4 }, 6249 },
+	/* 208 */ { EMU_HL_STRUCT, 0, 0, 856, 12, { 48, 72, 48 }, { 4, 8, 4 }, 6265 },
+	/* 209 */ { EMU_HL_POINTER, 0, 210, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6286 },
+	/* 210 */ { EMU_HL_POINTER, 0, 196, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6304 },
+	/* 211 */ { EMU_HL_STRUCT, 0, 0, 875, 22, { 140, 200, 140 }, { 4, 8, 4 }, 6321 },
+	/* 212 */ { EMU_HL_STRUCT, 0, 0, 868, 3, { 12, 24, 12 }, { 4, 8, 4 }, 6335 },
+	/* 213 */ { EMU_HL_POINTER, 0, 201, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6351 },
+	/* 214 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 871, 4, { 16, 16, 16 }, { 4, 4, 4 }, 6360 },
+	/* 215 */ { EMU_HL_STRUCT, 0, 0, 897, 13, { 60, 96, 60 }, { 4, 8, 4 }, 6376 },
+	/* 216 */ { EMU_HL_STRUCT, 0, 0, 910, 23, { 136, 184, 136 }, { 4, 8, 4 }, 6387 },
+	/* 217 */ { EMU_HL_STRUCT, 0, 0, 933, 10, { 40, 72, 40 }, { 4, 8, 4 }, 6400 },
+	/* 218 */ { EMU_HL_STRUCT, 0, 0, 943, 14, { 56, 96, 56 }, { 4, 8, 4 }, 6416 },
+	/* 219 */ { EMU_HL_STRUCT, 0, 0, 957, 19, { 92, 128, 92 }, { 4, 8, 4 }, 6438 },
+	/* 220 */ { EMU_HL_STRUCT, 0, 0, 976, 26, { 168, 208, 168 }, { 4, 8, 4 }, 6453 },
+	/* 221 */ { EMU_HL_STRUCT, 0, 0, 1002, 24, { 152, 192, 152 }, { 4, 8, 4 }, 6473 },
+	/* 222 */ { EMU_HL_STRUCT, 0, 0, 1026, 12, { 48, 80, 48 }, { 4, 8, 4 }, 6493 },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "number" },
-	{ 4, 0, 0, 0, { 32, 64, 32 }, "next" },
-	{ 7, 0, 0, 0, { 64, 128, 64 }, "free_private" },
-	{ 9, 0, 0, 0, { 96, 192, 96 }, "private_data" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "ext_data" },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, "depth" },
-	{ 6, 0, 0, 0, { 64, 96, 64 }, "bits_per_pixel" },
-	{ 6, 0, 0, 0, { 96, 128, 96 }, "scanline_pad" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "ext_data" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "visualid" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "class" },
-	{ 13, 0, 0, 0, { 96, 192, 96 }, "red_mask" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "green_mask" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "blue_mask" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "bits_per_rgb" },
-	{ 6, 0, 0, 0, { 224, 416, 224 }, "map_entries" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "depth" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "nvisuals" },
-	{ 27, 0, EMU_HL_FA_COUNT_FIELD, 1, { 64, 64, 64 }, "visuals" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "ext_data" },
-	{ 2, 0, 0, 0, { 32, 64, 32 }, "display" },
-	{ 13, 0, 0, 0, { 64, 128, 64 }, "root" },
-	{ 6, 0, 0, 0, { 96, 192, 96 }, "width" },
-	{ 6, 0, 0, 0, { 128, 224, 128 }, "height" },
-	{ 6, 0, 0, 0, { 160, 256, 160 }, "mwidth" },
-	{ 6, 0, 0, 0, { 192, 288, 192 }, "mheight" },
-	{ 6, 0, 0, 0, { 224, 320, 224 }, "ndepths" },
-	{ 25, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 384, 256 }, "depths" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "root_depth" },
-	{ 27, 0, 0, 0, { 320, 512, 320 }, "root_visual" },
-	{ 29, 0, 0, 0, { 352, 576, 352 }, "default_gc" },
-	{ 13, 0, 0, 0, { 384, 640, 384 }, "cmap" },
-	{ 13, 0, 0, 0, { 416, 704, 416 }, "white_pixel" },
-	{ 13, 0, 0, 0, { 448, 768, 448 }, "black_pixel" },
-	{ 6, 0, 0, 0, { 480, 832, 480 }, "max_maps" },
-	{ 6, 0, 0, 0, { 512, 864, 512 }, "min_maps" },
-	{ 6, 0, 0, 0, { 544, 896, 544 }, "backing_store" },
-	{ 6, 0, 0, 0, { 576, 928, 576 }, "save_unders" },
-	{ 31, 0, 0, 0, { 608, 960, 608 }, "root_input_mask" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "ext_data" },
-	{ 11, 0, 0, 0, { 32, 64, 32 }, "private1" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "fd" },
-	{ 6, 0, 0, 0, { 96, 160, 96 }, "private2" },
-	{ 6, 0, 0, 0, { 128, 192, 128 }, "proto_major_version" },
-	{ 6, 0, 0, 0, { 160, 224, 160 }, "proto_minor_version" },
-	{ 9, 0, 0, 0, { 192, 256, 192 }, "vendor" },
-	{ 13, 0, 0, 0, { 224, 320, 224 }, "private3" },
-	{ 13, 0, 0, 0, { 256, 384, 256 }, "private4" },
-	{ 13, 0, 0, 0, { 288, 448, 288 }, "private5" },
-	{ 6, 0, 0, 0, { 320, 512, 320 }, "private6" },
-	{ 14, 0, 0, 0, { 352, 576, 352 }, "resource_alloc" },
-	{ 6, 0, 0, 0, { 384, 640, 384 }, "byte_order" },
-	{ 6, 0, 0, 0, { 416, 672, 416 }, "bitmap_unit" },
-	{ 6, 0, 0, 0, { 448, 704, 448 }, "bitmap_pad" },
-	{ 6, 0, 0, 0, { 480, 736, 480 }, "bitmap_bit_order" },
-	{ 6, 0, 0, 0, { 512, 768, 512 }, "nformats" },
-	{ 16, 0, 0, 0, { 544, 832, 544 }, "pixmap_format" },
-	{ 6, 0, 0, 0, { 576, 896, 576 }, "private8" },
-	{ 6, 0, 0, 0, { 608, 928, 608 }, "release" },
-	{ 11, 0, 0, 0, { 640, 960, 640 }, "private9" },
-	{ 11, 0, 0, 0, { 672, 1024, 672 }, "private10" },
-	{ 6, 0, 0, 0, { 704, 1088, 704 }, "qlen" },
-	{ 13, 0, 0, 0, { 736, 1152, 736 }, "last_request_read" },
-	{ 13, 0, 0, 0, { 768, 1216, 768 }, "request" },
-	{ 9, 0, 0, 0, { 800, 1280, 800 }, "private11" },
-	{ 9, 0, 0, 0, { 832, 1344, 832 }, "private12" },
-	{ 9, 0, 0, 0, { 864, 1408, 864 }, "private13" },
-	{ 9, 0, 0, 0, { 896, 1472, 896 }, "private14" },
-	{ 18, 0, 0, 0, { 928, 1536, 928 }, "max_request_size" },
-	{ 19, 0, 0, 0, { 960, 1600, 960 }, "db" },
-	{ 21, 0, 0, 0, { 992, 1664, 992 }, "private15" },
-	{ 9, 0, 0, 0, { 1024, 1728, 1024 }, "display_name" },
-	{ 6, 0, 0, 0, { 1056, 1792, 1056 }, "default_screen" },
-	{ 6, 0, 0, 0, { 1088, 1824, 1088 }, "nscreens" },
-	{ 23, 0, EMU_HL_FA_COUNT_FIELD, 34, { 1120, 1856, 1120 }, "screens" },
-	{ 13, 0, 0, 0, { 1152, 1920, 1152 }, "motion_buffer" },
-	{ 13, 0, 0, 0, { 1184, 1984, 1184 }, "private16" },
-	{ 6, 0, 0, 0, { 1216, 2048, 1216 }, "min_keycode" },
-	{ 6, 0, 0, 0, { 1248, 2080, 1248 }, "max_keycode" },
-	{ 9, 0, 0, 0, { 1280, 2112, 1280 }, "private17" },
-	{ 9, 0, 0, 0, { 1312, 2176, 1312 }, "private18" },
-	{ 6, 0, 0, 0, { 1344, 2240, 1344 }, "private19" },
-	{ 9, 0, 0, 0, { 1376, 2304, 1376 }, "xdefaults" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "size" },
-	{ 35, 0, 0, 0, { 32, 64, 32 }, "red" },
-	{ 35, 0, 0, 0, { 64, 128, 64 }, "green" },
-	{ 35, 0, 0, 0, { 96, 192, 96 }, "blue" },
-	{ 13, 0, 0, 0, { 0, 0, 0 }, "id" },
-	{ 18, 0, 0, 0, { 32, 64, 32 }, "width" },
-	{ 18, 0, 0, 0, { 64, 96, 64 }, "height" },
-	{ 13, 0, 0, 0, { 96, 128, 96 }, "dotClock" },
-	{ 18, 0, 0, 0, { 128, 192, 128 }, "hSyncStart" },
-	{ 18, 0, 0, 0, { 160, 224, 160 }, "hSyncEnd" },
-	{ 18, 0, 0, 0, { 192, 256, 192 }, "hTotal" },
-	{ 18, 0, 0, 0, { 224, 288, 224 }, "hSkew" },
-	{ 18, 0, 0, 0, { 256, 320, 256 }, "vSyncStart" },
-	{ 18, 0, 0, 0, { 288, 352, 288 }, "vSyncEnd" },
-	{ 18, 0, 0, 0, { 320, 384, 320 }, "vTotal" },
-	{ 9, 0, 0, 0, { 352, 448, 352 }, "name" },
-	{ 18, 0, 0, 0, { 384, 512, 384 }, "nameLength" },
-	{ 13, 0, 0, 0, { 416, 576, 416 }, "modeFlags" },
-	{ 13, 0, 0, 0, { 0, 0, 0 }, "name" },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, "primary" },
-	{ 6, 0, 0, 0, { 64, 96, 64 }, "automatic" },
-	{ 6, 0, 0, 0, { 96, 128, 96 }, "noutput" },
-	{ 6, 0, 0, 0, { 128, 160, 128 }, "x" },
-	{ 6, 0, 0, 0, { 160, 192, 160 }, "y" },
-	{ 6, 0, 0, 0, { 192, 224, 192 }, "width" },
-	{ 6, 0, 0, 0, { 224, 256, 224 }, "height" },
-	{ 6, 0, 0, 0, { 256, 288, 256 }, "mwidth" },
-	{ 6, 0, 0, 0, { 288, 320, 288 }, "mheight" },
-	{ 45, 0, 0, 0, { 320, 384, 320 }, "outputs" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "width" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "height" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "mwidth" },
-	{ 6, 0, 0, 0, { 96, 96, 96 }, "mheight" },
-	{ 13, 0, 0, 0, { 0, 0, 0 }, "timestamp" },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, "x" },
-	{ 6, 0, 0, 0, { 64, 96, 64 }, "y" },
-	{ 18, 0, 0, 0, { 96, 128, 96 }, "width" },
-	{ 18, 0, 0, 0, { 128, 160, 128 }, "height" },
-	{ 13, 0, 0, 0, { 160, 192, 160 }, "mode" },
-	{ 36, 0, 0, 0, { 192, 256, 192 }, "rotation" },
-	{ 6, 0, 0, 0, { 224, 288, 224 }, "noutput" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 320, 256 }, "outputs" },
-	{ 36, 0, 0, 0, { 288, 384, 288 }, "rotations" },
-	{ 6, 0, 0, 0, { 320, 416, 320 }, "npossible" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 448, 352 }, "possible" },
-	{ 13, 0, 0, 0, { 0, 0, 0 }, "timestamp" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "crtc" },
-	{ 9, 0, 0, 0, { 64, 128, 64 }, "name" },
-	{ 6, 0, 0, 0, { 96, 192, 96 }, "nameLen" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "mm_width" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "mm_height" },
-	{ 36, 0, 0, 0, { 192, 384, 192 }, "connection" },
-	{ 36, 0, 0, 0, { 208, 400, 208 }, "subpixel_order" },
-	{ 6, 0, 0, 0, { 224, 416, 224 }, "ncrtc" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 8, { 256, 448, 256 }, "crtcs" },
-	{ 6, 0, 0, 0, { 288, 512, 288 }, "nclone" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 10, { 320, 576, 320 }, "clones" },
-	{ 6, 0, 0, 0, { 352, 640, 352 }, "nmode" },
-	{ 6, 0, 0, 0, { 384, 672, 384 }, "npreferred" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 12, { 416, 704, 416 }, "modes" },
-	{ 13, 0, 0, 0, { 0, 0, 0 }, "timestamp" },
-	{ 18, 0, 0, 0, { 32, 64, 32 }, "left" },
-	{ 18, 0, 0, 0, { 64, 96, 64 }, "top" },
-	{ 18, 0, 0, 0, { 96, 128, 96 }, "width" },
-	{ 18, 0, 0, 0, { 128, 160, 128 }, "height" },
-	{ 18, 0, 0, 0, { 160, 192, 160 }, "track_left" },
-	{ 18, 0, 0, 0, { 192, 224, 192 }, "track_top" },
-	{ 18, 0, 0, 0, { 224, 256, 224 }, "track_width" },
-	{ 18, 0, 0, 0, { 256, 288, 256 }, "track_height" },
-	{ 6, 0, 0, 0, { 288, 320, 288 }, "border_left" },
-	{ 6, 0, 0, 0, { 320, 352, 320 }, "border_top" },
-	{ 6, 0, 0, 0, { 352, 384, 352 }, "border_right" },
-	{ 6, 0, 0, 0, { 384, 416, 384 }, "border_bottom" },
-	{ 18, 0, 0, 0, { 0, 0, 0 }, "capabilities" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "ncrtcs" },
-	{ 45, 0, 0, 0, { 64, 64, 64 }, "crtcs" },
-	{ 6, 0, 0, 0, { 96, 128, 96 }, "noutputs" },
-	{ 45, 0, 0, 0, { 128, 192, 128 }, "outputs" },
-	{ 9, 0, 0, 0, { 160, 256, 160 }, "name" },
-	{ 6, 0, 0, 0, { 192, 320, 192 }, "nassociatedproviders" },
-	{ 45, 0, 0, 0, { 224, 384, 224 }, "associated_providers" },
-	{ 80, 0, 0, 0, { 256, 448, 256 }, "associated_capability" },
-	{ 6, 0, 0, 0, { 288, 512, 288 }, "nameLen" },
-	{ 13, 0, 0, 0, { 0, 0, 0 }, "timestamp" },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, "nproviders" },
-	{ 45, 0, 0, 0, { 64, 128, 64 }, "providers" },
-	{ 13, 0, 0, 0, { 0, 0, 0 }, "timestamp" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "configTimestamp" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "ncrtc" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 192, 96 }, "crtcs" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "noutput" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 4, { 160, 320, 160 }, "outputs" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "nmode" },
-	{ 38, 0, EMU_HL_FA_COUNT_FIELD, 6, { 224, 448, 224 }, "modes" },
-	{ 96, 0, 0, 0, { 0, 0, 0 }, "matrix" },
-	{ 95, 0, 0, 0, { 0, 0, 0 }, "pendingTransform" },
-	{ 9, 0, 0, 0, { 288, 320, 288 }, "pendingFilter" },
-	{ 6, 0, 0, 0, { 320, 384, 320 }, "pendingNparams" },
-	{ 56, 0, 0, 0, { 352, 448, 352 }, "pendingParams" },
-	{ 95, 0, 0, 0, { 384, 512, 384 }, "currentTransform" },
-	{ 9, 0, 0, 0, { 672, 832, 672 }, "currentFilter" },
-	{ 6, 0, 0, 0, { 704, 896, 704 }, "currentNparams" },
-	{ 56, 0, 0, 0, { 736, 960, 736 }, "currentParams" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "pending" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "range" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "immutable" },
-	{ 6, 0, 0, 0, { 96, 96, 96 }, "num_values" },
-	{ 62, 0, 0, 0, { 128, 128, 128 }, "values" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "root" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "subwindow" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "time" },
-	{ 6, 0, 0, 0, { 256, 512, 256 }, "x" },
-	{ 6, 0, 0, 0, { 288, 544, 288 }, "y" },
-	{ 6, 0, 0, 0, { 320, 576, 320 }, "x_root" },
-	{ 6, 0, 0, 0, { 352, 608, 352 }, "y_root" },
-	{ 18, 0, 0, 0, { 384, 640, 384 }, "state" },
-	{ 18, 0, 0, 0, { 416, 672, 416 }, "keycode" },
-	{ 6, 0, 0, 0, { 448, 704, 448 }, "same_screen" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "root" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "subwindow" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "time" },
-	{ 6, 0, 0, 0, { 256, 512, 256 }, "x" },
-	{ 6, 0, 0, 0, { 288, 544, 288 }, "y" },
-	{ 6, 0, 0, 0, { 320, 576, 320 }, "x_root" },
-	{ 6, 0, 0, 0, { 352, 608, 352 }, "y_root" },
-	{ 18, 0, 0, 0, { 384, 640, 384 }, "state" },
-	{ 18, 0, 0, 0, { 416, 672, 416 }, "button" },
-	{ 6, 0, 0, 0, { 448, 704, 448 }, "same_screen" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "root" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "subwindow" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "time" },
-	{ 6, 0, 0, 0, { 256, 512, 256 }, "x" },
-	{ 6, 0, 0, 0, { 288, 544, 288 }, "y" },
-	{ 6, 0, 0, 0, { 320, 576, 320 }, "x_root" },
-	{ 6, 0, 0, 0, { 352, 608, 352 }, "y_root" },
-	{ 18, 0, 0, 0, { 384, 640, 384 }, "state" },
-	{ 10, 0, 0, 0, { 416, 672, 416 }, "is_hint" },
-	{ 6, 0, 0, 0, { 448, 704, 448 }, "same_screen" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "root" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "subwindow" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "time" },
-	{ 6, 0, 0, 0, { 256, 512, 256 }, "x" },
-	{ 6, 0, 0, 0, { 288, 544, 288 }, "y" },
-	{ 6, 0, 0, 0, { 320, 576, 320 }, "x_root" },
-	{ 6, 0, 0, 0, { 352, 608, 352 }, "y_root" },
-	{ 6, 0, 0, 0, { 384, 640, 384 }, "mode" },
-	{ 6, 0, 0, 0, { 416, 672, 416 }, "detail" },
-	{ 6, 0, 0, 0, { 448, 704, 448 }, "same_screen" },
-	{ 6, 0, 0, 0, { 480, 736, 480 }, "focus" },
-	{ 18, 0, 0, 0, { 512, 768, 512 }, "state" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "mode" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "detail" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "x" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "y" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "width" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "height" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "count" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "drawable" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "x" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "y" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "width" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "height" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "count" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "major_code" },
-	{ 6, 0, 0, 0, { 352, 512, 352 }, "minor_code" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "drawable" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "major_code" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "minor_code" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "state" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "parent" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "x" },
-	{ 6, 0, 0, 0, { 224, 416, 224 }, "y" },
-	{ 6, 0, 0, 0, { 256, 448, 256 }, "width" },
-	{ 6, 0, 0, 0, { 288, 480, 288 }, "height" },
-	{ 6, 0, 0, 0, { 320, 512, 320 }, "border_width" },
-	{ 6, 0, 0, 0, { 352, 544, 352 }, "override_redirect" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "event" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "event" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "from_configure" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "event" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "override_redirect" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "parent" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "event" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "parent" },
-	{ 6, 0, 0, 0, { 224, 448, 224 }, "x" },
-	{ 6, 0, 0, 0, { 256, 480, 256 }, "y" },
-	{ 6, 0, 0, 0, { 288, 512, 288 }, "override_redirect" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "event" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "x" },
-	{ 6, 0, 0, 0, { 224, 416, 224 }, "y" },
-	{ 6, 0, 0, 0, { 256, 448, 256 }, "width" },
-	{ 6, 0, 0, 0, { 288, 480, 288 }, "height" },
-	{ 6, 0, 0, 0, { 320, 512, 320 }, "border_width" },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, "above" },
-	{ 6, 0, 0, 0, { 384, 640, 384 }, "override_redirect" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "event" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "x" },
-	{ 6, 0, 0, 0, { 224, 416, 224 }, "y" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "width" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "height" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "parent" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "x" },
-	{ 6, 0, 0, 0, { 224, 416, 224 }, "y" },
-	{ 6, 0, 0, 0, { 256, 448, 256 }, "width" },
-	{ 6, 0, 0, 0, { 288, 480, 288 }, "height" },
-	{ 6, 0, 0, 0, { 320, 512, 320 }, "border_width" },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, "above" },
-	{ 6, 0, 0, 0, { 384, 640, 384 }, "detail" },
-	{ 13, 0, 0, 0, { 416, 704, 416 }, "value_mask" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "event" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "place" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "parent" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "window" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "place" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "atom" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 448, 224 }, "state" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "selection" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "time" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "owner" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "requestor" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "selection" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "target" },
-	{ 13, 0, 0, 0, { 256, 512, 256 }, "property" },
-	{ 13, 0, 0, 0, { 288, 576, 288 }, "time" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "requestor" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "selection" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "target" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "property" },
-	{ 13, 0, 0, 0, { 256, 512, 256 }, "time" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "colormap" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "new" },
-	{ 6, 0, 0, 0, { 224, 416, 224 }, "state" },
-	{ 163, 0, 0, 0, { 0, 0, 0 }, "b" },
-	{ 164, 0, 0, 0, { 0, 0, 0 }, "s" },
-	{ 165, 0, 0, 0, { 0, 0, 0 }, "l" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "message_type" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "format" },
-	{ 162, 0, 0, 0, { 224, 448, 224 }, "data" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "request" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "first_keycode" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "count" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 2, 0, 0, 0, { 32, 64, 32 }, "display" },
-	{ 13, 0, 0, 0, { 64, 128, 64 }, "resourceid" },
-	{ 13, 0, 0, 0, { 96, 192, 96 }, "serial" },
-	{ 104, 0, 0, 0, { 128, 256, 128 }, "error_code" },
-	{ 104, 0, 0, 0, { 136, 264, 136 }, "request_code" },
-	{ 104, 0, 0, 0, { 144, 272, 144 }, "minor_code" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 169, 0, 0, 0, { 160, 320, 160 }, "key_vector" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 18, 0, 0, 0, { 192, 320, 192 }, "cookie" },
-	{ 172, 0, 0, 0, { 224, 384, 224 }, "data" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 134, 0, 0, 0, { 0, 0, 0 }, "xany" },
-	{ 135, 0, 0, 0, { 0, 0, 0 }, "xkey" },
-	{ 136, 0, 0, 0, { 0, 0, 0 }, "xbutton" },
-	{ 137, 0, 0, 0, { 0, 0, 0 }, "xmotion" },
-	{ 138, 0, 0, 0, { 0, 0, 0 }, "xcrossing" },
-	{ 139, 0, 0, 0, { 0, 0, 0 }, "xfocus" },
-	{ 140, 0, 0, 0, { 0, 0, 0 }, "xexpose" },
-	{ 141, 0, 0, 0, { 0, 0, 0 }, "xgraphicsexpose" },
-	{ 142, 0, 0, 0, { 0, 0, 0 }, "xnoexpose" },
-	{ 143, 0, 0, 0, { 0, 0, 0 }, "xvisibility" },
-	{ 144, 0, 0, 0, { 0, 0, 0 }, "xcreatewindow" },
-	{ 145, 0, 0, 0, { 0, 0, 0 }, "xdestroywindow" },
-	{ 146, 0, 0, 0, { 0, 0, 0 }, "xunmap" },
-	{ 147, 0, 0, 0, { 0, 0, 0 }, "xmap" },
-	{ 148, 0, 0, 0, { 0, 0, 0 }, "xmaprequest" },
-	{ 149, 0, 0, 0, { 0, 0, 0 }, "xreparent" },
-	{ 150, 0, 0, 0, { 0, 0, 0 }, "xconfigure" },
-	{ 151, 0, 0, 0, { 0, 0, 0 }, "xgravity" },
-	{ 152, 0, 0, 0, { 0, 0, 0 }, "xresizerequest" },
-	{ 153, 0, 0, 0, { 0, 0, 0 }, "xconfigurerequest" },
-	{ 154, 0, 0, 0, { 0, 0, 0 }, "xcirculate" },
-	{ 155, 0, 0, 0, { 0, 0, 0 }, "xcirculaterequest" },
-	{ 156, 0, 0, 0, { 0, 0, 0 }, "xproperty" },
-	{ 157, 0, 0, 0, { 0, 0, 0 }, "xselectionclear" },
-	{ 158, 0, 0, 0, { 0, 0, 0 }, "xselectionrequest" },
-	{ 159, 0, 0, 0, { 0, 0, 0 }, "xselection" },
-	{ 160, 0, 0, 0, { 0, 0, 0 }, "xcolormap" },
-	{ 161, 0, 0, 0, { 0, 0, 0 }, "xclient" },
-	{ 166, 0, 0, 0, { 0, 0, 0 }, "xmapping" },
-	{ 167, 0, 0, 0, { 0, 0, 0 }, "xerror" },
-	{ 168, 0, 0, 0, { 0, 0, 0 }, "xkeymap" },
-	{ 170, 0, 0, 0, { 0, 0, 0 }, "xgeneric" },
-	{ 171, 0, 0, 0, { 0, 0, 0 }, "xcookie" },
-	{ 173, 0, 0, 0, { 0, 0, 0 }, "pad" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 18, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "old_device" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "min_key_code" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "max_key_code" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "old_min_key_code" },
-	{ 6, 0, 0, 0, { 352, 512, 352 }, "old_max_key_code" },
-	{ 18, 0, 0, 0, { 384, 544, 384 }, "changed" },
-	{ 10, 0, 0, 0, { 416, 576, 416 }, "req_major" },
-	{ 10, 0, 0, 0, { 424, 584, 424 }, "req_minor" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 18, 0, 0, 0, { 224, 384, 224 }, "changed" },
-	{ 18, 0, 0, 0, { 256, 416, 256 }, "flags" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "first_type" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "num_types" },
-	{ 104, 0, 0, 0, { 352, 512, 352 }, "min_key_code" },
-	{ 104, 0, 0, 0, { 360, 520, 360 }, "max_key_code" },
-	{ 104, 0, 0, 0, { 368, 528, 368 }, "first_key_sym" },
-	{ 104, 0, 0, 0, { 376, 536, 376 }, "first_key_act" },
-	{ 104, 0, 0, 0, { 384, 544, 384 }, "first_key_behavior" },
-	{ 104, 0, 0, 0, { 392, 552, 392 }, "first_key_explicit" },
-	{ 104, 0, 0, 0, { 400, 560, 400 }, "first_modmap_key" },
-	{ 104, 0, 0, 0, { 408, 568, 408 }, "first_vmodmap_key" },
-	{ 6, 0, 0, 0, { 416, 576, 416 }, "num_key_syms" },
-	{ 6, 0, 0, 0, { 448, 608, 448 }, "num_key_acts" },
-	{ 6, 0, 0, 0, { 480, 640, 480 }, "num_key_behaviors" },
-	{ 6, 0, 0, 0, { 512, 672, 512 }, "num_key_explicit" },
-	{ 6, 0, 0, 0, { 544, 704, 544 }, "num_modmap_keys" },
-	{ 6, 0, 0, 0, { 576, 736, 576 }, "num_vmodmap_keys" },
-	{ 18, 0, 0, 0, { 608, 768, 608 }, "vmods" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 18, 0, 0, 0, { 224, 384, 224 }, "changed" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "group" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "base_group" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "latched_group" },
-	{ 6, 0, 0, 0, { 352, 512, 352 }, "locked_group" },
-	{ 18, 0, 0, 0, { 384, 544, 384 }, "mods" },
-	{ 18, 0, 0, 0, { 416, 576, 416 }, "base_mods" },
-	{ 18, 0, 0, 0, { 448, 608, 448 }, "latched_mods" },
-	{ 18, 0, 0, 0, { 480, 640, 480 }, "locked_mods" },
-	{ 6, 0, 0, 0, { 512, 672, 512 }, "compat_state" },
-	{ 104, 0, 0, 0, { 544, 704, 544 }, "grab_mods" },
-	{ 104, 0, 0, 0, { 552, 712, 552 }, "compat_grab_mods" },
-	{ 104, 0, 0, 0, { 560, 720, 560 }, "lookup_mods" },
-	{ 104, 0, 0, 0, { 568, 728, 568 }, "compat_lookup_mods" },
-	{ 6, 0, 0, 0, { 576, 736, 576 }, "ptr_buttons" },
-	{ 104, 0, 0, 0, { 608, 768, 608 }, "keycode" },
-	{ 10, 0, 0, 0, { 616, 776, 616 }, "event_type" },
-	{ 10, 0, 0, 0, { 624, 784, 624 }, "req_major" },
-	{ 10, 0, 0, 0, { 632, 792, 632 }, "req_minor" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 18, 0, 0, 0, { 224, 384, 224 }, "changed_ctrls" },
-	{ 18, 0, 0, 0, { 256, 416, 256 }, "enabled_ctrls" },
-	{ 18, 0, 0, 0, { 288, 448, 288 }, "enabled_ctrl_changes" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "num_groups" },
-	{ 104, 0, 0, 0, { 352, 512, 352 }, "keycode" },
-	{ 10, 0, 0, 0, { 360, 520, 360 }, "event_type" },
-	{ 10, 0, 0, 0, { 368, 528, 368 }, "req_major" },
-	{ 10, 0, 0, 0, { 376, 536, 376 }, "req_minor" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 18, 0, 0, 0, { 224, 384, 224 }, "changed" },
-	{ 18, 0, 0, 0, { 256, 416, 256 }, "state" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 18, 0, 0, 0, { 224, 384, 224 }, "changed" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "first_type" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "num_types" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "first_lvl" },
-	{ 6, 0, 0, 0, { 352, 512, 352 }, "num_lvls" },
-	{ 6, 0, 0, 0, { 384, 544, 384 }, "num_aliases" },
-	{ 6, 0, 0, 0, { 416, 576, 416 }, "num_radio_groups" },
-	{ 18, 0, 0, 0, { 448, 608, 448 }, "changed_vmods" },
-	{ 18, 0, 0, 0, { 480, 640, 480 }, "changed_groups" },
-	{ 18, 0, 0, 0, { 512, 672, 512 }, "changed_indicators" },
-	{ 6, 0, 0, 0, { 544, 704, 544 }, "first_key" },
-	{ 6, 0, 0, 0, { 576, 736, 576 }, "num_keys" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 18, 0, 0, 0, { 224, 384, 224 }, "changed_groups" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "first_si" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "num_si" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "num_total_si" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "percent" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "pitch" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "duration" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "bell_class" },
-	{ 6, 0, 0, 0, { 352, 512, 352 }, "bell_id" },
-	{ 13, 0, 0, 0, { 384, 576, 384 }, "name" },
-	{ 13, 0, 0, 0, { 416, 640, 416 }, "window" },
-	{ 6, 0, 0, 0, { 448, 704, 448 }, "event_only" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 104, 0, 0, 0, { 224, 384, 224 }, "keycode" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "press" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "key_event_follows" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "group" },
-	{ 18, 0, 0, 0, { 352, 512, 352 }, "mods" },
-	{ 184, 0, 0, 0, { 384, 544, 384 }, "message" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "detail" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "keycode" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "sk_delay" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "debounce_delay" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "time" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "xkb_type" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "device" },
-	{ 18, 0, 0, 0, { 224, 384, 224 }, "reason" },
-	{ 18, 0, 0, 0, { 256, 416, 256 }, "supported" },
-	{ 18, 0, 0, 0, { 288, 448, 288 }, "unsupported" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "first_btn" },
-	{ 6, 0, 0, 0, { 352, 512, 352 }, "num_btns" },
-	{ 18, 0, 0, 0, { 384, 544, 384 }, "leds_defined" },
-	{ 18, 0, 0, 0, { 416, 576, 416 }, "led_state" },
-	{ 6, 0, 0, 0, { 448, 608, 448 }, "led_class" },
-	{ 6, 0, 0, 0, { 480, 640, 480 }, "led_id" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 174, 0, 0, 0, { 0, 0, 0 }, "any" },
-	{ 175, 0, 0, 0, { 0, 0, 0 }, "new_kbd" },
-	{ 176, 0, 0, 0, { 0, 0, 0 }, "map" },
-	{ 177, 0, 0, 0, { 0, 0, 0 }, "state" },
-	{ 178, 0, 0, 0, { 0, 0, 0 }, "ctrls" },
-	{ 179, 0, 0, 0, { 0, 0, 0 }, "indicators" },
-	{ 180, 0, 0, 0, { 0, 0, 0 }, "names" },
-	{ 181, 0, 0, 0, { 0, 0, 0 }, "compat" },
-	{ 182, 0, 0, 0, { 0, 0, 0 }, "bell" },
-	{ 183, 0, 0, 0, { 0, 0, 0 }, "message" },
-	{ 185, 0, 0, 0, { 0, 0, 0 }, "accessx" },
-	{ 186, 0, 0, 0, { 0, 0, 0 }, "device" },
-	{ 133, 0, 0, 0, { 0, 0, 0 }, "core" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 13, 0, 0, 0, { 160, 320, 160 }, "root" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "timestamp" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "config_timestamp" },
-	{ 36, 0, 0, 0, { 256, 512, 256 }, "size_index" },
-	{ 36, 0, 0, 0, { 272, 528, 272 }, "subpixel_order" },
-	{ 36, 0, 0, 0, { 288, 544, 288 }, "rotation" },
-	{ 6, 0, 0, 0, { 320, 576, 320 }, "width" },
-	{ 6, 0, 0, 0, { 352, 608, 352 }, "height" },
-	{ 6, 0, 0, 0, { 384, 640, 384 }, "mwidth" },
-	{ 6, 0, 0, 0, { 416, 672, 416 }, "mheight" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "subtype" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "subtype" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "output" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "crtc" },
-	{ 13, 0, 0, 0, { 256, 512, 256 }, "mode" },
-	{ 36, 0, 0, 0, { 288, 576, 288 }, "rotation" },
-	{ 36, 0, 0, 0, { 304, 592, 304 }, "connection" },
-	{ 36, 0, 0, 0, { 320, 608, 320 }, "subpixel_order" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "subtype" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "crtc" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "mode" },
-	{ 36, 0, 0, 0, { 256, 512, 256 }, "rotation" },
-	{ 6, 0, 0, 0, { 288, 544, 288 }, "x" },
-	{ 6, 0, 0, 0, { 320, 576, 320 }, "y" },
-	{ 18, 0, 0, 0, { 352, 608, 352 }, "width" },
-	{ 18, 0, 0, 0, { 384, 640, 384 }, "height" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "subtype" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "output" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "property" },
-	{ 13, 0, 0, 0, { 256, 512, 256 }, "timestamp" },
-	{ 6, 0, 0, 0, { 288, 576, 288 }, "state" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "subtype" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "provider" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "timestamp" },
-	{ 18, 0, 0, 0, { 256, 512, 256 }, "current_role" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "subtype" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "provider" },
-	{ 13, 0, 0, 0, { 224, 448, 224 }, "property" },
-	{ 13, 0, 0, 0, { 256, 512, 256 }, "timestamp" },
-	{ 6, 0, 0, 0, { 288, 576, 288 }, "state" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "subtype" },
-	{ 13, 0, 0, 0, { 192, 384, 192 }, "timestamp" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "sourceid" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "mask_len" },
-	{ 103, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, "mask" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "sourceid" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "num_buttons" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 128, 96 }, "labels" },
-	{ 198, 0, 0, 0, { 128, 192, 128 }, "state" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "sourceid" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "num_keycodes" },
-	{ 56, 0, 0, 0, { 96, 128, 96 }, "keycodes" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "sourceid" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "number" },
-	{ 13, 0, 0, 0, { 96, 128, 96 }, "label" },
-	{ 201, 0, 0, 0, { 128, 192, 128 }, "min" },
-	{ 201, 0, 0, 0, { 192, 256, 192 }, "max" },
-	{ 201, 0, 0, 0, { 256, 320, 256 }, "value" },
-	{ 6, 0, 0, 0, { 320, 384, 320 }, "resolution" },
-	{ 6, 0, 0, 0, { 352, 416, 352 }, "mode" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "sourceid" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "number" },
-	{ 6, 0, 0, 0, { 96, 96, 96 }, "scroll_type" },
-	{ 201, 0, 0, 0, { 128, 128, 128 }, "increment" },
-	{ 6, 0, 0, 0, { 192, 192, 192 }, "flags" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "sourceid" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "mode" },
-	{ 6, 0, 0, 0, { 96, 96, 96 }, "num_touches" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "sourceid" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "num_touches" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "deviceid" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "attachment" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "use" },
-	{ 6, 0, 0, 0, { 96, 96, 96 }, "enabled" },
-	{ 6, 0, 0, 0, { 128, 128, 128 }, "flags" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "flags" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "num_info" },
-	{ 206, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 448, 288 }, "info" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "reason" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "num_classes" },
-	{ 209, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 512, 352 }, "classes" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "mask_len" },
-	{ 103, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, "mask" },
-	{ 213, 0, 0, 0, { 64, 128, 64 }, "values" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "base" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "latched" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "locked" },
-	{ 6, 0, 0, 0, { 96, 96, 96 }, "effective" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "detail" },
-	{ 13, 0, 0, 0, { 320, 512, 320 }, "root" },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, "event" },
-	{ 13, 0, 0, 0, { 384, 640, 384 }, "child" },
-	{ 201, 0, 0, 0, { 416, 704, 416 }, "root_x" },
-	{ 201, 0, 0, 0, { 480, 768, 480 }, "root_y" },
-	{ 201, 0, 0, 0, { 544, 832, 544 }, "event_x" },
-	{ 201, 0, 0, 0, { 608, 896, 608 }, "event_y" },
-	{ 6, 0, 0, 0, { 672, 960, 672 }, "flags" },
-	{ 198, 0, 0, 0, { 704, 1024, 704 }, "buttons" },
-	{ 212, 0, 0, 0, { 768, 1152, 768 }, "valuators" },
-	{ 214, 0, 0, 0, { 864, 1344, 864 }, "mods" },
-	{ 214, 0, 0, 0, { 992, 1472, 992 }, "group" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "detail" },
-	{ 6, 0, 0, 0, { 320, 480, 320 }, "flags" },
-	{ 212, 0, 0, 0, { 352, 512, 352 }, "valuators" },
-	{ 213, 0, 0, 0, { 448, 704, 448 }, "raw_values" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "detail" },
-	{ 13, 0, 0, 0, { 320, 512, 320 }, "root" },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, "event" },
-	{ 13, 0, 0, 0, { 384, 640, 384 }, "child" },
-	{ 201, 0, 0, 0, { 416, 704, 416 }, "root_x" },
-	{ 201, 0, 0, 0, { 480, 768, 480 }, "root_y" },
-	{ 201, 0, 0, 0, { 544, 832, 544 }, "event_x" },
-	{ 201, 0, 0, 0, { 608, 896, 608 }, "event_y" },
-	{ 6, 0, 0, 0, { 672, 960, 672 }, "mode" },
-	{ 6, 0, 0, 0, { 704, 992, 704 }, "focus" },
-	{ 6, 0, 0, 0, { 736, 1024, 736 }, "same_screen" },
-	{ 198, 0, 0, 0, { 768, 1088, 768 }, "buttons" },
-	{ 214, 0, 0, 0, { 832, 1216, 832 }, "mods" },
-	{ 214, 0, 0, 0, { 960, 1344, 960 }, "group" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 13, 0, 0, 0, { 256, 448, 256 }, "property" },
-	{ 6, 0, 0, 0, { 288, 512, 288 }, "what" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 18, 0, 0, 0, { 288, 448, 288 }, "touchid" },
-	{ 13, 0, 0, 0, { 320, 512, 320 }, "root" },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, "event" },
-	{ 13, 0, 0, 0, { 384, 640, 384 }, "child" },
-	{ 6, 0, 0, 0, { 416, 704, 416 }, "flags" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 13, 0, 0, 0, { 288, 448, 288 }, "event" },
-	{ 13, 0, 0, 0, { 320, 512, 320 }, "root" },
-	{ 201, 0, 0, 0, { 352, 576, 352 }, "root_x" },
-	{ 201, 0, 0, 0, { 416, 640, 416 }, "root_y" },
-	{ 201, 0, 0, 0, { 480, 704, 480 }, "dx" },
-	{ 201, 0, 0, 0, { 544, 768, 544 }, "dy" },
-	{ 6, 0, 0, 0, { 608, 832, 608 }, "dtime" },
-	{ 6, 0, 0, 0, { 640, 864, 640 }, "flags" },
-	{ 13, 0, 0, 0, { 672, 896, 672 }, "barrier" },
-	{ 18, 0, 0, 0, { 704, 960, 704 }, "eventid" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "detail" },
-	{ 13, 0, 0, 0, { 320, 512, 320 }, "root" },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, "event" },
-	{ 13, 0, 0, 0, { 384, 640, 384 }, "child" },
-	{ 201, 0, 0, 0, { 416, 704, 416 }, "root_x" },
-	{ 201, 0, 0, 0, { 480, 768, 480 }, "root_y" },
-	{ 201, 0, 0, 0, { 544, 832, 544 }, "event_x" },
-	{ 201, 0, 0, 0, { 608, 896, 608 }, "event_y" },
-	{ 201, 0, 0, 0, { 672, 960, 672 }, "delta_x" },
-	{ 201, 0, 0, 0, { 736, 1024, 736 }, "delta_y" },
-	{ 201, 0, 0, 0, { 800, 1088, 800 }, "delta_unaccel_x" },
-	{ 201, 0, 0, 0, { 864, 1152, 864 }, "delta_unaccel_y" },
-	{ 201, 0, 0, 0, { 928, 1216, 928 }, "scale" },
-	{ 201, 0, 0, 0, { 992, 1280, 992 }, "delta_angle" },
-	{ 6, 0, 0, 0, { 1056, 1344, 1056 }, "flags" },
-	{ 214, 0, 0, 0, { 1088, 1376, 1088 }, "mods" },
-	{ 214, 0, 0, 0, { 1216, 1504, 1216 }, "group" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "extension" },
-	{ 6, 0, 0, 0, { 160, 288, 160 }, "evtype" },
-	{ 13, 0, 0, 0, { 192, 320, 192 }, "time" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "deviceid" },
-	{ 6, 0, 0, 0, { 256, 416, 256 }, "sourceid" },
-	{ 6, 0, 0, 0, { 288, 448, 288 }, "detail" },
-	{ 13, 0, 0, 0, { 320, 512, 320 }, "root" },
-	{ 13, 0, 0, 0, { 352, 576, 352 }, "event" },
-	{ 13, 0, 0, 0, { 384, 640, 384 }, "child" },
-	{ 201, 0, 0, 0, { 416, 704, 416 }, "root_x" },
-	{ 201, 0, 0, 0, { 480, 768, 480 }, "root_y" },
-	{ 201, 0, 0, 0, { 544, 832, 544 }, "event_x" },
-	{ 201, 0, 0, 0, { 608, 896, 608 }, "event_y" },
-	{ 201, 0, 0, 0, { 672, 960, 672 }, "delta_x" },
-	{ 201, 0, 0, 0, { 736, 1024, 736 }, "delta_y" },
-	{ 201, 0, 0, 0, { 800, 1088, 800 }, "delta_unaccel_x" },
-	{ 201, 0, 0, 0, { 864, 1152, 864 }, "delta_unaccel_y" },
-	{ 6, 0, 0, 0, { 928, 1216, 928 }, "flags" },
-	{ 214, 0, 0, 0, { 960, 1248, 960 }, "mods" },
-	{ 214, 0, 0, 0, { 1088, 1376, 1088 }, "group" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, "serial" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "send_event" },
-	{ 2, 0, 0, 0, { 96, 192, 96 }, "display" },
-	{ 13, 0, 0, 0, { 128, 256, 128 }, "window" },
-	{ 6, 0, 0, 0, { 160, 320, 160 }, "kind" },
-	{ 6, 0, 0, 0, { 192, 352, 192 }, "x" },
-	{ 6, 0, 0, 0, { 224, 384, 224 }, "y" },
-	{ 18, 0, 0, 0, { 256, 416, 256 }, "width" },
-	{ 18, 0, 0, 0, { 288, 448, 288 }, "height" },
-	{ 13, 0, 0, 0, { 320, 512, 320 }, "time" },
-	{ 6, 0, 0, 0, { 352, 576, 352 }, "shaped" },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 6505 },
+	{ 4, 0, 0, 0, { 32, 64, 32 }, 6512 },
+	{ 7, 0, 0, 0, { 64, 128, 64 }, 6517 },
+	{ 9, 0, 0, 0, { 96, 192, 96 }, 6530 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 6543 },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 6552 },
+	{ 6, 0, 0, 0, { 64, 96, 64 }, 6558 },
+	{ 6, 0, 0, 0, { 96, 128, 96 }, 6573 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 6543 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 6586 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 6595 },
+	{ 13, 0, 0, 0, { 96, 192, 96 }, 6601 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 6610 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 6621 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 6631 },
+	{ 6, 0, 0, 0, { 224, 416, 224 }, 6644 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 6552 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 6656 },
+	{ 27, 0, EMU_HL_FA_COUNT_FIELD, 1, { 64, 64, 64 }, 6665 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 6543 },
+	{ 2, 0, 0, 0, { 32, 64, 32 }, 6673 },
+	{ 13, 0, 0, 0, { 64, 128, 64 }, 6681 },
+	{ 6, 0, 0, 0, { 96, 192, 96 }, 6686 },
+	{ 6, 0, 0, 0, { 128, 224, 128 }, 6692 },
+	{ 6, 0, 0, 0, { 160, 256, 160 }, 6699 },
+	{ 6, 0, 0, 0, { 192, 288, 192 }, 6706 },
+	{ 6, 0, 0, 0, { 224, 320, 224 }, 6714 },
+	{ 25, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 384, 256 }, 6722 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 6729 },
+	{ 27, 0, 0, 0, { 320, 512, 320 }, 6740 },
+	{ 29, 0, 0, 0, { 352, 576, 352 }, 6752 },
+	{ 13, 0, 0, 0, { 384, 640, 384 }, 6763 },
+	{ 13, 0, 0, 0, { 416, 704, 416 }, 6768 },
+	{ 13, 0, 0, 0, { 448, 768, 448 }, 6780 },
+	{ 6, 0, 0, 0, { 480, 832, 480 }, 6792 },
+	{ 6, 0, 0, 0, { 512, 864, 512 }, 6801 },
+	{ 6, 0, 0, 0, { 544, 896, 544 }, 6810 },
+	{ 6, 0, 0, 0, { 576, 928, 576 }, 6824 },
+	{ 31, 0, 0, 0, { 608, 960, 608 }, 6836 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 6543 },
+	{ 11, 0, 0, 0, { 32, 64, 32 }, 6852 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 6861 },
+	{ 6, 0, 0, 0, { 96, 160, 96 }, 6864 },
+	{ 6, 0, 0, 0, { 128, 192, 128 }, 6873 },
+	{ 6, 0, 0, 0, { 160, 224, 160 }, 6893 },
+	{ 9, 0, 0, 0, { 192, 256, 192 }, 6913 },
+	{ 13, 0, 0, 0, { 224, 320, 224 }, 6920 },
+	{ 13, 0, 0, 0, { 256, 384, 256 }, 6929 },
+	{ 13, 0, 0, 0, { 288, 448, 288 }, 6938 },
+	{ 6, 0, 0, 0, { 320, 512, 320 }, 6947 },
+	{ 14, 0, 0, 0, { 352, 576, 352 }, 6956 },
+	{ 6, 0, 0, 0, { 384, 640, 384 }, 6971 },
+	{ 6, 0, 0, 0, { 416, 672, 416 }, 6982 },
+	{ 6, 0, 0, 0, { 448, 704, 448 }, 6994 },
+	{ 6, 0, 0, 0, { 480, 736, 480 }, 7005 },
+	{ 6, 0, 0, 0, { 512, 768, 512 }, 7022 },
+	{ 16, 0, 0, 0, { 544, 832, 544 }, 7031 },
+	{ 6, 0, 0, 0, { 576, 896, 576 }, 7045 },
+	{ 6, 0, 0, 0, { 608, 928, 608 }, 7054 },
+	{ 11, 0, 0, 0, { 640, 960, 640 }, 7062 },
+	{ 11, 0, 0, 0, { 672, 1024, 672 }, 7071 },
+	{ 6, 0, 0, 0, { 704, 1088, 704 }, 7081 },
+	{ 13, 0, 0, 0, { 736, 1152, 736 }, 7086 },
+	{ 13, 0, 0, 0, { 768, 1216, 768 }, 7104 },
+	{ 9, 0, 0, 0, { 800, 1280, 800 }, 7112 },
+	{ 9, 0, 0, 0, { 832, 1344, 832 }, 7122 },
+	{ 9, 0, 0, 0, { 864, 1408, 864 }, 7132 },
+	{ 9, 0, 0, 0, { 896, 1472, 896 }, 7142 },
+	{ 18, 0, 0, 0, { 928, 1536, 928 }, 7152 },
+	{ 19, 0, 0, 0, { 960, 1600, 960 }, 7169 },
+	{ 21, 0, 0, 0, { 992, 1664, 992 }, 7172 },
+	{ 9, 0, 0, 0, { 1024, 1728, 1024 }, 7182 },
+	{ 6, 0, 0, 0, { 1056, 1792, 1056 }, 7195 },
+	{ 6, 0, 0, 0, { 1088, 1824, 1088 }, 7210 },
+	{ 23, 0, EMU_HL_FA_COUNT_FIELD, 34, { 1120, 1856, 1120 }, 7219 },
+	{ 13, 0, 0, 0, { 1152, 1920, 1152 }, 7227 },
+	{ 13, 0, 0, 0, { 1184, 1984, 1184 }, 7241 },
+	{ 6, 0, 0, 0, { 1216, 2048, 1216 }, 7251 },
+	{ 6, 0, 0, 0, { 1248, 2080, 1248 }, 7263 },
+	{ 9, 0, 0, 0, { 1280, 2112, 1280 }, 7275 },
+	{ 9, 0, 0, 0, { 1312, 2176, 1312 }, 7285 },
+	{ 6, 0, 0, 0, { 1344, 2240, 1344 }, 7295 },
+	{ 9, 0, 0, 0, { 1376, 2304, 1376 }, 7305 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 7315 },
+	{ 35, 0, 0, 0, { 32, 64, 32 }, 7320 },
+	{ 35, 0, 0, 0, { 64, 128, 64 }, 7324 },
+	{ 35, 0, 0, 0, { 96, 192, 96 }, 7330 },
+	{ 13, 0, 0, 0, { 0, 0, 0 }, 7335 },
+	{ 18, 0, 0, 0, { 32, 64, 32 }, 6686 },
+	{ 18, 0, 0, 0, { 64, 96, 64 }, 6692 },
+	{ 13, 0, 0, 0, { 96, 128, 96 }, 7338 },
+	{ 18, 0, 0, 0, { 128, 192, 128 }, 7347 },
+	{ 18, 0, 0, 0, { 160, 224, 160 }, 7358 },
+	{ 18, 0, 0, 0, { 192, 256, 192 }, 7367 },
+	{ 18, 0, 0, 0, { 224, 288, 224 }, 7374 },
+	{ 18, 0, 0, 0, { 256, 320, 256 }, 7380 },
+	{ 18, 0, 0, 0, { 288, 352, 288 }, 7391 },
+	{ 18, 0, 0, 0, { 320, 384, 320 }, 7400 },
+	{ 9, 0, 0, 0, { 352, 448, 352 }, 7407 },
+	{ 18, 0, 0, 0, { 384, 512, 384 }, 7412 },
+	{ 13, 0, 0, 0, { 416, 576, 416 }, 7423 },
+	{ 13, 0, 0, 0, { 0, 0, 0 }, 7407 },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 7433 },
+	{ 6, 0, 0, 0, { 64, 96, 64 }, 7441 },
+	{ 6, 0, 0, 0, { 96, 128, 96 }, 7451 },
+	{ 6, 0, 0, 0, { 128, 160, 128 }, 7459 },
+	{ 6, 0, 0, 0, { 160, 192, 160 }, 7461 },
+	{ 6, 0, 0, 0, { 192, 224, 192 }, 6686 },
+	{ 6, 0, 0, 0, { 224, 256, 224 }, 6692 },
+	{ 6, 0, 0, 0, { 256, 288, 256 }, 6699 },
+	{ 6, 0, 0, 0, { 288, 320, 288 }, 6706 },
+	{ 45, 0, 0, 0, { 320, 384, 320 }, 7463 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 6686 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 6692 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 6699 },
+	{ 6, 0, 0, 0, { 96, 96, 96 }, 6706 },
+	{ 13, 0, 0, 0, { 0, 0, 0 }, 7471 },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 7459 },
+	{ 6, 0, 0, 0, { 64, 96, 64 }, 7461 },
+	{ 18, 0, 0, 0, { 96, 128, 96 }, 6686 },
+	{ 18, 0, 0, 0, { 128, 160, 128 }, 6692 },
+	{ 13, 0, 0, 0, { 160, 192, 160 }, 7481 },
+	{ 36, 0, 0, 0, { 192, 256, 192 }, 7486 },
+	{ 6, 0, 0, 0, { 224, 288, 224 }, 7451 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 320, 256 }, 7463 },
+	{ 36, 0, 0, 0, { 288, 384, 288 }, 7495 },
+	{ 6, 0, 0, 0, { 320, 416, 320 }, 7505 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 448, 352 }, 7515 },
+	{ 13, 0, 0, 0, { 0, 0, 0 }, 7471 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 7524 },
+	{ 9, 0, 0, 0, { 64, 128, 64 }, 7407 },
+	{ 6, 0, 0, 0, { 96, 192, 96 }, 7529 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 7537 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 7546 },
+	{ 36, 0, 0, 0, { 192, 384, 192 }, 7556 },
+	{ 36, 0, 0, 0, { 208, 400, 208 }, 7567 },
+	{ 6, 0, 0, 0, { 224, 416, 224 }, 7582 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 8, { 256, 448, 256 }, 7588 },
+	{ 6, 0, 0, 0, { 288, 512, 288 }, 7594 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 10, { 320, 576, 320 }, 7601 },
+	{ 6, 0, 0, 0, { 352, 640, 352 }, 7608 },
+	{ 6, 0, 0, 0, { 384, 672, 384 }, 7614 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 12, { 416, 704, 416 }, 7625 },
+	{ 13, 0, 0, 0, { 0, 0, 0 }, 7471 },
+	{ 18, 0, 0, 0, { 32, 64, 32 }, 7631 },
+	{ 18, 0, 0, 0, { 64, 96, 64 }, 7636 },
+	{ 18, 0, 0, 0, { 96, 128, 96 }, 6686 },
+	{ 18, 0, 0, 0, { 128, 160, 128 }, 6692 },
+	{ 18, 0, 0, 0, { 160, 192, 160 }, 7640 },
+	{ 18, 0, 0, 0, { 192, 224, 192 }, 7651 },
+	{ 18, 0, 0, 0, { 224, 256, 224 }, 7661 },
+	{ 18, 0, 0, 0, { 256, 288, 256 }, 7673 },
+	{ 6, 0, 0, 0, { 288, 320, 288 }, 7686 },
+	{ 6, 0, 0, 0, { 320, 352, 320 }, 7698 },
+	{ 6, 0, 0, 0, { 352, 384, 352 }, 7709 },
+	{ 6, 0, 0, 0, { 384, 416, 384 }, 7722 },
+	{ 18, 0, 0, 0, { 0, 0, 0 }, 7736 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 7749 },
+	{ 45, 0, 0, 0, { 64, 64, 64 }, 7588 },
+	{ 6, 0, 0, 0, { 96, 128, 96 }, 7756 },
+	{ 45, 0, 0, 0, { 128, 192, 128 }, 7463 },
+	{ 9, 0, 0, 0, { 160, 256, 160 }, 7407 },
+	{ 6, 0, 0, 0, { 192, 320, 192 }, 7765 },
+	{ 45, 0, 0, 0, { 224, 384, 224 }, 7786 },
+	{ 80, 0, 0, 0, { 256, 448, 256 }, 7807 },
+	{ 6, 0, 0, 0, { 288, 512, 288 }, 7529 },
+	{ 13, 0, 0, 0, { 0, 0, 0 }, 7471 },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 7829 },
+	{ 45, 0, 0, 0, { 64, 128, 64 }, 7840 },
+	{ 13, 0, 0, 0, { 0, 0, 0 }, 7471 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 7850 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 7582 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 192, 96 }, 7588 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 7451 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 4, { 160, 320, 160 }, 7463 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 7608 },
+	{ 38, 0, EMU_HL_FA_COUNT_FIELD, 6, { 224, 448, 224 }, 7625 },
+	{ 96, 0, 0, 0, { 0, 0, 0 }, 7866 },
+	{ 95, 0, 0, 0, { 0, 0, 0 }, 7873 },
+	{ 9, 0, 0, 0, { 288, 320, 288 }, 7890 },
+	{ 6, 0, 0, 0, { 320, 384, 320 }, 7904 },
+	{ 56, 0, 0, 0, { 352, 448, 352 }, 7919 },
+	{ 95, 0, 0, 0, { 384, 512, 384 }, 7933 },
+	{ 9, 0, 0, 0, { 672, 832, 672 }, 7950 },
+	{ 6, 0, 0, 0, { 704, 896, 704 }, 7964 },
+	{ 56, 0, 0, 0, { 736, 960, 736 }, 7979 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 7993 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 8001 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 8007 },
+	{ 6, 0, 0, 0, { 96, 96, 96 }, 8017 },
+	{ 62, 0, 0, 0, { 128, 128, 128 }, 8028 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 6681 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8065 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8075 },
+	{ 6, 0, 0, 0, { 256, 512, 256 }, 7459 },
+	{ 6, 0, 0, 0, { 288, 544, 288 }, 7461 },
+	{ 6, 0, 0, 0, { 320, 576, 320 }, 8080 },
+	{ 6, 0, 0, 0, { 352, 608, 352 }, 8087 },
+	{ 18, 0, 0, 0, { 384, 640, 384 }, 8094 },
+	{ 18, 0, 0, 0, { 416, 672, 416 }, 8100 },
+	{ 6, 0, 0, 0, { 448, 704, 448 }, 8108 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 6681 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8065 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8075 },
+	{ 6, 0, 0, 0, { 256, 512, 256 }, 7459 },
+	{ 6, 0, 0, 0, { 288, 544, 288 }, 7461 },
+	{ 6, 0, 0, 0, { 320, 576, 320 }, 8080 },
+	{ 6, 0, 0, 0, { 352, 608, 352 }, 8087 },
+	{ 18, 0, 0, 0, { 384, 640, 384 }, 8094 },
+	{ 18, 0, 0, 0, { 416, 672, 416 }, 8120 },
+	{ 6, 0, 0, 0, { 448, 704, 448 }, 8108 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 6681 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8065 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8075 },
+	{ 6, 0, 0, 0, { 256, 512, 256 }, 7459 },
+	{ 6, 0, 0, 0, { 288, 544, 288 }, 7461 },
+	{ 6, 0, 0, 0, { 320, 576, 320 }, 8080 },
+	{ 6, 0, 0, 0, { 352, 608, 352 }, 8087 },
+	{ 18, 0, 0, 0, { 384, 640, 384 }, 8094 },
+	{ 10, 0, 0, 0, { 416, 672, 416 }, 8127 },
+	{ 6, 0, 0, 0, { 448, 704, 448 }, 8108 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 6681 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8065 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8075 },
+	{ 6, 0, 0, 0, { 256, 512, 256 }, 7459 },
+	{ 6, 0, 0, 0, { 288, 544, 288 }, 7461 },
+	{ 6, 0, 0, 0, { 320, 576, 320 }, 8080 },
+	{ 6, 0, 0, 0, { 352, 608, 352 }, 8087 },
+	{ 6, 0, 0, 0, { 384, 640, 384 }, 7481 },
+	{ 6, 0, 0, 0, { 416, 672, 416 }, 8135 },
+	{ 6, 0, 0, 0, { 448, 704, 448 }, 8108 },
+	{ 6, 0, 0, 0, { 480, 736, 480 }, 8142 },
+	{ 18, 0, 0, 0, { 512, 768, 512 }, 8094 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 7481 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8135 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 7459 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 7461 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 6686 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 6692 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8148 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8154 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 7459 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 7461 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 6686 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 6692 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8148 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 8163 },
+	{ 6, 0, 0, 0, { 352, 512, 352 }, 8174 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8154 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8163 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8174 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8094 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8185 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 7459 },
+	{ 6, 0, 0, 0, { 224, 416, 224 }, 7461 },
+	{ 6, 0, 0, 0, { 256, 448, 256 }, 6686 },
+	{ 6, 0, 0, 0, { 288, 480, 288 }, 6692 },
+	{ 6, 0, 0, 0, { 320, 512, 320 }, 8192 },
+	{ 6, 0, 0, 0, { 352, 544, 352 }, 8205 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8223 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8223 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 8229 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8223 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 8205 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8185 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8223 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8185 },
+	{ 6, 0, 0, 0, { 224, 448, 224 }, 7459 },
+	{ 6, 0, 0, 0, { 256, 480, 256 }, 7461 },
+	{ 6, 0, 0, 0, { 288, 512, 288 }, 8205 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8223 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 7459 },
+	{ 6, 0, 0, 0, { 224, 416, 224 }, 7461 },
+	{ 6, 0, 0, 0, { 256, 448, 256 }, 6686 },
+	{ 6, 0, 0, 0, { 288, 480, 288 }, 6692 },
+	{ 6, 0, 0, 0, { 320, 512, 320 }, 8192 },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 8244 },
+	{ 6, 0, 0, 0, { 384, 640, 384 }, 8205 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8223 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 7459 },
+	{ 6, 0, 0, 0, { 224, 416, 224 }, 7461 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 6686 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 6692 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8185 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 7459 },
+	{ 6, 0, 0, 0, { 224, 416, 224 }, 7461 },
+	{ 6, 0, 0, 0, { 256, 448, 256 }, 6686 },
+	{ 6, 0, 0, 0, { 288, 480, 288 }, 6692 },
+	{ 6, 0, 0, 0, { 320, 512, 320 }, 8192 },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 8244 },
+	{ 6, 0, 0, 0, { 384, 640, 384 }, 8135 },
+	{ 13, 0, 0, 0, { 416, 704, 416 }, 8250 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8223 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 8261 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8185 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8058 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 8261 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8267 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 448, 224 }, 8094 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8272 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8282 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8288 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8272 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8298 },
+	{ 13, 0, 0, 0, { 256, 512, 256 }, 8305 },
+	{ 13, 0, 0, 0, { 288, 576, 288 }, 8075 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8288 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8272 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 8298 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8305 },
+	{ 13, 0, 0, 0, { 256, 512, 256 }, 8075 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8314 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 8323 },
+	{ 6, 0, 0, 0, { 224, 416, 224 }, 8094 },
+	{ 163, 0, 0, 0, { 0, 0, 0 }, 8327 },
+	{ 164, 0, 0, 0, { 0, 0, 0 }, 8329 },
+	{ 165, 0, 0, 0, { 0, 0, 0 }, 8331 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 8333 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 8346 },
+	{ 162, 0, 0, 0, { 224, 448, 224 }, 8353 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 7104 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8358 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 8148 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 2, 0, 0, 0, { 32, 64, 32 }, 6673 },
+	{ 13, 0, 0, 0, { 64, 128, 64 }, 8372 },
+	{ 13, 0, 0, 0, { 96, 192, 96 }, 8040 },
+	{ 104, 0, 0, 0, { 128, 256, 128 }, 8383 },
+	{ 104, 0, 0, 0, { 136, 264, 136 }, 8394 },
+	{ 104, 0, 0, 0, { 144, 272, 144 }, 8174 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 169, 0, 0, 0, { 160, 320, 160 }, 8407 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 18, 0, 0, 0, { 192, 320, 192 }, 8435 },
+	{ 172, 0, 0, 0, { 224, 384, 224 }, 8353 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 134, 0, 0, 0, { 0, 0, 0 }, 8442 },
+	{ 135, 0, 0, 0, { 0, 0, 0 }, 8447 },
+	{ 136, 0, 0, 0, { 0, 0, 0 }, 8452 },
+	{ 137, 0, 0, 0, { 0, 0, 0 }, 8460 },
+	{ 138, 0, 0, 0, { 0, 0, 0 }, 8468 },
+	{ 139, 0, 0, 0, { 0, 0, 0 }, 8478 },
+	{ 140, 0, 0, 0, { 0, 0, 0 }, 8485 },
+	{ 141, 0, 0, 0, { 0, 0, 0 }, 8493 },
+	{ 142, 0, 0, 0, { 0, 0, 0 }, 8509 },
+	{ 143, 0, 0, 0, { 0, 0, 0 }, 8519 },
+	{ 144, 0, 0, 0, { 0, 0, 0 }, 8531 },
+	{ 145, 0, 0, 0, { 0, 0, 0 }, 8545 },
+	{ 146, 0, 0, 0, { 0, 0, 0 }, 8560 },
+	{ 147, 0, 0, 0, { 0, 0, 0 }, 8567 },
+	{ 148, 0, 0, 0, { 0, 0, 0 }, 8572 },
+	{ 149, 0, 0, 0, { 0, 0, 0 }, 8584 },
+	{ 150, 0, 0, 0, { 0, 0, 0 }, 8594 },
+	{ 151, 0, 0, 0, { 0, 0, 0 }, 8605 },
+	{ 152, 0, 0, 0, { 0, 0, 0 }, 8614 },
+	{ 153, 0, 0, 0, { 0, 0, 0 }, 8629 },
+	{ 154, 0, 0, 0, { 0, 0, 0 }, 8647 },
+	{ 155, 0, 0, 0, { 0, 0, 0 }, 8658 },
+	{ 156, 0, 0, 0, { 0, 0, 0 }, 8676 },
+	{ 157, 0, 0, 0, { 0, 0, 0 }, 8686 },
+	{ 158, 0, 0, 0, { 0, 0, 0 }, 8702 },
+	{ 159, 0, 0, 0, { 0, 0, 0 }, 8720 },
+	{ 160, 0, 0, 0, { 0, 0, 0 }, 8731 },
+	{ 161, 0, 0, 0, { 0, 0, 0 }, 8741 },
+	{ 166, 0, 0, 0, { 0, 0, 0 }, 8749 },
+	{ 167, 0, 0, 0, { 0, 0, 0 }, 8758 },
+	{ 168, 0, 0, 0, { 0, 0, 0 }, 8765 },
+	{ 170, 0, 0, 0, { 0, 0, 0 }, 8773 },
+	{ 171, 0, 0, 0, { 0, 0, 0 }, 8782 },
+	{ 173, 0, 0, 0, { 0, 0, 0 }, 8790 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 18, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 8810 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 8821 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8834 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 8847 },
+	{ 6, 0, 0, 0, { 352, 512, 352 }, 8864 },
+	{ 18, 0, 0, 0, { 384, 544, 384 }, 8881 },
+	{ 10, 0, 0, 0, { 416, 576, 416 }, 8889 },
+	{ 10, 0, 0, 0, { 424, 584, 424 }, 8899 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 18, 0, 0, 0, { 224, 384, 224 }, 8881 },
+	{ 18, 0, 0, 0, { 256, 416, 256 }, 8909 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8915 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 8926 },
+	{ 104, 0, 0, 0, { 352, 512, 352 }, 8821 },
+	{ 104, 0, 0, 0, { 360, 520, 360 }, 8834 },
+	{ 104, 0, 0, 0, { 368, 528, 368 }, 8936 },
+	{ 104, 0, 0, 0, { 376, 536, 376 }, 8950 },
+	{ 104, 0, 0, 0, { 384, 544, 384 }, 8964 },
+	{ 104, 0, 0, 0, { 392, 552, 392 }, 8983 },
+	{ 104, 0, 0, 0, { 400, 560, 400 }, 9002 },
+	{ 104, 0, 0, 0, { 408, 568, 408 }, 9019 },
+	{ 6, 0, 0, 0, { 416, 576, 416 }, 9037 },
+	{ 6, 0, 0, 0, { 448, 608, 448 }, 9050 },
+	{ 6, 0, 0, 0, { 480, 640, 480 }, 9063 },
+	{ 6, 0, 0, 0, { 512, 672, 512 }, 9081 },
+	{ 6, 0, 0, 0, { 544, 704, 544 }, 9098 },
+	{ 6, 0, 0, 0, { 576, 736, 576 }, 9114 },
+	{ 18, 0, 0, 0, { 608, 768, 608 }, 9131 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 18, 0, 0, 0, { 224, 384, 224 }, 8881 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9137 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 9143 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9154 },
+	{ 6, 0, 0, 0, { 352, 512, 352 }, 9168 },
+	{ 18, 0, 0, 0, { 384, 544, 384 }, 9181 },
+	{ 18, 0, 0, 0, { 416, 576, 416 }, 9186 },
+	{ 18, 0, 0, 0, { 448, 608, 448 }, 9196 },
+	{ 18, 0, 0, 0, { 480, 640, 480 }, 9209 },
+	{ 6, 0, 0, 0, { 512, 672, 512 }, 9221 },
+	{ 104, 0, 0, 0, { 544, 704, 544 }, 9234 },
+	{ 104, 0, 0, 0, { 552, 712, 552 }, 9244 },
+	{ 104, 0, 0, 0, { 560, 720, 560 }, 9261 },
+	{ 104, 0, 0, 0, { 568, 728, 568 }, 9273 },
+	{ 6, 0, 0, 0, { 576, 736, 576 }, 9292 },
+	{ 104, 0, 0, 0, { 608, 768, 608 }, 8100 },
+	{ 10, 0, 0, 0, { 616, 776, 616 }, 9304 },
+	{ 10, 0, 0, 0, { 624, 784, 624 }, 8889 },
+	{ 10, 0, 0, 0, { 632, 792, 632 }, 8899 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 18, 0, 0, 0, { 224, 384, 224 }, 9315 },
+	{ 18, 0, 0, 0, { 256, 416, 256 }, 9329 },
+	{ 18, 0, 0, 0, { 288, 448, 288 }, 9343 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9364 },
+	{ 104, 0, 0, 0, { 352, 512, 352 }, 8100 },
+	{ 10, 0, 0, 0, { 360, 520, 360 }, 9304 },
+	{ 10, 0, 0, 0, { 368, 528, 368 }, 8889 },
+	{ 10, 0, 0, 0, { 376, 536, 376 }, 8899 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 18, 0, 0, 0, { 224, 384, 224 }, 8881 },
+	{ 18, 0, 0, 0, { 256, 416, 256 }, 8094 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 18, 0, 0, 0, { 224, 384, 224 }, 8881 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 8915 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8926 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9375 },
+	{ 6, 0, 0, 0, { 352, 512, 352 }, 9385 },
+	{ 6, 0, 0, 0, { 384, 544, 384 }, 9394 },
+	{ 6, 0, 0, 0, { 416, 576, 416 }, 9406 },
+	{ 18, 0, 0, 0, { 448, 608, 448 }, 9423 },
+	{ 18, 0, 0, 0, { 480, 640, 480 }, 9437 },
+	{ 18, 0, 0, 0, { 512, 672, 512 }, 9452 },
+	{ 6, 0, 0, 0, { 544, 704, 544 }, 9471 },
+	{ 6, 0, 0, 0, { 576, 736, 576 }, 9481 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 18, 0, 0, 0, { 224, 384, 224 }, 9437 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9490 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 9499 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9506 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9519 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9527 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 9533 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9542 },
+	{ 6, 0, 0, 0, { 352, 512, 352 }, 9553 },
+	{ 13, 0, 0, 0, { 384, 576, 384 }, 7407 },
+	{ 13, 0, 0, 0, { 416, 640, 416 }, 8058 },
+	{ 6, 0, 0, 0, { 448, 704, 448 }, 9561 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 104, 0, 0, 0, { 224, 384, 224 }, 8100 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9572 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 9578 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9137 },
+	{ 18, 0, 0, 0, { 352, 512, 352 }, 9181 },
+	{ 184, 0, 0, 0, { 384, 544, 384 }, 9596 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 8135 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 8100 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 9604 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9613 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8075 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 8794 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 8803 },
+	{ 18, 0, 0, 0, { 224, 384, 224 }, 9628 },
+	{ 18, 0, 0, 0, { 256, 416, 256 }, 9635 },
+	{ 18, 0, 0, 0, { 288, 448, 288 }, 9645 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 9657 },
+	{ 6, 0, 0, 0, { 352, 512, 352 }, 9667 },
+	{ 18, 0, 0, 0, { 384, 544, 384 }, 9676 },
+	{ 18, 0, 0, 0, { 416, 576, 416 }, 9689 },
+	{ 6, 0, 0, 0, { 448, 608, 448 }, 9699 },
+	{ 6, 0, 0, 0, { 480, 640, 480 }, 9709 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 174, 0, 0, 0, { 0, 0, 0 }, 9716 },
+	{ 175, 0, 0, 0, { 0, 0, 0 }, 9720 },
+	{ 176, 0, 0, 0, { 0, 0, 0 }, 9728 },
+	{ 177, 0, 0, 0, { 0, 0, 0 }, 8094 },
+	{ 178, 0, 0, 0, { 0, 0, 0 }, 9732 },
+	{ 179, 0, 0, 0, { 0, 0, 0 }, 9738 },
+	{ 180, 0, 0, 0, { 0, 0, 0 }, 9749 },
+	{ 181, 0, 0, 0, { 0, 0, 0 }, 9755 },
+	{ 182, 0, 0, 0, { 0, 0, 0 }, 9762 },
+	{ 183, 0, 0, 0, { 0, 0, 0 }, 9596 },
+	{ 185, 0, 0, 0, { 0, 0, 0 }, 9767 },
+	{ 186, 0, 0, 0, { 0, 0, 0 }, 8803 },
+	{ 133, 0, 0, 0, { 0, 0, 0 }, 9775 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 13, 0, 0, 0, { 160, 320, 160 }, 6681 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 7471 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 9780 },
+	{ 36, 0, 0, 0, { 256, 512, 256 }, 9797 },
+	{ 36, 0, 0, 0, { 272, 528, 272 }, 7567 },
+	{ 36, 0, 0, 0, { 288, 544, 288 }, 7486 },
+	{ 6, 0, 0, 0, { 320, 576, 320 }, 6686 },
+	{ 6, 0, 0, 0, { 352, 608, 352 }, 6692 },
+	{ 6, 0, 0, 0, { 384, 640, 384 }, 6699 },
+	{ 6, 0, 0, 0, { 416, 672, 416 }, 6706 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 9808 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 9808 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 9816 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 7524 },
+	{ 13, 0, 0, 0, { 256, 512, 256 }, 7481 },
+	{ 36, 0, 0, 0, { 288, 576, 288 }, 7486 },
+	{ 36, 0, 0, 0, { 304, 592, 304 }, 7556 },
+	{ 36, 0, 0, 0, { 320, 608, 320 }, 7567 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 9808 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 7524 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 7481 },
+	{ 36, 0, 0, 0, { 256, 512, 256 }, 7486 },
+	{ 6, 0, 0, 0, { 288, 544, 288 }, 7459 },
+	{ 6, 0, 0, 0, { 320, 576, 320 }, 7461 },
+	{ 18, 0, 0, 0, { 352, 608, 352 }, 6686 },
+	{ 18, 0, 0, 0, { 384, 640, 384 }, 6692 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 9808 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 9816 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8305 },
+	{ 13, 0, 0, 0, { 256, 512, 256 }, 7471 },
+	{ 6, 0, 0, 0, { 288, 576, 288 }, 8094 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 9808 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 9823 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 7471 },
+	{ 18, 0, 0, 0, { 256, 512, 256 }, 9832 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 9808 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 9823 },
+	{ 13, 0, 0, 0, { 224, 448, 224 }, 8305 },
+	{ 13, 0, 0, 0, { 256, 512, 256 }, 7471 },
+	{ 6, 0, 0, 0, { 288, 576, 288 }, 8094 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 9808 },
+	{ 13, 0, 0, 0, { 192, 384, 192 }, 7471 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9845 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 9854 },
+	{ 103, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 9863 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9845 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 9868 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 2, { 96, 128, 96 }, 9880 },
+	{ 198, 0, 0, 0, { 128, 192, 128 }, 8094 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9845 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 9887 },
+	{ 56, 0, 0, 0, { 96, 128, 96 }, 9900 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9845 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 6505 },
+	{ 13, 0, 0, 0, { 96, 128, 96 }, 9909 },
+	{ 201, 0, 0, 0, { 128, 192, 128 }, 9915 },
+	{ 201, 0, 0, 0, { 192, 256, 192 }, 9919 },
+	{ 201, 0, 0, 0, { 256, 320, 256 }, 9923 },
+	{ 6, 0, 0, 0, { 320, 384, 320 }, 9929 },
+	{ 6, 0, 0, 0, { 352, 416, 352 }, 7481 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9845 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 6505 },
+	{ 6, 0, 0, 0, { 96, 96, 96 }, 9940 },
+	{ 201, 0, 0, 0, { 128, 128, 128 }, 9952 },
+	{ 6, 0, 0, 0, { 192, 192, 192 }, 8909 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9845 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 7481 },
+	{ 6, 0, 0, 0, { 96, 96, 96 }, 9962 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9845 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 9962 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 9974 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 9983 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 9994 },
+	{ 6, 0, 0, 0, { 96, 96, 96 }, 9998 },
+	{ 6, 0, 0, 0, { 128, 128, 128 }, 8909 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 8909 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 10006 },
+	{ 206, 0, EMU_HL_FA_COUNT_FIELD, 8, { 288, 448, 288 }, 10015 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 9628 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 10020 },
+	{ 209, 0, EMU_HL_FA_COUNT_FIELD, 10, { 352, 512, 352 }, 10032 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 9854 },
+	{ 103, 0, EMU_HL_FA_COUNT_FIELD, 0, { 32, 64, 32 }, 9863 },
+	{ 213, 0, 0, 0, { 64, 128, 64 }, 8028 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 10040 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 10045 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 10053 },
+	{ 6, 0, 0, 0, { 96, 96, 96 }, 10060 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8135 },
+	{ 13, 0, 0, 0, { 320, 512, 320 }, 6681 },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 8223 },
+	{ 13, 0, 0, 0, { 384, 640, 384 }, 10070 },
+	{ 201, 0, 0, 0, { 416, 704, 416 }, 10076 },
+	{ 201, 0, 0, 0, { 480, 768, 480 }, 10083 },
+	{ 201, 0, 0, 0, { 544, 832, 544 }, 10090 },
+	{ 201, 0, 0, 0, { 608, 896, 608 }, 10098 },
+	{ 6, 0, 0, 0, { 672, 960, 672 }, 8909 },
+	{ 198, 0, 0, 0, { 704, 1024, 704 }, 10106 },
+	{ 212, 0, 0, 0, { 768, 1152, 768 }, 10114 },
+	{ 214, 0, 0, 0, { 864, 1344, 864 }, 9181 },
+	{ 214, 0, 0, 0, { 992, 1472, 992 }, 9137 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8135 },
+	{ 6, 0, 0, 0, { 320, 480, 320 }, 8909 },
+	{ 212, 0, 0, 0, { 352, 512, 352 }, 10114 },
+	{ 213, 0, 0, 0, { 448, 704, 448 }, 10124 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8135 },
+	{ 13, 0, 0, 0, { 320, 512, 320 }, 6681 },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 8223 },
+	{ 13, 0, 0, 0, { 384, 640, 384 }, 10070 },
+	{ 201, 0, 0, 0, { 416, 704, 416 }, 10076 },
+	{ 201, 0, 0, 0, { 480, 768, 480 }, 10083 },
+	{ 201, 0, 0, 0, { 544, 832, 544 }, 10090 },
+	{ 201, 0, 0, 0, { 608, 896, 608 }, 10098 },
+	{ 6, 0, 0, 0, { 672, 960, 672 }, 7481 },
+	{ 6, 0, 0, 0, { 704, 992, 704 }, 8142 },
+	{ 6, 0, 0, 0, { 736, 1024, 736 }, 8108 },
+	{ 198, 0, 0, 0, { 768, 1088, 768 }, 10106 },
+	{ 214, 0, 0, 0, { 832, 1216, 832 }, 9181 },
+	{ 214, 0, 0, 0, { 960, 1344, 960 }, 9137 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 13, 0, 0, 0, { 256, 448, 256 }, 8305 },
+	{ 6, 0, 0, 0, { 288, 512, 288 }, 10135 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 18, 0, 0, 0, { 288, 448, 288 }, 10140 },
+	{ 13, 0, 0, 0, { 320, 512, 320 }, 6681 },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 8223 },
+	{ 13, 0, 0, 0, { 384, 640, 384 }, 10070 },
+	{ 6, 0, 0, 0, { 416, 704, 416 }, 8909 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 13, 0, 0, 0, { 288, 448, 288 }, 8223 },
+	{ 13, 0, 0, 0, { 320, 512, 320 }, 6681 },
+	{ 201, 0, 0, 0, { 352, 576, 352 }, 10076 },
+	{ 201, 0, 0, 0, { 416, 640, 416 }, 10083 },
+	{ 201, 0, 0, 0, { 480, 704, 480 }, 10148 },
+	{ 201, 0, 0, 0, { 544, 768, 544 }, 10151 },
+	{ 6, 0, 0, 0, { 608, 832, 608 }, 10154 },
+	{ 6, 0, 0, 0, { 640, 864, 640 }, 8909 },
+	{ 13, 0, 0, 0, { 672, 896, 672 }, 10160 },
+	{ 18, 0, 0, 0, { 704, 960, 704 }, 10168 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8135 },
+	{ 13, 0, 0, 0, { 320, 512, 320 }, 6681 },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 8223 },
+	{ 13, 0, 0, 0, { 384, 640, 384 }, 10070 },
+	{ 201, 0, 0, 0, { 416, 704, 416 }, 10076 },
+	{ 201, 0, 0, 0, { 480, 768, 480 }, 10083 },
+	{ 201, 0, 0, 0, { 544, 832, 544 }, 10090 },
+	{ 201, 0, 0, 0, { 608, 896, 608 }, 10098 },
+	{ 201, 0, 0, 0, { 672, 960, 672 }, 10176 },
+	{ 201, 0, 0, 0, { 736, 1024, 736 }, 10184 },
+	{ 201, 0, 0, 0, { 800, 1088, 800 }, 10192 },
+	{ 201, 0, 0, 0, { 864, 1152, 864 }, 10208 },
+	{ 201, 0, 0, 0, { 928, 1216, 928 }, 10224 },
+	{ 201, 0, 0, 0, { 992, 1280, 992 }, 10230 },
+	{ 6, 0, 0, 0, { 1056, 1344, 1056 }, 8909 },
+	{ 214, 0, 0, 0, { 1088, 1376, 1088 }, 9181 },
+	{ 214, 0, 0, 0, { 1216, 1504, 1216 }, 9137 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 8418 },
+	{ 6, 0, 0, 0, { 160, 288, 160 }, 8428 },
+	{ 13, 0, 0, 0, { 192, 320, 192 }, 8075 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 9974 },
+	{ 6, 0, 0, 0, { 256, 416, 256 }, 9845 },
+	{ 6, 0, 0, 0, { 288, 448, 288 }, 8135 },
+	{ 13, 0, 0, 0, { 320, 512, 320 }, 6681 },
+	{ 13, 0, 0, 0, { 352, 576, 352 }, 8223 },
+	{ 13, 0, 0, 0, { 384, 640, 384 }, 10070 },
+	{ 201, 0, 0, 0, { 416, 704, 416 }, 10076 },
+	{ 201, 0, 0, 0, { 480, 768, 480 }, 10083 },
+	{ 201, 0, 0, 0, { 544, 832, 544 }, 10090 },
+	{ 201, 0, 0, 0, { 608, 896, 608 }, 10098 },
+	{ 201, 0, 0, 0, { 672, 960, 672 }, 10176 },
+	{ 201, 0, 0, 0, { 736, 1024, 736 }, 10184 },
+	{ 201, 0, 0, 0, { 800, 1088, 800 }, 10192 },
+	{ 201, 0, 0, 0, { 864, 1152, 864 }, 10208 },
+	{ 6, 0, 0, 0, { 928, 1216, 928 }, 8909 },
+	{ 214, 0, 0, 0, { 960, 1248, 960 }, 9181 },
+	{ 214, 0, 0, 0, { 1088, 1376, 1088 }, 9137 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8035 },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 8040 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 8047 },
+	{ 2, 0, 0, 0, { 96, 192, 96 }, 6673 },
+	{ 13, 0, 0, 0, { 128, 256, 128 }, 8058 },
+	{ 6, 0, 0, 0, { 160, 320, 160 }, 10242 },
+	{ 6, 0, 0, 0, { 192, 352, 192 }, 7459 },
+	{ 6, 0, 0, 0, { 224, 384, 224 }, 7461 },
+	{ 18, 0, 0, 0, { 256, 416, 256 }, 6686 },
+	{ 18, 0, 0, 0, { 288, 448, 288 }, 6692 },
+	{ 13, 0, 0, 0, { 320, 512, 320 }, 8075 },
+	{ 6, 0, 0, 0, { 352, 576, 352 }, 10247 },
 };
 
 static const uint16_t params[] = {
@@ -1299,119 +1987,119 @@ static const struct emu_hl_ann anns[] = {
 };
 
 static const struct emu_hl_named named[] = {
-	{ "XEvent", 133 },
-	{ "XIAnyClassInfo", 196 },
-	{ "XIBarrierEvent", 219 },
-	{ "XIButtonClassInfo", 197 },
-	{ "XIDeviceChangedEvent", 208 },
-	{ "XIDeviceEvent", 211 },
-	{ "XIEnterEvent", 216 },
-	{ "XIGestureClassInfo", 204 },
-	{ "XIGesturePinchEvent", 220 },
-	{ "XIGestureSwipeEvent", 221 },
-	{ "XIHierarchyEvent", 205 },
-	{ "XIKeyClassInfo", 199 },
-	{ "XIPropertyEvent", 217 },
-	{ "XIRawEvent", 215 },
-	{ "XIScrollClassInfo", 202 },
-	{ "XITouchClassInfo", 203 },
-	{ "XITouchOwnershipEvent", 218 },
-	{ "XIValuatorClassInfo", 200 },
-	{ "XRRCrtcChangeNotifyEvent", 191 },
-	{ "XRRNotifyEvent", 189 },
-	{ "XRROutputChangeNotifyEvent", 190 },
-	{ "XRROutputPropertyNotifyEvent", 192 },
-	{ "XRRProviderChangeNotifyEvent", 193 },
-	{ "XRRProviderPropertyNotifyEvent", 194 },
-	{ "XRRResourceChangeNotifyEvent", 195 },
-	{ "XRRScreenChangeNotifyEvent", 188 },
-	{ "XShapeEvent", 222 },
-	{ "XkbAccessXNotifyEvent", 185 },
-	{ "XkbActionMessageEvent", 183 },
-	{ "XkbAnyEvent", 174 },
-	{ "XkbBellNotifyEvent", 182 },
-	{ "XkbCompatMapNotifyEvent", 181 },
-	{ "XkbControlsNotifyEvent", 178 },
-	{ "XkbEvent", 187 },
-	{ "XkbExtensionDeviceNotifyEvent", 186 },
-	{ "XkbIndicatorNotifyEvent", 179 },
-	{ "XkbMapNotifyEvent", 176 },
-	{ "XkbNamesNotifyEvent", 180 },
-	{ "XkbNewKeyboardNotifyEvent", 175 },
-	{ "XkbStateNotifyEvent", 177 },
+	{ 10254, 133 },
+	{ 6071, 196 },
+	{ 6438, 219 },
+	{ 6086, 197 },
+	{ 6265, 208 },
+	{ 6321, 211 },
+	{ 6387, 216 },
+	{ 6195, 204 },
+	{ 6453, 220 },
+	{ 6473, 221 },
+	{ 6214, 205 },
+	{ 6118, 199 },
+	{ 6400, 217 },
+	{ 6376, 215 },
+	{ 6160, 202 },
+	{ 6178, 203 },
+	{ 6416, 218 },
+	{ 6133, 200 },
+	{ 5928, 191 },
+	{ 5886, 189 },
+	{ 5901, 190 },
+	{ 5953, 192 },
+	{ 5982, 193 },
+	{ 6011, 194 },
+	{ 6042, 195 },
+	{ 5859, 188 },
+	{ 6493, 222 },
+	{ 10261, 185 },
+	{ 10283, 183 },
+	{ 10305, 174 },
+	{ 10317, 182 },
+	{ 10336, 181 },
+	{ 10360, 178 },
+	{ 10383, 187 },
+	{ 10392, 186 },
+	{ 10422, 179 },
+	{ 10446, 176 },
+	{ 10464, 180 },
+	{ 10484, 175 },
+	{ 10510, 177 },
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "XRRAddOutputMode", 0, 0, 0 },
-	{ "XRRAllocGamma", 32, 0, 0 },
-	{ "XRRAllocModeInfo", 37, 0, 0 },
-	{ "XRRAllocateMonitor", 42, 0, 0 },
-	{ "XRRChangeOutputProperty", 46, 0, 0 },
-	{ "XRRChangeProviderProperty", 46, 0, 0 },
-	{ "XRRConfigCurrentConfiguration", 49, 0, 0 },
-	{ "XRRConfigCurrentRate", 52, 0, 0 },
-	{ "XRRConfigRates", 54, 0, 0 },
-	{ "XRRConfigRotations", 49, 0, 0 },
-	{ "XRRConfigSizes", 57, 0, 0 },
-	{ "XRRConfigTimes", 60, 0, 0 },
-	{ "XRRConfigureOutputProperty", 61, 0, 2 },
-	{ "XRRConfigureProviderProperty", 61, 2, 2 },
-	{ "XRRCreateMode", 63, 4, 0 },
-	{ "XRRDeleteMonitor", 0, 4, 0 },
-	{ "XRRDeleteOutputMode", 0, 4, 0 },
-	{ "XRRDeleteOutputProperty", 0, 4, 0 },
-	{ "XRRDeleteProviderProperty", 0, 4, 0 },
-	{ "XRRDestroyMode", 64, 4, 0 },
-	{ "XRRFreeCrtcInfo", 65, 4, 0 },
-	{ "XRRFreeGamma", 68, 4, 0 },
-	{ "XRRFreeModeInfo", 69, 4, 0 },
-	{ "XRRFreeMonitors", 70, 4, 0 },
-	{ "XRRFreeOutputInfo", 71, 4, 0 },
-	{ "XRRFreePanning", 74, 4, 0 },
-	{ "XRRFreeProviderInfo", 77, 4, 0 },
-	{ "XRRFreeProviderResources", 81, 4, 0 },
-	{ "XRRFreeScreenConfigInfo", 84, 4, 0 },
-	{ "XRRFreeScreenResources", 85, 4, 0 },
-	{ "XRRGetCrtcGamma", 88, 4, 0 },
-	{ "XRRGetCrtcGammaSize", 89, 4, 0 },
-	{ "XRRGetCrtcInfo", 90, 4, 0 },
-	{ "XRRGetCrtcTransform", 91, 4, 0 },
-	{ "XRRGetMonitors", 98, 4, 0 },
-	{ "XRRGetOutputInfo", 99, 4, 0 },
-	{ "XRRGetOutputPrimary", 100, 4, 0 },
-	{ "XRRGetOutputProperty", 101, 4, 0 },
-	{ "XRRGetPanning", 105, 4, 0 },
-	{ "XRRGetProviderInfo", 106, 4, 0 },
-	{ "XRRGetProviderProperty", 101, 4, 0 },
-	{ "XRRGetProviderResources", 107, 4, 0 },
-	{ "XRRGetScreenInfo", 108, 4, 0 },
-	{ "XRRGetScreenResources", 109, 4, 0 },
-	{ "XRRGetScreenResourcesCurrent", 109, 4, 0 },
-	{ "XRRGetScreenSizeRange", 110, 4, 0 },
-	{ "XRRListOutputProperties", 111, 4, 1 },
-	{ "XRRListProviderProperties", 111, 5, 0 },
-	{ "XRRQueryExtension", 112, 5, 0 },
-	{ "XRRQueryOutputProperty", 113, 5, 0 },
-	{ "XRRQueryProviderProperty", 113, 5, 0 },
-	{ "XRRQueryVersion", 112, 5, 0 },
-	{ "XRRRates", 116, 5, 0 },
-	{ "XRRRootToScreen", 89, 5, 0 },
-	{ "XRRRotations", 117, 5, 0 },
-	{ "XRRSelectInput", 118, 5, 0 },
-	{ "XRRSetCrtcConfig", 119, 5, 2 },
-	{ "XRRSetCrtcGamma", 120, 7, 0 },
-	{ "XRRSetCrtcTransform", 121, 7, 3 },
-	{ "XRRSetMonitor", 123, 10, 0 },
-	{ "XRRSetOutputPrimary", 0, 10, 0 },
-	{ "XRRSetPanning", 124, 10, 0 },
-	{ "XRRSetProviderOffloadSink", 125, 10, 0 },
-	{ "XRRSetProviderOutputSource", 125, 10, 0 },
-	{ "XRRSetScreenConfig", 126, 10, 0 },
-	{ "XRRSetScreenConfigAndRate", 127, 10, 0 },
-	{ "XRRSetScreenSize", 128, 10, 0 },
-	{ "XRRSizes", 129, 10, 0 },
-	{ "XRRTimes", 130, 10, 0 },
-	{ "XRRUpdateConfiguration", 131, 10, 1 },
+	{ 10530, 0, 0, 0 },
+	{ 10547, 32, 0, 0 },
+	{ 10561, 37, 0, 0 },
+	{ 10578, 42, 0, 0 },
+	{ 10597, 46, 0, 0 },
+	{ 10621, 46, 0, 0 },
+	{ 10647, 49, 0, 0 },
+	{ 10677, 52, 0, 0 },
+	{ 10698, 54, 0, 0 },
+	{ 10713, 49, 0, 0 },
+	{ 10732, 57, 0, 0 },
+	{ 10747, 60, 0, 0 },
+	{ 10762, 61, 0, 2 },
+	{ 10789, 61, 2, 2 },
+	{ 10818, 63, 4, 0 },
+	{ 10832, 0, 4, 0 },
+	{ 10849, 0, 4, 0 },
+	{ 10869, 0, 4, 0 },
+	{ 10893, 0, 4, 0 },
+	{ 10919, 64, 4, 0 },
+	{ 10934, 65, 4, 0 },
+	{ 10950, 68, 4, 0 },
+	{ 10963, 69, 4, 0 },
+	{ 10979, 70, 4, 0 },
+	{ 10995, 71, 4, 0 },
+	{ 11013, 74, 4, 0 },
+	{ 11028, 77, 4, 0 },
+	{ 11048, 81, 4, 0 },
+	{ 11073, 84, 4, 0 },
+	{ 11097, 85, 4, 0 },
+	{ 11120, 88, 4, 0 },
+	{ 11136, 89, 4, 0 },
+	{ 11156, 90, 4, 0 },
+	{ 11171, 91, 4, 0 },
+	{ 11191, 98, 4, 0 },
+	{ 11206, 99, 4, 0 },
+	{ 11223, 100, 4, 0 },
+	{ 11243, 101, 4, 0 },
+	{ 11264, 105, 4, 0 },
+	{ 11278, 106, 4, 0 },
+	{ 11297, 101, 4, 0 },
+	{ 11320, 107, 4, 0 },
+	{ 11344, 108, 4, 0 },
+	{ 11361, 109, 4, 0 },
+	{ 11383, 109, 4, 0 },
+	{ 11412, 110, 4, 0 },
+	{ 11434, 111, 4, 1 },
+	{ 11458, 111, 5, 0 },
+	{ 11484, 112, 5, 0 },
+	{ 11502, 113, 5, 0 },
+	{ 11525, 113, 5, 0 },
+	{ 11550, 112, 5, 0 },
+	{ 11566, 116, 5, 0 },
+	{ 11575, 89, 5, 0 },
+	{ 11591, 117, 5, 0 },
+	{ 11604, 118, 5, 0 },
+	{ 11619, 119, 5, 2 },
+	{ 11636, 120, 7, 0 },
+	{ 11652, 121, 7, 3 },
+	{ 11672, 123, 10, 0 },
+	{ 11686, 0, 10, 0 },
+	{ 11706, 124, 10, 0 },
+	{ 11720, 125, 10, 0 },
+	{ 11746, 125, 10, 0 },
+	{ 11773, 126, 10, 0 },
+	{ 11792, 127, 10, 0 },
+	{ 11818, 128, 10, 0 },
+	{ 11835, 129, 10, 0 },
+	{ 11844, 130, 10, 0 },
+	{ 11853, 131, 10, 1 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -1552,6 +2240,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 
 const struct emu_hl_library emu_hl_lib_XRandR = {
 	"XRandR", "libXrandr.so.2",
+	strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

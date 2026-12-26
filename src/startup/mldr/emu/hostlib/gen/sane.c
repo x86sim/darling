@@ -3,58 +3,126 @@
 
 #include "../../emu_hostlib.h"
 
+static const char strings[] =
+	"int (void)" "\0"
+	"int" "\0"
+	"void (int)" "\0"
+	"void" "\0"
+	"void (void)" "\0"
+	"int (int, const char *, DarlingSANEOption *)" "\0"
+	"const char *" "\0"
+	"const char" "\0"
+	"DarlingSANEOption *" "\0"
+	"DarlingSANEOption" "\0"
+	"int[64]" "\0"
+	"int (int, char *, char *, char *, unsigned int)" "\0"
+	"char *" "\0"
+	"char" "\0"
+	"unsigned int" "\0"
+	"int (int *)" "\0"
+	"int *" "\0"
+	"int (int, DarlingSANEParameters *)" "\0"
+	"DarlingSANEParameters *" "\0"
+	"DarlingSANEParameters" "\0"
+	"int (int, int, char *, unsigned int)" "\0"
+	"int (int, int, int *)" "\0"
+	"int (const char *, int *)" "\0"
+	"int (int, int, int, char *, unsigned int)" "\0"
+	"int (int, unsigned char *, int, int *)" "\0"
+	"unsigned char *" "\0"
+	"unsigned char" "\0"
+	"int (int, int, const char *, int *)" "\0"
+	"int (int, int, int, int *)" "\0"
+	"int (int)" "\0"
+	"void (int, char *, unsigned int)" "\0"
+	"index" "\0"
+	"type" "\0"
+	"unit" "\0"
+	"size" "\0"
+	"cap" "\0"
+	"constraint" "\0"
+	"min" "\0"
+	"max" "\0"
+	"quant" "\0"
+	"word_count" "\0"
+	"words" "\0"
+	"format" "\0"
+	"last_frame" "\0"
+	"bytes_per_line" "\0"
+	"pixels_per_line" "\0"
+	"lines" "\0"
+	"depth" "\0"
+	"darling_sane_available" "\0"
+	"darling_sane_cancel" "\0"
+	"darling_sane_close" "\0"
+	"darling_sane_exit" "\0"
+	"darling_sane_find_option" "\0"
+	"darling_sane_get_device" "\0"
+	"darling_sane_get_devices" "\0"
+	"darling_sane_get_parameters" "\0"
+	"darling_sane_get_string" "\0"
+	"darling_sane_get_value" "\0"
+	"darling_sane_init" "\0"
+	"darling_sane_open" "\0"
+	"darling_sane_option_string" "\0"
+	"darling_sane_read" "\0"
+	"darling_sane_set_string" "\0"
+	"darling_sane_set_value" "\0"
+	"darling_sane_start" "\0"
+	"darling_sane_strstatus" "\0";
+
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "int (void)" },
-	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 2 */ { EMU_HL_FUNCTION, 0, 3, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (int)" },
-	/* 3 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 4 */ { EMU_HL_FUNCTION, 0, 3, 1, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void (void)" },
-	/* 5 */ { EMU_HL_FUNCTION, 0, 1, 1, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, const char *, DarlingSANEOption *)" },
-	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "DarlingSANEOption *" },
-	/* 9 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 0, 11, { 296, 296, 296 }, { 4, 4, 4 }, "DarlingSANEOption" },
-	/* 10 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 1, 0, 64, { 256, 256, 256 }, { 4, 4, 4 }, "int[64]" },
-	/* 11 */ { EMU_HL_FUNCTION, 0, 1, 4, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, char *, char *, char *, unsigned int)" },
-	/* 12 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 13 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 14 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 15 */ { EMU_HL_FUNCTION, 0, 1, 9, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (int *)" },
-	/* 16 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 17 */ { EMU_HL_FUNCTION, 0, 1, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, DarlingSANEParameters *)" },
-	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "DarlingSANEParameters *" },
-	/* 19 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 11, 6, { 24, 24, 24 }, { 4, 4, 4 }, "DarlingSANEParameters" },
-	/* 20 */ { EMU_HL_FUNCTION, 0, 1, 12, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, int, char *, unsigned int)" },
-	/* 21 */ { EMU_HL_FUNCTION, 0, 1, 16, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, int, int *)" },
-	/* 22 */ { EMU_HL_FUNCTION, 0, 1, 19, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (const char *, int *)" },
-	/* 23 */ { EMU_HL_FUNCTION, 0, 1, 21, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, int, int, char *, unsigned int)" },
-	/* 24 */ { EMU_HL_FUNCTION, 0, 1, 26, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, unsigned char *, int, int *)" },
-	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char *" },
-	/* 26 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "unsigned char" },
-	/* 27 */ { EMU_HL_FUNCTION, 0, 1, 30, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, int, const char *, int *)" },
-	/* 28 */ { EMU_HL_FUNCTION, 0, 1, 34, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, int, int, int *)" },
-	/* 29 */ { EMU_HL_FUNCTION, 0, 1, 38, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (int)" },
-	/* 30 */ { EMU_HL_FUNCTION, 0, 3, 39, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, char *, unsigned int)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
+	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11 },
+	/* 2 */ { EMU_HL_FUNCTION, 0, 3, 0, 1, { 0, 0, 0 }, { 0, 0, 0 }, 15 },
+	/* 3 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 26 },
+	/* 4 */ { EMU_HL_FUNCTION, 0, 3, 1, 0, { 0, 0, 0 }, { 0, 0, 0 }, 31 },
+	/* 5 */ { EMU_HL_FUNCTION, 0, 1, 1, 3, { 0, 0, 0 }, { 0, 0, 0 }, 43 },
+	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 88 },
+	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 101 },
+	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 112 },
+	/* 9 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 0, 11, { 296, 296, 296 }, { 4, 4, 4 }, 132 },
+	/* 10 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 1, 0, 64, { 256, 256, 256 }, { 4, 4, 4 }, 150 },
+	/* 11 */ { EMU_HL_FUNCTION, 0, 1, 4, 5, { 0, 0, 0 }, { 0, 0, 0 }, 158 },
+	/* 12 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 206 },
+	/* 13 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 213 },
+	/* 14 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 218 },
+	/* 15 */ { EMU_HL_FUNCTION, 0, 1, 9, 1, { 0, 0, 0 }, { 0, 0, 0 }, 231 },
+	/* 16 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 243 },
+	/* 17 */ { EMU_HL_FUNCTION, 0, 1, 10, 2, { 0, 0, 0 }, { 0, 0, 0 }, 249 },
+	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 284 },
+	/* 19 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 11, 6, { 24, 24, 24 }, { 4, 4, 4 }, 308 },
+	/* 20 */ { EMU_HL_FUNCTION, 0, 1, 12, 4, { 0, 0, 0 }, { 0, 0, 0 }, 330 },
+	/* 21 */ { EMU_HL_FUNCTION, 0, 1, 16, 3, { 0, 0, 0 }, { 0, 0, 0 }, 367 },
+	/* 22 */ { EMU_HL_FUNCTION, 0, 1, 19, 2, { 0, 0, 0 }, { 0, 0, 0 }, 389 },
+	/* 23 */ { EMU_HL_FUNCTION, 0, 1, 21, 5, { 0, 0, 0 }, { 0, 0, 0 }, 415 },
+	/* 24 */ { EMU_HL_FUNCTION, 0, 1, 26, 4, { 0, 0, 0 }, { 0, 0, 0 }, 457 },
+	/* 25 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 496 },
+	/* 26 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 512 },
+	/* 27 */ { EMU_HL_FUNCTION, 0, 1, 30, 4, { 0, 0, 0 }, { 0, 0, 0 }, 526 },
+	/* 28 */ { EMU_HL_FUNCTION, 0, 1, 34, 4, { 0, 0, 0 }, { 0, 0, 0 }, 562 },
+	/* 29 */ { EMU_HL_FUNCTION, 0, 1, 38, 1, { 0, 0, 0 }, { 0, 0, 0 }, 589 },
+	/* 30 */ { EMU_HL_FUNCTION, 0, 3, 39, 3, { 0, 0, 0 }, { 0, 0, 0 }, 599 },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "index" },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, "type" },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, "unit" },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, "size" },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, "cap" },
-	{ 1, 0, 0, 0, { 160, 160, 160 }, "constraint" },
-	{ 1, 0, 0, 0, { 192, 192, 192 }, "min" },
-	{ 1, 0, 0, 0, { 224, 224, 224 }, "max" },
-	{ 1, 0, 0, 0, { 256, 256, 256 }, "quant" },
-	{ 1, 0, 0, 0, { 288, 288, 288 }, "word_count" },
-	{ 10, 0, 0, 0, { 320, 320, 320 }, "words" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "format" },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, "last_frame" },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, "bytes_per_line" },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, "pixels_per_line" },
-	{ 1, 0, 0, 0, { 128, 128, 128 }, "lines" },
-	{ 1, 0, 0, 0, { 160, 160, 160 }, "depth" },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 632 },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 638 },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 643 },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 648 },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 653 },
+	{ 1, 0, 0, 0, { 160, 160, 160 }, 657 },
+	{ 1, 0, 0, 0, { 192, 192, 192 }, 668 },
+	{ 1, 0, 0, 0, { 224, 224, 224 }, 672 },
+	{ 1, 0, 0, 0, { 256, 256, 256 }, 676 },
+	{ 1, 0, 0, 0, { 288, 288, 288 }, 682 },
+	{ 10, 0, 0, 0, { 320, 320, 320 }, 693 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 699 },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 706 },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 717 },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 732 },
+	{ 1, 0, 0, 0, { 128, 128, 128 }, 748 },
+	{ 1, 0, 0, 0, { 160, 160, 160 }, 754 },
 };
 
 static const uint16_t params[] = {
@@ -96,28 +164,29 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "darling_sane_available", 0, 0, 0 },
-	{ "darling_sane_cancel", 2, 0, 0 },
-	{ "darling_sane_close", 2, 0, 0 },
-	{ "darling_sane_exit", 4, 0, 0 },
-	{ "darling_sane_find_option", 5, 0, 2 },
-	{ "darling_sane_get_device", 11, 2, 6 },
-	{ "darling_sane_get_devices", 15, 8, 1 },
-	{ "darling_sane_get_parameters", 17, 9, 1 },
-	{ "darling_sane_get_string", 20, 10, 2 },
-	{ "darling_sane_get_value", 21, 12, 1 },
-	{ "darling_sane_init", 0, 13, 0 },
-	{ "darling_sane_open", 22, 13, 2 },
-	{ "darling_sane_option_string", 23, 15, 2 },
-	{ "darling_sane_read", 24, 17, 3 },
-	{ "darling_sane_set_string", 27, 20, 2 },
-	{ "darling_sane_set_value", 28, 22, 1 },
-	{ "darling_sane_start", 29, 23, 0 },
-	{ "darling_sane_strstatus", 30, 23, 2 },
+	{ 760, 0, 0, 0 },
+	{ 783, 2, 0, 0 },
+	{ 803, 2, 0, 0 },
+	{ 822, 4, 0, 0 },
+	{ 840, 5, 0, 2 },
+	{ 865, 11, 2, 6 },
+	{ 889, 15, 8, 1 },
+	{ 914, 17, 9, 1 },
+	{ 942, 20, 10, 2 },
+	{ 966, 21, 12, 1 },
+	{ 989, 0, 13, 0 },
+	{ 1007, 22, 13, 2 },
+	{ 1025, 23, 15, 2 },
+	{ 1052, 24, 17, 3 },
+	{ 1070, 27, 20, 2 },
+	{ 1094, 28, 22, 1 },
+	{ 1117, 29, 23, 0 },
+	{ 1136, 30, 23, 2 },
 };
 
 const struct emu_hl_library emu_hl_lib_sane = {
 	"sane", "libdarling-sane.so",
+	strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),
