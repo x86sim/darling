@@ -80,13 +80,13 @@ static const struct emu_hl_type types[NTYPES] = {
 };
 
 static const struct emu_hl_field fields[FL_END] = {
-	[FL_PAIR] = { .type = I64, .offset_bits = {0, 0}, .name = "a" }, { .type = I64, .offset_bits = {0, 64}, .name = "b" },
-	[FL_VEC3] = { .type = DOUBLE, .offset_bits = {0, 0}, .name = "x" }, { .type = DOUBLE, .offset_bits = {0, 64}, .name = "y" },
-	{ .type = DOUBLE, .offset_bits = {0, 128}, .name = "z" },
-	[FL_BIG] = { .type = ARR5, .offset_bits = {0, 0}, .name = "v" },
-	[FL_MIXED] = { .type = I32, .offset_bits = {0, 0}, .name = "i" }, { .type = FLOAT, .offset_bits = {0, 32}, .name = "f" },
-	[FL_OPS] = { .type = OP_PTR, .offset_bits = {0, 0}, .name = "op" }, { .type = I64, .offset_bits = {0, 64}, .name = "bias" },
-	[FL_SPAN] = { .type = I64, .offset_bits = {0, 0}, .name = "start" }, { .type = I64, .offset_bits = {0, 64}, .name = "length" },
+	[FL_PAIR] = { .type = I64, .offset_bits = {0, 0}, .name = EMU_HL_NAME("a") }, { .type = I64, .offset_bits = {0, 64}, .name = EMU_HL_NAME("b") },
+	[FL_VEC3] = { .type = DOUBLE, .offset_bits = {0, 0}, .name = EMU_HL_NAME("x") }, { .type = DOUBLE, .offset_bits = {0, 64}, .name = EMU_HL_NAME("y") },
+	{ .type = DOUBLE, .offset_bits = {0, 128}, .name = EMU_HL_NAME("z") },
+	[FL_BIG] = { .type = ARR5, .offset_bits = {0, 0}, .name = EMU_HL_NAME("v") },
+	[FL_MIXED] = { .type = I32, .offset_bits = {0, 0}, .name = EMU_HL_NAME("i") }, { .type = FLOAT, .offset_bits = {0, 32}, .name = EMU_HL_NAME("f") },
+	[FL_OPS] = { .type = OP_PTR, .offset_bits = {0, 0}, .name = EMU_HL_NAME("op") }, { .type = I64, .offset_bits = {0, 64}, .name = EMU_HL_NAME("bias") },
+	[FL_SPAN] = { .type = I64, .offset_bits = {0, 0}, .name = EMU_HL_NAME("start") }, { .type = I64, .offset_bits = {0, 64}, .name = EMU_HL_NAME("length") },
 };
 
 static const uint32_t guest_field_offsets[FL_END] = { 0, 64, 0, 64, 128, 0, 0, 32, 0, 64, 0, 64 };
@@ -118,16 +118,16 @@ static const struct emu_hl_ann annotations[] = {
 };
 
 static const struct emu_hl_func functions[] = {
-	{ .name = "mixed_args", .type = FUNCTION },
-	{ .name = "greeting", .type = GREETING, .ann_first = 0, .ann_count = 1 },
-	{ .name = "pair_value", .type = F_PAIR_VALUE }, { .name = "pair_make", .type = F_PAIR_MAKE },
-	{ .name = "vec3_scale", .type = F_VEC3_SCALE }, { .name = "big_sum", .type = F_BIG_SUM },
-	{ .name = "big_make", .type = F_BIG_MAKE }, { .name = "mixed_value", .type = F_MIXED_VALUE },
-	{ .name = "apply", .type = F_APPLY }, { .name = "hand_over", .type = F_HAND_OVER },
-	{ .name = "use_ops", .type = F_USE_OPS }, { .name = "span_end", .type = F_SPAN_END },
-	{ .name = "span_grow", .type = F_SPAN_GROW },
-	{ .name = "sum_list", .type = F_SUM_LIST, .ann_first = 1, .ann_count = 1 },
-	{ .name = "format_text", .type = F_FORMAT, .ann_first = 2, .ann_count = 1 },
+	{ .name = EMU_HL_NAME("mixed_args"), .type = FUNCTION },
+	{ .name = EMU_HL_NAME("greeting"), .type = GREETING, .ann_first = 0, .ann_count = 1 },
+	{ .name = EMU_HL_NAME("pair_value"), .type = F_PAIR_VALUE }, { .name = EMU_HL_NAME("pair_make"), .type = F_PAIR_MAKE },
+	{ .name = EMU_HL_NAME("vec3_scale"), .type = F_VEC3_SCALE }, { .name = EMU_HL_NAME("big_sum"), .type = F_BIG_SUM },
+	{ .name = EMU_HL_NAME("big_make"), .type = F_BIG_MAKE }, { .name = EMU_HL_NAME("mixed_value"), .type = F_MIXED_VALUE },
+	{ .name = EMU_HL_NAME("apply"), .type = F_APPLY }, { .name = EMU_HL_NAME("hand_over"), .type = F_HAND_OVER },
+	{ .name = EMU_HL_NAME("use_ops"), .type = F_USE_OPS }, { .name = EMU_HL_NAME("span_end"), .type = F_SPAN_END },
+	{ .name = EMU_HL_NAME("span_grow"), .type = F_SPAN_GROW },
+	{ .name = EMU_HL_NAME("sum_list"), .type = F_SUM_LIST, .ann_first = 1, .ann_count = 1 },
+	{ .name = EMU_HL_NAME("format_text"), .type = F_FORMAT, .ann_first = 2, .ann_count = 1 },
 };
 #define NFUNCS (sizeof(functions) / sizeof(functions[0]))
 
@@ -147,7 +147,7 @@ const size_t emu_hl_library_count = 1;
 const struct emu_hl_func* emu_hl_find(const char* name, const struct emu_hl_library** out)
 {
 	for (size_t i = 0; i < NFUNCS; ++i) {
-		if (strcmp(name, functions[i].name) == 0) {
+		if (strcmp(name, emu_hl_str(&library, functions[i].name)) == 0) {
 			*out = &library;
 			return &functions[i];
 		}

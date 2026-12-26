@@ -3,946 +3,1988 @@
 
 #include "../../emu_hostlib.h"
 
+static const char strings[] =
+	"unsigned int (struct FTC_CMapCacheRec_ *, void *, int, unsigned int)" "\0"
+	"unsigned int" "\0"
+	"struct FTC_CMapCacheRec_ *" "\0"
+	"struct FTC_CMapCacheRec_" "\0"
+	"void *" "\0"
+	"void" "\0"
+	"int" "\0"
+	"int (struct FTC_ManagerRec_ *, struct FTC_CMapCacheRec_ **)" "\0"
+	"struct FTC_ManagerRec_ *" "\0"
+	"struct FTC_ManagerRec_" "\0"
+	"struct FTC_CMapCacheRec_ **" "\0"
+	"int (struct FTC_ImageCacheRec_ *, struct FTC_ImageTypeRec_ *, unsigned int, struct FT_GlyphRec_ **, struct FTC_NodeRec_ **)" "\0"
+	"struct FTC_ImageCacheRec_ *" "\0"
+	"struct FTC_ImageCacheRec_" "\0"
+	"struct FTC_ImageTypeRec_ *" "\0"
+	"struct FTC_ImageTypeRec_" "\0"
+	"struct FT_GlyphRec_ **" "\0"
+	"struct FT_GlyphRec_ *" "\0"
+	"struct FT_GlyphRec_" "\0"
+	"struct FT_LibraryRec_ *" "\0"
+	"struct FT_LibraryRec_" "\0"
+	"const struct FT_Glyph_Class_ *" "\0"
+	"const struct FT_Glyph_Class_" "\0"
+	"enum FT_Glyph_Format_" "\0"
+	"struct FT_Vector_" "\0"
+	"long" "\0"
+	"struct FTC_NodeRec_ **" "\0"
+	"struct FTC_NodeRec_ *" "\0"
+	"struct FTC_NodeRec_" "\0"
+	"int (struct FTC_ImageCacheRec_ *, struct FTC_ScalerRec_ *, unsigned long, unsigned int, struct FT_GlyphRec_ **, struct FTC_NodeRec_ **)" "\0"
+	"struct FTC_ScalerRec_ *" "\0"
+	"struct FTC_ScalerRec_" "\0"
+	"unsigned long" "\0"
+	"int (struct FTC_ManagerRec_ *, struct FTC_ImageCacheRec_ **)" "\0"
+	"struct FTC_ImageCacheRec_ **" "\0"
+	"void (struct FTC_ManagerRec_ *)" "\0"
+	"int (struct FTC_ManagerRec_ *, void *, struct FT_FaceRec_ **)" "\0"
+	"struct FT_FaceRec_ **" "\0"
+	"struct FT_FaceRec_ *" "\0"
+	"struct FT_FaceRec_" "\0"
+	"char *" "\0"
+	"char" "\0"
+	"struct FT_Bitmap_Size_ *" "\0"
+	"struct FT_Bitmap_Size_" "\0"
+	"short" "\0"
+	"struct FT_CharMapRec_ **" "\0"
+	"struct FT_CharMapRec_ *" "\0"
+	"struct FT_CharMapRec_" "\0"
+	"enum FT_Encoding_" "\0"
+	"unsigned short" "\0"
+	"struct FT_Generic_" "\0"
+	"void (*)(void *)" "\0"
+	"void (void *)" "\0"
+	"struct FT_BBox_" "\0"
+	"struct FT_GlyphSlotRec_ *" "\0"
+	"struct FT_GlyphSlotRec_" "\0"
+	"struct FT_Glyph_Metrics_" "\0"
+	"struct FT_Bitmap_" "\0"
+	"unsigned char *" "\0"
+	"unsigned char" "\0"
+	"struct FT_Outline_" "\0"
+	"struct FT_Vector_ *" "\0"
+	"unsigned short *" "\0"
+	"struct FT_SubGlyphRec_ *" "\0"
+	"struct FT_SubGlyphRec_" "\0"
+	"struct FT_Slot_InternalRec_ *" "\0"
+	"struct FT_Slot_InternalRec_" "\0"
+	"struct FT_SizeRec_ *" "\0"
+	"struct FT_SizeRec_" "\0"
+	"struct FT_Size_Metrics_" "\0"
+	"struct FT_Size_InternalRec_ *" "\0"
+	"struct FT_Size_InternalRec_" "\0"
+	"struct FT_DriverRec_ *" "\0"
+	"struct FT_DriverRec_" "\0"
+	"struct FT_MemoryRec_ *" "\0"
+	"struct FT_MemoryRec_" "\0"
+	"void *(*)(struct FT_MemoryRec_ *, long)" "\0"
+	"void *(struct FT_MemoryRec_ *, long)" "\0"
+	"void (*)(struct FT_MemoryRec_ *, void *)" "\0"
+	"void (struct FT_MemoryRec_ *, void *)" "\0"
+	"void *(*)(struct FT_MemoryRec_ *, long, long, void *)" "\0"
+	"void *(struct FT_MemoryRec_ *, long, long, void *)" "\0"
+	"struct FT_StreamRec_ *" "\0"
+	"struct FT_StreamRec_" "\0"
+	"union FT_StreamDesc_" "\0"
+	"unsigned long (*)(struct FT_StreamRec_ *, unsigned long, unsigned char *, unsigned long)" "\0"
+	"unsigned long (struct FT_StreamRec_ *, unsigned long, unsigned char *, unsigned long)" "\0"
+	"void (*)(struct FT_StreamRec_ *)" "\0"
+	"void (struct FT_StreamRec_ *)" "\0"
+	"struct FT_ListRec_" "\0"
+	"struct FT_ListNodeRec_ *" "\0"
+	"struct FT_ListNodeRec_" "\0"
+	"struct FT_Face_InternalRec_ *" "\0"
+	"struct FT_Face_InternalRec_" "\0"
+	"int (struct FTC_ManagerRec_ *, struct FTC_ScalerRec_ *, struct FT_SizeRec_ **)" "\0"
+	"struct FT_SizeRec_ **" "\0"
+	"int (struct FT_LibraryRec_ *, unsigned int, unsigned int, unsigned long, int (*)(void *, struct FT_LibraryRec_ *, void *, struct FT_FaceRec_ **), void *, struct FTC_ManagerRec_ **)" "\0"
+	"int (*)(void *, struct FT_LibraryRec_ *, void *, struct FT_FaceRec_ **)" "\0"
+	"int (void *, struct FT_LibraryRec_ *, void *, struct FT_FaceRec_ **)" "\0"
+	"struct FTC_ManagerRec_ **" "\0"
+	"void (struct FTC_ManagerRec_ *, void *)" "\0"
+	"void (struct FTC_NodeRec_ *, struct FTC_ManagerRec_ *)" "\0"
+	"int (struct FTC_SBitCacheRec_ *, struct FTC_ImageTypeRec_ *, unsigned int, struct FTC_SBitRec_ **, struct FTC_NodeRec_ **)" "\0"
+	"struct FTC_SBitCacheRec_ *" "\0"
+	"struct FTC_SBitCacheRec_" "\0"
+	"struct FTC_SBitRec_ **" "\0"
+	"struct FTC_SBitRec_ *" "\0"
+	"struct FTC_SBitRec_" "\0"
+	"signed char" "\0"
+	"int (struct FTC_SBitCacheRec_ *, struct FTC_ScalerRec_ *, unsigned long, unsigned int, struct FTC_SBitRec_ **, struct FTC_NodeRec_ **)" "\0"
+	"int (struct FTC_ManagerRec_ *, struct FTC_SBitCacheRec_ **)" "\0"
+	"struct FTC_SBitCacheRec_ **" "\0"
+	"int (struct FT_SizeRec_ *)" "\0"
+	"void (struct FT_LibraryRec_ *)" "\0"
+	"int (struct FT_LibraryRec_ *, const struct FT_Module_Class_ *)" "\0"
+	"const struct FT_Module_Class_ *" "\0"
+	"const struct FT_Module_Class_" "\0"
+	"const char *" "\0"
+	"const char" "\0"
+	"const void *" "\0"
+	"const void" "\0"
+	"int (*)(struct FT_ModuleRec_ *)" "\0"
+	"int (struct FT_ModuleRec_ *)" "\0"
+	"struct FT_ModuleRec_ *" "\0"
+	"struct FT_ModuleRec_" "\0"
+	"void (*)(struct FT_ModuleRec_ *)" "\0"
+	"void (struct FT_ModuleRec_ *)" "\0"
+	"void *(*)(struct FT_ModuleRec_ *, const char *)" "\0"
+	"void *(struct FT_ModuleRec_ *, const char *)" "\0"
+	"long (long, long)" "\0"
+	"int (struct FT_FaceRec_ *, const char *)" "\0"
+	"int (struct FT_FaceRec_ *, const struct FT_Open_Args_ *)" "\0"
+	"const struct FT_Open_Args_ *" "\0"
+	"const struct FT_Open_Args_" "\0"
+	"const unsigned char *" "\0"
+	"const unsigned char" "\0"
+	"struct FT_Parameter_ *" "\0"
+	"struct FT_Parameter_" "\0"
+	"int (struct FT_LibraryRec_ *, const struct FT_Bitmap_ *, struct FT_Vector_, struct FT_Bitmap_ *, struct FT_Vector_ *, struct FT_Color_)" "\0"
+	"const struct FT_Bitmap_ *" "\0"
+	"struct FT_Bitmap_ *" "\0"
+	"struct FT_Color_" "\0"
+	"int (struct FT_LibraryRec_ *, const struct FT_Bitmap_ *, struct FT_Bitmap_ *, int)" "\0"
+	"int (struct FT_LibraryRec_ *, const struct FT_Bitmap_ *, struct FT_Bitmap_ *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_Bitmap_ *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_Bitmap_ *, long, long)" "\0"
+	"void (struct FT_Bitmap_ *)" "\0"
+	"long (long)" "\0"
+	"void (struct FT_FaceRec_ *, const unsigned char *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, const unsigned char **)" "\0"
+	"const unsigned char **" "\0"
+	"int (struct FT_FaceRec_ *)" "\0"
+	"int (struct FT_LibraryRec_ *)" "\0"
+	"void (struct FT_GlyphRec_ *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_MM_Var_ *)" "\0"
+	"struct FT_MM_Var_ *" "\0"
+	"struct FT_MM_Var_" "\0"
+	"struct FT_Var_Axis_ *" "\0"
+	"struct FT_Var_Axis_" "\0"
+	"struct FT_Var_Named_Style_ *" "\0"
+	"struct FT_Var_Named_Style_" "\0"
+	"long *" "\0"
+	"const char *(int)" "\0"
+	"unsigned char (struct FT_FaceRec_ *)" "\0"
+	"unsigned int (struct FT_FaceRec_ *, unsigned long, unsigned long)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned long, unsigned long)" "\0"
+	"unsigned int *(struct FT_FaceRec_ *, unsigned long)" "\0"
+	"unsigned int *" "\0"
+	"unsigned int *(struct FT_FaceRec_ *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, struct FT_Parameter_ *)" "\0"
+	"unsigned char (struct FT_FaceRec_ *, unsigned char)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, int, long *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, unsigned int, int, long *)" "\0"
+	"int (struct FT_FaceRec_ *, const char **, const char **)" "\0"
+	"const char **" "\0"
+	"int (struct FT_FaceRec_ *, const char *, struct BDF_PropertyRec_ *)" "\0"
+	"struct BDF_PropertyRec_ *" "\0"
+	"struct BDF_PropertyRec_" "\0"
+	"enum BDF_PropertyType_" "\0"
+	"union BDF_PropertyRec_::(unnamed at /usr/include/freetype2/freetype/ftbdf.h:121:5)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, unsigned int *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned char *)" "\0"
+	"int (struct FT_FaceRec_ *, const char **, const char **, int *)" "\0"
+	"int *" "\0"
+	"long (struct FT_CharMapRec_ *)" "\0"
+	"unsigned long (struct FT_CharMapRec_ *)" "\0"
+	"unsigned int (struct FT_FaceRec_ *, unsigned long)" "\0"
+	"int (struct FT_CharMapRec_ *)" "\0"
+	"unsigned char (struct FT_FaceRec_ *, unsigned int, struct FT_ClipBox_ *)" "\0"
+	"struct FT_ClipBox_ *" "\0"
+	"struct FT_ClipBox_" "\0"
+	"unsigned char (struct FT_FaceRec_ *, unsigned int, unsigned int *, unsigned int *, struct FT_LayerIterator_ *)" "\0"
+	"struct FT_LayerIterator_ *" "\0"
+	"struct FT_LayerIterator_" "\0"
+	"unsigned char (struct FT_FaceRec_ *, unsigned int, enum FT_Color_Root_Transform_, struct FT_Opaque_Paint_ *)" "\0"
+	"enum FT_Color_Root_Transform_" "\0"
+	"struct FT_Opaque_Paint_ *" "\0"
+	"struct FT_Opaque_Paint_" "\0"
+	"unsigned char (struct FT_FaceRec_ *, struct FT_ColorStop_ *, struct FT_ColorStopIterator_ *)" "\0"
+	"struct FT_ColorStop_ *" "\0"
+	"struct FT_ColorStop_" "\0"
+	"struct FT_ColorIndex_" "\0"
+	"struct FT_ColorStopIterator_ *" "\0"
+	"struct FT_ColorStopIterator_" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int *)" "\0"
+	"unsigned short (struct FT_FaceRec_ *)" "\0"
+	"unsigned long (struct FT_FaceRec_ *, unsigned int *)" "\0"
+	"const char *(struct FT_FaceRec_ *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int)" "\0"
+	"int (struct FT_GlyphSlotRec_ *, struct FT_GlyphRec_ **)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, void *, unsigned int)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, unsigned int, unsigned int, struct FT_Vector_ *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, long *)" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_MM_Var_ **)" "\0"
+	"struct FT_MM_Var_ **" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int *, long *)" "\0"
+	"struct FT_ModuleRec_ *(struct FT_LibraryRec_ *, const char *)" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_Multi_Master_ *)" "\0"
+	"struct FT_Multi_Master_ *" "\0"
+	"struct FT_Multi_Master_" "\0"
+	"struct FT_MM_Axis_[4]" "\0"
+	"struct FT_MM_Axis_" "\0"
+	"unsigned int (struct FT_FaceRec_ *, const char *)" "\0"
+	"unsigned long (struct FT_FaceRec_ *, unsigned long, unsigned int *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, unsigned int, struct FT_Vector_ *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int *, unsigned int *, long *, long *)" "\0"
+	"int (struct FT_FaceRec_ *, struct PS_FontInfoRec_ *)" "\0"
+	"struct PS_FontInfoRec_ *" "\0"
+	"struct PS_FontInfoRec_" "\0"
+	"int (struct FT_FaceRec_ *, struct PS_PrivateRec_ *)" "\0"
+	"struct PS_PrivateRec_ *" "\0"
+	"struct PS_PrivateRec_" "\0"
+	"short[14]" "\0"
+	"short[10]" "\0"
+	"unsigned short[1]" "\0"
+	"short[13]" "\0"
+	"short[2]" "\0"
+	"long (struct FT_FaceRec_ *, enum PS_Dict_Keys_, unsigned int, void *, long)" "\0"
+	"enum PS_Dict_Keys_" "\0"
+	"unsigned char (struct FT_FaceRec_ *, struct FT_Opaque_Paint_, struct FT_COLR_Paint_ *)" "\0"
+	"struct FT_COLR_Paint_ *" "\0"
+	"struct FT_COLR_Paint_" "\0"
+	"enum FT_PaintFormat_" "\0"
+	"union FT_COLR_Paint_::(unnamed at /usr/include/freetype2/freetype/ftcolor.h:1322:5)" "\0"
+	"struct FT_PaintColrLayers_" "\0"
+	"struct FT_PaintGlyph_" "\0"
+	"struct FT_PaintSolid_" "\0"
+	"struct FT_PaintLinearGradient_" "\0"
+	"struct FT_ColorLine_" "\0"
+	"enum FT_PaintExtend_" "\0"
+	"struct FT_PaintRadialGradient_" "\0"
+	"struct FT_PaintSweepGradient_" "\0"
+	"struct FT_PaintTransform_" "\0"
+	"struct FT_Affine_23_" "\0"
+	"struct FT_PaintTranslate_" "\0"
+	"struct FT_PaintScale_" "\0"
+	"struct FT_PaintRotate_" "\0"
+	"struct FT_PaintSkew_" "\0"
+	"struct FT_PaintComposite_" "\0"
+	"enum FT_Composite_Mode_" "\0"
+	"struct FT_PaintColrGlyph_" "\0"
+	"unsigned char (struct FT_FaceRec_ *, struct FT_LayerIterator_ *, struct FT_Opaque_Paint_ *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, struct FT_SfntLangTag_ *)" "\0"
+	"struct FT_SfntLangTag_ *" "\0"
+	"struct FT_SfntLangTag_" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, struct FT_SfntName_ *)" "\0"
+	"struct FT_SfntName_ *" "\0"
+	"struct FT_SfntName_" "\0"
+	"unsigned int (struct FT_FaceRec_ *)" "\0"
+	"void *(struct FT_FaceRec_ *, enum FT_Sfnt_Tag_)" "\0"
+	"enum FT_Sfnt_Tag_" "\0"
+	"int (struct FT_GlyphSlotRec_ *, unsigned int, int *, unsigned int *, int *, int *, struct FT_Matrix_ *)" "\0"
+	"struct FT_Matrix_ *" "\0"
+	"struct FT_Matrix_" "\0"
+	"int (struct FT_FaceRec_ *, long, int, long *)" "\0"
+	"void (struct FT_FaceRec_ *, struct FT_Matrix_ *, struct FT_Vector_ *)" "\0"
+	"enum FT_TrueTypeEngineType_ (struct FT_LibraryRec_ *)" "\0"
+	"enum FT_TrueTypeEngineType_" "\0"
+	"int (struct FT_MM_Var_ *, unsigned int, unsigned int *)" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_WinFNT_HeaderRec_ *)" "\0"
+	"struct FT_WinFNT_HeaderRec_ *" "\0"
+	"struct FT_WinFNT_HeaderRec_" "\0"
+	"unsigned char[60]" "\0"
+	"unsigned long[4]" "\0"
+	"void (struct FT_GlyphSlotRec_ *, long, long)" "\0"
+	"void (struct FT_GlyphSlotRec_ *)" "\0"
+	"int (struct FT_GlyphSlotRec_ *)" "\0"
+	"int (struct FT_GlyphRec_ *, struct FT_GlyphRec_ **)" "\0"
+	"void (struct FT_GlyphRec_ *, unsigned int, struct FT_BBox_ *)" "\0"
+	"struct FT_BBox_ *" "\0"
+	"int (struct FT_GlyphRec_ **, struct FT_StrokerRec_ *, unsigned char)" "\0"
+	"struct FT_StrokerRec_ *" "\0"
+	"struct FT_StrokerRec_" "\0"
+	"int (struct FT_GlyphRec_ **, struct FT_StrokerRec_ *, unsigned char, unsigned char)" "\0"
+	"int (struct FT_GlyphRec_ **, enum FT_Render_Mode_, const struct FT_Vector_ *, unsigned char)" "\0"
+	"enum FT_Render_Mode_" "\0"
+	"const struct FT_Vector_ *" "\0"
+	"int (struct FT_GlyphRec_ *, const struct FT_Matrix_ *, const struct FT_Vector_ *)" "\0"
+	"const struct FT_Matrix_ *" "\0"
+	"int (struct FT_MemoryRec_ *, unsigned char *, unsigned long *, const unsigned char *, unsigned long)" "\0"
+	"unsigned long *" "\0"
+	"int (struct FT_LibraryRec_ **)" "\0"
+	"struct FT_LibraryRec_ **" "\0"
+	"int (struct FT_LibraryRec_ *, enum FT_LcdFilter_)" "\0"
+	"enum FT_LcdFilter_" "\0"
+	"int (struct FT_LibraryRec_ *, unsigned char *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_Vector_ *)" "\0"
+	"void (struct FT_LibraryRec_ *, int *, int *, int *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned long, int)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, int)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned long, long, unsigned char *, unsigned long *)" "\0"
+	"int (struct FT_Matrix_ *)" "\0"
+	"void (const struct FT_Matrix_ *, struct FT_Matrix_ *)" "\0"
+	"long (long, long, long)" "\0"
+	"int (struct FT_LibraryRec_ *, const char *, long, struct FT_FaceRec_ **)" "\0"
+	"int (struct FT_LibraryRec_ *, enum FT_Glyph_Format_, struct FT_GlyphRec_ **)" "\0"
+	"int (struct FT_MemoryRec_ *, struct FT_LibraryRec_ **)" "\0"
+	"int (struct FT_LibraryRec_ *, const unsigned char *, long, long, struct FT_FaceRec_ **)" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_SizeRec_ **)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, const unsigned char **, const unsigned char **, const unsigned char **, const unsigned char **, const unsigned char **)" "\0"
+	"int (struct FT_LibraryRec_ *, const struct FT_Open_Args_ *, long, struct FT_FaceRec_ **)" "\0"
+	"int (struct FT_Outline_ *)" "\0"
+	"struct FT_Outline_ *" "\0"
+	"int (const struct FT_Outline_ *, struct FT_Outline_ *)" "\0"
+	"const struct FT_Outline_ *" "\0"
+	"int (struct FT_Outline_ *, const struct FT_Outline_Funcs_ *, void *)" "\0"
+	"const struct FT_Outline_Funcs_ *" "\0"
+	"const struct FT_Outline_Funcs_" "\0"
+	"int (*)(const struct FT_Vector_ *, void *)" "\0"
+	"int (const struct FT_Vector_ *, void *)" "\0"
+	"int (*)(const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" "\0"
+	"int (const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" "\0"
+	"int (*)(const struct FT_Vector_ *, const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" "\0"
+	"int (const struct FT_Vector_ *, const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_Outline_ *)" "\0"
+	"int (struct FT_Outline_ *, long)" "\0"
+	"int (struct FT_Outline_ *, long, long)" "\0"
+	"enum FT_StrokerBorder_ (struct FT_Outline_ *)" "\0"
+	"enum FT_StrokerBorder_" "\0"
+	"int (struct FT_Outline_ *, struct FT_BBox_ *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_Outline_ *, const struct FT_Bitmap_ *)" "\0"
+	"void (const struct FT_Outline_ *, struct FT_BBox_ *)" "\0"
+	"enum FT_Orientation_ (struct FT_Outline_ *)" "\0"
+	"enum FT_Orientation_" "\0"
+	"int (struct FT_LibraryRec_ *, unsigned int, int, struct FT_Outline_ *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_Outline_ *, struct FT_Raster_Params_ *)" "\0"
+	"struct FT_Raster_Params_ *" "\0"
+	"struct FT_Raster_Params_" "\0"
+	"void (*)(int, int, const struct FT_Span_ *, void *)" "\0"
+	"void (int, int, const struct FT_Span_ *, void *)" "\0"
+	"const struct FT_Span_ *" "\0"
+	"const struct FT_Span_" "\0"
+	"int (*)(int, int, void *)" "\0"
+	"int (int, int, void *)" "\0"
+	"void (*)(int, int, void *)" "\0"
+	"void (int, int, void *)" "\0"
+	"void (struct FT_Outline_ *)" "\0"
+	"void (const struct FT_Outline_ *, const struct FT_Matrix_ *)" "\0"
+	"void (const struct FT_Outline_ *, long, long)" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_Palette_Data_ *)" "\0"
+	"struct FT_Palette_Data_ *" "\0"
+	"struct FT_Palette_Data_" "\0"
+	"const unsigned short *" "\0"
+	"const unsigned short" "\0"
+	"int (struct FT_FaceRec_ *, unsigned short, struct FT_Color_ **)" "\0"
+	"struct FT_Color_ **" "\0"
+	"struct FT_Color_ *" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_Color_)" "\0"
+	"int (struct FT_LibraryRec_ *, const char *, const char *, void *)" "\0"
+	"int (struct FT_LibraryRec_ *, const char *, const char *, const void *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_ModuleRec_ *)" "\0"
+	"int (struct FT_GlyphSlotRec_ *, enum FT_Render_Mode_)" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_Size_RequestRec_ *)" "\0"
+	"struct FT_Size_RequestRec_ *" "\0"
+	"struct FT_Size_RequestRec_" "\0"
+	"enum FT_Size_Request_Type_" "\0"
+	"int (struct FT_FaceRec_ *, enum FT_Encoding_)" "\0"
+	"int (struct FT_FaceRec_ *, int)" "\0"
+	"int (struct FT_FaceRec_ *, long, long, unsigned int, unsigned int)" "\0"
+	"int (struct FT_FaceRec_ *, struct FT_CharMapRec_ *)" "\0"
+	"void (struct FT_LibraryRec_ *, unsigned int, int (*)(void *))" "\0"
+	"int (*)(void *)" "\0"
+	"int (void *)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, unsigned int)" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, unsigned long *, unsigned long *)" "\0"
+	"int (struct FT_StreamRec_ *, struct FT_StreamRec_ *)" "\0"
+	"int (struct FT_StrokerRec_ *, struct FT_Vector_ *, unsigned char)" "\0"
+	"int (struct FT_StrokerRec_ *, struct FT_Vector_ *, struct FT_Vector_ *)" "\0"
+	"int (struct FT_StrokerRec_ *, struct FT_Vector_ *, struct FT_Vector_ *, struct FT_Vector_ *)" "\0"
+	"void (struct FT_StrokerRec_ *)" "\0"
+	"int (struct FT_StrokerRec_ *)" "\0"
+	"void (struct FT_StrokerRec_ *, struct FT_Outline_ *)" "\0"
+	"void (struct FT_StrokerRec_ *, enum FT_StrokerBorder_, struct FT_Outline_ *)" "\0"
+	"int (struct FT_StrokerRec_ *, enum FT_StrokerBorder_, unsigned int *, unsigned int *)" "\0"
+	"int (struct FT_StrokerRec_ *, unsigned int *, unsigned int *)" "\0"
+	"int (struct FT_StrokerRec_ *, struct FT_Vector_ *)" "\0"
+	"int (struct FT_LibraryRec_ *, struct FT_StrokerRec_ **)" "\0"
+	"struct FT_StrokerRec_ **" "\0"
+	"int (struct FT_StrokerRec_ *, struct FT_Outline_ *, unsigned char)" "\0"
+	"void (struct FT_StrokerRec_ *, long, enum FT_Stroker_LineCap_, enum FT_Stroker_LineJoin_, long)" "\0"
+	"enum FT_Stroker_LineCap_" "\0"
+	"enum FT_Stroker_LineJoin_" "\0"
+	"int (struct FT_FaceRec_ *, unsigned int, const unsigned char **, unsigned int)" "\0"
+	"void (struct FT_Vector_ *, long, long)" "\0"
+	"long (struct FT_Vector_ *)" "\0"
+	"void (struct FT_Vector_ *, long *, long *)" "\0"
+	"void (struct FT_Vector_ *, long)" "\0"
+	"void (struct FT_Vector_ *, const struct FT_Matrix_ *)" "\0"
+	"struct TT_Header_" "\0"
+	"unsigned long[2]" "\0"
+	"struct TT_HoriHeader_" "\0"
+	"short[4]" "\0"
+	"struct TT_VertHeader_" "\0"
+	"struct TT_OS2_" "\0"
+	"unsigned char[10]" "\0"
+	"signed char[4]" "\0"
+	"struct TT_Postscript_" "\0"
+	"struct TT_PCLT_" "\0"
+	"signed char[16]" "\0"
+	"signed char[8]" "\0"
+	"signed char[6]" "\0"
+	"struct TT_MaxProfile_" "\0"
+	"face_id" "\0"
+	"width" "\0"
+	"height" "\0"
+	"flags" "\0"
+	"x" "\0"
+	"y" "\0"
+	"library" "\0"
+	"clazz" "\0"
+	"format" "\0"
+	"advance" "\0"
+	"pixel" "\0"
+	"x_res" "\0"
+	"y_res" "\0"
+	"size" "\0"
+	"x_ppem" "\0"
+	"y_ppem" "\0"
+	"face" "\0"
+	"encoding" "\0"
+	"platform_id" "\0"
+	"encoding_id" "\0"
+	"data" "\0"
+	"finalizer" "\0"
+	"xMin" "\0"
+	"yMin" "\0"
+	"xMax" "\0"
+	"yMax" "\0"
+	"horiBearingX" "\0"
+	"horiBearingY" "\0"
+	"horiAdvance" "\0"
+	"vertBearingX" "\0"
+	"vertBearingY" "\0"
+	"vertAdvance" "\0"
+	"rows" "\0"
+	"pitch" "\0"
+	"buffer" "\0"
+	"num_grays" "\0"
+	"pixel_mode" "\0"
+	"palette_mode" "\0"
+	"palette" "\0"
+	"n_contours" "\0"
+	"n_points" "\0"
+	"points" "\0"
+	"tags" "\0"
+	"contours" "\0"
+	"next" "\0"
+	"glyph_index" "\0"
+	"generic" "\0"
+	"metrics" "\0"
+	"linearHoriAdvance" "\0"
+	"linearVertAdvance" "\0"
+	"bitmap" "\0"
+	"bitmap_left" "\0"
+	"bitmap_top" "\0"
+	"outline" "\0"
+	"num_subglyphs" "\0"
+	"subglyphs" "\0"
+	"control_data" "\0"
+	"control_len" "\0"
+	"lsb_delta" "\0"
+	"rsb_delta" "\0"
+	"other" "\0"
+	"internal" "\0"
+	"x_scale" "\0"
+	"y_scale" "\0"
+	"ascender" "\0"
+	"descender" "\0"
+	"max_advance" "\0"
+	"user" "\0"
+	"alloc" "\0"
+	"free" "\0"
+	"realloc" "\0"
+	"value" "\0"
+	"pointer" "\0"
+	"base" "\0"
+	"pos" "\0"
+	"descriptor" "\0"
+	"pathname" "\0"
+	"read" "\0"
+	"close" "\0"
+	"memory" "\0"
+	"cursor" "\0"
+	"limit" "\0"
+	"prev" "\0"
+	"head" "\0"
+	"tail" "\0"
+	"num_faces" "\0"
+	"face_index" "\0"
+	"face_flags" "\0"
+	"style_flags" "\0"
+	"num_glyphs" "\0"
+	"family_name" "\0"
+	"style_name" "\0"
+	"num_fixed_sizes" "\0"
+	"available_sizes" "\0"
+	"num_charmaps" "\0"
+	"charmaps" "\0"
+	"bbox" "\0"
+	"units_per_EM" "\0"
+	"max_advance_width" "\0"
+	"max_advance_height" "\0"
+	"underline_position" "\0"
+	"underline_thickness" "\0"
+	"glyph" "\0"
+	"charmap" "\0"
+	"driver" "\0"
+	"stream" "\0"
+	"sizes_list" "\0"
+	"autohint" "\0"
+	"extensions" "\0"
+	"left" "\0"
+	"top" "\0"
+	"max_grays" "\0"
+	"xadvance" "\0"
+	"yadvance" "\0"
+	"module_flags" "\0"
+	"module_size" "\0"
+	"module_name" "\0"
+	"module_version" "\0"
+	"module_requires" "\0"
+	"module_interface" "\0"
+	"module_init" "\0"
+	"module_done" "\0"
+	"get_interface" "\0"
+	"tag" "\0"
+	"memory_base" "\0"
+	"memory_size" "\0"
+	"num_params" "\0"
+	"params" "\0"
+	"blue" "\0"
+	"green" "\0"
+	"red" "\0"
+	"alpha" "\0"
+	"name" "\0"
+	"minimum" "\0"
+	"def" "\0"
+	"maximum" "\0"
+	"strid" "\0"
+	"coords" "\0"
+	"psid" "\0"
+	"num_axis" "\0"
+	"num_designs" "\0"
+	"num_namedstyles" "\0"
+	"axis" "\0"
+	"namedstyle" "\0"
+	"atom" "\0"
+	"integer" "\0"
+	"cardinal" "\0"
+	"type" "\0"
+	"u" "\0"
+	"bottom_left" "\0"
+	"top_left" "\0"
+	"top_right" "\0"
+	"bottom_right" "\0"
+	"num_layers" "\0"
+	"layer" "\0"
+	"p" "\0"
+	"insert_root_transform" "\0"
+	"palette_index" "\0"
+	"stop_offset" "\0"
+	"color" "\0"
+	"num_color_stops" "\0"
+	"current_color_stop" "\0"
+	"read_variable" "\0"
+	"version" "\0"
+	"notice" "\0"
+	"full_name" "\0"
+	"weight" "\0"
+	"italic_angle" "\0"
+	"is_fixed_pitch" "\0"
+	"unique_id" "\0"
+	"lenIV" "\0"
+	"num_blue_values" "\0"
+	"num_other_blues" "\0"
+	"num_family_blues" "\0"
+	"num_family_other_blues" "\0"
+	"blue_values" "\0"
+	"other_blues" "\0"
+	"family_blues" "\0"
+	"family_other_blues" "\0"
+	"blue_scale" "\0"
+	"blue_shift" "\0"
+	"blue_fuzz" "\0"
+	"standard_width" "\0"
+	"standard_height" "\0"
+	"num_snap_widths" "\0"
+	"num_snap_heights" "\0"
+	"force_bold" "\0"
+	"round_stem_up" "\0"
+	"snap_widths" "\0"
+	"snap_heights" "\0"
+	"expansion_factor" "\0"
+	"language_group" "\0"
+	"password" "\0"
+	"min_feature" "\0"
+	"layer_iterator" "\0"
+	"paint" "\0"
+	"glyphID" "\0"
+	"extend" "\0"
+	"color_stop_iterator" "\0"
+	"colorline" "\0"
+	"p0" "\0"
+	"p1" "\0"
+	"p2" "\0"
+	"c0" "\0"
+	"r0" "\0"
+	"c1" "\0"
+	"r1" "\0"
+	"center" "\0"
+	"start_angle" "\0"
+	"end_angle" "\0"
+	"xx" "\0"
+	"xy" "\0"
+	"dx" "\0"
+	"yx" "\0"
+	"yy" "\0"
+	"dy" "\0"
+	"affine" "\0"
+	"scale_x" "\0"
+	"scale_y" "\0"
+	"center_x" "\0"
+	"center_y" "\0"
+	"angle" "\0"
+	"x_skew_angle" "\0"
+	"y_skew_angle" "\0"
+	"source_paint" "\0"
+	"composite_mode" "\0"
+	"backdrop_paint" "\0"
+	"colr_layers" "\0"
+	"solid" "\0"
+	"linear_gradient" "\0"
+	"radial_gradient" "\0"
+	"sweep_gradient" "\0"
+	"transform" "\0"
+	"translate" "\0"
+	"scale" "\0"
+	"rotate" "\0"
+	"skew" "\0"
+	"composite" "\0"
+	"colr_glyph" "\0"
+	"string" "\0"
+	"string_len" "\0"
+	"language_id" "\0"
+	"name_id" "\0"
+	"file_size" "\0"
+	"copyright" "\0"
+	"file_type" "\0"
+	"nominal_point_size" "\0"
+	"vertical_resolution" "\0"
+	"horizontal_resolution" "\0"
+	"ascent" "\0"
+	"internal_leading" "\0"
+	"external_leading" "\0"
+	"italic" "\0"
+	"underline" "\0"
+	"strike_out" "\0"
+	"charset" "\0"
+	"pixel_width" "\0"
+	"pixel_height" "\0"
+	"pitch_and_family" "\0"
+	"avg_width" "\0"
+	"max_width" "\0"
+	"first_char" "\0"
+	"last_char" "\0"
+	"default_char" "\0"
+	"break_char" "\0"
+	"bytes_per_row" "\0"
+	"device_offset" "\0"
+	"face_name_offset" "\0"
+	"bits_pointer" "\0"
+	"bits_offset" "\0"
+	"reserved" "\0"
+	"A_space" "\0"
+	"B_space" "\0"
+	"C_space" "\0"
+	"color_table_offset" "\0"
+	"reserved1" "\0"
+	"move_to" "\0"
+	"line_to" "\0"
+	"conic_to" "\0"
+	"cubic_to" "\0"
+	"shift" "\0"
+	"delta" "\0"
+	"len" "\0"
+	"coverage" "\0"
+	"target" "\0"
+	"source" "\0"
+	"gray_spans" "\0"
+	"black_spans" "\0"
+	"bit_test" "\0"
+	"bit_set" "\0"
+	"clip_box" "\0"
+	"num_palettes" "\0"
+	"palette_name_ids" "\0"
+	"palette_flags" "\0"
+	"num_palette_entries" "\0"
+	"palette_entry_name_ids" "\0"
+	"horiResolution" "\0"
+	"vertResolution" "\0"
+	"Table_Version" "\0"
+	"Font_Revision" "\0"
+	"CheckSum_Adjust" "\0"
+	"Magic_Number" "\0"
+	"Flags" "\0"
+	"Units_Per_EM" "\0"
+	"Created" "\0"
+	"Modified" "\0"
+	"Mac_Style" "\0"
+	"Lowest_Rec_PPEM" "\0"
+	"Font_Direction" "\0"
+	"Index_To_Loc_Format" "\0"
+	"Glyph_Data_Format" "\0"
+	"Version" "\0"
+	"Ascender" "\0"
+	"Descender" "\0"
+	"Line_Gap" "\0"
+	"advance_Width_Max" "\0"
+	"min_Left_Side_Bearing" "\0"
+	"min_Right_Side_Bearing" "\0"
+	"xMax_Extent" "\0"
+	"caret_Slope_Rise" "\0"
+	"caret_Slope_Run" "\0"
+	"caret_Offset" "\0"
+	"Reserved" "\0"
+	"metric_Data_Format" "\0"
+	"number_Of_HMetrics" "\0"
+	"long_metrics" "\0"
+	"short_metrics" "\0"
+	"advance_Height_Max" "\0"
+	"min_Top_Side_Bearing" "\0"
+	"min_Bottom_Side_Bearing" "\0"
+	"yMax_Extent" "\0"
+	"number_Of_VMetrics" "\0"
+	"xAvgCharWidth" "\0"
+	"usWeightClass" "\0"
+	"usWidthClass" "\0"
+	"fsType" "\0"
+	"ySubscriptXSize" "\0"
+	"ySubscriptYSize" "\0"
+	"ySubscriptXOffset" "\0"
+	"ySubscriptYOffset" "\0"
+	"ySuperscriptXSize" "\0"
+	"ySuperscriptYSize" "\0"
+	"ySuperscriptXOffset" "\0"
+	"ySuperscriptYOffset" "\0"
+	"yStrikeoutSize" "\0"
+	"yStrikeoutPosition" "\0"
+	"sFamilyClass" "\0"
+	"panose" "\0"
+	"ulUnicodeRange1" "\0"
+	"ulUnicodeRange2" "\0"
+	"ulUnicodeRange3" "\0"
+	"ulUnicodeRange4" "\0"
+	"achVendID" "\0"
+	"fsSelection" "\0"
+	"usFirstCharIndex" "\0"
+	"usLastCharIndex" "\0"
+	"sTypoAscender" "\0"
+	"sTypoDescender" "\0"
+	"sTypoLineGap" "\0"
+	"usWinAscent" "\0"
+	"usWinDescent" "\0"
+	"ulCodePageRange1" "\0"
+	"ulCodePageRange2" "\0"
+	"sxHeight" "\0"
+	"sCapHeight" "\0"
+	"usDefaultChar" "\0"
+	"usBreakChar" "\0"
+	"usMaxContext" "\0"
+	"usLowerOpticalPointSize" "\0"
+	"usUpperOpticalPointSize" "\0"
+	"FormatType" "\0"
+	"italicAngle" "\0"
+	"underlinePosition" "\0"
+	"underlineThickness" "\0"
+	"isFixedPitch" "\0"
+	"minMemType42" "\0"
+	"maxMemType42" "\0"
+	"minMemType1" "\0"
+	"maxMemType1" "\0"
+	"FontNumber" "\0"
+	"Pitch" "\0"
+	"xHeight" "\0"
+	"Style" "\0"
+	"TypeFamily" "\0"
+	"CapHeight" "\0"
+	"SymbolSet" "\0"
+	"TypeFace" "\0"
+	"CharacterComplement" "\0"
+	"FileName" "\0"
+	"StrokeWeight" "\0"
+	"WidthType" "\0"
+	"SerifStyle" "\0"
+	"numGlyphs" "\0"
+	"maxPoints" "\0"
+	"maxContours" "\0"
+	"maxCompositePoints" "\0"
+	"maxCompositeContours" "\0"
+	"maxZones" "\0"
+	"maxTwilightPoints" "\0"
+	"maxStorage" "\0"
+	"maxFunctionDefs" "\0"
+	"maxInstructionDefs" "\0"
+	"maxStackElements" "\0"
+	"maxSizeOfInstructions" "\0"
+	"maxComponentElements" "\0"
+	"maxComponentDepth" "\0"
+	"TT_Header" "\0"
+	"TT_HoriHeader" "\0"
+	"TT_MaxProfile" "\0"
+	"TT_OS2" "\0"
+	"TT_PCLT" "\0"
+	"TT_Postscript" "\0"
+	"TT_VertHeader" "\0"
+	"FTC_CMapCache_Lookup" "\0"
+	"FTC_CMapCache_New" "\0"
+	"FTC_ImageCache_Lookup" "\0"
+	"FTC_ImageCache_LookupScaler" "\0"
+	"FTC_ImageCache_New" "\0"
+	"FTC_Manager_Done" "\0"
+	"FTC_Manager_LookupFace" "\0"
+	"FTC_Manager_LookupSize" "\0"
+	"FTC_Manager_New" "\0"
+	"FTC_Manager_RemoveFaceID" "\0"
+	"FTC_Manager_Reset" "\0"
+	"FTC_Node_Unref" "\0"
+	"FTC_SBitCache_Lookup" "\0"
+	"FTC_SBitCache_LookupScaler" "\0"
+	"FTC_SBitCache_New" "\0"
+	"FT_Activate_Size" "\0"
+	"FT_Add_Default_Modules" "\0"
+	"FT_Add_Module" "\0"
+	"FT_Angle_Diff" "\0"
+	"FT_Atan2" "\0"
+	"FT_Attach_File" "\0"
+	"FT_Attach_Stream" "\0"
+	"FT_Bitmap_Blend" "\0"
+	"FT_Bitmap_Convert" "\0"
+	"FT_Bitmap_Copy" "\0"
+	"FT_Bitmap_Done" "\0"
+	"FT_Bitmap_Embolden" "\0"
+	"FT_Bitmap_Init" "\0"
+	"FT_Bitmap_New" "\0"
+	"FT_CeilFix" "\0"
+	"FT_ClassicKern_Free" "\0"
+	"FT_ClassicKern_Validate" "\0"
+	"FT_Cos" "\0"
+	"FT_DivFix" "\0"
+	"FT_Done_Face" "\0"
+	"FT_Done_FreeType" "\0"
+	"FT_Done_Glyph" "\0"
+	"FT_Done_Library" "\0"
+	"FT_Done_MM_Var" "\0"
+	"FT_Done_Size" "\0"
+	"FT_Error_String" "\0"
+	"FT_Face_CheckTrueTypePatents" "\0"
+	"FT_Face_GetCharVariantIndex" "\0"
+	"FT_Face_GetCharVariantIsDefault" "\0"
+	"FT_Face_GetCharsOfVariant" "\0"
+	"FT_Face_GetVariantSelectors" "\0"
+	"FT_Face_GetVariantsOfChar" "\0"
+	"FT_Face_Properties" "\0"
+	"FT_Face_SetUnpatentedHinting" "\0"
+	"FT_FloorFix" "\0"
+	"FT_Get_Advance" "\0"
+	"FT_Get_Advances" "\0"
+	"FT_Get_BDF_Charset_ID" "\0"
+	"FT_Get_BDF_Property" "\0"
+	"FT_Get_CID_From_Glyph_Index" "\0"
+	"FT_Get_CID_Is_Internally_CID_Keyed" "\0"
+	"FT_Get_CID_Registry_Ordering_Supplement" "\0"
+	"FT_Get_CMap_Format" "\0"
+	"FT_Get_CMap_Language_ID" "\0"
+	"FT_Get_Char_Index" "\0"
+	"FT_Get_Charmap_Index" "\0"
+	"FT_Get_Color_Glyph_ClipBox" "\0"
+	"FT_Get_Color_Glyph_Layer" "\0"
+	"FT_Get_Color_Glyph_Paint" "\0"
+	"FT_Get_Colorline_Stops" "\0"
+	"FT_Get_Default_Named_Instance" "\0"
+	"FT_Get_FSType_Flags" "\0"
+	"FT_Get_First_Char" "\0"
+	"FT_Get_Font_Format" "\0"
+	"FT_Get_Gasp" "\0"
+	"FT_Get_Glyph" "\0"
+	"FT_Get_Glyph_Name" "\0"
+	"FT_Get_Kerning" "\0"
+	"FT_Get_MM_Blend_Coordinates" "\0"
+	"FT_Get_MM_Var" "\0"
+	"FT_Get_MM_WeightVector" "\0"
+	"FT_Get_Module" "\0"
+	"FT_Get_Multi_Master" "\0"
+	"FT_Get_Name_Index" "\0"
+	"FT_Get_Next_Char" "\0"
+	"FT_Get_PFR_Advance" "\0"
+	"FT_Get_PFR_Kerning" "\0"
+	"FT_Get_PFR_Metrics" "\0"
+	"FT_Get_PS_Font_Info" "\0"
+	"FT_Get_PS_Font_Private" "\0"
+	"FT_Get_PS_Font_Value" "\0"
+	"FT_Get_Paint" "\0"
+	"FT_Get_Paint_Layers" "\0"
+	"FT_Get_Postscript_Name" "\0"
+	"FT_Get_Sfnt_LangTag" "\0"
+	"FT_Get_Sfnt_Name" "\0"
+	"FT_Get_Sfnt_Name_Count" "\0"
+	"FT_Get_Sfnt_Table" "\0"
+	"FT_Get_SubGlyph_Info" "\0"
+	"FT_Get_Track_Kerning" "\0"
+	"FT_Get_Transform" "\0"
+	"FT_Get_TrueType_Engine_Type" "\0"
+	"FT_Get_Var_Axis_Flags" "\0"
+	"FT_Get_Var_Blend_Coordinates" "\0"
+	"FT_Get_Var_Design_Coordinates" "\0"
+	"FT_Get_WinFNT_Header" "\0"
+	"FT_Get_X11_Font_Format" "\0"
+	"FT_GlyphSlot_AdjustWeight" "\0"
+	"FT_GlyphSlot_Embolden" "\0"
+	"FT_GlyphSlot_Oblique" "\0"
+	"FT_GlyphSlot_Own_Bitmap" "\0"
+	"FT_GlyphSlot_Slant" "\0"
+	"FT_Glyph_Copy" "\0"
+	"FT_Glyph_Get_CBox" "\0"
+	"FT_Glyph_Stroke" "\0"
+	"FT_Glyph_StrokeBorder" "\0"
+	"FT_Glyph_To_Bitmap" "\0"
+	"FT_Glyph_Transform" "\0"
+	"FT_Gzip_Uncompress" "\0"
+	"FT_Has_PS_Glyph_Names" "\0"
+	"FT_Init_FreeType" "\0"
+	"FT_Library_SetLcdFilter" "\0"
+	"FT_Library_SetLcdFilterWeights" "\0"
+	"FT_Library_SetLcdGeometry" "\0"
+	"FT_Library_Version" "\0"
+	"FT_Load_Char" "\0"
+	"FT_Load_Glyph" "\0"
+	"FT_Load_Sfnt_Table" "\0"
+	"FT_Matrix_Invert" "\0"
+	"FT_Matrix_Multiply" "\0"
+	"FT_MulDiv" "\0"
+	"FT_MulFix" "\0"
+	"FT_New_Face" "\0"
+	"FT_New_Glyph" "\0"
+	"FT_New_Library" "\0"
+	"FT_New_Memory_Face" "\0"
+	"FT_New_Size" "\0"
+	"FT_OpenType_Free" "\0"
+	"FT_OpenType_Validate" "\0"
+	"FT_Open_Face" "\0"
+	"FT_Outline_Check" "\0"
+	"FT_Outline_Copy" "\0"
+	"FT_Outline_Decompose" "\0"
+	"FT_Outline_Done" "\0"
+	"FT_Outline_Embolden" "\0"
+	"FT_Outline_EmboldenXY" "\0"
+	"FT_Outline_GetInsideBorder" "\0"
+	"FT_Outline_GetOutsideBorder" "\0"
+	"FT_Outline_Get_BBox" "\0"
+	"FT_Outline_Get_Bitmap" "\0"
+	"FT_Outline_Get_CBox" "\0"
+	"FT_Outline_Get_Orientation" "\0"
+	"FT_Outline_New" "\0"
+	"FT_Outline_Render" "\0"
+	"FT_Outline_Reverse" "\0"
+	"FT_Outline_Transform" "\0"
+	"FT_Outline_Translate" "\0"
+	"FT_Palette_Data_Get" "\0"
+	"FT_Palette_Select" "\0"
+	"FT_Palette_Set_Foreground_Color" "\0"
+	"FT_Property_Get" "\0"
+	"FT_Property_Set" "\0"
+	"FT_Reference_Face" "\0"
+	"FT_Reference_Library" "\0"
+	"FT_Remove_Module" "\0"
+	"FT_Render_Glyph" "\0"
+	"FT_Request_Size" "\0"
+	"FT_RoundFix" "\0"
+	"FT_Select_Charmap" "\0"
+	"FT_Select_Size" "\0"
+	"FT_Set_Char_Size" "\0"
+	"FT_Set_Charmap" "\0"
+	"FT_Set_Debug_Hook" "\0"
+	"FT_Set_Default_Properties" "\0"
+	"FT_Set_MM_Blend_Coordinates" "\0"
+	"FT_Set_MM_Design_Coordinates" "\0"
+	"FT_Set_MM_WeightVector" "\0"
+	"FT_Set_Named_Instance" "\0"
+	"FT_Set_Pixel_Sizes" "\0"
+	"FT_Set_Transform" "\0"
+	"FT_Set_Var_Blend_Coordinates" "\0"
+	"FT_Set_Var_Design_Coordinates" "\0"
+	"FT_Sfnt_Table_Info" "\0"
+	"FT_Sin" "\0"
+	"FT_Stream_OpenBzip2" "\0"
+	"FT_Stream_OpenGzip" "\0"
+	"FT_Stream_OpenLZW" "\0"
+	"FT_Stroker_BeginSubPath" "\0"
+	"FT_Stroker_ConicTo" "\0"
+	"FT_Stroker_CubicTo" "\0"
+	"FT_Stroker_Done" "\0"
+	"FT_Stroker_EndSubPath" "\0"
+	"FT_Stroker_Export" "\0"
+	"FT_Stroker_ExportBorder" "\0"
+	"FT_Stroker_GetBorderCounts" "\0"
+	"FT_Stroker_GetCounts" "\0"
+	"FT_Stroker_LineTo" "\0"
+	"FT_Stroker_New" "\0"
+	"FT_Stroker_ParseOutline" "\0"
+	"FT_Stroker_Rewind" "\0"
+	"FT_Stroker_Set" "\0"
+	"FT_Tan" "\0"
+	"FT_TrueTypeGX_Free" "\0"
+	"FT_TrueTypeGX_Validate" "\0"
+	"FT_Vector_From_Polar" "\0"
+	"FT_Vector_Length" "\0"
+	"FT_Vector_Polarize" "\0"
+	"FT_Vector_Rotate" "\0"
+	"FT_Vector_Transform" "\0"
+	"FT_Vector_Unit" "\0";
+
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct FTC_CMapCacheRec_ *, void *, int, unsigned int)" },
-	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_CMapCacheRec_ *" },
-	/* 3 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FTC_CMapCacheRec_" },
-	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 5 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 6 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 7 */ { EMU_HL_FUNCTION, 0, 6, 4, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_ManagerRec_ *, struct FTC_CMapCacheRec_ **)" },
-	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_ManagerRec_ *" },
-	/* 9 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FTC_ManagerRec_" },
-	/* 10 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_CMapCacheRec_ **" },
-	/* 11 */ { EMU_HL_FUNCTION, 0, 6, 6, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_ImageCacheRec_ *, struct FTC_ImageTypeRec_ *, unsigned int, struct FT_GlyphRec_ **, struct FTC_NodeRec_ **)" },
-	/* 12 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_ImageCacheRec_ *" },
-	/* 13 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FTC_ImageCacheRec_" },
-	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_ImageTypeRec_ *" },
-	/* 15 */ { EMU_HL_STRUCT, 0, 0, 0, 4, { 16, 24, 16 }, { 4, 8, 4 }, "struct FTC_ImageTypeRec_" },
-	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_GlyphRec_ **" },
-	/* 17 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_GlyphRec_ *" },
-	/* 18 */ { EMU_HL_STRUCT, 0, 0, 6, 4, { 20, 40, 20 }, { 4, 8, 4 }, "struct FT_GlyphRec_" },
-	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_LibraryRec_ *" },
-	/* 20 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_LibraryRec_" },
-	/* 21 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Glyph_Class_ *" },
-	/* 22 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const struct FT_Glyph_Class_" },
-	/* 23 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Glyph_Format_" },
-	/* 24 */ { EMU_HL_STRUCT, 0, 0, 4, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct FT_Vector_" },
-	/* 25 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_NodeRec_ **" },
-	/* 27 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_NodeRec_ *" },
-	/* 28 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FTC_NodeRec_" },
-	/* 29 */ { EMU_HL_FUNCTION, 0, 6, 11, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_ImageCacheRec_ *, struct FTC_ScalerRec_ *, unsigned long, unsigned int, struct FT_GlyphRec_ **, struct FTC_NodeRec_ **)" },
-	/* 30 */ { EMU_HL_POINTER, 0, 31, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_ScalerRec_ *" },
-	/* 31 */ { EMU_HL_STRUCT, 0, 0, 10, 6, { 24, 32, 24 }, { 4, 8, 4 }, "struct FTC_ScalerRec_" },
-	/* 32 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 33 */ { EMU_HL_FUNCTION, 0, 6, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_ManagerRec_ *, struct FTC_ImageCacheRec_ **)" },
-	/* 34 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_ImageCacheRec_ **" },
-	/* 35 */ { EMU_HL_FUNCTION, 0, 5, 19, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FTC_ManagerRec_ *)" },
-	/* 36 */ { EMU_HL_FUNCTION, 0, 6, 34, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_ManagerRec_ *, void *, struct FT_FaceRec_ **)" },
-	/* 37 */ { EMU_HL_POINTER, 0, 38, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_FaceRec_ **" },
-	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_FaceRec_ *" },
-	/* 39 */ { EMU_HL_STRUCT, EMU_HL_F_GUEST_WRITES | EMU_HL_F_HOSTOWNED, 0, 108, 31, { 132, 248, 132 }, { 4, 8, 4 }, "struct FT_FaceRec_" },
-	/* 40 */ { EMU_HL_POINTER, 0, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 41 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 42 */ { EMU_HL_POINTER, 0, 43, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Bitmap_Size_ *" },
-	/* 43 */ { EMU_HL_STRUCT, 0, 0, 16, 5, { 16, 32, 16 }, { 4, 8, 4 }, "struct FT_Bitmap_Size_" },
-	/* 44 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "short" },
-	/* 45 */ { EMU_HL_POINTER, 0, 46, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_CharMapRec_ **" },
-	/* 46 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_CharMapRec_ *" },
-	/* 47 */ { EMU_HL_STRUCT, 0, 0, 21, 4, { 12, 16, 12 }, { 4, 8, 4 }, "struct FT_CharMapRec_" },
-	/* 48 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Encoding_" },
-	/* 49 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "unsigned short" },
-	/* 50 */ { EMU_HL_STRUCT, 0, 0, 25, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct FT_Generic_" },
-	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(void *)" },
-	/* 52 */ { EMU_HL_FUNCTION, 0, 5, 20, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *)" },
-	/* 53 */ { EMU_HL_STRUCT, 0, 0, 27, 4, { 16, 32, 16 }, { 4, 8, 4 }, "struct FT_BBox_" },
-	/* 54 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_GlyphSlotRec_ *" },
-	/* 55 */ { EMU_HL_STRUCT, EMU_HL_F_GUEST_WRITES, 0, 53, 22, { 160, 304, 160 }, { 4, 8, 4 }, "struct FT_GlyphSlotRec_" },
-	/* 56 */ { EMU_HL_STRUCT, 0, 0, 31, 8, { 32, 64, 32 }, { 4, 8, 4 }, "struct FT_Glyph_Metrics_" },
-	/* 57 */ { EMU_HL_STRUCT, 0, 0, 39, 8, { 24, 40, 24 }, { 4, 8, 4 }, "struct FT_Bitmap_" },
-	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char *" },
-	/* 59 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "unsigned char" },
-	/* 60 */ { EMU_HL_STRUCT, 0, 0, 47, 6, { 20, 40, 20 }, { 4, 8, 4 }, "struct FT_Outline_" },
-	/* 61 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Vector_ *" },
-	/* 62 */ { EMU_HL_POINTER, 0, 49, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short *" },
-	/* 63 */ { EMU_HL_POINTER, 0, 64, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_SubGlyphRec_ *" },
-	/* 64 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_SubGlyphRec_" },
-	/* 65 */ { EMU_HL_POINTER, 0, 66, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Slot_InternalRec_ *" },
-	/* 66 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_Slot_InternalRec_" },
-	/* 67 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_SizeRec_ *" },
-	/* 68 */ { EMU_HL_STRUCT, EMU_HL_F_GUEST_WRITES, 0, 83, 4, { 44, 88, 44 }, { 4, 8, 4 }, "struct FT_SizeRec_" },
-	/* 69 */ { EMU_HL_STRUCT, 0, 0, 75, 8, { 28, 56, 28 }, { 4, 8, 4 }, "struct FT_Size_Metrics_" },
-	/* 70 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Size_InternalRec_ *" },
-	/* 71 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_Size_InternalRec_" },
-	/* 72 */ { EMU_HL_POINTER, 0, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_DriverRec_ *" },
-	/* 73 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_DriverRec_" },
-	/* 74 */ { EMU_HL_POINTER, 0, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_MemoryRec_ *" },
-	/* 75 */ { EMU_HL_STRUCT, 0, 0, 87, 4, { 16, 32, 16 }, { 4, 8, 4 }, "struct FT_MemoryRec_" },
-	/* 76 */ { EMU_HL_POINTER, 0, 77, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *(*)(struct FT_MemoryRec_ *, long)" },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 4, 21, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct FT_MemoryRec_ *, long)" },
-	/* 78 */ { EMU_HL_POINTER, 0, 79, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct FT_MemoryRec_ *, void *)" },
-	/* 79 */ { EMU_HL_FUNCTION, 0, 5, 23, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_MemoryRec_ *, void *)" },
-	/* 80 */ { EMU_HL_POINTER, 0, 81, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *(*)(struct FT_MemoryRec_ *, long, long, void *)" },
-	/* 81 */ { EMU_HL_FUNCTION, 0, 4, 25, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct FT_MemoryRec_ *, long, long, void *)" },
-	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_StreamRec_ *" },
-	/* 83 */ { EMU_HL_STRUCT, 0, 0, 93, 10, { 40, 80, 40 }, { 4, 8, 4 }, "struct FT_StreamRec_" },
-	/* 84 */ { EMU_HL_UNION, 0, 0, 91, 2, { 4, 8, 4 }, { 4, 8, 4 }, "union FT_StreamDesc_" },
-	/* 85 */ { EMU_HL_POINTER, 0, 86, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long (*)(struct FT_StreamRec_ *, unsigned long, unsigned char *, unsigned long)" },
-	/* 86 */ { EMU_HL_FUNCTION, 0, 32, 29, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct FT_StreamRec_ *, unsigned long, unsigned char *, unsigned long)" },
-	/* 87 */ { EMU_HL_POINTER, 0, 88, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct FT_StreamRec_ *)" },
-	/* 88 */ { EMU_HL_FUNCTION, 0, 5, 33, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_StreamRec_ *)" },
-	/* 89 */ { EMU_HL_STRUCT, 0, 0, 106, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct FT_ListRec_" },
-	/* 90 */ { EMU_HL_POINTER, 0, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_ListNodeRec_ *" },
-	/* 91 */ { EMU_HL_STRUCT, 0, 0, 103, 3, { 12, 24, 12 }, { 4, 8, 4 }, "struct FT_ListNodeRec_" },
-	/* 92 */ { EMU_HL_POINTER, 0, 93, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Face_InternalRec_ *" },
-	/* 93 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_Face_InternalRec_" },
-	/* 94 */ { EMU_HL_FUNCTION, 0, 6, 37, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_ManagerRec_ *, struct FTC_ScalerRec_ *, struct FT_SizeRec_ **)" },
-	/* 95 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_SizeRec_ **" },
-	/* 96 */ { EMU_HL_FUNCTION, 0, 6, 44, 7, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, unsigned int, unsigned int, unsigned long, int (*)(void *, struct FT_LibraryRec_ *, void *, struct FT_FaceRec_ **), void *, struct FTC_ManagerRec_ **)" },
-	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(void *, struct FT_LibraryRec_ *, void *, struct FT_FaceRec_ **)" },
-	/* 98 */ { EMU_HL_FUNCTION, 0, 6, 40, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (void *, struct FT_LibraryRec_ *, void *, struct FT_FaceRec_ **)" },
-	/* 99 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_ManagerRec_ **" },
-	/* 100 */ { EMU_HL_FUNCTION, 0, 5, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FTC_ManagerRec_ *, void *)" },
-	/* 101 */ { EMU_HL_FUNCTION, 0, 5, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FTC_NodeRec_ *, struct FTC_ManagerRec_ *)" },
-	/* 102 */ { EMU_HL_FUNCTION, 0, 6, 55, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_SBitCacheRec_ *, struct FTC_ImageTypeRec_ *, unsigned int, struct FTC_SBitRec_ **, struct FTC_NodeRec_ **)" },
-	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_SBitCacheRec_ *" },
-	/* 104 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FTC_SBitCacheRec_" },
-	/* 105 */ { EMU_HL_POINTER, 0, 106, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_SBitRec_ **" },
-	/* 106 */ { EMU_HL_POINTER, 0, 107, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_SBitRec_ *" },
-	/* 107 */ { EMU_HL_STRUCT, 0, 0, 139, 10, { 16, 24, 16 }, { 4, 8, 4 }, "struct FTC_SBitRec_" },
-	/* 108 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "signed char" },
-	/* 109 */ { EMU_HL_FUNCTION, 0, 6, 60, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_SBitCacheRec_ *, struct FTC_ScalerRec_ *, unsigned long, unsigned int, struct FTC_SBitRec_ **, struct FTC_NodeRec_ **)" },
-	/* 110 */ { EMU_HL_FUNCTION, 0, 6, 66, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FTC_ManagerRec_ *, struct FTC_SBitCacheRec_ **)" },
-	/* 111 */ { EMU_HL_POINTER, 0, 103, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FTC_SBitCacheRec_ **" },
-	/* 112 */ { EMU_HL_FUNCTION, 0, 6, 68, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_SizeRec_ *)" },
-	/* 113 */ { EMU_HL_FUNCTION, 0, 5, 69, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_LibraryRec_ *)" },
-	/* 114 */ { EMU_HL_FUNCTION, 0, 6, 74, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const struct FT_Module_Class_ *)" },
-	/* 115 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 116, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Module_Class_ *" },
-	/* 116 */ { EMU_HL_STRUCT, 0, 0, 149, 9, { 36, 72, 36 }, { 4, 8, 4 }, "const struct FT_Module_Class_" },
-	/* 117 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 118, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 118 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 119 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 120, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void *" },
-	/* 120 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const void" },
-	/* 121 */ { EMU_HL_POINTER, 0, 122, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct FT_ModuleRec_ *)" },
-	/* 122 */ { EMU_HL_FUNCTION, 0, 6, 70, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_ModuleRec_ *)" },
-	/* 123 */ { EMU_HL_POINTER, 0, 124, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_ModuleRec_ *" },
-	/* 124 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_ModuleRec_" },
-	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct FT_ModuleRec_ *)" },
-	/* 126 */ { EMU_HL_FUNCTION, 0, 5, 71, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_ModuleRec_ *)" },
-	/* 127 */ { EMU_HL_POINTER, 0, 128, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *(*)(struct FT_ModuleRec_ *, const char *)" },
-	/* 128 */ { EMU_HL_FUNCTION, 0, 4, 72, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct FT_ModuleRec_ *, const char *)" },
-	/* 129 */ { EMU_HL_FUNCTION, 0, 25, 76, 2, { 0, 0, 0 }, { 0, 0, 0 }, "long (long, long)" },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 6, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, const char *)" },
-	/* 131 */ { EMU_HL_FUNCTION, 0, 6, 80, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, const struct FT_Open_Args_ *)" },
-	/* 132 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Open_Args_ *" },
-	/* 133 */ { EMU_HL_STRUCT, 0, 0, 160, 8, { 32, 64, 32 }, { 4, 8, 4 }, "const struct FT_Open_Args_" },
-	/* 134 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 135, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char *" },
-	/* 135 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const unsigned char" },
-	/* 136 */ { EMU_HL_POINTER, 0, 137, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Parameter_ *" },
-	/* 137 */ { EMU_HL_STRUCT, 0, 0, 158, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct FT_Parameter_" },
-	/* 138 */ { EMU_HL_FUNCTION, 0, 6, 82, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const struct FT_Bitmap_ *, struct FT_Vector_, struct FT_Bitmap_ *, struct FT_Vector_ *, struct FT_Color_)" },
-	/* 139 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Bitmap_ *" },
-	/* 140 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Bitmap_ *" },
-	/* 141 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 168, 4, { 4, 4, 4 }, { 1, 1, 1 }, "struct FT_Color_" },
-	/* 142 */ { EMU_HL_FUNCTION, 0, 6, 88, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const struct FT_Bitmap_ *, struct FT_Bitmap_ *, int)" },
-	/* 143 */ { EMU_HL_FUNCTION, 0, 6, 92, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const struct FT_Bitmap_ *, struct FT_Bitmap_ *)" },
-	/* 144 */ { EMU_HL_FUNCTION, 0, 6, 95, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_Bitmap_ *)" },
-	/* 145 */ { EMU_HL_FUNCTION, 0, 6, 97, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_Bitmap_ *, long, long)" },
-	/* 146 */ { EMU_HL_FUNCTION, 0, 5, 101, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_Bitmap_ *)" },
-	/* 147 */ { EMU_HL_FUNCTION, 0, 25, 102, 1, { 0, 0, 0 }, { 0, 0, 0 }, "long (long)" },
-	/* 148 */ { EMU_HL_FUNCTION, 0, 5, 103, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_FaceRec_ *, const unsigned char *)" },
-	/* 149 */ { EMU_HL_FUNCTION, 0, 6, 105, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, const unsigned char **)" },
-	/* 150 */ { EMU_HL_POINTER, 0, 134, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char **" },
-	/* 151 */ { EMU_HL_FUNCTION, 0, 6, 108, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *)" },
-	/* 152 */ { EMU_HL_FUNCTION, 0, 6, 109, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *)" },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 5, 110, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_GlyphRec_ *)" },
-	/* 154 */ { EMU_HL_FUNCTION, 0, 6, 111, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_MM_Var_ *)" },
-	/* 155 */ { EMU_HL_POINTER, 0, 156, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_MM_Var_ *" },
-	/* 156 */ { EMU_HL_STRUCT, 0, 0, 181, 5, { 20, 32, 20 }, { 4, 8, 4 }, "struct FT_MM_Var_" },
-	/* 157 */ { EMU_HL_POINTER, 0, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Var_Axis_ *" },
-	/* 158 */ { EMU_HL_STRUCT, 0, 0, 172, 6, { 24, 48, 24 }, { 4, 8, 4 }, "struct FT_Var_Axis_" },
-	/* 159 */ { EMU_HL_POINTER, 0, 160, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Var_Named_Style_ *" },
-	/* 160 */ { EMU_HL_STRUCT, 0, 0, 178, 3, { 12, 16, 12 }, { 4, 8, 4 }, "struct FT_Var_Named_Style_" },
-	/* 161 */ { EMU_HL_POINTER, 0, 25, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long *" },
-	/* 162 */ { EMU_HL_FUNCTION, 0, 117, 113, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(int)" },
-	/* 163 */ { EMU_HL_FUNCTION, 0, 59, 114, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *)" },
-	/* 164 */ { EMU_HL_FUNCTION, 0, 1, 115, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct FT_FaceRec_ *, unsigned long, unsigned long)" },
-	/* 165 */ { EMU_HL_FUNCTION, 0, 6, 118, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned long, unsigned long)" },
-	/* 166 */ { EMU_HL_FUNCTION, 0, 167, 121, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int *(struct FT_FaceRec_ *, unsigned long)" },
-	/* 167 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int *" },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 167, 123, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int *(struct FT_FaceRec_ *)" },
-	/* 169 */ { EMU_HL_FUNCTION, 0, 6, 124, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, struct FT_Parameter_ *)" },
-	/* 170 */ { EMU_HL_FUNCTION, 0, 59, 127, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *, unsigned char)" },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 6, 129, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, int, long *)" },
-	/* 172 */ { EMU_HL_FUNCTION, 0, 6, 133, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, unsigned int, int, long *)" },
-	/* 173 */ { EMU_HL_FUNCTION, 0, 6, 138, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, const char **, const char **)" },
-	/* 174 */ { EMU_HL_POINTER, 0, 117, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char **" },
-	/* 175 */ { EMU_HL_FUNCTION, 0, 6, 141, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, const char *, struct BDF_PropertyRec_ *)" },
-	/* 176 */ { EMU_HL_POINTER, 0, 177, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct BDF_PropertyRec_ *" },
-	/* 177 */ { EMU_HL_STRUCT, 0, 0, 189, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct BDF_PropertyRec_" },
-	/* 178 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum BDF_PropertyType_" },
-	/* 179 */ { EMU_HL_UNION, 0, 0, 186, 3, { 4, 8, 4 }, { 4, 8, 4 }, "union BDF_PropertyRec_::(unnamed at /usr/include/freetype2/freetype/ftbdf.h:121:5)" },
-	/* 180 */ { EMU_HL_FUNCTION, 0, 6, 144, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, unsigned int *)" },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 6, 147, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned char *)" },
-	/* 182 */ { EMU_HL_FUNCTION, 0, 6, 149, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, const char **, const char **, int *)" },
-	/* 183 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 184 */ { EMU_HL_FUNCTION, 0, 25, 153, 1, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct FT_CharMapRec_ *)" },
-	/* 185 */ { EMU_HL_FUNCTION, 0, 32, 154, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct FT_CharMapRec_ *)" },
-	/* 186 */ { EMU_HL_FUNCTION, 0, 1, 155, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct FT_FaceRec_ *, unsigned long)" },
-	/* 187 */ { EMU_HL_FUNCTION, 0, 6, 157, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_CharMapRec_ *)" },
-	/* 188 */ { EMU_HL_FUNCTION, 0, 59, 158, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *, unsigned int, struct FT_ClipBox_ *)" },
-	/* 189 */ { EMU_HL_POINTER, 0, 190, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_ClipBox_ *" },
-	/* 190 */ { EMU_HL_STRUCT, 0, 0, 191, 4, { 32, 64, 32 }, { 4, 8, 4 }, "struct FT_ClipBox_" },
-	/* 191 */ { EMU_HL_FUNCTION, 0, 59, 161, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *, unsigned int, unsigned int *, unsigned int *, struct FT_LayerIterator_ *)" },
-	/* 192 */ { EMU_HL_POINTER, 0, 193, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_LayerIterator_ *" },
-	/* 193 */ { EMU_HL_STRUCT, 0, 0, 195, 3, { 12, 16, 12 }, { 4, 8, 4 }, "struct FT_LayerIterator_" },
-	/* 194 */ { EMU_HL_FUNCTION, 0, 59, 166, 4, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *, unsigned int, enum FT_Color_Root_Transform_, struct FT_Opaque_Paint_ *)" },
-	/* 195 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Color_Root_Transform_" },
-	/* 196 */ { EMU_HL_POINTER, 0, 197, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Opaque_Paint_ *" },
-	/* 197 */ { EMU_HL_STRUCT, 0, 0, 198, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct FT_Opaque_Paint_" },
-	/* 198 */ { EMU_HL_FUNCTION, 0, 59, 170, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *, struct FT_ColorStop_ *, struct FT_ColorStopIterator_ *)" },
-	/* 199 */ { EMU_HL_POINTER, 0, 200, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_ColorStop_ *" },
-	/* 200 */ { EMU_HL_STRUCT, 0, 0, 202, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct FT_ColorStop_" },
-	/* 201 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 200, 2, { 4, 4, 4 }, { 2, 2, 2 }, "struct FT_ColorIndex_" },
-	/* 202 */ { EMU_HL_POINTER, 0, 203, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_ColorStopIterator_ *" },
-	/* 203 */ { EMU_HL_STRUCT, 0, 0, 204, 4, { 16, 24, 16 }, { 4, 8, 4 }, "struct FT_ColorStopIterator_" },
-	/* 204 */ { EMU_HL_FUNCTION, 0, 6, 173, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int *)" },
-	/* 205 */ { EMU_HL_FUNCTION, 0, 49, 175, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned short (struct FT_FaceRec_ *)" },
-	/* 206 */ { EMU_HL_FUNCTION, 0, 32, 176, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct FT_FaceRec_ *, unsigned int *)" },
-	/* 207 */ { EMU_HL_FUNCTION, 0, 117, 178, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct FT_FaceRec_ *)" },
-	/* 208 */ { EMU_HL_FUNCTION, 0, 6, 179, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int)" },
-	/* 209 */ { EMU_HL_FUNCTION, 0, 6, 181, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphSlotRec_ *, struct FT_GlyphRec_ **)" },
-	/* 210 */ { EMU_HL_FUNCTION, 0, 6, 183, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, void *, unsigned int)" },
-	/* 211 */ { EMU_HL_FUNCTION, 0, 6, 187, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, unsigned int, unsigned int, struct FT_Vector_ *)" },
-	/* 212 */ { EMU_HL_FUNCTION, 0, 6, 192, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, long *)" },
-	/* 213 */ { EMU_HL_FUNCTION, 0, 6, 195, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_MM_Var_ **)" },
-	/* 214 */ { EMU_HL_POINTER, 0, 155, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_MM_Var_ **" },
-	/* 215 */ { EMU_HL_FUNCTION, 0, 6, 197, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int *, long *)" },
-	/* 216 */ { EMU_HL_FUNCTION, 0, 123, 200, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_ModuleRec_ *(struct FT_LibraryRec_ *, const char *)" },
-	/* 217 */ { EMU_HL_FUNCTION, 0, 6, 202, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_Multi_Master_ *)" },
-	/* 218 */ { EMU_HL_POINTER, 0, 219, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Multi_Master_ *" },
-	/* 219 */ { EMU_HL_STRUCT, 0, 0, 211, 3, { 56, 104, 56 }, { 4, 8, 4 }, "struct FT_Multi_Master_" },
-	/* 220 */ { EMU_HL_ARRAY, 0, 221, 0, 4, { 48, 96, 48 }, { 4, 8, 4 }, "struct FT_MM_Axis_[4]" },
-	/* 221 */ { EMU_HL_STRUCT, 0, 0, 208, 3, { 12, 24, 12 }, { 4, 8, 4 }, "struct FT_MM_Axis_" },
-	/* 222 */ { EMU_HL_FUNCTION, 0, 1, 204, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct FT_FaceRec_ *, const char *)" },
-	/* 223 */ { EMU_HL_FUNCTION, 0, 32, 206, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct FT_FaceRec_ *, unsigned long, unsigned int *)" },
-	/* 224 */ { EMU_HL_FUNCTION, 0, 6, 209, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, unsigned int, struct FT_Vector_ *)" },
-	/* 225 */ { EMU_HL_FUNCTION, 0, 6, 213, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int *, unsigned int *, long *, long *)" },
-	/* 226 */ { EMU_HL_FUNCTION, 0, 6, 218, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct PS_FontInfoRec_ *)" },
-	/* 227 */ { EMU_HL_POINTER, 0, 228, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct PS_FontInfoRec_ *" },
-	/* 228 */ { EMU_HL_STRUCT, 0, 0, 214, 9, { 32, 56, 32 }, { 4, 8, 4 }, "struct PS_FontInfoRec_" },
-	/* 229 */ { EMU_HL_FUNCTION, 0, 6, 220, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct PS_PrivateRec_ *)" },
-	/* 230 */ { EMU_HL_POINTER, 0, 231, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct PS_PrivateRec_ *" },
-	/* 231 */ { EMU_HL_STRUCT, 0, 0, 223, 25, { 196, 224, 196 }, { 4, 8, 4 }, "struct PS_PrivateRec_" },
-	/* 232 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 14, { 28, 28, 28 }, { 2, 2, 2 }, "short[14]" },
-	/* 233 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 10, { 20, 20, 20 }, { 2, 2, 2 }, "short[10]" },
-	/* 234 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 49, 0, 1, { 2, 2, 2 }, { 2, 2, 2 }, "unsigned short[1]" },
-	/* 235 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 13, { 26, 26, 26 }, { 2, 2, 2 }, "short[13]" },
-	/* 236 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 2, { 4, 4, 4 }, { 2, 2, 2 }, "short[2]" },
-	/* 237 */ { EMU_HL_FUNCTION, 0, 25, 222, 5, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct FT_FaceRec_ *, enum PS_Dict_Keys_, unsigned int, void *, long)" },
-	/* 238 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum PS_Dict_Keys_" },
-	/* 239 */ { EMU_HL_FUNCTION, 0, 59, 227, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *, struct FT_Opaque_Paint_, struct FT_COLR_Paint_ *)" },
-	/* 240 */ { EMU_HL_POINTER, 0, 241, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_COLR_Paint_ *" },
-	/* 241 */ { EMU_HL_STRUCT, 0, 0, 309, 2, { 48, 88, 48 }, { 4, 8, 4 }, "struct FT_COLR_Paint_" },
-	/* 242 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_PaintFormat_" },
-	/* 243 */ { EMU_HL_UNION, 0, 0, 296, 13, { 44, 80, 44 }, { 4, 8, 4 }, "union FT_COLR_Paint_::(unnamed at /usr/include/freetype2/freetype/ftcolor.h:1322:5)" },
-	/* 244 */ { EMU_HL_STRUCT, 0, 0, 248, 1, { 12, 16, 12 }, { 4, 8, 4 }, "struct FT_PaintColrLayers_" },
-	/* 245 */ { EMU_HL_STRUCT, 0, 0, 249, 2, { 12, 24, 12 }, { 4, 8, 4 }, "struct FT_PaintGlyph_" },
-	/* 246 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 251, 1, { 4, 4, 4 }, { 2, 2, 2 }, "struct FT_PaintSolid_" },
-	/* 247 */ { EMU_HL_STRUCT, 0, 0, 254, 4, { 44, 80, 44 }, { 4, 8, 4 }, "struct FT_PaintLinearGradient_" },
-	/* 248 */ { EMU_HL_STRUCT, 0, 0, 252, 2, { 20, 32, 20 }, { 4, 8, 4 }, "struct FT_ColorLine_" },
-	/* 249 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_PaintExtend_" },
-	/* 250 */ { EMU_HL_STRUCT, 0, 0, 258, 5, { 44, 80, 44 }, { 4, 8, 4 }, "struct FT_PaintRadialGradient_" },
-	/* 251 */ { EMU_HL_STRUCT, 0, 0, 263, 4, { 36, 64, 36 }, { 4, 8, 4 }, "struct FT_PaintSweepGradient_" },
-	/* 252 */ { EMU_HL_STRUCT, 0, 0, 273, 2, { 32, 64, 32 }, { 4, 8, 4 }, "struct FT_PaintTransform_" },
-	/* 253 */ { EMU_HL_STRUCT, 0, 0, 267, 6, { 24, 48, 24 }, { 4, 8, 4 }, "struct FT_Affine_23_" },
-	/* 254 */ { EMU_HL_STRUCT, 0, 0, 275, 3, { 16, 32, 16 }, { 4, 8, 4 }, "struct FT_PaintTranslate_" },
-	/* 255 */ { EMU_HL_STRUCT, 0, 0, 278, 5, { 24, 48, 24 }, { 4, 8, 4 }, "struct FT_PaintScale_" },
-	/* 256 */ { EMU_HL_STRUCT, 0, 0, 283, 4, { 20, 40, 20 }, { 4, 8, 4 }, "struct FT_PaintRotate_" },
-	/* 257 */ { EMU_HL_STRUCT, 0, 0, 287, 5, { 24, 48, 24 }, { 4, 8, 4 }, "struct FT_PaintSkew_" },
-	/* 258 */ { EMU_HL_STRUCT, 0, 0, 292, 3, { 20, 40, 20 }, { 4, 8, 4 }, "struct FT_PaintComposite_" },
-	/* 259 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Composite_Mode_" },
-	/* 260 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 295, 1, { 4, 4, 4 }, { 4, 4, 4 }, "struct FT_PaintColrGlyph_" },
-	/* 261 */ { EMU_HL_FUNCTION, 0, 59, 230, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned char (struct FT_FaceRec_ *, struct FT_LayerIterator_ *, struct FT_Opaque_Paint_ *)" },
-	/* 262 */ { EMU_HL_FUNCTION, 0, 6, 233, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, struct FT_SfntLangTag_ *)" },
-	/* 263 */ { EMU_HL_POINTER, 0, 264, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_SfntLangTag_ *" },
-	/* 264 */ { EMU_HL_STRUCT, 0, 0, 311, 2, { 8, 16, 8 }, { 4, 8, 4 }, "struct FT_SfntLangTag_" },
-	/* 265 */ { EMU_HL_FUNCTION, 0, 6, 236, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, struct FT_SfntName_ *)" },
-	/* 266 */ { EMU_HL_POINTER, 0, 267, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_SfntName_ *" },
-	/* 267 */ { EMU_HL_STRUCT, 0, 0, 313, 6, { 16, 24, 16 }, { 4, 8, 4 }, "struct FT_SfntName_" },
-	/* 268 */ { EMU_HL_FUNCTION, 0, 1, 239, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct FT_FaceRec_ *)" },
-	/* 269 */ { EMU_HL_FUNCTION, 0, 4, 240, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct FT_FaceRec_ *, enum FT_Sfnt_Tag_)" },
-	/* 270 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Sfnt_Tag_" },
-	/* 271 */ { EMU_HL_FUNCTION, 0, 6, 242, 7, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphSlotRec_ *, unsigned int, int *, unsigned int *, int *, int *, struct FT_Matrix_ *)" },
-	/* 272 */ { EMU_HL_POINTER, 0, 273, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Matrix_ *" },
-	/* 273 */ { EMU_HL_STRUCT, 0, 0, 319, 4, { 16, 32, 16 }, { 4, 8, 4 }, "struct FT_Matrix_" },
-	/* 274 */ { EMU_HL_FUNCTION, 0, 6, 249, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, long, int, long *)" },
-	/* 275 */ { EMU_HL_FUNCTION, 0, 5, 253, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_FaceRec_ *, struct FT_Matrix_ *, struct FT_Vector_ *)" },
-	/* 276 */ { EMU_HL_FUNCTION, 0, 277, 256, 1, { 0, 0, 0 }, { 0, 0, 0 }, "enum FT_TrueTypeEngineType_ (struct FT_LibraryRec_ *)" },
-	/* 277 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_TrueTypeEngineType_" },
-	/* 278 */ { EMU_HL_FUNCTION, 0, 6, 257, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_MM_Var_ *, unsigned int, unsigned int *)" },
-	/* 279 */ { EMU_HL_FUNCTION, 0, 6, 260, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_WinFNT_HeaderRec_ *)" },
-	/* 280 */ { EMU_HL_POINTER, 0, 281, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_WinFNT_HeaderRec_ *" },
-	/* 281 */ { EMU_HL_STRUCT, 0, 0, 323, 36, { 156, 208, 156 }, { 4, 8, 4 }, "struct FT_WinFNT_HeaderRec_" },
-	/* 282 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 59, 0, 60, { 60, 60, 60 }, { 1, 1, 1 }, "unsigned char[60]" },
-	/* 283 */ { EMU_HL_ARRAY, 0, 32, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, "unsigned long[4]" },
-	/* 284 */ { EMU_HL_FUNCTION, 0, 5, 262, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_GlyphSlotRec_ *, long, long)" },
-	/* 285 */ { EMU_HL_FUNCTION, 0, 5, 265, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_GlyphSlotRec_ *)" },
-	/* 286 */ { EMU_HL_FUNCTION, 0, 6, 266, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphSlotRec_ *)" },
-	/* 287 */ { EMU_HL_FUNCTION, 0, 6, 267, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphRec_ *, struct FT_GlyphRec_ **)" },
-	/* 288 */ { EMU_HL_FUNCTION, 0, 5, 269, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_GlyphRec_ *, unsigned int, struct FT_BBox_ *)" },
-	/* 289 */ { EMU_HL_POINTER, 0, 53, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_BBox_ *" },
-	/* 290 */ { EMU_HL_FUNCTION, 0, 6, 272, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphRec_ **, struct FT_StrokerRec_ *, unsigned char)" },
-	/* 291 */ { EMU_HL_POINTER, 0, 292, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_StrokerRec_ *" },
-	/* 292 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct FT_StrokerRec_" },
-	/* 293 */ { EMU_HL_FUNCTION, 0, 6, 275, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphRec_ **, struct FT_StrokerRec_ *, unsigned char, unsigned char)" },
-	/* 294 */ { EMU_HL_FUNCTION, 0, 6, 279, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphRec_ **, enum FT_Render_Mode_, const struct FT_Vector_ *, unsigned char)" },
-	/* 295 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Render_Mode_" },
-	/* 296 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Vector_ *" },
-	/* 297 */ { EMU_HL_FUNCTION, 0, 6, 283, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphRec_ *, const struct FT_Matrix_ *, const struct FT_Vector_ *)" },
-	/* 298 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 273, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Matrix_ *" },
-	/* 299 */ { EMU_HL_FUNCTION, 0, 6, 286, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_MemoryRec_ *, unsigned char *, unsigned long *, const unsigned char *, unsigned long)" },
-	/* 300 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long *" },
-	/* 301 */ { EMU_HL_FUNCTION, 0, 6, 291, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ **)" },
-	/* 302 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_LibraryRec_ **" },
-	/* 303 */ { EMU_HL_FUNCTION, 0, 6, 292, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, enum FT_LcdFilter_)" },
-	/* 304 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_LcdFilter_" },
-	/* 305 */ { EMU_HL_FUNCTION, 0, 6, 294, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, unsigned char *)" },
-	/* 306 */ { EMU_HL_FUNCTION, 0, 6, 296, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_Vector_ *)" },
-	/* 307 */ { EMU_HL_FUNCTION, 0, 5, 298, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_LibraryRec_ *, int *, int *, int *)" },
-	/* 308 */ { EMU_HL_FUNCTION, 0, 6, 302, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned long, int)" },
-	/* 309 */ { EMU_HL_FUNCTION, 0, 6, 305, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, int)" },
-	/* 310 */ { EMU_HL_FUNCTION, 0, 6, 308, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned long, long, unsigned char *, unsigned long *)" },
-	/* 311 */ { EMU_HL_FUNCTION, 0, 6, 313, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_Matrix_ *)" },
-	/* 312 */ { EMU_HL_FUNCTION, 0, 5, 314, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct FT_Matrix_ *, struct FT_Matrix_ *)" },
-	/* 313 */ { EMU_HL_FUNCTION, 0, 25, 316, 3, { 0, 0, 0 }, { 0, 0, 0 }, "long (long, long, long)" },
-	/* 314 */ { EMU_HL_FUNCTION, 0, 6, 319, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const char *, long, struct FT_FaceRec_ **)" },
-	/* 315 */ { EMU_HL_FUNCTION, 0, 6, 323, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, enum FT_Glyph_Format_, struct FT_GlyphRec_ **)" },
-	/* 316 */ { EMU_HL_FUNCTION, 0, 6, 326, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_MemoryRec_ *, struct FT_LibraryRec_ **)" },
-	/* 317 */ { EMU_HL_FUNCTION, 0, 6, 328, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const unsigned char *, long, long, struct FT_FaceRec_ **)" },
-	/* 318 */ { EMU_HL_FUNCTION, 0, 6, 333, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_SizeRec_ **)" },
-	/* 319 */ { EMU_HL_FUNCTION, 0, 6, 335, 7, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, const unsigned char **, const unsigned char **, const unsigned char **, const unsigned char **, const unsigned char **)" },
-	/* 320 */ { EMU_HL_FUNCTION, 0, 6, 342, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const struct FT_Open_Args_ *, long, struct FT_FaceRec_ **)" },
-	/* 321 */ { EMU_HL_FUNCTION, 0, 6, 346, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_Outline_ *)" },
-	/* 322 */ { EMU_HL_POINTER, 0, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Outline_ *" },
-	/* 323 */ { EMU_HL_FUNCTION, 0, 6, 347, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct FT_Outline_ *, struct FT_Outline_ *)" },
-	/* 324 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Outline_ *" },
-	/* 325 */ { EMU_HL_FUNCTION, 0, 6, 358, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_Outline_ *, const struct FT_Outline_Funcs_ *, void *)" },
-	/* 326 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 327, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Outline_Funcs_ *" },
-	/* 327 */ { EMU_HL_STRUCT, 0, 0, 359, 6, { 24, 48, 24 }, { 4, 8, 4 }, "const struct FT_Outline_Funcs_" },
-	/* 328 */ { EMU_HL_POINTER, 0, 329, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(const struct FT_Vector_ *, void *)" },
-	/* 329 */ { EMU_HL_FUNCTION, 0, 6, 349, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct FT_Vector_ *, void *)" },
-	/* 330 */ { EMU_HL_POINTER, 0, 331, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" },
-	/* 331 */ { EMU_HL_FUNCTION, 0, 6, 351, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" },
-	/* 332 */ { EMU_HL_POINTER, 0, 333, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(const struct FT_Vector_ *, const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" },
-	/* 333 */ { EMU_HL_FUNCTION, 0, 6, 354, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct FT_Vector_ *, const struct FT_Vector_ *, const struct FT_Vector_ *, void *)" },
-	/* 334 */ { EMU_HL_FUNCTION, 0, 6, 361, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_Outline_ *)" },
-	/* 335 */ { EMU_HL_FUNCTION, 0, 6, 363, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_Outline_ *, long)" },
-	/* 336 */ { EMU_HL_FUNCTION, 0, 6, 365, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_Outline_ *, long, long)" },
-	/* 337 */ { EMU_HL_FUNCTION, 0, 338, 368, 1, { 0, 0, 0 }, { 0, 0, 0 }, "enum FT_StrokerBorder_ (struct FT_Outline_ *)" },
-	/* 338 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_StrokerBorder_" },
-	/* 339 */ { EMU_HL_FUNCTION, 0, 6, 369, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_Outline_ *, struct FT_BBox_ *)" },
-	/* 340 */ { EMU_HL_FUNCTION, 0, 6, 371, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_Outline_ *, const struct FT_Bitmap_ *)" },
-	/* 341 */ { EMU_HL_FUNCTION, 0, 5, 374, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct FT_Outline_ *, struct FT_BBox_ *)" },
-	/* 342 */ { EMU_HL_FUNCTION, 0, 343, 376, 1, { 0, 0, 0 }, { 0, 0, 0 }, "enum FT_Orientation_ (struct FT_Outline_ *)" },
-	/* 343 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Orientation_" },
-	/* 344 */ { EMU_HL_FUNCTION, 0, 6, 377, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, unsigned int, int, struct FT_Outline_ *)" },
-	/* 345 */ { EMU_HL_FUNCTION, 0, 6, 391, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_Outline_ *, struct FT_Raster_Params_ *)" },
-	/* 346 */ { EMU_HL_POINTER, 0, 347, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Raster_Params_ *" },
-	/* 347 */ { EMU_HL_STRUCT, 0, 0, 368, 9, { 48, 96, 48 }, { 4, 8, 4 }, "struct FT_Raster_Params_" },
-	/* 348 */ { EMU_HL_POINTER, 0, 349, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(int, int, const struct FT_Span_ *, void *)" },
-	/* 349 */ { EMU_HL_FUNCTION, 0, 5, 381, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, const struct FT_Span_ *, void *)" },
-	/* 350 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 351, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct FT_Span_ *" },
-	/* 351 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 365, 3, { 6, 6, 6 }, { 2, 2, 2 }, "const struct FT_Span_" },
-	/* 352 */ { EMU_HL_POINTER, 0, 353, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(int, int, void *)" },
-	/* 353 */ { EMU_HL_FUNCTION, 0, 6, 385, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (int, int, void *)" },
-	/* 354 */ { EMU_HL_POINTER, 0, 355, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(int, int, void *)" },
-	/* 355 */ { EMU_HL_FUNCTION, 0, 5, 388, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (int, int, void *)" },
-	/* 356 */ { EMU_HL_FUNCTION, 0, 5, 394, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_Outline_ *)" },
-	/* 357 */ { EMU_HL_FUNCTION, 0, 5, 395, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct FT_Outline_ *, const struct FT_Matrix_ *)" },
-	/* 358 */ { EMU_HL_FUNCTION, 0, 5, 397, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const struct FT_Outline_ *, long, long)" },
-	/* 359 */ { EMU_HL_FUNCTION, 0, 6, 400, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_Palette_Data_ *)" },
-	/* 360 */ { EMU_HL_POINTER, 0, 361, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Palette_Data_ *" },
-	/* 361 */ { EMU_HL_STRUCT, 0, 0, 377, 5, { 20, 40, 20 }, { 4, 8, 4 }, "struct FT_Palette_Data_" },
-	/* 362 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 363, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned short *" },
-	/* 363 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "const unsigned short" },
-	/* 364 */ { EMU_HL_FUNCTION, 0, 6, 402, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned short, struct FT_Color_ **)" },
-	/* 365 */ { EMU_HL_POINTER, 0, 366, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Color_ **" },
-	/* 366 */ { EMU_HL_POINTER, 0, 141, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Color_ *" },
-	/* 367 */ { EMU_HL_FUNCTION, 0, 6, 405, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_Color_)" },
-	/* 368 */ { EMU_HL_FUNCTION, 0, 6, 407, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const char *, const char *, void *)" },
-	/* 369 */ { EMU_HL_FUNCTION, 0, 6, 411, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, const char *, const char *, const void *)" },
-	/* 370 */ { EMU_HL_FUNCTION, 0, 6, 415, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_ModuleRec_ *)" },
-	/* 371 */ { EMU_HL_FUNCTION, 0, 6, 417, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_GlyphSlotRec_ *, enum FT_Render_Mode_)" },
-	/* 372 */ { EMU_HL_FUNCTION, 0, 6, 419, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_Size_RequestRec_ *)" },
-	/* 373 */ { EMU_HL_POINTER, 0, 374, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_Size_RequestRec_ *" },
-	/* 374 */ { EMU_HL_STRUCT, 0, 0, 382, 5, { 20, 32, 20 }, { 4, 8, 4 }, "struct FT_Size_RequestRec_" },
-	/* 375 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Size_Request_Type_" },
-	/* 376 */ { EMU_HL_FUNCTION, 0, 6, 421, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, enum FT_Encoding_)" },
-	/* 377 */ { EMU_HL_FUNCTION, 0, 6, 423, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, int)" },
-	/* 378 */ { EMU_HL_FUNCTION, 0, 6, 425, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, long, long, unsigned int, unsigned int)" },
-	/* 379 */ { EMU_HL_FUNCTION, 0, 6, 430, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, struct FT_CharMapRec_ *)" },
-	/* 380 */ { EMU_HL_FUNCTION, 0, 5, 433, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_LibraryRec_ *, unsigned int, int (*)(void *))" },
-	/* 381 */ { EMU_HL_POINTER, 0, 382, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(void *)" },
-	/* 382 */ { EMU_HL_FUNCTION, 0, 6, 432, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (void *)" },
-	/* 383 */ { EMU_HL_FUNCTION, 0, 6, 436, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, unsigned int)" },
-	/* 384 */ { EMU_HL_FUNCTION, 0, 6, 439, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, unsigned long *, unsigned long *)" },
-	/* 385 */ { EMU_HL_FUNCTION, 0, 6, 443, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StreamRec_ *, struct FT_StreamRec_ *)" },
-	/* 386 */ { EMU_HL_FUNCTION, 0, 6, 445, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *, struct FT_Vector_ *, unsigned char)" },
-	/* 387 */ { EMU_HL_FUNCTION, 0, 6, 448, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *, struct FT_Vector_ *, struct FT_Vector_ *)" },
-	/* 388 */ { EMU_HL_FUNCTION, 0, 6, 451, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *, struct FT_Vector_ *, struct FT_Vector_ *, struct FT_Vector_ *)" },
-	/* 389 */ { EMU_HL_FUNCTION, 0, 5, 455, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_StrokerRec_ *)" },
-	/* 390 */ { EMU_HL_FUNCTION, 0, 6, 456, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *)" },
-	/* 391 */ { EMU_HL_FUNCTION, 0, 5, 457, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_StrokerRec_ *, struct FT_Outline_ *)" },
-	/* 392 */ { EMU_HL_FUNCTION, 0, 5, 459, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_StrokerRec_ *, enum FT_StrokerBorder_, struct FT_Outline_ *)" },
-	/* 393 */ { EMU_HL_FUNCTION, 0, 6, 462, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *, enum FT_StrokerBorder_, unsigned int *, unsigned int *)" },
-	/* 394 */ { EMU_HL_FUNCTION, 0, 6, 466, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *, unsigned int *, unsigned int *)" },
-	/* 395 */ { EMU_HL_FUNCTION, 0, 6, 469, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *, struct FT_Vector_ *)" },
-	/* 396 */ { EMU_HL_FUNCTION, 0, 6, 471, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_LibraryRec_ *, struct FT_StrokerRec_ **)" },
-	/* 397 */ { EMU_HL_POINTER, 0, 291, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct FT_StrokerRec_ **" },
-	/* 398 */ { EMU_HL_FUNCTION, 0, 6, 473, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_StrokerRec_ *, struct FT_Outline_ *, unsigned char)" },
-	/* 399 */ { EMU_HL_FUNCTION, 0, 5, 476, 5, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_StrokerRec_ *, long, enum FT_Stroker_LineCap_, enum FT_Stroker_LineJoin_, long)" },
-	/* 400 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Stroker_LineCap_" },
-	/* 401 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "enum FT_Stroker_LineJoin_" },
-	/* 402 */ { EMU_HL_FUNCTION, 0, 6, 481, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct FT_FaceRec_ *, unsigned int, const unsigned char **, unsigned int)" },
-	/* 403 */ { EMU_HL_FUNCTION, 0, 5, 485, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_Vector_ *, long, long)" },
-	/* 404 */ { EMU_HL_FUNCTION, 0, 25, 488, 1, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct FT_Vector_ *)" },
-	/* 405 */ { EMU_HL_FUNCTION, 0, 5, 489, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_Vector_ *, long *, long *)" },
-	/* 406 */ { EMU_HL_FUNCTION, 0, 5, 492, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_Vector_ *, long)" },
-	/* 407 */ { EMU_HL_FUNCTION, 0, 5, 494, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct FT_Vector_ *, const struct FT_Matrix_ *)" },
-	/* 408 */ { EMU_HL_STRUCT, 0, 0, 387, 17, { 56, 96, 56 }, { 4, 8, 4 }, "struct TT_Header_" },
-	/* 409 */ { EMU_HL_ARRAY, 0, 32, 0, 2, { 8, 16, 8 }, { 4, 8, 4 }, "unsigned long[2]" },
-	/* 410 */ { EMU_HL_STRUCT, 0, 0, 404, 16, { 44, 56, 44 }, { 4, 8, 4 }, "struct TT_HoriHeader_" },
-	/* 411 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 4, { 8, 8, 8 }, { 2, 2, 2 }, "short[4]" },
-	/* 412 */ { EMU_HL_STRUCT, 0, 0, 420, 16, { 44, 56, 44 }, { 4, 8, 4 }, "struct TT_VertHeader_" },
-	/* 413 */ { EMU_HL_STRUCT, 0, 0, 436, 39, { 104, 136, 104 }, { 4, 8, 4 }, "struct TT_OS2_" },
-	/* 414 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 59, 0, 10, { 10, 10, 10 }, { 1, 1, 1 }, "unsigned char[10]" },
-	/* 415 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, "signed char[4]" },
-	/* 416 */ { EMU_HL_STRUCT, 0, 0, 475, 9, { 32, 64, 32 }, { 4, 8, 4 }, "struct TT_Postscript_" },
-	/* 417 */ { EMU_HL_STRUCT, 0, 0, 484, 15, { 56, 64, 56 }, { 4, 8, 4 }, "struct TT_PCLT_" },
-	/* 418 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, "signed char[16]" },
-	/* 419 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 8, { 8, 8, 8 }, { 1, 1, 1 }, "signed char[8]" },
-	/* 420 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 6, { 6, 6, 6 }, { 1, 1, 1 }, "signed char[6]" },
-	/* 421 */ { EMU_HL_STRUCT, 0, 0, 499, 15, { 32, 40, 32 }, { 4, 8, 4 }, "struct TT_MaxProfile_" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 4, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
+	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 69 },
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 82 },
+	/* 3 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 109 },
+	/* 4 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 134 },
+	/* 5 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 141 },
+	/* 6 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 146 },
+	/* 7 */ { EMU_HL_FUNCTION, 0, 6, 4, 2, { 0, 0, 0 }, { 0, 0, 0 }, 150 },
+	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 210 },
+	/* 9 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 235 },
+	/* 10 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 258 },
+	/* 11 */ { EMU_HL_FUNCTION, 0, 6, 6, 5, { 0, 0, 0 }, { 0, 0, 0 }, 286 },
+	/* 12 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 410 },
+	/* 13 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 438 },
+	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 464 },
+	/* 15 */ { EMU_HL_STRUCT, 0, 0, 0, 4, { 16, 24, 16 }, { 4, 8, 4 }, 491 },
+	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 516 },
+	/* 17 */ { EMU_HL_POINTER, 0, 18, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 539 },
+	/* 18 */ { EMU_HL_STRUCT, 0, 0, 6, 4, { 20, 40, 20 }, { 4, 8, 4 }, 561 },
+	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 581 },
+	/* 20 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 605 },
+	/* 21 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 627 },
+	/* 22 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 658 },
+	/* 23 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 687 },
+	/* 24 */ { EMU_HL_STRUCT, 0, 0, 4, 2, { 8, 16, 8 }, { 4, 8, 4 }, 709 },
+	/* 25 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 727 },
+	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 732 },
+	/* 27 */ { EMU_HL_POINTER, 0, 28, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 755 },
+	/* 28 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 777 },
+	/* 29 */ { EMU_HL_FUNCTION, 0, 6, 11, 6, { 0, 0, 0 }, { 0, 0, 0 }, 797 },
+	/* 30 */ { EMU_HL_POINTER, 0, 31, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 933 },
+	/* 31 */ { EMU_HL_STRUCT, 0, 0, 10, 6, { 24, 32, 24 }, { 4, 8, 4 }, 957 },
+	/* 32 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 979 },
+	/* 33 */ { EMU_HL_FUNCTION, 0, 6, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 993 },
+	/* 34 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1054 },
+	/* 35 */ { EMU_HL_FUNCTION, 0, 5, 19, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1083 },
+	/* 36 */ { EMU_HL_FUNCTION, 0, 6, 34, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1115 },
+	/* 37 */ { EMU_HL_POINTER, 0, 38, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1177 },
+	/* 38 */ { EMU_HL_POINTER, 0, 39, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1199 },
+	/* 39 */ { EMU_HL_STRUCT, EMU_HL_F_GUEST_WRITES | EMU_HL_F_HOSTOWNED, 0, 108, 31, { 132, 248, 132 }, { 4, 8, 4 }, 1220 },
+	/* 40 */ { EMU_HL_POINTER, 0, 41, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1239 },
+	/* 41 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1246 },
+	/* 42 */ { EMU_HL_POINTER, 0, 43, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1251 },
+	/* 43 */ { EMU_HL_STRUCT, 0, 0, 16, 5, { 16, 32, 16 }, { 4, 8, 4 }, 1276 },
+	/* 44 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 1299 },
+	/* 45 */ { EMU_HL_POINTER, 0, 46, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1305 },
+	/* 46 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1330 },
+	/* 47 */ { EMU_HL_STRUCT, 0, 0, 21, 4, { 12, 16, 12 }, { 4, 8, 4 }, 1354 },
+	/* 48 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1376 },
+	/* 49 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 1394 },
+	/* 50 */ { EMU_HL_STRUCT, 0, 0, 25, 2, { 8, 16, 8 }, { 4, 8, 4 }, 1409 },
+	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1428 },
+	/* 52 */ { EMU_HL_FUNCTION, 0, 5, 20, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1445 },
+	/* 53 */ { EMU_HL_STRUCT, 0, 0, 27, 4, { 16, 32, 16 }, { 4, 8, 4 }, 1459 },
+	/* 54 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1475 },
+	/* 55 */ { EMU_HL_STRUCT, EMU_HL_F_GUEST_WRITES, 0, 53, 22, { 160, 304, 160 }, { 4, 8, 4 }, 1501 },
+	/* 56 */ { EMU_HL_STRUCT, 0, 0, 31, 8, { 32, 64, 32 }, { 4, 8, 4 }, 1525 },
+	/* 57 */ { EMU_HL_STRUCT, 0, 0, 39, 8, { 24, 40, 24 }, { 4, 8, 4 }, 1550 },
+	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1568 },
+	/* 59 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1584 },
+	/* 60 */ { EMU_HL_STRUCT, 0, 0, 47, 6, { 20, 40, 20 }, { 4, 8, 4 }, 1598 },
+	/* 61 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1617 },
+	/* 62 */ { EMU_HL_POINTER, 0, 49, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1637 },
+	/* 63 */ { EMU_HL_POINTER, 0, 64, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1654 },
+	/* 64 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1679 },
+	/* 65 */ { EMU_HL_POINTER, 0, 66, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1702 },
+	/* 66 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1732 },
+	/* 67 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1760 },
+	/* 68 */ { EMU_HL_STRUCT, EMU_HL_F_GUEST_WRITES, 0, 83, 4, { 44, 88, 44 }, { 4, 8, 4 }, 1781 },
+	/* 69 */ { EMU_HL_STRUCT, 0, 0, 75, 8, { 28, 56, 28 }, { 4, 8, 4 }, 1800 },
+	/* 70 */ { EMU_HL_POINTER, 0, 71, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1824 },
+	/* 71 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1854 },
+	/* 72 */ { EMU_HL_POINTER, 0, 73, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1882 },
+	/* 73 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1905 },
+	/* 74 */ { EMU_HL_POINTER, 0, 75, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1926 },
+	/* 75 */ { EMU_HL_STRUCT, 0, 0, 87, 4, { 16, 32, 16 }, { 4, 8, 4 }, 1949 },
+	/* 76 */ { EMU_HL_POINTER, 0, 77, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1970 },
+	/* 77 */ { EMU_HL_FUNCTION, 0, 4, 21, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2010 },
+	/* 78 */ { EMU_HL_POINTER, 0, 79, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2047 },
+	/* 79 */ { EMU_HL_FUNCTION, 0, 5, 23, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2088 },
+	/* 80 */ { EMU_HL_POINTER, 0, 81, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2126 },
+	/* 81 */ { EMU_HL_FUNCTION, 0, 4, 25, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2180 },
+	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2231 },
+	/* 83 */ { EMU_HL_STRUCT, 0, 0, 93, 10, { 40, 80, 40 }, { 4, 8, 4 }, 2254 },
+	/* 84 */ { EMU_HL_UNION, 0, 0, 91, 2, { 4, 8, 4 }, { 4, 8, 4 }, 2275 },
+	/* 85 */ { EMU_HL_POINTER, 0, 86, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2296 },
+	/* 86 */ { EMU_HL_FUNCTION, 0, 32, 29, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2385 },
+	/* 87 */ { EMU_HL_POINTER, 0, 88, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2471 },
+	/* 88 */ { EMU_HL_FUNCTION, 0, 5, 33, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2504 },
+	/* 89 */ { EMU_HL_STRUCT, 0, 0, 106, 2, { 8, 16, 8 }, { 4, 8, 4 }, 2534 },
+	/* 90 */ { EMU_HL_POINTER, 0, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2553 },
+	/* 91 */ { EMU_HL_STRUCT, 0, 0, 103, 3, { 12, 24, 12 }, { 4, 8, 4 }, 2578 },
+	/* 92 */ { EMU_HL_POINTER, 0, 93, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2601 },
+	/* 93 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2631 },
+	/* 94 */ { EMU_HL_FUNCTION, 0, 6, 37, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2659 },
+	/* 95 */ { EMU_HL_POINTER, 0, 67, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2738 },
+	/* 96 */ { EMU_HL_FUNCTION, 0, 6, 44, 7, { 0, 0, 0 }, { 0, 0, 0 }, 2760 },
+	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2941 },
+	/* 98 */ { EMU_HL_FUNCTION, 0, 6, 40, 4, { 0, 0, 0 }, { 0, 0, 0 }, 3013 },
+	/* 99 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3082 },
+	/* 100 */ { EMU_HL_FUNCTION, 0, 5, 51, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3108 },
+	/* 101 */ { EMU_HL_FUNCTION, 0, 5, 53, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3148 },
+	/* 102 */ { EMU_HL_FUNCTION, 0, 6, 55, 5, { 0, 0, 0 }, { 0, 0, 0 }, 3203 },
+	/* 103 */ { EMU_HL_POINTER, 0, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3326 },
+	/* 104 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3353 },
+	/* 105 */ { EMU_HL_POINTER, 0, 106, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3378 },
+	/* 106 */ { EMU_HL_POINTER, 0, 107, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3401 },
+	/* 107 */ { EMU_HL_STRUCT, 0, 0, 139, 10, { 16, 24, 16 }, { 4, 8, 4 }, 3423 },
+	/* 108 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 3443 },
+	/* 109 */ { EMU_HL_FUNCTION, 0, 6, 60, 6, { 0, 0, 0 }, { 0, 0, 0 }, 3455 },
+	/* 110 */ { EMU_HL_FUNCTION, 0, 6, 66, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3590 },
+	/* 111 */ { EMU_HL_POINTER, 0, 103, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3650 },
+	/* 112 */ { EMU_HL_FUNCTION, 0, 6, 68, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3678 },
+	/* 113 */ { EMU_HL_FUNCTION, 0, 5, 69, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3705 },
+	/* 114 */ { EMU_HL_FUNCTION, 0, 6, 74, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3736 },
+	/* 115 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 116, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3799 },
+	/* 116 */ { EMU_HL_STRUCT, 0, 0, 149, 9, { 36, 72, 36 }, { 4, 8, 4 }, 3831 },
+	/* 117 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 118, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3861 },
+	/* 118 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 3874 },
+	/* 119 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 120, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3885 },
+	/* 120 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3898 },
+	/* 121 */ { EMU_HL_POINTER, 0, 122, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3909 },
+	/* 122 */ { EMU_HL_FUNCTION, 0, 6, 70, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3941 },
+	/* 123 */ { EMU_HL_POINTER, 0, 124, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3970 },
+	/* 124 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3993 },
+	/* 125 */ { EMU_HL_POINTER, 0, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4014 },
+	/* 126 */ { EMU_HL_FUNCTION, 0, 5, 71, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4047 },
+	/* 127 */ { EMU_HL_POINTER, 0, 128, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4077 },
+	/* 128 */ { EMU_HL_FUNCTION, 0, 4, 72, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4125 },
+	/* 129 */ { EMU_HL_FUNCTION, 0, 25, 76, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4170 },
+	/* 130 */ { EMU_HL_FUNCTION, 0, 6, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4188 },
+	/* 131 */ { EMU_HL_FUNCTION, 0, 6, 80, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4229 },
+	/* 132 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 133, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4286 },
+	/* 133 */ { EMU_HL_STRUCT, 0, 0, 160, 8, { 32, 64, 32 }, { 4, 8, 4 }, 4315 },
+	/* 134 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 135, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4342 },
+	/* 135 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 4364 },
+	/* 136 */ { EMU_HL_POINTER, 0, 137, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4384 },
+	/* 137 */ { EMU_HL_STRUCT, 0, 0, 158, 2, { 8, 16, 8 }, { 4, 8, 4 }, 4407 },
+	/* 138 */ { EMU_HL_FUNCTION, 0, 6, 82, 6, { 0, 0, 0 }, { 0, 0, 0 }, 4428 },
+	/* 139 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4564 },
+	/* 140 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4590 },
+	/* 141 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 168, 4, { 4, 4, 4 }, { 1, 1, 1 }, 4610 },
+	/* 142 */ { EMU_HL_FUNCTION, 0, 6, 88, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4627 },
+	/* 143 */ { EMU_HL_FUNCTION, 0, 6, 92, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4710 },
+	/* 144 */ { EMU_HL_FUNCTION, 0, 6, 95, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4788 },
+	/* 145 */ { EMU_HL_FUNCTION, 0, 6, 97, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4839 },
+	/* 146 */ { EMU_HL_FUNCTION, 0, 5, 101, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4902 },
+	/* 147 */ { EMU_HL_FUNCTION, 0, 25, 102, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4929 },
+	/* 148 */ { EMU_HL_FUNCTION, 0, 5, 103, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4941 },
+	/* 149 */ { EMU_HL_FUNCTION, 0, 6, 105, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4992 },
+	/* 150 */ { EMU_HL_POINTER, 0, 134, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5057 },
+	/* 151 */ { EMU_HL_FUNCTION, 0, 6, 108, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5080 },
+	/* 152 */ { EMU_HL_FUNCTION, 0, 6, 109, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5107 },
+	/* 153 */ { EMU_HL_FUNCTION, 0, 5, 110, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5137 },
+	/* 154 */ { EMU_HL_FUNCTION, 0, 6, 111, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5166 },
+	/* 155 */ { EMU_HL_POINTER, 0, 156, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5217 },
+	/* 156 */ { EMU_HL_STRUCT, 0, 0, 181, 5, { 20, 32, 20 }, { 4, 8, 4 }, 5237 },
+	/* 157 */ { EMU_HL_POINTER, 0, 158, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5255 },
+	/* 158 */ { EMU_HL_STRUCT, 0, 0, 172, 6, { 24, 48, 24 }, { 4, 8, 4 }, 5277 },
+	/* 159 */ { EMU_HL_POINTER, 0, 160, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5297 },
+	/* 160 */ { EMU_HL_STRUCT, 0, 0, 178, 3, { 12, 16, 12 }, { 4, 8, 4 }, 5326 },
+	/* 161 */ { EMU_HL_POINTER, 0, 25, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5353 },
+	/* 162 */ { EMU_HL_FUNCTION, 0, 117, 113, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5360 },
+	/* 163 */ { EMU_HL_FUNCTION, 0, 59, 114, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5378 },
+	/* 164 */ { EMU_HL_FUNCTION, 0, 1, 115, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5415 },
+	/* 165 */ { EMU_HL_FUNCTION, 0, 6, 118, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5481 },
+	/* 166 */ { EMU_HL_FUNCTION, 0, 167, 121, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5538 },
+	/* 167 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5590 },
+	/* 168 */ { EMU_HL_FUNCTION, 0, 167, 123, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5605 },
+	/* 169 */ { EMU_HL_FUNCTION, 0, 6, 124, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5642 },
+	/* 170 */ { EMU_HL_FUNCTION, 0, 59, 127, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5707 },
+	/* 171 */ { EMU_HL_FUNCTION, 0, 6, 129, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5759 },
+	/* 172 */ { EMU_HL_FUNCTION, 0, 6, 133, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5813 },
+	/* 173 */ { EMU_HL_FUNCTION, 0, 6, 138, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5881 },
+	/* 174 */ { EMU_HL_POINTER, 0, 117, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5938 },
+	/* 175 */ { EMU_HL_FUNCTION, 0, 6, 141, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5952 },
+	/* 176 */ { EMU_HL_POINTER, 0, 177, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6020 },
+	/* 177 */ { EMU_HL_STRUCT, 0, 0, 189, 2, { 8, 16, 8 }, { 4, 8, 4 }, 6046 },
+	/* 178 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6070 },
+	/* 179 */ { EMU_HL_UNION, 0, 0, 186, 3, { 4, 8, 4 }, { 4, 8, 4 }, 6093 },
+	/* 180 */ { EMU_HL_FUNCTION, 0, 6, 144, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6176 },
+	/* 181 */ { EMU_HL_FUNCTION, 0, 6, 147, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6233 },
+	/* 182 */ { EMU_HL_FUNCTION, 0, 6, 149, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6277 },
+	/* 183 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6341 },
+	/* 184 */ { EMU_HL_FUNCTION, 0, 25, 153, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6347 },
+	/* 185 */ { EMU_HL_FUNCTION, 0, 32, 154, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6378 },
+	/* 186 */ { EMU_HL_FUNCTION, 0, 1, 155, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6418 },
+	/* 187 */ { EMU_HL_FUNCTION, 0, 6, 157, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6469 },
+	/* 188 */ { EMU_HL_FUNCTION, 0, 59, 158, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6499 },
+	/* 189 */ { EMU_HL_POINTER, 0, 190, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6572 },
+	/* 190 */ { EMU_HL_STRUCT, 0, 0, 191, 4, { 32, 64, 32 }, { 4, 8, 4 }, 6593 },
+	/* 191 */ { EMU_HL_FUNCTION, 0, 59, 161, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6612 },
+	/* 192 */ { EMU_HL_POINTER, 0, 193, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6723 },
+	/* 193 */ { EMU_HL_STRUCT, 0, 0, 195, 3, { 12, 16, 12 }, { 4, 8, 4 }, 6750 },
+	/* 194 */ { EMU_HL_FUNCTION, 0, 59, 166, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6775 },
+	/* 195 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6884 },
+	/* 196 */ { EMU_HL_POINTER, 0, 197, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6914 },
+	/* 197 */ { EMU_HL_STRUCT, 0, 0, 198, 2, { 8, 16, 8 }, { 4, 8, 4 }, 6940 },
+	/* 198 */ { EMU_HL_FUNCTION, 0, 59, 170, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6964 },
+	/* 199 */ { EMU_HL_POINTER, 0, 200, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7057 },
+	/* 200 */ { EMU_HL_STRUCT, 0, 0, 202, 2, { 8, 16, 8 }, { 4, 8, 4 }, 7080 },
+	/* 201 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 200, 2, { 4, 4, 4 }, { 2, 2, 2 }, 7101 },
+	/* 202 */ { EMU_HL_POINTER, 0, 203, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7123 },
+	/* 203 */ { EMU_HL_STRUCT, 0, 0, 204, 4, { 16, 24, 16 }, { 4, 8, 4 }, 7154 },
+	/* 204 */ { EMU_HL_FUNCTION, 0, 6, 173, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7183 },
+	/* 205 */ { EMU_HL_FUNCTION, 0, 49, 175, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7226 },
+	/* 206 */ { EMU_HL_FUNCTION, 0, 32, 176, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7264 },
+	/* 207 */ { EMU_HL_FUNCTION, 0, 117, 178, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7317 },
+	/* 208 */ { EMU_HL_FUNCTION, 0, 6, 179, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7352 },
+	/* 209 */ { EMU_HL_FUNCTION, 0, 6, 181, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7393 },
+	/* 210 */ { EMU_HL_FUNCTION, 0, 6, 183, 4, { 0, 0, 0 }, { 0, 0, 0 }, 7449 },
+	/* 211 */ { EMU_HL_FUNCTION, 0, 6, 187, 5, { 0, 0, 0 }, { 0, 0, 0 }, 7512 },
+	/* 212 */ { EMU_HL_FUNCTION, 0, 6, 192, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7602 },
+	/* 213 */ { EMU_HL_FUNCTION, 0, 6, 195, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7651 },
+	/* 214 */ { EMU_HL_POINTER, 0, 155, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7700 },
+	/* 215 */ { EMU_HL_FUNCTION, 0, 6, 197, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7721 },
+	/* 216 */ { EMU_HL_FUNCTION, 0, 123, 200, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7772 },
+	/* 217 */ { EMU_HL_FUNCTION, 0, 6, 202, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7834 },
+	/* 218 */ { EMU_HL_POINTER, 0, 219, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7888 },
+	/* 219 */ { EMU_HL_STRUCT, 0, 0, 211, 3, { 56, 104, 56 }, { 4, 8, 4 }, 7914 },
+	/* 220 */ { EMU_HL_ARRAY, 0, 221, 0, 4, { 48, 96, 48 }, { 4, 8, 4 }, 7938 },
+	/* 221 */ { EMU_HL_STRUCT, 0, 0, 208, 3, { 12, 24, 12 }, { 4, 8, 4 }, 7960 },
+	/* 222 */ { EMU_HL_FUNCTION, 0, 1, 204, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7979 },
+	/* 223 */ { EMU_HL_FUNCTION, 0, 32, 206, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8029 },
+	/* 224 */ { EMU_HL_FUNCTION, 0, 6, 209, 4, { 0, 0, 0 }, { 0, 0, 0 }, 8097 },
+	/* 225 */ { EMU_HL_FUNCTION, 0, 6, 213, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8173 },
+	/* 226 */ { EMU_HL_FUNCTION, 0, 6, 218, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8248 },
+	/* 227 */ { EMU_HL_POINTER, 0, 228, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8301 },
+	/* 228 */ { EMU_HL_STRUCT, 0, 0, 214, 9, { 32, 56, 32 }, { 4, 8, 4 }, 8326 },
+	/* 229 */ { EMU_HL_FUNCTION, 0, 6, 220, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8349 },
+	/* 230 */ { EMU_HL_POINTER, 0, 231, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8401 },
+	/* 231 */ { EMU_HL_STRUCT, 0, 0, 223, 25, { 196, 224, 196 }, { 4, 8, 4 }, 8425 },
+	/* 232 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 14, { 28, 28, 28 }, { 2, 2, 2 }, 8447 },
+	/* 233 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 10, { 20, 20, 20 }, { 2, 2, 2 }, 8457 },
+	/* 234 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 49, 0, 1, { 2, 2, 2 }, { 2, 2, 2 }, 8467 },
+	/* 235 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 13, { 26, 26, 26 }, { 2, 2, 2 }, 8485 },
+	/* 236 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 2, { 4, 4, 4 }, { 2, 2, 2 }, 8495 },
+	/* 237 */ { EMU_HL_FUNCTION, 0, 25, 222, 5, { 0, 0, 0 }, { 0, 0, 0 }, 8504 },
+	/* 238 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 8580 },
+	/* 239 */ { EMU_HL_FUNCTION, 0, 59, 227, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8599 },
+	/* 240 */ { EMU_HL_POINTER, 0, 241, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8686 },
+	/* 241 */ { EMU_HL_STRUCT, 0, 0, 309, 2, { 48, 88, 48 }, { 4, 8, 4 }, 8710 },
+	/* 242 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 8732 },
+	/* 243 */ { EMU_HL_UNION, 0, 0, 296, 13, { 44, 80, 44 }, { 4, 8, 4 }, 8753 },
+	/* 244 */ { EMU_HL_STRUCT, 0, 0, 248, 1, { 12, 16, 12 }, { 4, 8, 4 }, 8837 },
+	/* 245 */ { EMU_HL_STRUCT, 0, 0, 249, 2, { 12, 24, 12 }, { 4, 8, 4 }, 8864 },
+	/* 246 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 251, 1, { 4, 4, 4 }, { 2, 2, 2 }, 8886 },
+	/* 247 */ { EMU_HL_STRUCT, 0, 0, 254, 4, { 44, 80, 44 }, { 4, 8, 4 }, 8908 },
+	/* 248 */ { EMU_HL_STRUCT, 0, 0, 252, 2, { 20, 32, 20 }, { 4, 8, 4 }, 8939 },
+	/* 249 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 8960 },
+	/* 250 */ { EMU_HL_STRUCT, 0, 0, 258, 5, { 44, 80, 44 }, { 4, 8, 4 }, 8981 },
+	/* 251 */ { EMU_HL_STRUCT, 0, 0, 263, 4, { 36, 64, 36 }, { 4, 8, 4 }, 9012 },
+	/* 252 */ { EMU_HL_STRUCT, 0, 0, 273, 2, { 32, 64, 32 }, { 4, 8, 4 }, 9042 },
+	/* 253 */ { EMU_HL_STRUCT, 0, 0, 267, 6, { 24, 48, 24 }, { 4, 8, 4 }, 9068 },
+	/* 254 */ { EMU_HL_STRUCT, 0, 0, 275, 3, { 16, 32, 16 }, { 4, 8, 4 }, 9089 },
+	/* 255 */ { EMU_HL_STRUCT, 0, 0, 278, 5, { 24, 48, 24 }, { 4, 8, 4 }, 9115 },
+	/* 256 */ { EMU_HL_STRUCT, 0, 0, 283, 4, { 20, 40, 20 }, { 4, 8, 4 }, 9137 },
+	/* 257 */ { EMU_HL_STRUCT, 0, 0, 287, 5, { 24, 48, 24 }, { 4, 8, 4 }, 9160 },
+	/* 258 */ { EMU_HL_STRUCT, 0, 0, 292, 3, { 20, 40, 20 }, { 4, 8, 4 }, 9181 },
+	/* 259 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 9207 },
+	/* 260 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 295, 1, { 4, 4, 4 }, { 4, 4, 4 }, 9231 },
+	/* 261 */ { EMU_HL_FUNCTION, 0, 59, 230, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9257 },
+	/* 262 */ { EMU_HL_FUNCTION, 0, 6, 233, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9349 },
+	/* 263 */ { EMU_HL_POINTER, 0, 264, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9416 },
+	/* 264 */ { EMU_HL_STRUCT, 0, 0, 311, 2, { 8, 16, 8 }, { 4, 8, 4 }, 9441 },
+	/* 265 */ { EMU_HL_FUNCTION, 0, 6, 236, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9464 },
+	/* 266 */ { EMU_HL_POINTER, 0, 267, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9528 },
+	/* 267 */ { EMU_HL_STRUCT, 0, 0, 313, 6, { 16, 24, 16 }, { 4, 8, 4 }, 9550 },
+	/* 268 */ { EMU_HL_FUNCTION, 0, 1, 239, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9570 },
+	/* 269 */ { EMU_HL_FUNCTION, 0, 4, 240, 2, { 0, 0, 0 }, { 0, 0, 0 }, 9606 },
+	/* 270 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 9654 },
+	/* 271 */ { EMU_HL_FUNCTION, 0, 6, 242, 7, { 0, 0, 0 }, { 0, 0, 0 }, 9672 },
+	/* 272 */ { EMU_HL_POINTER, 0, 273, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 9776 },
+	/* 273 */ { EMU_HL_STRUCT, 0, 0, 319, 4, { 16, 32, 16 }, { 4, 8, 4 }, 9796 },
+	/* 274 */ { EMU_HL_FUNCTION, 0, 6, 249, 4, { 0, 0, 0 }, { 0, 0, 0 }, 9814 },
+	/* 275 */ { EMU_HL_FUNCTION, 0, 5, 253, 3, { 0, 0, 0 }, { 0, 0, 0 }, 9860 },
+	/* 276 */ { EMU_HL_FUNCTION, 0, 277, 256, 1, { 0, 0, 0 }, { 0, 0, 0 }, 9930 },
+	/* 277 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 9984 },
+	/* 278 */ { EMU_HL_FUNCTION, 0, 6, 257, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10012 },
+	/* 279 */ { EMU_HL_FUNCTION, 0, 6, 260, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10068 },
+	/* 280 */ { EMU_HL_POINTER, 0, 281, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10126 },
+	/* 281 */ { EMU_HL_STRUCT, 0, 0, 323, 36, { 156, 208, 156 }, { 4, 8, 4 }, 10156 },
+	/* 282 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 59, 0, 60, { 60, 60, 60 }, { 1, 1, 1 }, 10184 },
+	/* 283 */ { EMU_HL_ARRAY, 0, 32, 0, 4, { 16, 32, 16 }, { 4, 8, 4 }, 10202 },
+	/* 284 */ { EMU_HL_FUNCTION, 0, 5, 262, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10219 },
+	/* 285 */ { EMU_HL_FUNCTION, 0, 5, 265, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10264 },
+	/* 286 */ { EMU_HL_FUNCTION, 0, 6, 266, 1, { 0, 0, 0 }, { 0, 0, 0 }, 10297 },
+	/* 287 */ { EMU_HL_FUNCTION, 0, 6, 267, 2, { 0, 0, 0 }, { 0, 0, 0 }, 10329 },
+	/* 288 */ { EMU_HL_FUNCTION, 0, 5, 269, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10381 },
+	/* 289 */ { EMU_HL_POINTER, 0, 53, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10443 },
+	/* 290 */ { EMU_HL_FUNCTION, 0, 6, 272, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10461 },
+	/* 291 */ { EMU_HL_POINTER, 0, 292, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10530 },
+	/* 292 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 10554 },
+	/* 293 */ { EMU_HL_FUNCTION, 0, 6, 275, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10576 },
+	/* 294 */ { EMU_HL_FUNCTION, 0, 6, 279, 4, { 0, 0, 0 }, { 0, 0, 0 }, 10660 },
+	/* 295 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 10753 },
+	/* 296 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10774 },
+	/* 297 */ { EMU_HL_FUNCTION, 0, 6, 283, 3, { 0, 0, 0 }, { 0, 0, 0 }, 10800 },
+	/* 298 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 273, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 10882 },
+	/* 299 */ { EMU_HL_FUNCTION, 0, 6, 286, 5, { 0, 0, 0 }, { 0, 0, 0 }, 10908 },
+	/* 300 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11009 },
+	/* 301 */ { EMU_HL_FUNCTION, 0, 6, 291, 1, { 0, 0, 0 }, { 0, 0, 0 }, 11025 },
+	/* 302 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 11056 },
+	/* 303 */ { EMU_HL_FUNCTION, 0, 6, 292, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11081 },
+	/* 304 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 11131 },
+	/* 305 */ { EMU_HL_FUNCTION, 0, 6, 294, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11150 },
+	/* 306 */ { EMU_HL_FUNCTION, 0, 6, 296, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11197 },
+	/* 307 */ { EMU_HL_FUNCTION, 0, 5, 298, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11248 },
+	/* 308 */ { EMU_HL_FUNCTION, 0, 6, 302, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11300 },
+	/* 309 */ { EMU_HL_FUNCTION, 0, 6, 305, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11347 },
+	/* 310 */ { EMU_HL_FUNCTION, 0, 6, 308, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11393 },
+	/* 311 */ { EMU_HL_FUNCTION, 0, 6, 313, 1, { 0, 0, 0 }, { 0, 0, 0 }, 11475 },
+	/* 312 */ { EMU_HL_FUNCTION, 0, 5, 314, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11501 },
+	/* 313 */ { EMU_HL_FUNCTION, 0, 25, 316, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11555 },
+	/* 314 */ { EMU_HL_FUNCTION, 0, 6, 319, 4, { 0, 0, 0 }, { 0, 0, 0 }, 11579 },
+	/* 315 */ { EMU_HL_FUNCTION, 0, 6, 323, 3, { 0, 0, 0 }, { 0, 0, 0 }, 11652 },
+	/* 316 */ { EMU_HL_FUNCTION, 0, 6, 326, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11729 },
+	/* 317 */ { EMU_HL_FUNCTION, 0, 6, 328, 5, { 0, 0, 0 }, { 0, 0, 0 }, 11784 },
+	/* 318 */ { EMU_HL_FUNCTION, 0, 6, 333, 2, { 0, 0, 0 }, { 0, 0, 0 }, 11872 },
+	/* 319 */ { EMU_HL_FUNCTION, 0, 6, 335, 7, { 0, 0, 0 }, { 0, 0, 0 }, 11922 },
+	/* 320 */ { EMU_HL_FUNCTION, 0, 6, 342, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12083 },
+	/* 321 */ { EMU_HL_FUNCTION, 0, 6, 346, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12172 },
+	/* 322 */ { EMU_HL_POINTER, 0, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12199 },
+	/* 323 */ { EMU_HL_FUNCTION, 0, 6, 347, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12220 },
+	/* 324 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12275 },
+	/* 325 */ { EMU_HL_FUNCTION, 0, 6, 358, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12302 },
+	/* 326 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 327, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12371 },
+	/* 327 */ { EMU_HL_STRUCT, 0, 0, 359, 6, { 24, 48, 24 }, { 4, 8, 4 }, 12404 },
+	/* 328 */ { EMU_HL_POINTER, 0, 329, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12435 },
+	/* 329 */ { EMU_HL_FUNCTION, 0, 6, 349, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12478 },
+	/* 330 */ { EMU_HL_POINTER, 0, 331, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12518 },
+	/* 331 */ { EMU_HL_FUNCTION, 0, 6, 351, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12588 },
+	/* 332 */ { EMU_HL_POINTER, 0, 333, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 12655 },
+	/* 333 */ { EMU_HL_FUNCTION, 0, 6, 354, 4, { 0, 0, 0 }, { 0, 0, 0 }, 12752 },
+	/* 334 */ { EMU_HL_FUNCTION, 0, 6, 361, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12846 },
+	/* 335 */ { EMU_HL_FUNCTION, 0, 6, 363, 2, { 0, 0, 0 }, { 0, 0, 0 }, 12898 },
+	/* 336 */ { EMU_HL_FUNCTION, 0, 6, 365, 3, { 0, 0, 0 }, { 0, 0, 0 }, 12931 },
+	/* 337 */ { EMU_HL_FUNCTION, 0, 338, 368, 1, { 0, 0, 0 }, { 0, 0, 0 }, 12970 },
+	/* 338 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 13016 },
+	/* 339 */ { EMU_HL_FUNCTION, 0, 6, 369, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13039 },
+	/* 340 */ { EMU_HL_FUNCTION, 0, 6, 371, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13085 },
+	/* 341 */ { EMU_HL_FUNCTION, 0, 5, 374, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13164 },
+	/* 342 */ { EMU_HL_FUNCTION, 0, 343, 376, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13217 },
+	/* 343 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 13261 },
+	/* 344 */ { EMU_HL_FUNCTION, 0, 6, 377, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13282 },
+	/* 345 */ { EMU_HL_FUNCTION, 0, 6, 391, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13353 },
+	/* 346 */ { EMU_HL_POINTER, 0, 347, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13433 },
+	/* 347 */ { EMU_HL_STRUCT, 0, 0, 368, 9, { 48, 96, 48 }, { 4, 8, 4 }, 13460 },
+	/* 348 */ { EMU_HL_POINTER, 0, 349, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13485 },
+	/* 349 */ { EMU_HL_FUNCTION, 0, 5, 381, 4, { 0, 0, 0 }, { 0, 0, 0 }, 13537 },
+	/* 350 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 351, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13586 },
+	/* 351 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 365, 3, { 6, 6, 6 }, { 2, 2, 2 }, 13610 },
+	/* 352 */ { EMU_HL_POINTER, 0, 353, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13632 },
+	/* 353 */ { EMU_HL_FUNCTION, 0, 6, 385, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13658 },
+	/* 354 */ { EMU_HL_POINTER, 0, 355, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13681 },
+	/* 355 */ { EMU_HL_FUNCTION, 0, 5, 388, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13708 },
+	/* 356 */ { EMU_HL_FUNCTION, 0, 5, 394, 1, { 0, 0, 0 }, { 0, 0, 0 }, 13732 },
+	/* 357 */ { EMU_HL_FUNCTION, 0, 5, 395, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13760 },
+	/* 358 */ { EMU_HL_FUNCTION, 0, 5, 397, 3, { 0, 0, 0 }, { 0, 0, 0 }, 13821 },
+	/* 359 */ { EMU_HL_FUNCTION, 0, 6, 400, 2, { 0, 0, 0 }, { 0, 0, 0 }, 13867 },
+	/* 360 */ { EMU_HL_POINTER, 0, 361, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13921 },
+	/* 361 */ { EMU_HL_STRUCT, 0, 0, 377, 5, { 20, 40, 20 }, { 4, 8, 4 }, 13947 },
+	/* 362 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 363, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 13971 },
+	/* 363 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 13994 },
+	/* 364 */ { EMU_HL_FUNCTION, 0, 6, 402, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14015 },
+	/* 365 */ { EMU_HL_POINTER, 0, 366, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14079 },
+	/* 366 */ { EMU_HL_POINTER, 0, 141, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14099 },
+	/* 367 */ { EMU_HL_FUNCTION, 0, 6, 405, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14118 },
+	/* 368 */ { EMU_HL_FUNCTION, 0, 6, 407, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14163 },
+	/* 369 */ { EMU_HL_FUNCTION, 0, 6, 411, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14229 },
+	/* 370 */ { EMU_HL_FUNCTION, 0, 6, 415, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14301 },
+	/* 371 */ { EMU_HL_FUNCTION, 0, 6, 417, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14355 },
+	/* 372 */ { EMU_HL_FUNCTION, 0, 6, 419, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14409 },
+	/* 373 */ { EMU_HL_POINTER, 0, 374, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14466 },
+	/* 374 */ { EMU_HL_STRUCT, 0, 0, 382, 5, { 20, 32, 20 }, { 4, 8, 4 }, 14495 },
+	/* 375 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 14522 },
+	/* 376 */ { EMU_HL_FUNCTION, 0, 6, 421, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14549 },
+	/* 377 */ { EMU_HL_FUNCTION, 0, 6, 423, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14595 },
+	/* 378 */ { EMU_HL_FUNCTION, 0, 6, 425, 5, { 0, 0, 0 }, { 0, 0, 0 }, 14627 },
+	/* 379 */ { EMU_HL_FUNCTION, 0, 6, 430, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14694 },
+	/* 380 */ { EMU_HL_FUNCTION, 0, 5, 433, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14746 },
+	/* 381 */ { EMU_HL_POINTER, 0, 382, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 14808 },
+	/* 382 */ { EMU_HL_FUNCTION, 0, 6, 432, 1, { 0, 0, 0 }, { 0, 0, 0 }, 14824 },
+	/* 383 */ { EMU_HL_FUNCTION, 0, 6, 436, 3, { 0, 0, 0 }, { 0, 0, 0 }, 14837 },
+	/* 384 */ { EMU_HL_FUNCTION, 0, 6, 439, 4, { 0, 0, 0 }, { 0, 0, 0 }, 14892 },
+	/* 385 */ { EMU_HL_FUNCTION, 0, 6, 443, 2, { 0, 0, 0 }, { 0, 0, 0 }, 14967 },
+	/* 386 */ { EMU_HL_FUNCTION, 0, 6, 445, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15020 },
+	/* 387 */ { EMU_HL_FUNCTION, 0, 6, 448, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15086 },
+	/* 388 */ { EMU_HL_FUNCTION, 0, 6, 451, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15158 },
+	/* 389 */ { EMU_HL_FUNCTION, 0, 5, 455, 1, { 0, 0, 0 }, { 0, 0, 0 }, 15251 },
+	/* 390 */ { EMU_HL_FUNCTION, 0, 6, 456, 1, { 0, 0, 0 }, { 0, 0, 0 }, 15282 },
+	/* 391 */ { EMU_HL_FUNCTION, 0, 5, 457, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15312 },
+	/* 392 */ { EMU_HL_FUNCTION, 0, 5, 459, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15365 },
+	/* 393 */ { EMU_HL_FUNCTION, 0, 6, 462, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15442 },
+	/* 394 */ { EMU_HL_FUNCTION, 0, 6, 466, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15528 },
+	/* 395 */ { EMU_HL_FUNCTION, 0, 6, 469, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15590 },
+	/* 396 */ { EMU_HL_FUNCTION, 0, 6, 471, 2, { 0, 0, 0 }, { 0, 0, 0 }, 15641 },
+	/* 397 */ { EMU_HL_POINTER, 0, 291, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 15697 },
+	/* 398 */ { EMU_HL_FUNCTION, 0, 6, 473, 3, { 0, 0, 0 }, { 0, 0, 0 }, 15722 },
+	/* 399 */ { EMU_HL_FUNCTION, 0, 5, 476, 5, { 0, 0, 0 }, { 0, 0, 0 }, 15789 },
+	/* 400 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 15885 },
+	/* 401 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 15910 },
+	/* 402 */ { EMU_HL_FUNCTION, 0, 6, 481, 4, { 0, 0, 0 }, { 0, 0, 0 }, 15936 },
+	/* 403 */ { EMU_HL_FUNCTION, 0, 5, 485, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16015 },
+	/* 404 */ { EMU_HL_FUNCTION, 0, 25, 488, 1, { 0, 0, 0 }, { 0, 0, 0 }, 16054 },
+	/* 405 */ { EMU_HL_FUNCTION, 0, 5, 489, 3, { 0, 0, 0 }, { 0, 0, 0 }, 16081 },
+	/* 406 */ { EMU_HL_FUNCTION, 0, 5, 492, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16124 },
+	/* 407 */ { EMU_HL_FUNCTION, 0, 5, 494, 2, { 0, 0, 0 }, { 0, 0, 0 }, 16157 },
+	/* 408 */ { EMU_HL_STRUCT, 0, 0, 387, 17, { 56, 96, 56 }, { 4, 8, 4 }, 16211 },
+	/* 409 */ { EMU_HL_ARRAY, 0, 32, 0, 2, { 8, 16, 8 }, { 4, 8, 4 }, 16229 },
+	/* 410 */ { EMU_HL_STRUCT, 0, 0, 404, 16, { 44, 56, 44 }, { 4, 8, 4 }, 16246 },
+	/* 411 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 44, 0, 4, { 8, 8, 8 }, { 2, 2, 2 }, 16268 },
+	/* 412 */ { EMU_HL_STRUCT, 0, 0, 420, 16, { 44, 56, 44 }, { 4, 8, 4 }, 16277 },
+	/* 413 */ { EMU_HL_STRUCT, 0, 0, 436, 39, { 104, 136, 104 }, { 4, 8, 4 }, 16299 },
+	/* 414 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 59, 0, 10, { 10, 10, 10 }, { 1, 1, 1 }, 16314 },
+	/* 415 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 4, { 4, 4, 4 }, { 1, 1, 1 }, 16332 },
+	/* 416 */ { EMU_HL_STRUCT, 0, 0, 475, 9, { 32, 64, 32 }, { 4, 8, 4 }, 16347 },
+	/* 417 */ { EMU_HL_STRUCT, 0, 0, 484, 15, { 56, 64, 56 }, { 4, 8, 4 }, 16369 },
+	/* 418 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 16, { 16, 16, 16 }, { 1, 1, 1 }, 16385 },
+	/* 419 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 8, { 8, 8, 8 }, { 1, 1, 1 }, 16401 },
+	/* 420 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 108, 0, 6, { 6, 6, 6 }, { 1, 1, 1 }, 16416 },
+	/* 421 */ { EMU_HL_STRUCT, 0, 0, 499, 15, { 32, 40, 32 }, { 4, 8, 4 }, 16431 },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "face_id" },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, "width" },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, "height" },
-	{ 6, 0, 0, 0, { 96, 128, 96 }, "flags" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "x" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "y" },
-	{ 19, 0, 0, 0, { 0, 0, 0 }, "library" },
-	{ 21, 0, 0, 0, { 32, 64, 32 }, "clazz" },
-	{ 23, 0, 0, 0, { 64, 128, 64 }, "format" },
-	{ 24, 0, 0, 0, { 96, 192, 96 }, "advance" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "face_id" },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, "width" },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, "height" },
-	{ 6, 0, 0, 0, { 96, 128, 96 }, "pixel" },
-	{ 1, 0, 0, 0, { 128, 160, 128 }, "x_res" },
-	{ 1, 0, 0, 0, { 160, 192, 160 }, "y_res" },
-	{ 44, 0, 0, 0, { 0, 0, 0 }, "height" },
-	{ 44, 0, 0, 0, { 16, 16, 16 }, "width" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "size" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "x_ppem" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "y_ppem" },
-	{ 38, 0, 0, 0, { 0, 0, 0 }, "face" },
-	{ 48, 0, 0, 0, { 32, 64, 32 }, "encoding" },
-	{ 49, 0, 0, 0, { 64, 96, 64 }, "platform_id" },
-	{ 49, 0, 0, 0, { 80, 112, 80 }, "encoding_id" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "data" },
-	{ 51, 0, 0, 0, { 32, 64, 32 }, "finalizer" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "xMin" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "yMin" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "xMax" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "yMax" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "width" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "height" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "horiBearingX" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "horiBearingY" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "horiAdvance" },
-	{ 25, 0, 0, 0, { 160, 320, 160 }, "vertBearingX" },
-	{ 25, 0, 0, 0, { 192, 384, 192 }, "vertBearingY" },
-	{ 25, 0, 0, 0, { 224, 448, 224 }, "vertAdvance" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "rows" },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, "width" },
-	{ 6, 0, 0, 0, { 64, 64, 64 }, "pitch" },
-	{ 58, 0, 0, 0, { 96, 128, 96 }, "buffer" },
-	{ 49, 0, 0, 0, { 128, 192, 128 }, "num_grays" },
-	{ 59, 0, 0, 0, { 144, 208, 144 }, "pixel_mode" },
-	{ 59, 0, 0, 0, { 152, 216, 152 }, "palette_mode" },
-	{ 4, 0, 0, 0, { 160, 256, 160 }, "palette" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "n_contours" },
-	{ 49, 0, 0, 0, { 16, 16, 16 }, "n_points" },
-	{ 61, 0, EMU_HL_FA_COUNT_FIELD, 1, { 32, 64, 32 }, "points" },
-	{ 58, 0, 0, 0, { 64, 128, 64 }, "tags" },
-	{ 62, 0, EMU_HL_FA_COUNT_FIELD, 0, { 96, 192, 96 }, "contours" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "flags" },
-	{ 19, 0, 0, 0, { 0, 0, 0 }, "library" },
-	{ 38, 0, 0, 0, { 32, 64, 32 }, "face" },
-	{ 54, 0, 0, 0, { 64, 128, 64 }, "next" },
-	{ 1, 0, 0, 0, { 96, 192, 96 }, "glyph_index" },
-	{ 50, 0, EMU_HL_FA_GUEST_WRITES, 0, { 128, 256, 128 }, "generic" },
-	{ 56, 0, 0, 0, { 192, 384, 192 }, "metrics" },
-	{ 25, 0, 0, 0, { 448, 896, 448 }, "linearHoriAdvance" },
-	{ 25, 0, 0, 0, { 480, 960, 480 }, "linearVertAdvance" },
-	{ 24, 0, 0, 0, { 512, 1024, 512 }, "advance" },
-	{ 23, 0, 0, 0, { 576, 1152, 576 }, "format" },
-	{ 57, 0, 0, 0, { 608, 1216, 608 }, "bitmap" },
-	{ 6, 0, 0, 0, { 800, 1536, 800 }, "bitmap_left" },
-	{ 6, 0, 0, 0, { 832, 1568, 832 }, "bitmap_top" },
-	{ 60, 0, 0, 0, { 864, 1600, 864 }, "outline" },
-	{ 1, 0, 0, 0, { 1024, 1920, 1024 }, "num_subglyphs" },
-	{ 63, 0, 0, 0, { 1056, 1984, 1056 }, "subglyphs" },
-	{ 4, 0, 0, 0, { 1088, 2048, 1088 }, "control_data" },
-	{ 25, 0, 0, 0, { 1120, 2112, 1120 }, "control_len" },
-	{ 25, 0, 0, 0, { 1152, 2176, 1152 }, "lsb_delta" },
-	{ 25, 0, 0, 0, { 1184, 2240, 1184 }, "rsb_delta" },
-	{ 4, 0, 0, 0, { 1216, 2304, 1216 }, "other" },
-	{ 65, 0, 0, 0, { 1248, 2368, 1248 }, "internal" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "x_ppem" },
-	{ 49, 0, 0, 0, { 16, 16, 16 }, "y_ppem" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "x_scale" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "y_scale" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "ascender" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "descender" },
-	{ 25, 0, 0, 0, { 160, 320, 160 }, "height" },
-	{ 25, 0, 0, 0, { 192, 384, 192 }, "max_advance" },
-	{ 38, 0, 0, 0, { 0, 0, 0 }, "face" },
-	{ 50, 0, EMU_HL_FA_GUEST_WRITES, 0, { 32, 64, 32 }, "generic" },
-	{ 69, 0, 0, 0, { 96, 192, 96 }, "metrics" },
-	{ 70, 0, 0, 0, { 320, 640, 320 }, "internal" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "user" },
-	{ 76, 0, 0, 0, { 32, 64, 32 }, "alloc" },
-	{ 78, 0, 0, 0, { 64, 128, 64 }, "free" },
-	{ 80, 0, 0, 0, { 96, 192, 96 }, "realloc" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "value" },
-	{ 4, 0, 0, 0, { 0, 0, 0 }, "pointer" },
-	{ 58, 0, 0, 0, { 0, 0, 0 }, "base" },
-	{ 32, 0, 0, 0, { 32, 64, 32 }, "size" },
-	{ 32, 0, 0, 0, { 64, 128, 64 }, "pos" },
-	{ 84, 0, 0, 0, { 96, 192, 96 }, "descriptor" },
-	{ 84, 0, 0, 0, { 128, 256, 128 }, "pathname" },
-	{ 85, 0, 0, 0, { 160, 320, 160 }, "read" },
-	{ 87, 0, 0, 0, { 192, 384, 192 }, "close" },
-	{ 74, 0, 0, 0, { 224, 448, 224 }, "memory" },
-	{ 58, 0, 0, 0, { 256, 512, 256 }, "cursor" },
-	{ 58, 0, 0, 0, { 288, 576, 288 }, "limit" },
-	{ 90, 0, 0, 0, { 0, 0, 0 }, "prev" },
-	{ 90, 0, 0, 0, { 32, 64, 32 }, "next" },
-	{ 4, 0, 0, 0, { 64, 128, 64 }, "data" },
-	{ 90, 0, 0, 0, { 0, 0, 0 }, "head" },
-	{ 90, 0, 0, 0, { 32, 64, 32 }, "tail" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "num_faces" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "face_index" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "face_flags" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "style_flags" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "num_glyphs" },
-	{ 40, 0, 0, 0, { 160, 320, 160 }, "family_name" },
-	{ 40, 0, 0, 0, { 192, 384, 192 }, "style_name" },
-	{ 6, 0, 0, 0, { 224, 448, 224 }, "num_fixed_sizes" },
-	{ 42, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 512, 256 }, "available_sizes" },
-	{ 6, 0, 0, 0, { 288, 576, 288 }, "num_charmaps" },
-	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 9, { 320, 640, 320 }, "charmaps" },
-	{ 50, 0, EMU_HL_FA_GUEST_WRITES, 0, { 352, 704, 352 }, "generic" },
-	{ 53, 0, 0, 0, { 416, 832, 416 }, "bbox" },
-	{ 49, 0, 0, 0, { 544, 1088, 544 }, "units_per_EM" },
-	{ 44, 0, 0, 0, { 560, 1104, 560 }, "ascender" },
-	{ 44, 0, 0, 0, { 576, 1120, 576 }, "descender" },
-	{ 44, 0, 0, 0, { 592, 1136, 592 }, "height" },
-	{ 44, 0, 0, 0, { 608, 1152, 608 }, "max_advance_width" },
-	{ 44, 0, 0, 0, { 624, 1168, 624 }, "max_advance_height" },
-	{ 44, 0, 0, 0, { 640, 1184, 640 }, "underline_position" },
-	{ 44, 0, 0, 0, { 656, 1200, 656 }, "underline_thickness" },
-	{ 54, 0, 0, 0, { 672, 1216, 672 }, "glyph" },
-	{ 67, 0, 0, 0, { 704, 1280, 704 }, "size" },
-	{ 46, 0, 0, 0, { 736, 1344, 736 }, "charmap" },
-	{ 72, 0, 0, 0, { 768, 1408, 768 }, "driver" },
-	{ 74, 0, 0, 0, { 800, 1472, 800 }, "memory" },
-	{ 82, 0, 0, 0, { 832, 1536, 832 }, "stream" },
-	{ 89, 0, 0, 0, { 864, 1600, 864 }, "sizes_list" },
-	{ 50, 0, 0, 0, { 928, 1728, 928 }, "autohint" },
-	{ 4, 0, 0, 0, { 992, 1856, 992 }, "extensions" },
-	{ 92, 0, 0, 0, { 1024, 1920, 1024 }, "internal" },
-	{ 59, 0, 0, 0, { 0, 0, 0 }, "width" },
-	{ 59, 0, 0, 0, { 8, 8, 8 }, "height" },
-	{ 108, 0, 0, 0, { 16, 16, 16 }, "left" },
-	{ 108, 0, 0, 0, { 24, 24, 24 }, "top" },
-	{ 59, 0, 0, 0, { 32, 32, 32 }, "format" },
-	{ 59, 0, 0, 0, { 40, 40, 40 }, "max_grays" },
-	{ 44, 0, 0, 0, { 48, 48, 48 }, "pitch" },
-	{ 108, 0, 0, 0, { 64, 64, 64 }, "xadvance" },
-	{ 108, 0, 0, 0, { 72, 72, 72 }, "yadvance" },
-	{ 58, 0, 0, 0, { 96, 128, 96 }, "buffer" },
-	{ 32, 0, 0, 0, { 0, 0, 0 }, "module_flags" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "module_size" },
-	{ 117, 0, 0, 0, { 64, 128, 64 }, "module_name" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "module_version" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "module_requires" },
-	{ 119, 0, 0, 0, { 160, 320, 160 }, "module_interface" },
-	{ 121, 0, 0, 0, { 192, 384, 192 }, "module_init" },
-	{ 125, 0, 0, 0, { 224, 448, 224 }, "module_done" },
-	{ 127, 0, 0, 0, { 256, 512, 256 }, "get_interface" },
-	{ 32, 0, 0, 0, { 0, 0, 0 }, "tag" },
-	{ 4, 0, 0, 0, { 32, 64, 32 }, "data" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "flags" },
-	{ 134, 0, 0, 0, { 32, 64, 32 }, "memory_base" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "memory_size" },
-	{ 40, 0, 0, 0, { 96, 192, 96 }, "pathname" },
-	{ 82, 0, 0, 0, { 128, 256, 128 }, "stream" },
-	{ 123, 0, 0, 0, { 160, 320, 160 }, "driver" },
-	{ 6, 0, 0, 0, { 192, 384, 192 }, "num_params" },
-	{ 136, 0, EMU_HL_FA_COUNT_FIELD, 6, { 224, 448, 224 }, "params" },
-	{ 59, 0, 0, 0, { 0, 0, 0 }, "blue" },
-	{ 59, 0, 0, 0, { 8, 8, 8 }, "green" },
-	{ 59, 0, 0, 0, { 16, 16, 16 }, "red" },
-	{ 59, 0, 0, 0, { 24, 24, 24 }, "alpha" },
-	{ 40, 0, 0, 0, { 0, 0, 0 }, "name" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "minimum" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "def" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "maximum" },
-	{ 32, 0, 0, 0, { 128, 256, 128 }, "tag" },
-	{ 1, 0, 0, 0, { 160, 320, 160 }, "strid" },
-	{ 161, 0, 0, 0, { 0, 0, 0 }, "coords" },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, "strid" },
-	{ 1, 0, 0, 0, { 64, 96, 64 }, "psid" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "num_axis" },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, "num_designs" },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, "num_namedstyles" },
-	{ 157, 0, EMU_HL_FA_COUNT_FIELD, 0, { 96, 128, 96 }, "axis" },
-	{ 159, 0, EMU_HL_FA_COUNT_FIELD, 2, { 128, 192, 128 }, "namedstyle" },
-	{ 117, 0, 0, 0, { 0, 0, 0 }, "atom" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "integer" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "cardinal" },
-	{ 178, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 179, 0, 0, 0, { 32, 64, 32 }, "u" },
-	{ 24, 0, 0, 0, { 0, 0, 0 }, "bottom_left" },
-	{ 24, 0, 0, 0, { 64, 128, 64 }, "top_left" },
-	{ 24, 0, 0, 0, { 128, 256, 128 }, "top_right" },
-	{ 24, 0, 0, 0, { 192, 384, 192 }, "bottom_right" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "num_layers" },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, "layer" },
-	{ 58, 0, 0, 0, { 64, 64, 64 }, "p" },
-	{ 58, 0, 0, 0, { 0, 0, 0 }, "p" },
-	{ 59, 0, 0, 0, { 32, 64, 32 }, "insert_root_transform" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "palette_index" },
-	{ 44, 0, 0, 0, { 16, 16, 16 }, "alpha" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "stop_offset" },
-	{ 201, 0, 0, 0, { 32, 64, 32 }, "color" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "num_color_stops" },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, "current_color_stop" },
-	{ 58, 0, 0, 0, { 64, 64, 64 }, "p" },
-	{ 59, 0, 0, 0, { 96, 128, 96 }, "read_variable" },
-	{ 40, 0, 0, 0, { 0, 0, 0 }, "name" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "minimum" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "maximum" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "num_axis" },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, "num_designs" },
-	{ 220, 0, 0, 0, { 64, 64, 64 }, "axis" },
-	{ 40, 0, 0, 0, { 0, 0, 0 }, "version" },
-	{ 40, 0, 0, 0, { 32, 64, 32 }, "notice" },
-	{ 40, 0, 0, 0, { 64, 128, 64 }, "full_name" },
-	{ 40, 0, 0, 0, { 96, 192, 96 }, "family_name" },
-	{ 40, 0, 0, 0, { 128, 256, 128 }, "weight" },
-	{ 25, 0, 0, 0, { 160, 320, 160 }, "italic_angle" },
-	{ 59, 0, 0, 0, { 192, 384, 192 }, "is_fixed_pitch" },
-	{ 44, 0, 0, 0, { 208, 400, 208 }, "underline_position" },
-	{ 49, 0, 0, 0, { 224, 416, 224 }, "underline_thickness" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "unique_id" },
-	{ 6, 0, 0, 0, { 32, 32, 32 }, "lenIV" },
-	{ 59, 0, 0, 0, { 64, 64, 64 }, "num_blue_values" },
-	{ 59, 0, 0, 0, { 72, 72, 72 }, "num_other_blues" },
-	{ 59, 0, 0, 0, { 80, 80, 80 }, "num_family_blues" },
-	{ 59, 0, 0, 0, { 88, 88, 88 }, "num_family_other_blues" },
-	{ 232, 0, 0, 0, { 96, 96, 96 }, "blue_values" },
-	{ 233, 0, 0, 0, { 320, 320, 320 }, "other_blues" },
-	{ 232, 0, 0, 0, { 480, 480, 480 }, "family_blues" },
-	{ 233, 0, 0, 0, { 704, 704, 704 }, "family_other_blues" },
-	{ 25, 0, 0, 0, { 864, 896, 864 }, "blue_scale" },
-	{ 6, 0, 0, 0, { 896, 960, 896 }, "blue_shift" },
-	{ 6, 0, 0, 0, { 928, 992, 928 }, "blue_fuzz" },
-	{ 234, 0, 0, 0, { 960, 1024, 960 }, "standard_width" },
-	{ 234, 0, 0, 0, { 976, 1040, 976 }, "standard_height" },
-	{ 59, 0, 0, 0, { 992, 1056, 992 }, "num_snap_widths" },
-	{ 59, 0, 0, 0, { 1000, 1064, 1000 }, "num_snap_heights" },
-	{ 59, 0, 0, 0, { 1008, 1072, 1008 }, "force_bold" },
-	{ 59, 0, 0, 0, { 1016, 1080, 1016 }, "round_stem_up" },
-	{ 235, 0, 0, 0, { 1024, 1088, 1024 }, "snap_widths" },
-	{ 235, 0, 0, 0, { 1232, 1296, 1232 }, "snap_heights" },
-	{ 25, 0, 0, 0, { 1440, 1536, 1440 }, "expansion_factor" },
-	{ 25, 0, 0, 0, { 1472, 1600, 1472 }, "language_group" },
-	{ 25, 0, 0, 0, { 1504, 1664, 1504 }, "password" },
-	{ 236, 0, 0, 0, { 1536, 1728, 1536 }, "min_feature" },
-	{ 193, 0, 0, 0, { 0, 0, 0 }, "layer_iterator" },
-	{ 197, 0, 0, 0, { 0, 0, 0 }, "paint" },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, "glyphID" },
-	{ 201, 0, 0, 0, { 0, 0, 0 }, "color" },
-	{ 249, 0, 0, 0, { 0, 0, 0 }, "extend" },
-	{ 203, 0, 0, 0, { 32, 64, 32 }, "color_stop_iterator" },
-	{ 248, 0, 0, 0, { 0, 0, 0 }, "colorline" },
-	{ 24, 0, 0, 0, { 160, 256, 160 }, "p0" },
-	{ 24, 0, 0, 0, { 224, 384, 224 }, "p1" },
-	{ 24, 0, 0, 0, { 288, 512, 288 }, "p2" },
-	{ 248, 0, 0, 0, { 0, 0, 0 }, "colorline" },
-	{ 24, 0, 0, 0, { 160, 256, 160 }, "c0" },
-	{ 25, 0, 0, 0, { 224, 384, 224 }, "r0" },
-	{ 24, 0, 0, 0, { 256, 448, 256 }, "c1" },
-	{ 25, 0, 0, 0, { 320, 576, 320 }, "r1" },
-	{ 248, 0, 0, 0, { 0, 0, 0 }, "colorline" },
-	{ 24, 0, 0, 0, { 160, 256, 160 }, "center" },
-	{ 25, 0, 0, 0, { 224, 384, 224 }, "start_angle" },
-	{ 25, 0, 0, 0, { 256, 448, 256 }, "end_angle" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "xx" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "xy" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "dx" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "yx" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "yy" },
-	{ 25, 0, 0, 0, { 160, 320, 160 }, "dy" },
-	{ 197, 0, 0, 0, { 0, 0, 0 }, "paint" },
-	{ 253, 0, 0, 0, { 64, 128, 64 }, "affine" },
-	{ 197, 0, 0, 0, { 0, 0, 0 }, "paint" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "dx" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "dy" },
-	{ 197, 0, 0, 0, { 0, 0, 0 }, "paint" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "scale_x" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "scale_y" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "center_x" },
-	{ 25, 0, 0, 0, { 160, 320, 160 }, "center_y" },
-	{ 197, 0, 0, 0, { 0, 0, 0 }, "paint" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "angle" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "center_x" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "center_y" },
-	{ 197, 0, 0, 0, { 0, 0, 0 }, "paint" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "x_skew_angle" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "y_skew_angle" },
-	{ 25, 0, 0, 0, { 128, 256, 128 }, "center_x" },
-	{ 25, 0, 0, 0, { 160, 320, 160 }, "center_y" },
-	{ 197, 0, 0, 0, { 0, 0, 0 }, "source_paint" },
-	{ 259, 0, 0, 0, { 64, 128, 64 }, "composite_mode" },
-	{ 197, 0, 0, 0, { 96, 192, 96 }, "backdrop_paint" },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, "glyphID" },
-	{ 244, 0, 0, 0, { 0, 0, 0 }, "colr_layers" },
-	{ 245, 0, 0, 0, { 0, 0, 0 }, "glyph" },
-	{ 246, 0, 0, 0, { 0, 0, 0 }, "solid" },
-	{ 247, 0, 0, 0, { 0, 0, 0 }, "linear_gradient" },
-	{ 250, 0, 0, 0, { 0, 0, 0 }, "radial_gradient" },
-	{ 251, 0, 0, 0, { 0, 0, 0 }, "sweep_gradient" },
-	{ 252, 0, 0, 0, { 0, 0, 0 }, "transform" },
-	{ 254, 0, 0, 0, { 0, 0, 0 }, "translate" },
-	{ 255, 0, 0, 0, { 0, 0, 0 }, "scale" },
-	{ 256, 0, 0, 0, { 0, 0, 0 }, "rotate" },
-	{ 257, 0, 0, 0, { 0, 0, 0 }, "skew" },
-	{ 258, 0, 0, 0, { 0, 0, 0 }, "composite" },
-	{ 260, 0, 0, 0, { 0, 0, 0 }, "colr_glyph" },
-	{ 242, 0, 0, 0, { 0, 0, 0 }, "format" },
-	{ 243, 0, 0, 0, { 32, 64, 32 }, "u" },
-	{ 58, 0, 0, 0, { 0, 0, 0 }, "string" },
-	{ 1, 0, 0, 0, { 32, 64, 32 }, "string_len" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "platform_id" },
-	{ 49, 0, 0, 0, { 16, 16, 16 }, "encoding_id" },
-	{ 49, 0, 0, 0, { 32, 32, 32 }, "language_id" },
-	{ 49, 0, 0, 0, { 48, 48, 48 }, "name_id" },
-	{ 58, 0, 0, 0, { 64, 64, 64 }, "string" },
-	{ 1, 0, 0, 0, { 96, 128, 96 }, "string_len" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "xx" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "xy" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "yx" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "yy" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "version" },
-	{ 32, 0, 0, 0, { 32, 64, 32 }, "file_size" },
-	{ 282, 0, 0, 0, { 64, 128, 64 }, "copyright" },
-	{ 49, 0, 0, 0, { 544, 608, 544 }, "file_type" },
-	{ 49, 0, 0, 0, { 560, 624, 560 }, "nominal_point_size" },
-	{ 49, 0, 0, 0, { 576, 640, 576 }, "vertical_resolution" },
-	{ 49, 0, 0, 0, { 592, 656, 592 }, "horizontal_resolution" },
-	{ 49, 0, 0, 0, { 608, 672, 608 }, "ascent" },
-	{ 49, 0, 0, 0, { 624, 688, 624 }, "internal_leading" },
-	{ 49, 0, 0, 0, { 640, 704, 640 }, "external_leading" },
-	{ 59, 0, 0, 0, { 656, 720, 656 }, "italic" },
-	{ 59, 0, 0, 0, { 664, 728, 664 }, "underline" },
-	{ 59, 0, 0, 0, { 672, 736, 672 }, "strike_out" },
-	{ 49, 0, 0, 0, { 688, 752, 688 }, "weight" },
-	{ 59, 0, 0, 0, { 704, 768, 704 }, "charset" },
-	{ 49, 0, 0, 0, { 720, 784, 720 }, "pixel_width" },
-	{ 49, 0, 0, 0, { 736, 800, 736 }, "pixel_height" },
-	{ 59, 0, 0, 0, { 752, 816, 752 }, "pitch_and_family" },
-	{ 49, 0, 0, 0, { 768, 832, 768 }, "avg_width" },
-	{ 49, 0, 0, 0, { 784, 848, 784 }, "max_width" },
-	{ 59, 0, 0, 0, { 800, 864, 800 }, "first_char" },
-	{ 59, 0, 0, 0, { 808, 872, 808 }, "last_char" },
-	{ 59, 0, 0, 0, { 816, 880, 816 }, "default_char" },
-	{ 59, 0, 0, 0, { 824, 888, 824 }, "break_char" },
-	{ 49, 0, 0, 0, { 832, 896, 832 }, "bytes_per_row" },
-	{ 32, 0, 0, 0, { 864, 960, 864 }, "device_offset" },
-	{ 32, 0, 0, 0, { 896, 1024, 896 }, "face_name_offset" },
-	{ 32, 0, 0, 0, { 928, 1088, 928 }, "bits_pointer" },
-	{ 32, 0, 0, 0, { 960, 1152, 960 }, "bits_offset" },
-	{ 59, 0, 0, 0, { 992, 1216, 992 }, "reserved" },
-	{ 32, 0, 0, 0, { 1024, 1280, 1024 }, "flags" },
-	{ 49, 0, 0, 0, { 1056, 1344, 1056 }, "A_space" },
-	{ 49, 0, 0, 0, { 1072, 1360, 1072 }, "B_space" },
-	{ 49, 0, 0, 0, { 1088, 1376, 1088 }, "C_space" },
-	{ 49, 0, 0, 0, { 1104, 1392, 1104 }, "color_table_offset" },
-	{ 283, 0, 0, 0, { 1120, 1408, 1120 }, "reserved1" },
-	{ 328, 0, 0, 0, { 0, 0, 0 }, "move_to" },
-	{ 328, 0, 0, 0, { 32, 64, 32 }, "line_to" },
-	{ 330, 0, 0, 0, { 64, 128, 64 }, "conic_to" },
-	{ 332, 0, 0, 0, { 96, 192, 96 }, "cubic_to" },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, "shift" },
-	{ 25, 0, 0, 0, { 160, 320, 160 }, "delta" },
-	{ 44, 0, 0, 0, { 0, 0, 0 }, "x" },
-	{ 49, 0, 0, 0, { 16, 16, 16 }, "len" },
-	{ 59, 0, 0, 0, { 32, 32, 32 }, "coverage" },
-	{ 139, 0, 0, 0, { 0, 0, 0 }, "target" },
-	{ 119, 0, 0, 0, { 32, 64, 32 }, "source" },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, "flags" },
-	{ 348, 0, 0, 0, { 96, 192, 96 }, "gray_spans" },
-	{ 348, 0, 0, 0, { 128, 256, 128 }, "black_spans" },
-	{ 352, 0, 0, 0, { 160, 320, 160 }, "bit_test" },
-	{ 354, 0, 0, 0, { 192, 384, 192 }, "bit_set" },
-	{ 4, 0, 0, 0, { 224, 448, 224 }, "user" },
-	{ 53, 0, 0, 0, { 256, 512, 256 }, "clip_box" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "num_palettes" },
-	{ 362, 0, 0, 0, { 32, 64, 32 }, "palette_name_ids" },
-	{ 362, 0, 0, 0, { 64, 128, 64 }, "palette_flags" },
-	{ 49, 0, 0, 0, { 96, 192, 96 }, "num_palette_entries" },
-	{ 362, 0, 0, 0, { 128, 256, 128 }, "palette_entry_name_ids" },
-	{ 375, 0, 0, 0, { 0, 0, 0 }, "type" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "width" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "height" },
-	{ 1, 0, 0, 0, { 96, 192, 96 }, "horiResolution" },
-	{ 1, 0, 0, 0, { 128, 224, 128 }, "vertResolution" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "Table_Version" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "Font_Revision" },
-	{ 25, 0, 0, 0, { 64, 128, 64 }, "CheckSum_Adjust" },
-	{ 25, 0, 0, 0, { 96, 192, 96 }, "Magic_Number" },
-	{ 49, 0, 0, 0, { 128, 256, 128 }, "Flags" },
-	{ 49, 0, 0, 0, { 144, 272, 144 }, "Units_Per_EM" },
-	{ 409, 0, 0, 0, { 160, 320, 160 }, "Created" },
-	{ 409, 0, 0, 0, { 224, 448, 224 }, "Modified" },
-	{ 44, 0, 0, 0, { 288, 576, 288 }, "xMin" },
-	{ 44, 0, 0, 0, { 304, 592, 304 }, "yMin" },
-	{ 44, 0, 0, 0, { 320, 608, 320 }, "xMax" },
-	{ 44, 0, 0, 0, { 336, 624, 336 }, "yMax" },
-	{ 49, 0, 0, 0, { 352, 640, 352 }, "Mac_Style" },
-	{ 49, 0, 0, 0, { 368, 656, 368 }, "Lowest_Rec_PPEM" },
-	{ 44, 0, 0, 0, { 384, 672, 384 }, "Font_Direction" },
-	{ 44, 0, 0, 0, { 400, 688, 400 }, "Index_To_Loc_Format" },
-	{ 44, 0, 0, 0, { 416, 704, 416 }, "Glyph_Data_Format" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "Version" },
-	{ 44, 0, 0, 0, { 32, 64, 32 }, "Ascender" },
-	{ 44, 0, 0, 0, { 48, 80, 48 }, "Descender" },
-	{ 44, 0, 0, 0, { 64, 96, 64 }, "Line_Gap" },
-	{ 49, 0, 0, 0, { 80, 112, 80 }, "advance_Width_Max" },
-	{ 44, 0, 0, 0, { 96, 128, 96 }, "min_Left_Side_Bearing" },
-	{ 44, 0, 0, 0, { 112, 144, 112 }, "min_Right_Side_Bearing" },
-	{ 44, 0, 0, 0, { 128, 160, 128 }, "xMax_Extent" },
-	{ 44, 0, 0, 0, { 144, 176, 144 }, "caret_Slope_Rise" },
-	{ 44, 0, 0, 0, { 160, 192, 160 }, "caret_Slope_Run" },
-	{ 44, 0, 0, 0, { 176, 208, 176 }, "caret_Offset" },
-	{ 411, 0, 0, 0, { 192, 224, 192 }, "Reserved" },
-	{ 44, 0, 0, 0, { 256, 288, 256 }, "metric_Data_Format" },
-	{ 49, 0, 0, 0, { 272, 304, 272 }, "number_Of_HMetrics" },
-	{ 4, 0, 0, 0, { 288, 320, 288 }, "long_metrics" },
-	{ 4, 0, 0, 0, { 320, 384, 320 }, "short_metrics" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "Version" },
-	{ 44, 0, 0, 0, { 32, 64, 32 }, "Ascender" },
-	{ 44, 0, 0, 0, { 48, 80, 48 }, "Descender" },
-	{ 44, 0, 0, 0, { 64, 96, 64 }, "Line_Gap" },
-	{ 49, 0, 0, 0, { 80, 112, 80 }, "advance_Height_Max" },
-	{ 44, 0, 0, 0, { 96, 128, 96 }, "min_Top_Side_Bearing" },
-	{ 44, 0, 0, 0, { 112, 144, 112 }, "min_Bottom_Side_Bearing" },
-	{ 44, 0, 0, 0, { 128, 160, 128 }, "yMax_Extent" },
-	{ 44, 0, 0, 0, { 144, 176, 144 }, "caret_Slope_Rise" },
-	{ 44, 0, 0, 0, { 160, 192, 160 }, "caret_Slope_Run" },
-	{ 44, 0, 0, 0, { 176, 208, 176 }, "caret_Offset" },
-	{ 411, 0, 0, 0, { 192, 224, 192 }, "Reserved" },
-	{ 44, 0, 0, 0, { 256, 288, 256 }, "metric_Data_Format" },
-	{ 49, 0, 0, 0, { 272, 304, 272 }, "number_Of_VMetrics" },
-	{ 4, 0, 0, 0, { 288, 320, 288 }, "long_metrics" },
-	{ 4, 0, 0, 0, { 320, 384, 320 }, "short_metrics" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "version" },
-	{ 44, 0, 0, 0, { 16, 16, 16 }, "xAvgCharWidth" },
-	{ 49, 0, 0, 0, { 32, 32, 32 }, "usWeightClass" },
-	{ 49, 0, 0, 0, { 48, 48, 48 }, "usWidthClass" },
-	{ 49, 0, 0, 0, { 64, 64, 64 }, "fsType" },
-	{ 44, 0, 0, 0, { 80, 80, 80 }, "ySubscriptXSize" },
-	{ 44, 0, 0, 0, { 96, 96, 96 }, "ySubscriptYSize" },
-	{ 44, 0, 0, 0, { 112, 112, 112 }, "ySubscriptXOffset" },
-	{ 44, 0, 0, 0, { 128, 128, 128 }, "ySubscriptYOffset" },
-	{ 44, 0, 0, 0, { 144, 144, 144 }, "ySuperscriptXSize" },
-	{ 44, 0, 0, 0, { 160, 160, 160 }, "ySuperscriptYSize" },
-	{ 44, 0, 0, 0, { 176, 176, 176 }, "ySuperscriptXOffset" },
-	{ 44, 0, 0, 0, { 192, 192, 192 }, "ySuperscriptYOffset" },
-	{ 44, 0, 0, 0, { 208, 208, 208 }, "yStrikeoutSize" },
-	{ 44, 0, 0, 0, { 224, 224, 224 }, "yStrikeoutPosition" },
-	{ 44, 0, 0, 0, { 240, 240, 240 }, "sFamilyClass" },
-	{ 414, 0, 0, 0, { 256, 256, 256 }, "panose" },
-	{ 32, 0, 0, 0, { 352, 384, 352 }, "ulUnicodeRange1" },
-	{ 32, 0, 0, 0, { 384, 448, 384 }, "ulUnicodeRange2" },
-	{ 32, 0, 0, 0, { 416, 512, 416 }, "ulUnicodeRange3" },
-	{ 32, 0, 0, 0, { 448, 576, 448 }, "ulUnicodeRange4" },
-	{ 415, 0, 0, 0, { 480, 640, 480 }, "achVendID" },
-	{ 49, 0, 0, 0, { 512, 672, 512 }, "fsSelection" },
-	{ 49, 0, 0, 0, { 528, 688, 528 }, "usFirstCharIndex" },
-	{ 49, 0, 0, 0, { 544, 704, 544 }, "usLastCharIndex" },
-	{ 44, 0, 0, 0, { 560, 720, 560 }, "sTypoAscender" },
-	{ 44, 0, 0, 0, { 576, 736, 576 }, "sTypoDescender" },
-	{ 44, 0, 0, 0, { 592, 752, 592 }, "sTypoLineGap" },
-	{ 49, 0, 0, 0, { 608, 768, 608 }, "usWinAscent" },
-	{ 49, 0, 0, 0, { 624, 784, 624 }, "usWinDescent" },
-	{ 32, 0, 0, 0, { 640, 832, 640 }, "ulCodePageRange1" },
-	{ 32, 0, 0, 0, { 672, 896, 672 }, "ulCodePageRange2" },
-	{ 44, 0, 0, 0, { 704, 960, 704 }, "sxHeight" },
-	{ 44, 0, 0, 0, { 720, 976, 720 }, "sCapHeight" },
-	{ 49, 0, 0, 0, { 736, 992, 736 }, "usDefaultChar" },
-	{ 49, 0, 0, 0, { 752, 1008, 752 }, "usBreakChar" },
-	{ 49, 0, 0, 0, { 768, 1024, 768 }, "usMaxContext" },
-	{ 49, 0, 0, 0, { 784, 1040, 784 }, "usLowerOpticalPointSize" },
-	{ 49, 0, 0, 0, { 800, 1056, 800 }, "usUpperOpticalPointSize" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "FormatType" },
-	{ 25, 0, 0, 0, { 32, 64, 32 }, "italicAngle" },
-	{ 44, 0, 0, 0, { 64, 128, 64 }, "underlinePosition" },
-	{ 44, 0, 0, 0, { 80, 144, 80 }, "underlineThickness" },
-	{ 32, 0, 0, 0, { 96, 192, 96 }, "isFixedPitch" },
-	{ 32, 0, 0, 0, { 128, 256, 128 }, "minMemType42" },
-	{ 32, 0, 0, 0, { 160, 320, 160 }, "maxMemType42" },
-	{ 32, 0, 0, 0, { 192, 384, 192 }, "minMemType1" },
-	{ 32, 0, 0, 0, { 224, 448, 224 }, "maxMemType1" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "Version" },
-	{ 32, 0, 0, 0, { 32, 64, 32 }, "FontNumber" },
-	{ 49, 0, 0, 0, { 64, 128, 64 }, "Pitch" },
-	{ 49, 0, 0, 0, { 80, 144, 80 }, "xHeight" },
-	{ 49, 0, 0, 0, { 96, 160, 96 }, "Style" },
-	{ 49, 0, 0, 0, { 112, 176, 112 }, "TypeFamily" },
-	{ 49, 0, 0, 0, { 128, 192, 128 }, "CapHeight" },
-	{ 49, 0, 0, 0, { 144, 208, 144 }, "SymbolSet" },
-	{ 418, 0, 0, 0, { 160, 224, 160 }, "TypeFace" },
-	{ 419, 0, 0, 0, { 288, 352, 288 }, "CharacterComplement" },
-	{ 420, 0, 0, 0, { 352, 416, 352 }, "FileName" },
-	{ 108, 0, 0, 0, { 400, 464, 400 }, "StrokeWeight" },
-	{ 108, 0, 0, 0, { 408, 472, 408 }, "WidthType" },
-	{ 59, 0, 0, 0, { 416, 480, 416 }, "SerifStyle" },
-	{ 59, 0, 0, 0, { 424, 488, 424 }, "Reserved" },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, "version" },
-	{ 49, 0, 0, 0, { 32, 64, 32 }, "numGlyphs" },
-	{ 49, 0, 0, 0, { 48, 80, 48 }, "maxPoints" },
-	{ 49, 0, 0, 0, { 64, 96, 64 }, "maxContours" },
-	{ 49, 0, 0, 0, { 80, 112, 80 }, "maxCompositePoints" },
-	{ 49, 0, 0, 0, { 96, 128, 96 }, "maxCompositeContours" },
-	{ 49, 0, 0, 0, { 112, 144, 112 }, "maxZones" },
-	{ 49, 0, 0, 0, { 128, 160, 128 }, "maxTwilightPoints" },
-	{ 49, 0, 0, 0, { 144, 176, 144 }, "maxStorage" },
-	{ 49, 0, 0, 0, { 160, 192, 160 }, "maxFunctionDefs" },
-	{ 49, 0, 0, 0, { 176, 208, 176 }, "maxInstructionDefs" },
-	{ 49, 0, 0, 0, { 192, 224, 192 }, "maxStackElements" },
-	{ 49, 0, 0, 0, { 208, 240, 208 }, "maxSizeOfInstructions" },
-	{ 49, 0, 0, 0, { 224, 256, 224 }, "maxComponentElements" },
-	{ 49, 0, 0, 0, { 240, 272, 240 }, "maxComponentDepth" },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 16453 },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 16461 },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 16467 },
+	{ 6, 0, 0, 0, { 96, 128, 96 }, 16474 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 16480 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 16482 },
+	{ 19, 0, 0, 0, { 0, 0, 0 }, 16484 },
+	{ 21, 0, 0, 0, { 32, 64, 32 }, 16492 },
+	{ 23, 0, 0, 0, { 64, 128, 64 }, 16498 },
+	{ 24, 0, 0, 0, { 96, 192, 96 }, 16505 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 16453 },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 16461 },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 16467 },
+	{ 6, 0, 0, 0, { 96, 128, 96 }, 16513 },
+	{ 1, 0, 0, 0, { 128, 160, 128 }, 16519 },
+	{ 1, 0, 0, 0, { 160, 192, 160 }, 16525 },
+	{ 44, 0, 0, 0, { 0, 0, 0 }, 16467 },
+	{ 44, 0, 0, 0, { 16, 16, 16 }, 16461 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 16531 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 16536 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 16543 },
+	{ 38, 0, 0, 0, { 0, 0, 0 }, 16550 },
+	{ 48, 0, 0, 0, { 32, 64, 32 }, 16555 },
+	{ 49, 0, 0, 0, { 64, 96, 64 }, 16564 },
+	{ 49, 0, 0, 0, { 80, 112, 80 }, 16576 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 16588 },
+	{ 51, 0, 0, 0, { 32, 64, 32 }, 16593 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 16603 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 16608 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 16613 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 16618 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 16461 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 16467 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 16623 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 16636 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 16649 },
+	{ 25, 0, 0, 0, { 160, 320, 160 }, 16661 },
+	{ 25, 0, 0, 0, { 192, 384, 192 }, 16674 },
+	{ 25, 0, 0, 0, { 224, 448, 224 }, 16687 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 16699 },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 16461 },
+	{ 6, 0, 0, 0, { 64, 64, 64 }, 16704 },
+	{ 58, 0, 0, 0, { 96, 128, 96 }, 16710 },
+	{ 49, 0, 0, 0, { 128, 192, 128 }, 16717 },
+	{ 59, 0, 0, 0, { 144, 208, 144 }, 16727 },
+	{ 59, 0, 0, 0, { 152, 216, 152 }, 16738 },
+	{ 4, 0, 0, 0, { 160, 256, 160 }, 16751 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 16759 },
+	{ 49, 0, 0, 0, { 16, 16, 16 }, 16770 },
+	{ 61, 0, EMU_HL_FA_COUNT_FIELD, 1, { 32, 64, 32 }, 16779 },
+	{ 58, 0, 0, 0, { 64, 128, 64 }, 16786 },
+	{ 62, 0, EMU_HL_FA_COUNT_FIELD, 0, { 96, 192, 96 }, 16791 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 16474 },
+	{ 19, 0, 0, 0, { 0, 0, 0 }, 16484 },
+	{ 38, 0, 0, 0, { 32, 64, 32 }, 16550 },
+	{ 54, 0, 0, 0, { 64, 128, 64 }, 16800 },
+	{ 1, 0, 0, 0, { 96, 192, 96 }, 16805 },
+	{ 50, 0, EMU_HL_FA_GUEST_WRITES, 0, { 128, 256, 128 }, 16817 },
+	{ 56, 0, 0, 0, { 192, 384, 192 }, 16825 },
+	{ 25, 0, 0, 0, { 448, 896, 448 }, 16833 },
+	{ 25, 0, 0, 0, { 480, 960, 480 }, 16851 },
+	{ 24, 0, 0, 0, { 512, 1024, 512 }, 16505 },
+	{ 23, 0, 0, 0, { 576, 1152, 576 }, 16498 },
+	{ 57, 0, 0, 0, { 608, 1216, 608 }, 16869 },
+	{ 6, 0, 0, 0, { 800, 1536, 800 }, 16876 },
+	{ 6, 0, 0, 0, { 832, 1568, 832 }, 16888 },
+	{ 60, 0, 0, 0, { 864, 1600, 864 }, 16899 },
+	{ 1, 0, 0, 0, { 1024, 1920, 1024 }, 16907 },
+	{ 63, 0, 0, 0, { 1056, 1984, 1056 }, 16921 },
+	{ 4, 0, 0, 0, { 1088, 2048, 1088 }, 16931 },
+	{ 25, 0, 0, 0, { 1120, 2112, 1120 }, 16944 },
+	{ 25, 0, 0, 0, { 1152, 2176, 1152 }, 16956 },
+	{ 25, 0, 0, 0, { 1184, 2240, 1184 }, 16966 },
+	{ 4, 0, 0, 0, { 1216, 2304, 1216 }, 16976 },
+	{ 65, 0, 0, 0, { 1248, 2368, 1248 }, 16982 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 16536 },
+	{ 49, 0, 0, 0, { 16, 16, 16 }, 16543 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 16991 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 16999 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 17007 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 17016 },
+	{ 25, 0, 0, 0, { 160, 320, 160 }, 16467 },
+	{ 25, 0, 0, 0, { 192, 384, 192 }, 17026 },
+	{ 38, 0, 0, 0, { 0, 0, 0 }, 16550 },
+	{ 50, 0, EMU_HL_FA_GUEST_WRITES, 0, { 32, 64, 32 }, 16817 },
+	{ 69, 0, 0, 0, { 96, 192, 96 }, 16825 },
+	{ 70, 0, 0, 0, { 320, 640, 320 }, 16982 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 17038 },
+	{ 76, 0, 0, 0, { 32, 64, 32 }, 17043 },
+	{ 78, 0, 0, 0, { 64, 128, 64 }, 17049 },
+	{ 80, 0, 0, 0, { 96, 192, 96 }, 17054 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 17062 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 17068 },
+	{ 58, 0, 0, 0, { 0, 0, 0 }, 17076 },
+	{ 32, 0, 0, 0, { 32, 64, 32 }, 16531 },
+	{ 32, 0, 0, 0, { 64, 128, 64 }, 17081 },
+	{ 84, 0, 0, 0, { 96, 192, 96 }, 17085 },
+	{ 84, 0, 0, 0, { 128, 256, 128 }, 17096 },
+	{ 85, 0, 0, 0, { 160, 320, 160 }, 17105 },
+	{ 87, 0, 0, 0, { 192, 384, 192 }, 17110 },
+	{ 74, 0, 0, 0, { 224, 448, 224 }, 17116 },
+	{ 58, 0, 0, 0, { 256, 512, 256 }, 17123 },
+	{ 58, 0, 0, 0, { 288, 576, 288 }, 17130 },
+	{ 90, 0, 0, 0, { 0, 0, 0 }, 17136 },
+	{ 90, 0, 0, 0, { 32, 64, 32 }, 16800 },
+	{ 4, 0, 0, 0, { 64, 128, 64 }, 16588 },
+	{ 90, 0, 0, 0, { 0, 0, 0 }, 17141 },
+	{ 90, 0, 0, 0, { 32, 64, 32 }, 17146 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 17151 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 17161 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 17172 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 17183 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 17195 },
+	{ 40, 0, 0, 0, { 160, 320, 160 }, 17206 },
+	{ 40, 0, 0, 0, { 192, 384, 192 }, 17218 },
+	{ 6, 0, 0, 0, { 224, 448, 224 }, 17229 },
+	{ 42, 0, EMU_HL_FA_COUNT_FIELD, 7, { 256, 512, 256 }, 17245 },
+	{ 6, 0, 0, 0, { 288, 576, 288 }, 17261 },
+	{ 45, 0, EMU_HL_FA_COUNT_FIELD, 9, { 320, 640, 320 }, 17274 },
+	{ 50, 0, EMU_HL_FA_GUEST_WRITES, 0, { 352, 704, 352 }, 16817 },
+	{ 53, 0, 0, 0, { 416, 832, 416 }, 17283 },
+	{ 49, 0, 0, 0, { 544, 1088, 544 }, 17288 },
+	{ 44, 0, 0, 0, { 560, 1104, 560 }, 17007 },
+	{ 44, 0, 0, 0, { 576, 1120, 576 }, 17016 },
+	{ 44, 0, 0, 0, { 592, 1136, 592 }, 16467 },
+	{ 44, 0, 0, 0, { 608, 1152, 608 }, 17301 },
+	{ 44, 0, 0, 0, { 624, 1168, 624 }, 17319 },
+	{ 44, 0, 0, 0, { 640, 1184, 640 }, 17338 },
+	{ 44, 0, 0, 0, { 656, 1200, 656 }, 17357 },
+	{ 54, 0, 0, 0, { 672, 1216, 672 }, 17377 },
+	{ 67, 0, 0, 0, { 704, 1280, 704 }, 16531 },
+	{ 46, 0, 0, 0, { 736, 1344, 736 }, 17383 },
+	{ 72, 0, 0, 0, { 768, 1408, 768 }, 17391 },
+	{ 74, 0, 0, 0, { 800, 1472, 800 }, 17116 },
+	{ 82, 0, 0, 0, { 832, 1536, 832 }, 17398 },
+	{ 89, 0, 0, 0, { 864, 1600, 864 }, 17405 },
+	{ 50, 0, 0, 0, { 928, 1728, 928 }, 17416 },
+	{ 4, 0, 0, 0, { 992, 1856, 992 }, 17425 },
+	{ 92, 0, 0, 0, { 1024, 1920, 1024 }, 16982 },
+	{ 59, 0, 0, 0, { 0, 0, 0 }, 16461 },
+	{ 59, 0, 0, 0, { 8, 8, 8 }, 16467 },
+	{ 108, 0, 0, 0, { 16, 16, 16 }, 17436 },
+	{ 108, 0, 0, 0, { 24, 24, 24 }, 17441 },
+	{ 59, 0, 0, 0, { 32, 32, 32 }, 16498 },
+	{ 59, 0, 0, 0, { 40, 40, 40 }, 17445 },
+	{ 44, 0, 0, 0, { 48, 48, 48 }, 16704 },
+	{ 108, 0, 0, 0, { 64, 64, 64 }, 17455 },
+	{ 108, 0, 0, 0, { 72, 72, 72 }, 17464 },
+	{ 58, 0, 0, 0, { 96, 128, 96 }, 16710 },
+	{ 32, 0, 0, 0, { 0, 0, 0 }, 17473 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 17486 },
+	{ 117, 0, 0, 0, { 64, 128, 64 }, 17498 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 17510 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 17525 },
+	{ 119, 0, 0, 0, { 160, 320, 160 }, 17541 },
+	{ 121, 0, 0, 0, { 192, 384, 192 }, 17558 },
+	{ 125, 0, 0, 0, { 224, 448, 224 }, 17570 },
+	{ 127, 0, 0, 0, { 256, 512, 256 }, 17582 },
+	{ 32, 0, 0, 0, { 0, 0, 0 }, 17596 },
+	{ 4, 0, 0, 0, { 32, 64, 32 }, 16588 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 16474 },
+	{ 134, 0, 0, 0, { 32, 64, 32 }, 17600 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 17612 },
+	{ 40, 0, 0, 0, { 96, 192, 96 }, 17096 },
+	{ 82, 0, 0, 0, { 128, 256, 128 }, 17398 },
+	{ 123, 0, 0, 0, { 160, 320, 160 }, 17391 },
+	{ 6, 0, 0, 0, { 192, 384, 192 }, 17624 },
+	{ 136, 0, EMU_HL_FA_COUNT_FIELD, 6, { 224, 448, 224 }, 17635 },
+	{ 59, 0, 0, 0, { 0, 0, 0 }, 17642 },
+	{ 59, 0, 0, 0, { 8, 8, 8 }, 17647 },
+	{ 59, 0, 0, 0, { 16, 16, 16 }, 17653 },
+	{ 59, 0, 0, 0, { 24, 24, 24 }, 17657 },
+	{ 40, 0, 0, 0, { 0, 0, 0 }, 17663 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 17668 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 17676 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 17680 },
+	{ 32, 0, 0, 0, { 128, 256, 128 }, 17596 },
+	{ 1, 0, 0, 0, { 160, 320, 160 }, 17688 },
+	{ 161, 0, 0, 0, { 0, 0, 0 }, 17694 },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 17688 },
+	{ 1, 0, 0, 0, { 64, 96, 64 }, 17701 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 17706 },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 17715 },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 17727 },
+	{ 157, 0, EMU_HL_FA_COUNT_FIELD, 0, { 96, 128, 96 }, 17743 },
+	{ 159, 0, EMU_HL_FA_COUNT_FIELD, 2, { 128, 192, 128 }, 17748 },
+	{ 117, 0, 0, 0, { 0, 0, 0 }, 17759 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 17764 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 17772 },
+	{ 178, 0, 0, 0, { 0, 0, 0 }, 17781 },
+	{ 179, 0, 0, 0, { 32, 64, 32 }, 17786 },
+	{ 24, 0, 0, 0, { 0, 0, 0 }, 17788 },
+	{ 24, 0, 0, 0, { 64, 128, 64 }, 17800 },
+	{ 24, 0, 0, 0, { 128, 256, 128 }, 17809 },
+	{ 24, 0, 0, 0, { 192, 384, 192 }, 17819 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 17832 },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 17843 },
+	{ 58, 0, 0, 0, { 64, 64, 64 }, 17849 },
+	{ 58, 0, 0, 0, { 0, 0, 0 }, 17849 },
+	{ 59, 0, 0, 0, { 32, 64, 32 }, 17851 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 17873 },
+	{ 44, 0, 0, 0, { 16, 16, 16 }, 17657 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 17887 },
+	{ 201, 0, 0, 0, { 32, 64, 32 }, 17899 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 17905 },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 17921 },
+	{ 58, 0, 0, 0, { 64, 64, 64 }, 17849 },
+	{ 59, 0, 0, 0, { 96, 128, 96 }, 17940 },
+	{ 40, 0, 0, 0, { 0, 0, 0 }, 17663 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 17668 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 17680 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 17706 },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 17715 },
+	{ 220, 0, 0, 0, { 64, 64, 64 }, 17743 },
+	{ 40, 0, 0, 0, { 0, 0, 0 }, 17954 },
+	{ 40, 0, 0, 0, { 32, 64, 32 }, 17962 },
+	{ 40, 0, 0, 0, { 64, 128, 64 }, 17969 },
+	{ 40, 0, 0, 0, { 96, 192, 96 }, 17206 },
+	{ 40, 0, 0, 0, { 128, 256, 128 }, 17979 },
+	{ 25, 0, 0, 0, { 160, 320, 160 }, 17986 },
+	{ 59, 0, 0, 0, { 192, 384, 192 }, 17999 },
+	{ 44, 0, 0, 0, { 208, 400, 208 }, 17338 },
+	{ 49, 0, 0, 0, { 224, 416, 224 }, 17357 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 18014 },
+	{ 6, 0, 0, 0, { 32, 32, 32 }, 18024 },
+	{ 59, 0, 0, 0, { 64, 64, 64 }, 18030 },
+	{ 59, 0, 0, 0, { 72, 72, 72 }, 18046 },
+	{ 59, 0, 0, 0, { 80, 80, 80 }, 18062 },
+	{ 59, 0, 0, 0, { 88, 88, 88 }, 18079 },
+	{ 232, 0, 0, 0, { 96, 96, 96 }, 18102 },
+	{ 233, 0, 0, 0, { 320, 320, 320 }, 18114 },
+	{ 232, 0, 0, 0, { 480, 480, 480 }, 18126 },
+	{ 233, 0, 0, 0, { 704, 704, 704 }, 18139 },
+	{ 25, 0, 0, 0, { 864, 896, 864 }, 18158 },
+	{ 6, 0, 0, 0, { 896, 960, 896 }, 18169 },
+	{ 6, 0, 0, 0, { 928, 992, 928 }, 18180 },
+	{ 234, 0, 0, 0, { 960, 1024, 960 }, 18190 },
+	{ 234, 0, 0, 0, { 976, 1040, 976 }, 18205 },
+	{ 59, 0, 0, 0, { 992, 1056, 992 }, 18221 },
+	{ 59, 0, 0, 0, { 1000, 1064, 1000 }, 18237 },
+	{ 59, 0, 0, 0, { 1008, 1072, 1008 }, 18254 },
+	{ 59, 0, 0, 0, { 1016, 1080, 1016 }, 18265 },
+	{ 235, 0, 0, 0, { 1024, 1088, 1024 }, 18279 },
+	{ 235, 0, 0, 0, { 1232, 1296, 1232 }, 18291 },
+	{ 25, 0, 0, 0, { 1440, 1536, 1440 }, 18304 },
+	{ 25, 0, 0, 0, { 1472, 1600, 1472 }, 18321 },
+	{ 25, 0, 0, 0, { 1504, 1664, 1504 }, 18336 },
+	{ 236, 0, 0, 0, { 1536, 1728, 1536 }, 18345 },
+	{ 193, 0, 0, 0, { 0, 0, 0 }, 18357 },
+	{ 197, 0, 0, 0, { 0, 0, 0 }, 18372 },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 18378 },
+	{ 201, 0, 0, 0, { 0, 0, 0 }, 17899 },
+	{ 249, 0, 0, 0, { 0, 0, 0 }, 18386 },
+	{ 203, 0, 0, 0, { 32, 64, 32 }, 18393 },
+	{ 248, 0, 0, 0, { 0, 0, 0 }, 18413 },
+	{ 24, 0, 0, 0, { 160, 256, 160 }, 18423 },
+	{ 24, 0, 0, 0, { 224, 384, 224 }, 18426 },
+	{ 24, 0, 0, 0, { 288, 512, 288 }, 18429 },
+	{ 248, 0, 0, 0, { 0, 0, 0 }, 18413 },
+	{ 24, 0, 0, 0, { 160, 256, 160 }, 18432 },
+	{ 25, 0, 0, 0, { 224, 384, 224 }, 18435 },
+	{ 24, 0, 0, 0, { 256, 448, 256 }, 18438 },
+	{ 25, 0, 0, 0, { 320, 576, 320 }, 18441 },
+	{ 248, 0, 0, 0, { 0, 0, 0 }, 18413 },
+	{ 24, 0, 0, 0, { 160, 256, 160 }, 18444 },
+	{ 25, 0, 0, 0, { 224, 384, 224 }, 18451 },
+	{ 25, 0, 0, 0, { 256, 448, 256 }, 18463 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 18473 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 18476 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 18479 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 18482 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 18485 },
+	{ 25, 0, 0, 0, { 160, 320, 160 }, 18488 },
+	{ 197, 0, 0, 0, { 0, 0, 0 }, 18372 },
+	{ 253, 0, 0, 0, { 64, 128, 64 }, 18491 },
+	{ 197, 0, 0, 0, { 0, 0, 0 }, 18372 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 18479 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 18488 },
+	{ 197, 0, 0, 0, { 0, 0, 0 }, 18372 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 18498 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 18506 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 18514 },
+	{ 25, 0, 0, 0, { 160, 320, 160 }, 18523 },
+	{ 197, 0, 0, 0, { 0, 0, 0 }, 18372 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 18532 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 18514 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 18523 },
+	{ 197, 0, 0, 0, { 0, 0, 0 }, 18372 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 18538 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 18551 },
+	{ 25, 0, 0, 0, { 128, 256, 128 }, 18514 },
+	{ 25, 0, 0, 0, { 160, 320, 160 }, 18523 },
+	{ 197, 0, 0, 0, { 0, 0, 0 }, 18564 },
+	{ 259, 0, 0, 0, { 64, 128, 64 }, 18577 },
+	{ 197, 0, 0, 0, { 96, 192, 96 }, 18592 },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 18378 },
+	{ 244, 0, 0, 0, { 0, 0, 0 }, 18607 },
+	{ 245, 0, 0, 0, { 0, 0, 0 }, 17377 },
+	{ 246, 0, 0, 0, { 0, 0, 0 }, 18619 },
+	{ 247, 0, 0, 0, { 0, 0, 0 }, 18625 },
+	{ 250, 0, 0, 0, { 0, 0, 0 }, 18641 },
+	{ 251, 0, 0, 0, { 0, 0, 0 }, 18657 },
+	{ 252, 0, 0, 0, { 0, 0, 0 }, 18672 },
+	{ 254, 0, 0, 0, { 0, 0, 0 }, 18682 },
+	{ 255, 0, 0, 0, { 0, 0, 0 }, 18692 },
+	{ 256, 0, 0, 0, { 0, 0, 0 }, 18698 },
+	{ 257, 0, 0, 0, { 0, 0, 0 }, 18705 },
+	{ 258, 0, 0, 0, { 0, 0, 0 }, 18710 },
+	{ 260, 0, 0, 0, { 0, 0, 0 }, 18720 },
+	{ 242, 0, 0, 0, { 0, 0, 0 }, 16498 },
+	{ 243, 0, 0, 0, { 32, 64, 32 }, 17786 },
+	{ 58, 0, 0, 0, { 0, 0, 0 }, 18731 },
+	{ 1, 0, 0, 0, { 32, 64, 32 }, 18738 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 16564 },
+	{ 49, 0, 0, 0, { 16, 16, 16 }, 16576 },
+	{ 49, 0, 0, 0, { 32, 32, 32 }, 18749 },
+	{ 49, 0, 0, 0, { 48, 48, 48 }, 18761 },
+	{ 58, 0, 0, 0, { 64, 64, 64 }, 18731 },
+	{ 1, 0, 0, 0, { 96, 128, 96 }, 18738 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 18473 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 18476 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 18482 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 18485 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 17954 },
+	{ 32, 0, 0, 0, { 32, 64, 32 }, 18769 },
+	{ 282, 0, 0, 0, { 64, 128, 64 }, 18779 },
+	{ 49, 0, 0, 0, { 544, 608, 544 }, 18789 },
+	{ 49, 0, 0, 0, { 560, 624, 560 }, 18799 },
+	{ 49, 0, 0, 0, { 576, 640, 576 }, 18818 },
+	{ 49, 0, 0, 0, { 592, 656, 592 }, 18838 },
+	{ 49, 0, 0, 0, { 608, 672, 608 }, 18860 },
+	{ 49, 0, 0, 0, { 624, 688, 624 }, 18867 },
+	{ 49, 0, 0, 0, { 640, 704, 640 }, 18884 },
+	{ 59, 0, 0, 0, { 656, 720, 656 }, 18901 },
+	{ 59, 0, 0, 0, { 664, 728, 664 }, 18908 },
+	{ 59, 0, 0, 0, { 672, 736, 672 }, 18918 },
+	{ 49, 0, 0, 0, { 688, 752, 688 }, 17979 },
+	{ 59, 0, 0, 0, { 704, 768, 704 }, 18929 },
+	{ 49, 0, 0, 0, { 720, 784, 720 }, 18937 },
+	{ 49, 0, 0, 0, { 736, 800, 736 }, 18949 },
+	{ 59, 0, 0, 0, { 752, 816, 752 }, 18962 },
+	{ 49, 0, 0, 0, { 768, 832, 768 }, 18979 },
+	{ 49, 0, 0, 0, { 784, 848, 784 }, 18989 },
+	{ 59, 0, 0, 0, { 800, 864, 800 }, 18999 },
+	{ 59, 0, 0, 0, { 808, 872, 808 }, 19010 },
+	{ 59, 0, 0, 0, { 816, 880, 816 }, 19020 },
+	{ 59, 0, 0, 0, { 824, 888, 824 }, 19033 },
+	{ 49, 0, 0, 0, { 832, 896, 832 }, 19044 },
+	{ 32, 0, 0, 0, { 864, 960, 864 }, 19058 },
+	{ 32, 0, 0, 0, { 896, 1024, 896 }, 19072 },
+	{ 32, 0, 0, 0, { 928, 1088, 928 }, 19089 },
+	{ 32, 0, 0, 0, { 960, 1152, 960 }, 19102 },
+	{ 59, 0, 0, 0, { 992, 1216, 992 }, 19114 },
+	{ 32, 0, 0, 0, { 1024, 1280, 1024 }, 16474 },
+	{ 49, 0, 0, 0, { 1056, 1344, 1056 }, 19123 },
+	{ 49, 0, 0, 0, { 1072, 1360, 1072 }, 19131 },
+	{ 49, 0, 0, 0, { 1088, 1376, 1088 }, 19139 },
+	{ 49, 0, 0, 0, { 1104, 1392, 1104 }, 19147 },
+	{ 283, 0, 0, 0, { 1120, 1408, 1120 }, 19166 },
+	{ 328, 0, 0, 0, { 0, 0, 0 }, 19176 },
+	{ 328, 0, 0, 0, { 32, 64, 32 }, 19184 },
+	{ 330, 0, 0, 0, { 64, 128, 64 }, 19192 },
+	{ 332, 0, 0, 0, { 96, 192, 96 }, 19201 },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 19210 },
+	{ 25, 0, 0, 0, { 160, 320, 160 }, 19216 },
+	{ 44, 0, 0, 0, { 0, 0, 0 }, 16480 },
+	{ 49, 0, 0, 0, { 16, 16, 16 }, 19222 },
+	{ 59, 0, 0, 0, { 32, 32, 32 }, 19226 },
+	{ 139, 0, 0, 0, { 0, 0, 0 }, 19235 },
+	{ 119, 0, 0, 0, { 32, 64, 32 }, 19242 },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 16474 },
+	{ 348, 0, 0, 0, { 96, 192, 96 }, 19249 },
+	{ 348, 0, 0, 0, { 128, 256, 128 }, 19260 },
+	{ 352, 0, 0, 0, { 160, 320, 160 }, 19272 },
+	{ 354, 0, 0, 0, { 192, 384, 192 }, 19281 },
+	{ 4, 0, 0, 0, { 224, 448, 224 }, 17038 },
+	{ 53, 0, 0, 0, { 256, 512, 256 }, 19289 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 19298 },
+	{ 362, 0, 0, 0, { 32, 64, 32 }, 19311 },
+	{ 362, 0, 0, 0, { 64, 128, 64 }, 19328 },
+	{ 49, 0, 0, 0, { 96, 192, 96 }, 19342 },
+	{ 362, 0, 0, 0, { 128, 256, 128 }, 19362 },
+	{ 375, 0, 0, 0, { 0, 0, 0 }, 17781 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 16461 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 16467 },
+	{ 1, 0, 0, 0, { 96, 192, 96 }, 19385 },
+	{ 1, 0, 0, 0, { 128, 224, 128 }, 19400 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 19415 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 19429 },
+	{ 25, 0, 0, 0, { 64, 128, 64 }, 19443 },
+	{ 25, 0, 0, 0, { 96, 192, 96 }, 19459 },
+	{ 49, 0, 0, 0, { 128, 256, 128 }, 19472 },
+	{ 49, 0, 0, 0, { 144, 272, 144 }, 19478 },
+	{ 409, 0, 0, 0, { 160, 320, 160 }, 19491 },
+	{ 409, 0, 0, 0, { 224, 448, 224 }, 19499 },
+	{ 44, 0, 0, 0, { 288, 576, 288 }, 16603 },
+	{ 44, 0, 0, 0, { 304, 592, 304 }, 16608 },
+	{ 44, 0, 0, 0, { 320, 608, 320 }, 16613 },
+	{ 44, 0, 0, 0, { 336, 624, 336 }, 16618 },
+	{ 49, 0, 0, 0, { 352, 640, 352 }, 19508 },
+	{ 49, 0, 0, 0, { 368, 656, 368 }, 19518 },
+	{ 44, 0, 0, 0, { 384, 672, 384 }, 19534 },
+	{ 44, 0, 0, 0, { 400, 688, 400 }, 19549 },
+	{ 44, 0, 0, 0, { 416, 704, 416 }, 19569 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 19587 },
+	{ 44, 0, 0, 0, { 32, 64, 32 }, 19595 },
+	{ 44, 0, 0, 0, { 48, 80, 48 }, 19604 },
+	{ 44, 0, 0, 0, { 64, 96, 64 }, 19614 },
+	{ 49, 0, 0, 0, { 80, 112, 80 }, 19623 },
+	{ 44, 0, 0, 0, { 96, 128, 96 }, 19641 },
+	{ 44, 0, 0, 0, { 112, 144, 112 }, 19663 },
+	{ 44, 0, 0, 0, { 128, 160, 128 }, 19686 },
+	{ 44, 0, 0, 0, { 144, 176, 144 }, 19698 },
+	{ 44, 0, 0, 0, { 160, 192, 160 }, 19715 },
+	{ 44, 0, 0, 0, { 176, 208, 176 }, 19731 },
+	{ 411, 0, 0, 0, { 192, 224, 192 }, 19744 },
+	{ 44, 0, 0, 0, { 256, 288, 256 }, 19753 },
+	{ 49, 0, 0, 0, { 272, 304, 272 }, 19772 },
+	{ 4, 0, 0, 0, { 288, 320, 288 }, 19791 },
+	{ 4, 0, 0, 0, { 320, 384, 320 }, 19804 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 19587 },
+	{ 44, 0, 0, 0, { 32, 64, 32 }, 19595 },
+	{ 44, 0, 0, 0, { 48, 80, 48 }, 19604 },
+	{ 44, 0, 0, 0, { 64, 96, 64 }, 19614 },
+	{ 49, 0, 0, 0, { 80, 112, 80 }, 19818 },
+	{ 44, 0, 0, 0, { 96, 128, 96 }, 19837 },
+	{ 44, 0, 0, 0, { 112, 144, 112 }, 19858 },
+	{ 44, 0, 0, 0, { 128, 160, 128 }, 19882 },
+	{ 44, 0, 0, 0, { 144, 176, 144 }, 19698 },
+	{ 44, 0, 0, 0, { 160, 192, 160 }, 19715 },
+	{ 44, 0, 0, 0, { 176, 208, 176 }, 19731 },
+	{ 411, 0, 0, 0, { 192, 224, 192 }, 19744 },
+	{ 44, 0, 0, 0, { 256, 288, 256 }, 19753 },
+	{ 49, 0, 0, 0, { 272, 304, 272 }, 19894 },
+	{ 4, 0, 0, 0, { 288, 320, 288 }, 19791 },
+	{ 4, 0, 0, 0, { 320, 384, 320 }, 19804 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 17954 },
+	{ 44, 0, 0, 0, { 16, 16, 16 }, 19913 },
+	{ 49, 0, 0, 0, { 32, 32, 32 }, 19927 },
+	{ 49, 0, 0, 0, { 48, 48, 48 }, 19941 },
+	{ 49, 0, 0, 0, { 64, 64, 64 }, 19954 },
+	{ 44, 0, 0, 0, { 80, 80, 80 }, 19961 },
+	{ 44, 0, 0, 0, { 96, 96, 96 }, 19977 },
+	{ 44, 0, 0, 0, { 112, 112, 112 }, 19993 },
+	{ 44, 0, 0, 0, { 128, 128, 128 }, 20011 },
+	{ 44, 0, 0, 0, { 144, 144, 144 }, 20029 },
+	{ 44, 0, 0, 0, { 160, 160, 160 }, 20047 },
+	{ 44, 0, 0, 0, { 176, 176, 176 }, 20065 },
+	{ 44, 0, 0, 0, { 192, 192, 192 }, 20085 },
+	{ 44, 0, 0, 0, { 208, 208, 208 }, 20105 },
+	{ 44, 0, 0, 0, { 224, 224, 224 }, 20120 },
+	{ 44, 0, 0, 0, { 240, 240, 240 }, 20139 },
+	{ 414, 0, 0, 0, { 256, 256, 256 }, 20152 },
+	{ 32, 0, 0, 0, { 352, 384, 352 }, 20159 },
+	{ 32, 0, 0, 0, { 384, 448, 384 }, 20175 },
+	{ 32, 0, 0, 0, { 416, 512, 416 }, 20191 },
+	{ 32, 0, 0, 0, { 448, 576, 448 }, 20207 },
+	{ 415, 0, 0, 0, { 480, 640, 480 }, 20223 },
+	{ 49, 0, 0, 0, { 512, 672, 512 }, 20233 },
+	{ 49, 0, 0, 0, { 528, 688, 528 }, 20245 },
+	{ 49, 0, 0, 0, { 544, 704, 544 }, 20262 },
+	{ 44, 0, 0, 0, { 560, 720, 560 }, 20278 },
+	{ 44, 0, 0, 0, { 576, 736, 576 }, 20292 },
+	{ 44, 0, 0, 0, { 592, 752, 592 }, 20307 },
+	{ 49, 0, 0, 0, { 608, 768, 608 }, 20320 },
+	{ 49, 0, 0, 0, { 624, 784, 624 }, 20332 },
+	{ 32, 0, 0, 0, { 640, 832, 640 }, 20345 },
+	{ 32, 0, 0, 0, { 672, 896, 672 }, 20362 },
+	{ 44, 0, 0, 0, { 704, 960, 704 }, 20379 },
+	{ 44, 0, 0, 0, { 720, 976, 720 }, 20388 },
+	{ 49, 0, 0, 0, { 736, 992, 736 }, 20399 },
+	{ 49, 0, 0, 0, { 752, 1008, 752 }, 20413 },
+	{ 49, 0, 0, 0, { 768, 1024, 768 }, 20425 },
+	{ 49, 0, 0, 0, { 784, 1040, 784 }, 20438 },
+	{ 49, 0, 0, 0, { 800, 1056, 800 }, 20462 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 20486 },
+	{ 25, 0, 0, 0, { 32, 64, 32 }, 20497 },
+	{ 44, 0, 0, 0, { 64, 128, 64 }, 20509 },
+	{ 44, 0, 0, 0, { 80, 144, 80 }, 20527 },
+	{ 32, 0, 0, 0, { 96, 192, 96 }, 20546 },
+	{ 32, 0, 0, 0, { 128, 256, 128 }, 20559 },
+	{ 32, 0, 0, 0, { 160, 320, 160 }, 20572 },
+	{ 32, 0, 0, 0, { 192, 384, 192 }, 20585 },
+	{ 32, 0, 0, 0, { 224, 448, 224 }, 20597 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 19587 },
+	{ 32, 0, 0, 0, { 32, 64, 32 }, 20609 },
+	{ 49, 0, 0, 0, { 64, 128, 64 }, 20620 },
+	{ 49, 0, 0, 0, { 80, 144, 80 }, 20626 },
+	{ 49, 0, 0, 0, { 96, 160, 96 }, 20634 },
+	{ 49, 0, 0, 0, { 112, 176, 112 }, 20640 },
+	{ 49, 0, 0, 0, { 128, 192, 128 }, 20651 },
+	{ 49, 0, 0, 0, { 144, 208, 144 }, 20661 },
+	{ 418, 0, 0, 0, { 160, 224, 160 }, 20671 },
+	{ 419, 0, 0, 0, { 288, 352, 288 }, 20680 },
+	{ 420, 0, 0, 0, { 352, 416, 352 }, 20700 },
+	{ 108, 0, 0, 0, { 400, 464, 400 }, 20709 },
+	{ 108, 0, 0, 0, { 408, 472, 408 }, 20722 },
+	{ 59, 0, 0, 0, { 416, 480, 416 }, 20732 },
+	{ 59, 0, 0, 0, { 424, 488, 424 }, 19744 },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 17954 },
+	{ 49, 0, 0, 0, { 32, 64, 32 }, 20743 },
+	{ 49, 0, 0, 0, { 48, 80, 48 }, 20753 },
+	{ 49, 0, 0, 0, { 64, 96, 64 }, 20763 },
+	{ 49, 0, 0, 0, { 80, 112, 80 }, 20775 },
+	{ 49, 0, 0, 0, { 96, 128, 96 }, 20794 },
+	{ 49, 0, 0, 0, { 112, 144, 112 }, 20815 },
+	{ 49, 0, 0, 0, { 128, 160, 128 }, 20824 },
+	{ 49, 0, 0, 0, { 144, 176, 144 }, 20842 },
+	{ 49, 0, 0, 0, { 160, 192, 160 }, 20853 },
+	{ 49, 0, 0, 0, { 176, 208, 176 }, 20869 },
+	{ 49, 0, 0, 0, { 192, 224, 192 }, 20888 },
+	{ 49, 0, 0, 0, { 208, 240, 208 }, 20905 },
+	{ 49, 0, 0, 0, { 224, 256, 224 }, 20927 },
+	{ 49, 0, 0, 0, { 240, 272, 240 }, 20948 },
 };
 
 static const uint16_t params[] = {
@@ -1020,221 +2062,221 @@ static const struct emu_hl_ann anns[] = {
 };
 
 static const struct emu_hl_named named[] = {
-	{ "TT_Header", 408 },
-	{ "TT_HoriHeader", 410 },
-	{ "TT_MaxProfile", 421 },
-	{ "TT_OS2", 413 },
-	{ "TT_PCLT", 417 },
-	{ "TT_Postscript", 416 },
-	{ "TT_VertHeader", 412 },
+	{ 20966, 408 },
+	{ 20976, 410 },
+	{ 20990, 421 },
+	{ 21004, 413 },
+	{ 21011, 417 },
+	{ 21019, 416 },
+	{ 21033, 412 },
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "FTC_CMapCache_Lookup", 0, 0, 0 },
-	{ "FTC_CMapCache_New", 7, 0, 0 },
-	{ "FTC_ImageCache_Lookup", 11, 0, 0 },
-	{ "FTC_ImageCache_LookupScaler", 29, 0, 0 },
-	{ "FTC_ImageCache_New", 33, 0, 0 },
-	{ "FTC_Manager_Done", 35, 0, 0 },
-	{ "FTC_Manager_LookupFace", 36, 0, 0 },
-	{ "FTC_Manager_LookupSize", 94, 0, 0 },
-	{ "FTC_Manager_New", 96, 0, 0 },
-	{ "FTC_Manager_RemoveFaceID", 100, 0, 0 },
-	{ "FTC_Manager_Reset", 35, 0, 0 },
-	{ "FTC_Node_Unref", 101, 0, 0 },
-	{ "FTC_SBitCache_Lookup", 102, 0, 0 },
-	{ "FTC_SBitCache_LookupScaler", 109, 0, 0 },
-	{ "FTC_SBitCache_New", 110, 0, 0 },
-	{ "FT_Activate_Size", 112, 0, 0 },
-	{ "FT_Add_Default_Modules", 113, 0, 0 },
-	{ "FT_Add_Module", 114, 0, 0 },
-	{ "FT_Angle_Diff", 129, 0, 0 },
-	{ "FT_Atan2", 129, 0, 0 },
-	{ "FT_Attach_File", 130, 0, 0 },
-	{ "FT_Attach_Stream", 131, 0, 0 },
-	{ "FT_Bitmap_Blend", 138, 0, 0 },
-	{ "FT_Bitmap_Convert", 142, 0, 0 },
-	{ "FT_Bitmap_Copy", 143, 0, 0 },
-	{ "FT_Bitmap_Done", 144, 0, 0 },
-	{ "FT_Bitmap_Embolden", 145, 0, 0 },
-	{ "FT_Bitmap_Init", 146, 0, 0 },
-	{ "FT_Bitmap_New", 146, 0, 0 },
-	{ "FT_CeilFix", 147, 0, 0 },
-	{ "FT_ClassicKern_Free", 148, 0, 0 },
-	{ "FT_ClassicKern_Validate", 149, 0, 0 },
-	{ "FT_Cos", 147, 0, 0 },
-	{ "FT_DivFix", 129, 0, 0 },
-	{ "FT_Done_Face", 151, 0, 1 },
-	{ "FT_Done_FreeType", 152, 1, 0 },
-	{ "FT_Done_Glyph", 153, 1, 0 },
-	{ "FT_Done_Library", 152, 1, 0 },
-	{ "FT_Done_MM_Var", 154, 1, 1 },
-	{ "FT_Done_Size", 112, 2, 0 },
-	{ "FT_Error_String", 162, 2, 0 },
-	{ "FT_Face_CheckTrueTypePatents", 163, 2, 0 },
-	{ "FT_Face_GetCharVariantIndex", 164, 2, 0 },
-	{ "FT_Face_GetCharVariantIsDefault", 165, 2, 0 },
-	{ "FT_Face_GetCharsOfVariant", 166, 2, 0 },
-	{ "FT_Face_GetVariantSelectors", 168, 2, 0 },
-	{ "FT_Face_GetVariantsOfChar", 166, 2, 0 },
-	{ "FT_Face_Properties", 169, 2, 2 },
-	{ "FT_Face_SetUnpatentedHinting", 170, 4, 0 },
-	{ "FT_FloorFix", 147, 4, 0 },
-	{ "FT_Get_Advance", 171, 4, 1 },
-	{ "FT_Get_Advances", 172, 5, 2 },
-	{ "FT_Get_BDF_Charset_ID", 173, 7, 0 },
-	{ "FT_Get_BDF_Property", 175, 7, 0 },
-	{ "FT_Get_CID_From_Glyph_Index", 180, 7, 0 },
-	{ "FT_Get_CID_Is_Internally_CID_Keyed", 181, 7, 0 },
-	{ "FT_Get_CID_Registry_Ordering_Supplement", 182, 7, 0 },
-	{ "FT_Get_CMap_Format", 184, 7, 0 },
-	{ "FT_Get_CMap_Language_ID", 185, 7, 0 },
-	{ "FT_Get_Char_Index", 186, 7, 0 },
-	{ "FT_Get_Charmap_Index", 187, 7, 0 },
-	{ "FT_Get_Color_Glyph_ClipBox", 188, 7, 0 },
-	{ "FT_Get_Color_Glyph_Layer", 191, 7, 0 },
-	{ "FT_Get_Color_Glyph_Paint", 194, 7, 0 },
-	{ "FT_Get_Colorline_Stops", 198, 7, 0 },
-	{ "FT_Get_Default_Named_Instance", 204, 7, 0 },
-	{ "FT_Get_FSType_Flags", 205, 7, 0 },
-	{ "FT_Get_First_Char", 206, 7, 0 },
-	{ "FT_Get_Font_Format", 207, 7, 0 },
-	{ "FT_Get_Gasp", 208, 7, 0 },
-	{ "FT_Get_Glyph", 209, 7, 0 },
-	{ "FT_Get_Glyph_Name", 210, 7, 0 },
-	{ "FT_Get_Kerning", 211, 7, 1 },
-	{ "FT_Get_MM_Blend_Coordinates", 212, 8, 2 },
-	{ "FT_Get_MM_Var", 213, 10, 1 },
-	{ "FT_Get_MM_WeightVector", 215, 11, 0 },
-	{ "FT_Get_Module", 216, 11, 0 },
-	{ "FT_Get_Multi_Master", 217, 11, 0 },
-	{ "FT_Get_Name_Index", 222, 11, 0 },
-	{ "FT_Get_Next_Char", 223, 11, 0 },
-	{ "FT_Get_PFR_Advance", 212, 11, 0 },
-	{ "FT_Get_PFR_Kerning", 224, 11, 0 },
-	{ "FT_Get_PFR_Metrics", 225, 11, 0 },
-	{ "FT_Get_PS_Font_Info", 226, 11, 0 },
-	{ "FT_Get_PS_Font_Private", 229, 11, 0 },
-	{ "FT_Get_PS_Font_Value", 237, 11, 0 },
-	{ "FT_Get_Paint", 239, 11, 0 },
-	{ "FT_Get_Paint_Layers", 261, 11, 0 },
-	{ "FT_Get_Postscript_Name", 207, 11, 0 },
-	{ "FT_Get_Sfnt_LangTag", 262, 11, 0 },
-	{ "FT_Get_Sfnt_Name", 265, 11, 1 },
-	{ "FT_Get_Sfnt_Name_Count", 268, 12, 0 },
-	{ "FT_Get_Sfnt_Table", 269, 12, 0 },
-	{ "FT_Get_SubGlyph_Info", 271, 12, 0 },
-	{ "FT_Get_Track_Kerning", 274, 12, 0 },
-	{ "FT_Get_Transform", 275, 12, 0 },
-	{ "FT_Get_TrueType_Engine_Type", 276, 12, 0 },
-	{ "FT_Get_Var_Axis_Flags", 278, 12, 0 },
-	{ "FT_Get_Var_Blend_Coordinates", 212, 12, 2 },
-	{ "FT_Get_Var_Design_Coordinates", 212, 14, 2 },
-	{ "FT_Get_WinFNT_Header", 279, 16, 0 },
-	{ "FT_Get_X11_Font_Format", 207, 16, 0 },
-	{ "FT_GlyphSlot_AdjustWeight", 284, 16, 0 },
-	{ "FT_GlyphSlot_Embolden", 285, 16, 0 },
-	{ "FT_GlyphSlot_Oblique", 285, 16, 0 },
-	{ "FT_GlyphSlot_Own_Bitmap", 286, 16, 0 },
-	{ "FT_GlyphSlot_Slant", 284, 16, 0 },
-	{ "FT_Glyph_Copy", 287, 16, 0 },
-	{ "FT_Glyph_Get_CBox", 288, 16, 0 },
-	{ "FT_Glyph_Stroke", 290, 16, 0 },
-	{ "FT_Glyph_StrokeBorder", 293, 16, 0 },
-	{ "FT_Glyph_To_Bitmap", 294, 16, 0 },
-	{ "FT_Glyph_Transform", 297, 16, 0 },
-	{ "FT_Gzip_Uncompress", 299, 16, 0 },
-	{ "FT_Has_PS_Glyph_Names", 151, 16, 0 },
-	{ "FT_Init_FreeType", 301, 16, 1 },
-	{ "FT_Library_SetLcdFilter", 303, 17, 0 },
-	{ "FT_Library_SetLcdFilterWeights", 305, 17, 0 },
-	{ "FT_Library_SetLcdGeometry", 306, 17, 0 },
-	{ "FT_Library_Version", 307, 17, 3 },
-	{ "FT_Load_Char", 308, 20, 0 },
-	{ "FT_Load_Glyph", 309, 20, 0 },
-	{ "FT_Load_Sfnt_Table", 310, 20, 1 },
-	{ "FT_Matrix_Invert", 311, 21, 0 },
-	{ "FT_Matrix_Multiply", 312, 21, 0 },
-	{ "FT_MulDiv", 313, 21, 0 },
-	{ "FT_MulFix", 129, 21, 0 },
-	{ "FT_New_Face", 314, 21, 1 },
-	{ "FT_New_Glyph", 315, 22, 0 },
-	{ "FT_New_Library", 316, 22, 0 },
-	{ "FT_New_Memory_Face", 317, 22, 1 },
-	{ "FT_New_Size", 318, 23, 0 },
-	{ "FT_OpenType_Free", 148, 23, 0 },
-	{ "FT_OpenType_Validate", 319, 23, 0 },
-	{ "FT_Open_Face", 320, 23, 1 },
-	{ "FT_Outline_Check", 321, 24, 0 },
-	{ "FT_Outline_Copy", 323, 24, 0 },
-	{ "FT_Outline_Decompose", 325, 24, 0 },
-	{ "FT_Outline_Done", 334, 24, 1 },
-	{ "FT_Outline_Embolden", 335, 25, 0 },
-	{ "FT_Outline_EmboldenXY", 336, 25, 0 },
-	{ "FT_Outline_GetInsideBorder", 337, 25, 0 },
-	{ "FT_Outline_GetOutsideBorder", 337, 25, 0 },
-	{ "FT_Outline_Get_BBox", 339, 25, 0 },
-	{ "FT_Outline_Get_Bitmap", 340, 25, 0 },
-	{ "FT_Outline_Get_CBox", 341, 25, 1 },
-	{ "FT_Outline_Get_Orientation", 342, 26, 0 },
-	{ "FT_Outline_New", 344, 26, 1 },
-	{ "FT_Outline_Render", 345, 27, 0 },
-	{ "FT_Outline_Reverse", 356, 27, 0 },
-	{ "FT_Outline_Transform", 357, 27, 0 },
-	{ "FT_Outline_Translate", 358, 27, 0 },
-	{ "FT_Palette_Data_Get", 359, 27, 0 },
-	{ "FT_Palette_Select", 364, 27, 0 },
-	{ "FT_Palette_Set_Foreground_Color", 367, 27, 0 },
-	{ "FT_Property_Get", 368, 27, 0 },
-	{ "FT_Property_Set", 369, 27, 0 },
-	{ "FT_Reference_Face", 151, 27, 0 },
-	{ "FT_Reference_Library", 152, 27, 0 },
-	{ "FT_Remove_Module", 370, 27, 0 },
-	{ "FT_Render_Glyph", 371, 27, 0 },
-	{ "FT_Request_Size", 372, 27, 0 },
-	{ "FT_RoundFix", 147, 27, 0 },
-	{ "FT_Select_Charmap", 376, 27, 0 },
-	{ "FT_Select_Size", 377, 27, 0 },
-	{ "FT_Set_Char_Size", 378, 27, 0 },
-	{ "FT_Set_Charmap", 379, 27, 0 },
-	{ "FT_Set_Debug_Hook", 380, 27, 0 },
-	{ "FT_Set_Default_Properties", 113, 27, 0 },
-	{ "FT_Set_MM_Blend_Coordinates", 212, 27, 2 },
-	{ "FT_Set_MM_Design_Coordinates", 212, 29, 2 },
-	{ "FT_Set_MM_WeightVector", 212, 31, 2 },
-	{ "FT_Set_Named_Instance", 208, 33, 0 },
-	{ "FT_Set_Pixel_Sizes", 383, 33, 0 },
-	{ "FT_Set_Transform", 275, 33, 0 },
-	{ "FT_Set_Var_Blend_Coordinates", 212, 33, 1 },
-	{ "FT_Set_Var_Design_Coordinates", 212, 34, 1 },
-	{ "FT_Sfnt_Table_Info", 384, 35, 2 },
-	{ "FT_Sin", 147, 37, 0 },
-	{ "FT_Stream_OpenBzip2", 385, 37, 0 },
-	{ "FT_Stream_OpenGzip", 385, 37, 0 },
-	{ "FT_Stream_OpenLZW", 385, 37, 0 },
-	{ "FT_Stroker_BeginSubPath", 386, 37, 0 },
-	{ "FT_Stroker_ConicTo", 387, 37, 0 },
-	{ "FT_Stroker_CubicTo", 388, 37, 0 },
-	{ "FT_Stroker_Done", 389, 37, 0 },
-	{ "FT_Stroker_EndSubPath", 390, 37, 0 },
-	{ "FT_Stroker_Export", 391, 37, 0 },
-	{ "FT_Stroker_ExportBorder", 392, 37, 0 },
-	{ "FT_Stroker_GetBorderCounts", 393, 37, 0 },
-	{ "FT_Stroker_GetCounts", 394, 37, 0 },
-	{ "FT_Stroker_LineTo", 395, 37, 0 },
-	{ "FT_Stroker_New", 396, 37, 0 },
-	{ "FT_Stroker_ParseOutline", 398, 37, 0 },
-	{ "FT_Stroker_Rewind", 389, 37, 0 },
-	{ "FT_Stroker_Set", 399, 37, 0 },
-	{ "FT_Tan", 147, 37, 0 },
-	{ "FT_TrueTypeGX_Free", 148, 37, 0 },
-	{ "FT_TrueTypeGX_Validate", 402, 37, 0 },
-	{ "FT_Vector_From_Polar", 403, 37, 0 },
-	{ "FT_Vector_Length", 404, 37, 0 },
-	{ "FT_Vector_Polarize", 405, 37, 0 },
-	{ "FT_Vector_Rotate", 406, 37, 0 },
-	{ "FT_Vector_Transform", 407, 37, 0 },
-	{ "FT_Vector_Unit", 406, 37, 0 },
+	{ 21047, 0, 0, 0 },
+	{ 21068, 7, 0, 0 },
+	{ 21086, 11, 0, 0 },
+	{ 21108, 29, 0, 0 },
+	{ 21136, 33, 0, 0 },
+	{ 21155, 35, 0, 0 },
+	{ 21172, 36, 0, 0 },
+	{ 21195, 94, 0, 0 },
+	{ 21218, 96, 0, 0 },
+	{ 21234, 100, 0, 0 },
+	{ 21259, 35, 0, 0 },
+	{ 21277, 101, 0, 0 },
+	{ 21292, 102, 0, 0 },
+	{ 21313, 109, 0, 0 },
+	{ 21340, 110, 0, 0 },
+	{ 21358, 112, 0, 0 },
+	{ 21375, 113, 0, 0 },
+	{ 21398, 114, 0, 0 },
+	{ 21412, 129, 0, 0 },
+	{ 21426, 129, 0, 0 },
+	{ 21435, 130, 0, 0 },
+	{ 21450, 131, 0, 0 },
+	{ 21467, 138, 0, 0 },
+	{ 21483, 142, 0, 0 },
+	{ 21501, 143, 0, 0 },
+	{ 21516, 144, 0, 0 },
+	{ 21531, 145, 0, 0 },
+	{ 21550, 146, 0, 0 },
+	{ 21565, 146, 0, 0 },
+	{ 21579, 147, 0, 0 },
+	{ 21590, 148, 0, 0 },
+	{ 21610, 149, 0, 0 },
+	{ 21634, 147, 0, 0 },
+	{ 21641, 129, 0, 0 },
+	{ 21651, 151, 0, 1 },
+	{ 21664, 152, 1, 0 },
+	{ 21681, 153, 1, 0 },
+	{ 21695, 152, 1, 0 },
+	{ 21711, 154, 1, 1 },
+	{ 21726, 112, 2, 0 },
+	{ 21739, 162, 2, 0 },
+	{ 21755, 163, 2, 0 },
+	{ 21784, 164, 2, 0 },
+	{ 21812, 165, 2, 0 },
+	{ 21844, 166, 2, 0 },
+	{ 21870, 168, 2, 0 },
+	{ 21898, 166, 2, 0 },
+	{ 21924, 169, 2, 2 },
+	{ 21943, 170, 4, 0 },
+	{ 21972, 147, 4, 0 },
+	{ 21984, 171, 4, 1 },
+	{ 21999, 172, 5, 2 },
+	{ 22015, 173, 7, 0 },
+	{ 22037, 175, 7, 0 },
+	{ 22057, 180, 7, 0 },
+	{ 22085, 181, 7, 0 },
+	{ 22120, 182, 7, 0 },
+	{ 22160, 184, 7, 0 },
+	{ 22179, 185, 7, 0 },
+	{ 22203, 186, 7, 0 },
+	{ 22221, 187, 7, 0 },
+	{ 22242, 188, 7, 0 },
+	{ 22269, 191, 7, 0 },
+	{ 22294, 194, 7, 0 },
+	{ 22319, 198, 7, 0 },
+	{ 22342, 204, 7, 0 },
+	{ 22372, 205, 7, 0 },
+	{ 22392, 206, 7, 0 },
+	{ 22410, 207, 7, 0 },
+	{ 22429, 208, 7, 0 },
+	{ 22441, 209, 7, 0 },
+	{ 22454, 210, 7, 0 },
+	{ 22472, 211, 7, 1 },
+	{ 22487, 212, 8, 2 },
+	{ 22515, 213, 10, 1 },
+	{ 22529, 215, 11, 0 },
+	{ 22552, 216, 11, 0 },
+	{ 22566, 217, 11, 0 },
+	{ 22586, 222, 11, 0 },
+	{ 22604, 223, 11, 0 },
+	{ 22621, 212, 11, 0 },
+	{ 22640, 224, 11, 0 },
+	{ 22659, 225, 11, 0 },
+	{ 22678, 226, 11, 0 },
+	{ 22698, 229, 11, 0 },
+	{ 22721, 237, 11, 0 },
+	{ 22742, 239, 11, 0 },
+	{ 22755, 261, 11, 0 },
+	{ 22775, 207, 11, 0 },
+	{ 22798, 262, 11, 0 },
+	{ 22818, 265, 11, 1 },
+	{ 22835, 268, 12, 0 },
+	{ 22858, 269, 12, 0 },
+	{ 22876, 271, 12, 0 },
+	{ 22897, 274, 12, 0 },
+	{ 22918, 275, 12, 0 },
+	{ 22935, 276, 12, 0 },
+	{ 22963, 278, 12, 0 },
+	{ 22985, 212, 12, 2 },
+	{ 23014, 212, 14, 2 },
+	{ 23044, 279, 16, 0 },
+	{ 23065, 207, 16, 0 },
+	{ 23088, 284, 16, 0 },
+	{ 23114, 285, 16, 0 },
+	{ 23136, 285, 16, 0 },
+	{ 23157, 286, 16, 0 },
+	{ 23181, 284, 16, 0 },
+	{ 23200, 287, 16, 0 },
+	{ 23214, 288, 16, 0 },
+	{ 23232, 290, 16, 0 },
+	{ 23248, 293, 16, 0 },
+	{ 23270, 294, 16, 0 },
+	{ 23289, 297, 16, 0 },
+	{ 23308, 299, 16, 0 },
+	{ 23327, 151, 16, 0 },
+	{ 23349, 301, 16, 1 },
+	{ 23366, 303, 17, 0 },
+	{ 23390, 305, 17, 0 },
+	{ 23421, 306, 17, 0 },
+	{ 23447, 307, 17, 3 },
+	{ 23466, 308, 20, 0 },
+	{ 23479, 309, 20, 0 },
+	{ 23493, 310, 20, 1 },
+	{ 23512, 311, 21, 0 },
+	{ 23529, 312, 21, 0 },
+	{ 23548, 313, 21, 0 },
+	{ 23558, 129, 21, 0 },
+	{ 23568, 314, 21, 1 },
+	{ 23580, 315, 22, 0 },
+	{ 23593, 316, 22, 0 },
+	{ 23608, 317, 22, 1 },
+	{ 23627, 318, 23, 0 },
+	{ 23639, 148, 23, 0 },
+	{ 23656, 319, 23, 0 },
+	{ 23677, 320, 23, 1 },
+	{ 23690, 321, 24, 0 },
+	{ 23707, 323, 24, 0 },
+	{ 23723, 325, 24, 0 },
+	{ 23744, 334, 24, 1 },
+	{ 23760, 335, 25, 0 },
+	{ 23780, 336, 25, 0 },
+	{ 23802, 337, 25, 0 },
+	{ 23829, 337, 25, 0 },
+	{ 23857, 339, 25, 0 },
+	{ 23877, 340, 25, 0 },
+	{ 23899, 341, 25, 1 },
+	{ 23919, 342, 26, 0 },
+	{ 23946, 344, 26, 1 },
+	{ 23961, 345, 27, 0 },
+	{ 23979, 356, 27, 0 },
+	{ 23998, 357, 27, 0 },
+	{ 24019, 358, 27, 0 },
+	{ 24040, 359, 27, 0 },
+	{ 24060, 364, 27, 0 },
+	{ 24078, 367, 27, 0 },
+	{ 24110, 368, 27, 0 },
+	{ 24126, 369, 27, 0 },
+	{ 24142, 151, 27, 0 },
+	{ 24160, 152, 27, 0 },
+	{ 24181, 370, 27, 0 },
+	{ 24198, 371, 27, 0 },
+	{ 24214, 372, 27, 0 },
+	{ 24230, 147, 27, 0 },
+	{ 24242, 376, 27, 0 },
+	{ 24260, 377, 27, 0 },
+	{ 24275, 378, 27, 0 },
+	{ 24292, 379, 27, 0 },
+	{ 24307, 380, 27, 0 },
+	{ 24325, 113, 27, 0 },
+	{ 24351, 212, 27, 2 },
+	{ 24379, 212, 29, 2 },
+	{ 24408, 212, 31, 2 },
+	{ 24431, 208, 33, 0 },
+	{ 24453, 383, 33, 0 },
+	{ 24472, 275, 33, 0 },
+	{ 24489, 212, 33, 1 },
+	{ 24518, 212, 34, 1 },
+	{ 24548, 384, 35, 2 },
+	{ 24567, 147, 37, 0 },
+	{ 24574, 385, 37, 0 },
+	{ 24594, 385, 37, 0 },
+	{ 24613, 385, 37, 0 },
+	{ 24631, 386, 37, 0 },
+	{ 24655, 387, 37, 0 },
+	{ 24674, 388, 37, 0 },
+	{ 24693, 389, 37, 0 },
+	{ 24709, 390, 37, 0 },
+	{ 24731, 391, 37, 0 },
+	{ 24749, 392, 37, 0 },
+	{ 24773, 393, 37, 0 },
+	{ 24800, 394, 37, 0 },
+	{ 24821, 395, 37, 0 },
+	{ 24839, 396, 37, 0 },
+	{ 24854, 398, 37, 0 },
+	{ 24878, 389, 37, 0 },
+	{ 24896, 399, 37, 0 },
+	{ 24911, 147, 37, 0 },
+	{ 24918, 148, 37, 0 },
+	{ 24937, 402, 37, 0 },
+	{ 24960, 403, 37, 0 },
+	{ 24981, 404, 37, 0 },
+	{ 24998, 405, 37, 0 },
+	{ 25017, 406, 37, 0 },
+	{ 25034, 407, 37, 0 },
+	{ 25054, 406, 37, 0 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -1364,6 +2406,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 
 const struct emu_hl_library emu_hl_lib_FreeType = {
 	"FreeType", "libfreetype.so.6",
+	strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

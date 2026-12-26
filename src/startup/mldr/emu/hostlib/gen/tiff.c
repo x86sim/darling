@@ -3,322 +3,820 @@
 
 #include "../../emu_hostlib.h"
 
+static const char strings[] =
+	"TIFFTagMethods *(struct tiff *)" "\0"
+	"TIFFTagMethods *" "\0"
+	"TIFFTagMethods" "\0"
+	"int (*)(struct tiff *, unsigned int, struct __va_list_tag *)" "\0"
+	"int (struct tiff *, unsigned int, struct __va_list_tag *)" "\0"
+	"int" "\0"
+	"struct tiff *" "\0"
+	"struct tiff" "\0"
+	"unsigned int" "\0"
+	"struct __va_list_tag *" "\0"
+	"struct __va_list_tag" "\0"
+	"void (*)(struct tiff *, struct _IO_FILE *, long)" "\0"
+	"void (struct tiff *, struct _IO_FILE *, long)" "\0"
+	"void" "\0"
+	"struct _IO_FILE *" "\0"
+	"struct _IO_FILE" "\0"
+	"char *" "\0"
+	"char" "\0"
+	"struct _IO_marker *" "\0"
+	"struct _IO_marker" "\0"
+	"char[1]" "\0"
+	"long" "\0"
+	"unsigned short" "\0"
+	"signed char" "\0"
+	"void *" "\0"
+	"struct _IO_codecvt *" "\0"
+	"struct _IO_codecvt" "\0"
+	"struct _IO_wide_data *" "\0"
+	"struct _IO_wide_data" "\0"
+	"struct _IO_FILE **" "\0"
+	"unsigned long" "\0"
+	"char[8]" "\0"
+	"int (TIFFCIELabToRGB *, const TIFFDisplay *, float *)" "\0"
+	"TIFFCIELabToRGB *" "\0"
+	"TIFFCIELabToRGB" "\0"
+	"float" "\0"
+	"TIFFDisplay" "\0"
+	"float[3][3]" "\0"
+	"float[3]" "\0"
+	"float[1501]" "\0"
+	"const TIFFDisplay *" "\0"
+	"float *" "\0"
+	"void (TIFFCIELabToRGB *, unsigned int, int, int, float *, float *, float *)" "\0"
+	"int (struct tiff *, unsigned int, unsigned int, unsigned int, unsigned short)" "\0"
+	"int (struct tiff *)" "\0"
+	"void (struct tiff *)" "\0"
+	"struct tiff *(const char *, const char *, void *, long (*)(void *, void *, long), long (*)(void *, void *, long), unsigned long (*)(void *, unsigned long, int), int (*)(void *), unsigned long (*)(void *), int (*)(void *, void **, unsigned long *), void (*)(void *, void *, unsigned long))" "\0"
+	"const char *" "\0"
+	"const char" "\0"
+	"long (*)(void *, void *, long)" "\0"
+	"long (void *, void *, long)" "\0"
+	"unsigned long (*)(void *, unsigned long, int)" "\0"
+	"unsigned long (void *, unsigned long, int)" "\0"
+	"int (*)(void *)" "\0"
+	"int (void *)" "\0"
+	"unsigned long (*)(void *)" "\0"
+	"unsigned long (void *)" "\0"
+	"int (*)(void *, void **, unsigned long *)" "\0"
+	"int (void *, void **, unsigned long *)" "\0"
+	"void **" "\0"
+	"unsigned long *" "\0"
+	"void (*)(void *, void *, unsigned long)" "\0"
+	"void (void *, void *, unsigned long)" "\0"
+	"struct tiff *(const char *, const char *, void *, long (*)(void *, void *, long), long (*)(void *, void *, long), unsigned long (*)(void *, unsigned long, int), int (*)(void *), unsigned long (*)(void *), int (*)(void *, void **, unsigned long *), void (*)(void *, void *, unsigned long), struct TIFFOpenOptions *)" "\0"
+	"struct TIFFOpenOptions *" "\0"
+	"struct TIFFOpenOptions" "\0"
+	"void *(struct tiff *)" "\0"
+	"unsigned int (struct tiff *, unsigned int, unsigned short)" "\0"
+	"unsigned int (struct tiff *, unsigned int, unsigned int, unsigned int, unsigned short)" "\0"
+	"int (struct tiff *, const struct _TIFFFieldArray *)" "\0"
+	"const struct _TIFFFieldArray *" "\0"
+	"const struct _TIFFFieldArray" "\0"
+	"unsigned long (struct tiff *)" "\0"
+	"unsigned int (struct tiff *)" "\0"
+	"int (TIFFDataType)" "\0"
+	"TIFFDataType" "\0"
+	"unsigned int (struct tiff *, unsigned int)" "\0"
+	"void (struct tiff *, unsigned int *, unsigned int *)" "\0"
+	"unsigned int *" "\0"
+	"void (const char *, const char *, ...)" "\0"
+	"void (void *, const char *, const char *, ...)" "\0"
+	"void (struct tiff *, const char *, const char *, ...)" "\0"
+	"struct tiff *(int, const char *, const char *)" "\0"
+	"struct tiff *(int, const char *, const char *, struct TIFFOpenOptions *)" "\0"
+	"TIFFDataType (const struct _TIFFField *)" "\0"
+	"const struct _TIFFField *" "\0"
+	"const struct _TIFFField" "\0"
+	"int (const struct _TIFFField *)" "\0"
+	"const char *(const struct _TIFFField *)" "\0"
+	"unsigned int (const struct _TIFFField *)" "\0"
+	"const struct _TIFFField *(struct tiff *, const char *)" "\0"
+	"const struct _TIFFField *(struct tiff *, unsigned int)" "\0"
+	"const char *(struct tiff *)" "\0"
+	"const TIFFCodec *(unsigned short)" "\0"
+	"const TIFFCodec *" "\0"
+	"const TIFFCodec" "\0"
+	"int (*)(struct tiff *, int)" "\0"
+	"int (struct tiff *, int)" "\0"
+	"const struct _TIFFField *(struct tiff *, unsigned int, TIFFDataType)" "\0"
+	"const unsigned char *(int)" "\0"
+	"const unsigned char *" "\0"
+	"const unsigned char" "\0"
+	"void *(struct tiff *, const char *)" "\0"
+	"int (*(struct tiff *))(void *)" "\0"
+	"TIFFCodec *(void)" "\0"
+	"TIFFCodec *" "\0"
+	"int (struct tiff *, unsigned int, ...)" "\0"
+	"int (*(struct tiff *))(void *, void **, unsigned long *)" "\0"
+	"long (*(struct tiff *))(void *, void *, long)" "\0"
+	"unsigned long (*(struct tiff *))(void *, unsigned long, int)" "\0"
+	"unsigned long (*(struct tiff *))(void *)" "\0"
+	"unsigned long (struct tiff *, unsigned int)" "\0"
+	"unsigned long (struct tiff *, unsigned int, int *)" "\0"
+	"int *" "\0"
+	"unsigned int (struct tiff *, int)" "\0"
+	"void (*(struct tiff *))(void *, void *, unsigned long)" "\0"
+	"const char *(void)" "\0"
+	"int (unsigned short)" "\0"
+	"int (struct tiff *, const TIFFFieldInfo *, unsigned int)" "\0"
+	"const TIFFFieldInfo *" "\0"
+	"const TIFFFieldInfo" "\0"
+	"short" "\0"
+	"unsigned char" "\0"
+	"struct tiff *(const char *, const char *)" "\0"
+	"struct tiff *(const char *, const char *, struct TIFFOpenOptions *)" "\0"
+	"struct TIFFOpenOptions *(void)" "\0"
+	"void (struct TIFFOpenOptions *)" "\0"
+	"void (struct TIFFOpenOptions *, int (*)(struct tiff *, void *, const char *, const char *, struct __va_list_tag *), void *)" "\0"
+	"int (*)(struct tiff *, void *, const char *, const char *, struct __va_list_tag *)" "\0"
+	"int (struct tiff *, void *, const char *, const char *, struct __va_list_tag *)" "\0"
+	"void (struct TIFFOpenOptions *, long)" "\0"
+	"void (struct TIFFOpenOptions *, int)" "\0"
+	"int (struct _TIFFRGBAImage *, struct tiff *, int, char *)" "\0"
+	"struct _TIFFRGBAImage *" "\0"
+	"struct _TIFFRGBAImage" "\0"
+	"unsigned short *" "\0"
+	"int (*)(struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int)" "\0"
+	"int (struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int)" "\0"
+	"union _TIFFRGBAImage::(unnamed at /usr/include/tiffio.h:234:5)" "\0"
+	"void (*)(struct _TIFFRGBAImage *)" "\0"
+	"void (struct _TIFFRGBAImage *)" "\0"
+	"void (*)(struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *)" "\0"
+	"void (struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *)" "\0"
+	"unsigned char *" "\0"
+	"void (*)(struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *, unsigned char *, unsigned char *, unsigned char *)" "\0"
+	"void (struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *, unsigned char *, unsigned char *, unsigned char *)" "\0"
+	"unsigned int **" "\0"
+	"TIFFYCbCrToRGB *" "\0"
+	"TIFFYCbCrToRGB" "\0"
+	"int (struct tiff *, char *)" "\0"
+	"long (struct tiff *)" "\0"
+	"long (struct tiff *, unsigned int)" "\0"
+	"int (struct tiff *, void *, long)" "\0"
+	"int (struct tiff *, unsigned long, const struct _TIFFFieldArray *)" "\0"
+	"int (struct tiff *, unsigned long)" "\0"
+	"long (struct tiff *, unsigned int, void *, long)" "\0"
+	"int (struct tiff *, unsigned int, void *, long, void *, long)" "\0"
+	"int (struct tiff *, unsigned int, unsigned int, unsigned int *, int)" "\0"
+	"int (struct tiff *, unsigned int, unsigned int, unsigned int *, int, int)" "\0"
+	"int (struct tiff *, unsigned int, unsigned int *)" "\0"
+	"int (struct tiff *, unsigned int, unsigned int *, int)" "\0"
+	"int (struct tiff *, unsigned int, unsigned int, unsigned int *)" "\0"
+	"int (struct tiff *, void *, unsigned int, unsigned short)" "\0"
+	"long (struct tiff *, void *, unsigned int, unsigned int, unsigned int, unsigned short)" "\0"
+	"TIFFCodec *(unsigned short, const char *, int (*)(struct tiff *, int))" "\0"
+	"void (unsigned char *, long)" "\0"
+	"void (struct tiff *, void *, const char *)" "\0"
+	"void *(struct tiff *, void *)" "\0"
+	"int (struct tiff *, unsigned int)" "\0"
+	"void (*(void (*)(const char *, const char *, struct __va_list_tag *)))(const char *, const char *, struct __va_list_tag *)" "\0"
+	"void (*)(const char *, const char *, struct __va_list_tag *)" "\0"
+	"void (const char *, const char *, struct __va_list_tag *)" "\0"
+	"void (*(void (*)(void *, const char *, const char *, struct __va_list_tag *)))(void *, const char *, const char *, struct __va_list_tag *)" "\0"
+	"void (*)(void *, const char *, const char *, struct __va_list_tag *)" "\0"
+	"void (void *, const char *, const char *, struct __va_list_tag *)" "\0"
+	"const char *(struct tiff *, const char *)" "\0"
+	"void (*(void (*)(struct tiff *)))(struct tiff *)" "\0"
+	"void (*)(struct tiff *)" "\0"
+	"void (struct tiff *, unsigned long)" "\0"
+	"void (double *, long)" "\0"
+	"double *" "\0"
+	"double" "\0"
+	"void (float *, long)" "\0"
+	"void (unsigned int *, long)" "\0"
+	"void (unsigned long *, long)" "\0"
+	"void (unsigned short *, long)" "\0"
+	"void (double *)" "\0"
+	"void (float *)" "\0"
+	"void (unsigned int *)" "\0"
+	"void (unsigned long *)" "\0"
+	"void (unsigned short *)" "\0"
+	"void (TIFFCodec *)" "\0"
+	"int (struct tiff *, int, const char *)" "\0"
+	"int (struct tiff *, unsigned long *)" "\0"
+	"void (TIFFCIELabToRGB *, float, float, float, unsigned int *, unsigned int *, unsigned int *)" "\0"
+	"int (TIFFYCbCrToRGB *, float *, float *)" "\0"
+	"void (TIFFYCbCrToRGB *, unsigned int, int, int, unsigned int *, unsigned int *, unsigned int *)" "\0"
+	"void (void *)" "\0"
+	"void *(long)" "\0"
+	"int (const void *, const void *, long)" "\0"
+	"const void *" "\0"
+	"const void" "\0"
+	"void (void *, const void *, long)" "\0"
+	"void (void *, int, long)" "\0"
+	"void *(void *, long)" "\0"
+	"_flags" "\0"
+	"_IO_read_ptr" "\0"
+	"_IO_read_end" "\0"
+	"_IO_read_base" "\0"
+	"_IO_write_base" "\0"
+	"_IO_write_ptr" "\0"
+	"_IO_write_end" "\0"
+	"_IO_buf_base" "\0"
+	"_IO_buf_end" "\0"
+	"_IO_save_base" "\0"
+	"_IO_backup_base" "\0"
+	"_IO_save_end" "\0"
+	"_markers" "\0"
+	"_chain" "\0"
+	"_fileno" "\0"
+	"_flags2" "\0"
+	"_short_backupbuf" "\0"
+	"_old_offset" "\0"
+	"_cur_column" "\0"
+	"_vtable_offset" "\0"
+	"_shortbuf" "\0"
+	"_lock" "\0"
+	"_offset" "\0"
+	"_codecvt" "\0"
+	"_wide_data" "\0"
+	"_freeres_list" "\0"
+	"_freeres_buf" "\0"
+	"_prevchain" "\0"
+	"_mode" "\0"
+	"_unused3" "\0"
+	"_total_written" "\0"
+	"_unused2" "\0"
+	"vsetfield" "\0"
+	"vgetfield" "\0"
+	"printdir" "\0"
+	"d_mat" "\0"
+	"d_YCR" "\0"
+	"d_YCG" "\0"
+	"d_YCB" "\0"
+	"d_Vrwr" "\0"
+	"d_Vrwg" "\0"
+	"d_Vrwb" "\0"
+	"d_Y0R" "\0"
+	"d_Y0G" "\0"
+	"d_Y0B" "\0"
+	"d_gammaR" "\0"
+	"d_gammaG" "\0"
+	"d_gammaB" "\0"
+	"range" "\0"
+	"rstep" "\0"
+	"gstep" "\0"
+	"bstep" "\0"
+	"X0" "\0"
+	"Y0" "\0"
+	"Z0" "\0"
+	"display" "\0"
+	"Yr2r" "\0"
+	"Yg2g" "\0"
+	"Yb2b" "\0"
+	"name" "\0"
+	"scheme" "\0"
+	"init" "\0"
+	"field_tag" "\0"
+	"field_readcount" "\0"
+	"field_writecount" "\0"
+	"field_type" "\0"
+	"field_bit" "\0"
+	"field_oktochange" "\0"
+	"field_passcount" "\0"
+	"field_name" "\0"
+	"any" "\0"
+	"contig" "\0"
+	"separate" "\0"
+	"clamptab" "\0"
+	"Cr_r_tab" "\0"
+	"Cb_b_tab" "\0"
+	"Cr_g_tab" "\0"
+	"Cb_g_tab" "\0"
+	"Y_tab" "\0"
+	"tif" "\0"
+	"stoponerr" "\0"
+	"isContig" "\0"
+	"alpha" "\0"
+	"width" "\0"
+	"height" "\0"
+	"bitspersample" "\0"
+	"samplesperpixel" "\0"
+	"orientation" "\0"
+	"req_orientation" "\0"
+	"photometric" "\0"
+	"redcmap" "\0"
+	"greencmap" "\0"
+	"bluecmap" "\0"
+	"get" "\0"
+	"put" "\0"
+	"Map" "\0"
+	"BWmap" "\0"
+	"PALmap" "\0"
+	"ycbcr" "\0"
+	"cielab" "\0"
+	"UaToAa" "\0"
+	"Bitdepth16To8" "\0"
+	"row_offset" "\0"
+	"col_offset" "\0"
+	"TIFFAccessTagMethods" "\0"
+	"TIFFCIELabToRGBInit" "\0"
+	"TIFFCIELabToXYZ" "\0"
+	"TIFFCheckTile" "\0"
+	"TIFFCheckpointDirectory" "\0"
+	"TIFFCleanup" "\0"
+	"TIFFClientOpen" "\0"
+	"TIFFClientOpenExt" "\0"
+	"TIFFClientdata" "\0"
+	"TIFFClose" "\0"
+	"TIFFComputeStrip" "\0"
+	"TIFFComputeTile" "\0"
+	"TIFFCreateCustomDirectory" "\0"
+	"TIFFCreateDirectory" "\0"
+	"TIFFCreateEXIFDirectory" "\0"
+	"TIFFCreateGPSDirectory" "\0"
+	"TIFFCurrentDirOffset" "\0"
+	"TIFFCurrentDirectory" "\0"
+	"TIFFCurrentRow" "\0"
+	"TIFFCurrentStrip" "\0"
+	"TIFFCurrentTile" "\0"
+	"TIFFDataWidth" "\0"
+	"TIFFDefaultStripSize" "\0"
+	"TIFFDefaultTileSize" "\0"
+	"TIFFDeferStrileArrayWriting" "\0"
+	"TIFFError" "\0"
+	"TIFFErrorExt" "\0"
+	"TIFFErrorExtR" "\0"
+	"TIFFFdOpen" "\0"
+	"TIFFFdOpenExt" "\0"
+	"TIFFFieldDataType" "\0"
+	"TIFFFieldIsAnonymous" "\0"
+	"TIFFFieldName" "\0"
+	"TIFFFieldPassCount" "\0"
+	"TIFFFieldReadCount" "\0"
+	"TIFFFieldSetGetCountSize" "\0"
+	"TIFFFieldSetGetSize" "\0"
+	"TIFFFieldTag" "\0"
+	"TIFFFieldWithName" "\0"
+	"TIFFFieldWithTag" "\0"
+	"TIFFFieldWriteCount" "\0"
+	"TIFFFileName" "\0"
+	"TIFFFileno" "\0"
+	"TIFFFindCODEC" "\0"
+	"TIFFFindField" "\0"
+	"TIFFFlush" "\0"
+	"TIFFFlushData" "\0"
+	"TIFFForceStrileArrayWriting" "\0"
+	"TIFFFreeDirectory" "\0"
+	"TIFFGetBitRevTable" "\0"
+	"TIFFGetClientInfo" "\0"
+	"TIFFGetCloseProc" "\0"
+	"TIFFGetConfiguredCODECs" "\0"
+	"TIFFGetField" "\0"
+	"TIFFGetFieldDefaulted" "\0"
+	"TIFFGetMapFileProc" "\0"
+	"TIFFGetMaxCompressionRatio" "\0"
+	"TIFFGetMode" "\0"
+	"TIFFGetReadProc" "\0"
+	"TIFFGetSeekProc" "\0"
+	"TIFFGetSizeProc" "\0"
+	"TIFFGetStrileByteCount" "\0"
+	"TIFFGetStrileByteCountWithErr" "\0"
+	"TIFFGetStrileOffset" "\0"
+	"TIFFGetStrileOffsetWithErr" "\0"
+	"TIFFGetTagListCount" "\0"
+	"TIFFGetTagListEntry" "\0"
+	"TIFFGetUnmapFileProc" "\0"
+	"TIFFGetVersion" "\0"
+	"TIFFGetWriteProc" "\0"
+	"TIFFIsBigEndian" "\0"
+	"TIFFIsBigTIFF" "\0"
+	"TIFFIsByteSwapped" "\0"
+	"TIFFIsCODECConfigured" "\0"
+	"TIFFIsMSB2LSB" "\0"
+	"TIFFIsTiled" "\0"
+	"TIFFIsUpSampled" "\0"
+	"TIFFLastDirectory" "\0"
+	"TIFFMergeFieldInfo" "\0"
+	"TIFFNumberOfDirectories" "\0"
+	"TIFFNumberOfStrips" "\0"
+	"TIFFNumberOfTiles" "\0"
+	"TIFFOpen" "\0"
+	"TIFFOpenExt" "\0"
+	"TIFFOpenOptionsAlloc" "\0"
+	"TIFFOpenOptionsFree" "\0"
+	"TIFFOpenOptionsSetErrorHandlerExtR" "\0"
+	"TIFFOpenOptionsSetMaxCumulatedMemAlloc" "\0"
+	"TIFFOpenOptionsSetMaxSingleMemAlloc" "\0"
+	"TIFFOpenOptionsSetWarnAboutUnknownTags" "\0"
+	"TIFFOpenOptionsSetWarningHandlerExtR" "\0"
+	"TIFFPrintDirectory" "\0"
+	"TIFFRGBAImageBegin" "\0"
+	"TIFFRGBAImageEnd" "\0"
+	"TIFFRGBAImageGet" "\0"
+	"TIFFRGBAImageOK" "\0"
+	"TIFFRasterScanlineSize" "\0"
+	"TIFFRasterScanlineSize64" "\0"
+	"TIFFRawStripSize" "\0"
+	"TIFFRawStripSize64" "\0"
+	"TIFFReadBufferSetup" "\0"
+	"TIFFReadCustomDirectory" "\0"
+	"TIFFReadDirectory" "\0"
+	"TIFFReadEXIFDirectory" "\0"
+	"TIFFReadEncodedStrip" "\0"
+	"TIFFReadEncodedTile" "\0"
+	"TIFFReadFromUserBuffer" "\0"
+	"TIFFReadGPSDirectory" "\0"
+	"TIFFReadRGBAImage" "\0"
+	"TIFFReadRGBAImageOriented" "\0"
+	"TIFFReadRGBAStrip" "\0"
+	"TIFFReadRGBAStripExt" "\0"
+	"TIFFReadRGBATile" "\0"
+	"TIFFReadRGBATileExt" "\0"
+	"TIFFReadRawStrip" "\0"
+	"TIFFReadRawTile" "\0"
+	"TIFFReadScanline" "\0"
+	"TIFFReadTile" "\0"
+	"TIFFRegisterCODEC" "\0"
+	"TIFFReverseBits" "\0"
+	"TIFFRewriteDirectory" "\0"
+	"TIFFScanlineSize" "\0"
+	"TIFFScanlineSize64" "\0"
+	"TIFFSetClientInfo" "\0"
+	"TIFFSetClientdata" "\0"
+	"TIFFSetDirectory" "\0"
+	"TIFFSetErrorHandler" "\0"
+	"TIFFSetErrorHandlerExt" "\0"
+	"TIFFSetField" "\0"
+	"TIFFSetFileName" "\0"
+	"TIFFSetFileno" "\0"
+	"TIFFSetMode" "\0"
+	"TIFFSetSubDirectory" "\0"
+	"TIFFSetTagExtender" "\0"
+	"TIFFSetWarningHandler" "\0"
+	"TIFFSetWarningHandlerExt" "\0"
+	"TIFFSetWriteOffset" "\0"
+	"TIFFSetupStrips" "\0"
+	"TIFFStripSize" "\0"
+	"TIFFStripSize64" "\0"
+	"TIFFSwabArrayOfDouble" "\0"
+	"TIFFSwabArrayOfFloat" "\0"
+	"TIFFSwabArrayOfLong" "\0"
+	"TIFFSwabArrayOfLong8" "\0"
+	"TIFFSwabArrayOfShort" "\0"
+	"TIFFSwabArrayOfTriples" "\0"
+	"TIFFSwabDouble" "\0"
+	"TIFFSwabFloat" "\0"
+	"TIFFSwabLong" "\0"
+	"TIFFSwabLong8" "\0"
+	"TIFFSwabShort" "\0"
+	"TIFFTileRowSize" "\0"
+	"TIFFTileRowSize64" "\0"
+	"TIFFTileSize" "\0"
+	"TIFFTileSize64" "\0"
+	"TIFFUnRegisterCODEC" "\0"
+	"TIFFUnlinkDirectory" "\0"
+	"TIFFUnsetField" "\0"
+	"TIFFVGetField" "\0"
+	"TIFFVGetFieldDefaulted" "\0"
+	"TIFFVSetField" "\0"
+	"TIFFVStripSize" "\0"
+	"TIFFVStripSize64" "\0"
+	"TIFFVTileSize" "\0"
+	"TIFFVTileSize64" "\0"
+	"TIFFWarning" "\0"
+	"TIFFWarningExt" "\0"
+	"TIFFWarningExtR" "\0"
+	"TIFFWriteBufferSetup" "\0"
+	"TIFFWriteCheck" "\0"
+	"TIFFWriteCustomDirectory" "\0"
+	"TIFFWriteDirectory" "\0"
+	"TIFFWriteEncodedStrip" "\0"
+	"TIFFWriteEncodedTile" "\0"
+	"TIFFWriteRawStrip" "\0"
+	"TIFFWriteRawTile" "\0"
+	"TIFFWriteScanline" "\0"
+	"TIFFWriteTile" "\0"
+	"TIFFXYZToRGB" "\0"
+	"TIFFYCbCrToRGBInit" "\0"
+	"TIFFYCbCrtoRGB" "\0"
+	"_TIFFfree" "\0"
+	"_TIFFmalloc" "\0"
+	"_TIFFmemcmp" "\0"
+	"_TIFFmemcpy" "\0"
+	"_TIFFmemset" "\0"
+	"_TIFFrealloc" "\0";
+
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, "TIFFTagMethods *(struct tiff *)" },
-	/* 1 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "TIFFTagMethods *" },
-	/* 2 */ { EMU_HL_STRUCT, 0, 0, 32, 3, { 12, 24, 12 }, { 4, 8, 4 }, "TIFFTagMethods" },
-	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct tiff *, unsigned int, struct __va_list_tag *)" },
-	/* 4 */ { EMU_HL_FUNCTION, 0, 5, 0, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, struct __va_list_tag *)" },
-	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "int" },
-	/* 6 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct tiff *" },
-	/* 7 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct tiff" },
-	/* 8 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "unsigned int" },
-	/* 9 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct __va_list_tag *" },
-	/* 10 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct __va_list_tag" },
-	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct tiff *, struct _IO_FILE *, long)" },
-	/* 12 */ { EMU_HL_FUNCTION, 0, 13, 3, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct tiff *, struct _IO_FILE *, long)" },
-	/* 13 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "void" },
-	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_FILE *" },
-	/* 15 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 0, 32, { 148, 216, 128 }, { 4, 8, 4 }, "struct _IO_FILE" },
-	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "char *" },
-	/* 17 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "char" },
-	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_marker *" },
-	/* 19 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_marker" },
-	/* 20 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 17, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, "char[1]" },
-	/* 21 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long" },
-	/* 22 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "unsigned short" },
-	/* 23 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "signed char" },
-	/* 24 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void *" },
-	/* 25 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "long" },
-	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_codecvt *" },
-	/* 27 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_codecvt" },
-	/* 28 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_wide_data *" },
-	/* 29 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct _IO_wide_data" },
-	/* 30 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _IO_FILE **" },
-	/* 31 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, "int" },
-	/* 32 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long" },
-	/* 33 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 17, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, "char[8]" },
-	/* 34 */ { EMU_HL_FUNCTION, 0, 5, 7, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (TIFFCIELabToRGB *, const TIFFDisplay *, float *)" },
-	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "TIFFCIELabToRGB *" },
-	/* 36 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 48, 11, { 18124, 18124, 18124 }, { 4, 4, 4 }, "TIFFCIELabToRGB" },
-	/* 37 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "float" },
-	/* 38 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 35, 13, { 84, 84, 84 }, { 4, 4, 4 }, "TIFFDisplay" },
-	/* 39 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 40, 0, 3, { 36, 36, 36 }, { 4, 4, 4 }, "float[3][3]" },
-	/* 40 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 37, 0, 3, { 12, 12, 12 }, { 4, 4, 4 }, "float[3]" },
-	/* 41 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 37, 0, 1501, { 6004, 6004, 6004 }, { 4, 4, 4 }, "float[1501]" },
-	/* 42 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 38, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const TIFFDisplay *" },
-	/* 43 */ { EMU_HL_POINTER, 0, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "float *" },
-	/* 44 */ { EMU_HL_FUNCTION, 0, 13, 10, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (TIFFCIELabToRGB *, unsigned int, int, int, float *, float *, float *)" },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 5, 17, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, unsigned int, unsigned int, unsigned short)" },
-	/* 46 */ { EMU_HL_FUNCTION, 0, 5, 22, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *)" },
-	/* 47 */ { EMU_HL_FUNCTION, 0, 13, 23, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct tiff *)" },
-	/* 48 */ { EMU_HL_FUNCTION, 0, 6, 38, 10, { 0, 0, 0 }, { 0, 0, 0 }, "struct tiff *(const char *, const char *, void *, long (*)(void *, void *, long), long (*)(void *, void *, long), unsigned long (*)(void *, unsigned long, int), int (*)(void *), unsigned long (*)(void *), int (*)(void *, void **, unsigned long *), void (*)(void *, void *, unsigned long))" },
-	/* 49 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 50, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const char *" },
-	/* 50 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const char" },
-	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "long (*)(void *, void *, long)" },
-	/* 52 */ { EMU_HL_FUNCTION, 0, 25, 24, 3, { 0, 0, 0 }, { 0, 0, 0 }, "long (void *, void *, long)" },
-	/* 53 */ { EMU_HL_POINTER, 0, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long (*)(void *, unsigned long, int)" },
-	/* 54 */ { EMU_HL_FUNCTION, 0, 55, 27, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (void *, unsigned long, int)" },
-	/* 55 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "unsigned long" },
-	/* 56 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(void *)" },
-	/* 57 */ { EMU_HL_FUNCTION, 0, 5, 30, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (void *)" },
-	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long (*)(void *)" },
-	/* 59 */ { EMU_HL_FUNCTION, 0, 55, 31, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (void *)" },
-	/* 60 */ { EMU_HL_POINTER, 0, 61, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(void *, void **, unsigned long *)" },
-	/* 61 */ { EMU_HL_FUNCTION, 0, 5, 32, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (void *, void **, unsigned long *)" },
-	/* 62 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void **" },
-	/* 63 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned long *" },
-	/* 64 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(void *, void *, unsigned long)" },
-	/* 65 */ { EMU_HL_FUNCTION, 0, 13, 35, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *, void *, unsigned long)" },
-	/* 66 */ { EMU_HL_FUNCTION, 0, 6, 48, 11, { 0, 0, 0 }, { 0, 0, 0 }, "struct tiff *(const char *, const char *, void *, long (*)(void *, void *, long), long (*)(void *, void *, long), unsigned long (*)(void *, unsigned long, int), int (*)(void *), unsigned long (*)(void *), int (*)(void *, void **, unsigned long *), void (*)(void *, void *, unsigned long), struct TIFFOpenOptions *)" },
-	/* 67 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct TIFFOpenOptions *" },
-	/* 68 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct TIFFOpenOptions" },
-	/* 69 */ { EMU_HL_FUNCTION, 0, 24, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct tiff *)" },
-	/* 70 */ { EMU_HL_FUNCTION, 0, 8, 60, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct tiff *, unsigned int, unsigned short)" },
-	/* 71 */ { EMU_HL_FUNCTION, 0, 8, 63, 5, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct tiff *, unsigned int, unsigned int, unsigned int, unsigned short)" },
-	/* 72 */ { EMU_HL_FUNCTION, 0, 5, 68, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, const struct _TIFFFieldArray *)" },
-	/* 73 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 74, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct _TIFFFieldArray *" },
-	/* 74 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const struct _TIFFFieldArray" },
-	/* 75 */ { EMU_HL_FUNCTION, 0, 55, 70, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct tiff *)" },
-	/* 76 */ { EMU_HL_FUNCTION, 0, 8, 71, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct tiff *)" },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 5, 72, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (TIFFDataType)" },
-	/* 78 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, "TIFFDataType" },
-	/* 79 */ { EMU_HL_FUNCTION, 0, 8, 73, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct tiff *, unsigned int)" },
-	/* 80 */ { EMU_HL_FUNCTION, 0, 13, 75, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct tiff *, unsigned int *, unsigned int *)" },
-	/* 81 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int *" },
-	/* 82 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 13, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (const char *, const char *, ...)" },
-	/* 83 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 13, 80, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *, const char *, const char *, ...)" },
-	/* 84 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 13, 83, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct tiff *, const char *, const char *, ...)" },
-	/* 85 */ { EMU_HL_FUNCTION, 0, 6, 86, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct tiff *(int, const char *, const char *)" },
-	/* 86 */ { EMU_HL_FUNCTION, 0, 6, 89, 4, { 0, 0, 0 }, { 0, 0, 0 }, "struct tiff *(int, const char *, const char *, struct TIFFOpenOptions *)" },
-	/* 87 */ { EMU_HL_FUNCTION, 0, 78, 93, 1, { 0, 0, 0 }, { 0, 0, 0 }, "TIFFDataType (const struct _TIFFField *)" },
-	/* 88 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 89, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const struct _TIFFField *" },
-	/* 89 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const struct _TIFFField" },
-	/* 90 */ { EMU_HL_FUNCTION, 0, 5, 94, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (const struct _TIFFField *)" },
-	/* 91 */ { EMU_HL_FUNCTION, 0, 49, 95, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(const struct _TIFFField *)" },
-	/* 92 */ { EMU_HL_FUNCTION, 0, 8, 96, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (const struct _TIFFField *)" },
-	/* 93 */ { EMU_HL_FUNCTION, 0, 88, 97, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const struct _TIFFField *(struct tiff *, const char *)" },
-	/* 94 */ { EMU_HL_FUNCTION, 0, 88, 99, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const struct _TIFFField *(struct tiff *, unsigned int)" },
-	/* 95 */ { EMU_HL_FUNCTION, 0, 49, 101, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct tiff *)" },
-	/* 96 */ { EMU_HL_FUNCTION, 0, 97, 104, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const TIFFCodec *(unsigned short)" },
-	/* 97 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const TIFFCodec *" },
-	/* 98 */ { EMU_HL_STRUCT, 0, 0, 59, 3, { 12, 24, 12 }, { 4, 8, 4 }, "const TIFFCodec" },
-	/* 99 */ { EMU_HL_POINTER, 0, 100, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct tiff *, int)" },
-	/* 100 */ { EMU_HL_FUNCTION, 0, 5, 102, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, int)" },
-	/* 101 */ { EMU_HL_FUNCTION, 0, 88, 105, 3, { 0, 0, 0 }, { 0, 0, 0 }, "const struct _TIFFField *(struct tiff *, unsigned int, TIFFDataType)" },
-	/* 102 */ { EMU_HL_FUNCTION, 0, 103, 108, 1, { 0, 0, 0 }, { 0, 0, 0 }, "const unsigned char *(int)" },
-	/* 103 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const unsigned char *" },
-	/* 104 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "const unsigned char" },
-	/* 105 */ { EMU_HL_FUNCTION, 0, 24, 109, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct tiff *, const char *)" },
-	/* 106 */ { EMU_HL_FUNCTION, 0, 56, 111, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (*(struct tiff *))(void *)" },
-	/* 107 */ { EMU_HL_FUNCTION, 0, 108, 112, 0, { 0, 0, 0 }, { 0, 0, 0 }, "TIFFCodec *(void)" },
-	/* 108 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "TIFFCodec *" },
-	/* 109 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 5, 112, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, ...)" },
-	/* 110 */ { EMU_HL_FUNCTION, 0, 60, 114, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (*(struct tiff *))(void *, void **, unsigned long *)" },
-	/* 111 */ { EMU_HL_FUNCTION, 0, 51, 115, 1, { 0, 0, 0 }, { 0, 0, 0 }, "long (*(struct tiff *))(void *, void *, long)" },
-	/* 112 */ { EMU_HL_FUNCTION, 0, 53, 116, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (*(struct tiff *))(void *, unsigned long, int)" },
-	/* 113 */ { EMU_HL_FUNCTION, 0, 58, 117, 1, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (*(struct tiff *))(void *)" },
-	/* 114 */ { EMU_HL_FUNCTION, 0, 55, 118, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct tiff *, unsigned int)" },
-	/* 115 */ { EMU_HL_FUNCTION, 0, 55, 120, 3, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned long (struct tiff *, unsigned int, int *)" },
-	/* 116 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int *" },
-	/* 117 */ { EMU_HL_FUNCTION, 0, 8, 123, 2, { 0, 0, 0 }, { 0, 0, 0 }, "unsigned int (struct tiff *, int)" },
-	/* 118 */ { EMU_HL_FUNCTION, 0, 64, 125, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (*(struct tiff *))(void *, void *, unsigned long)" },
-	/* 119 */ { EMU_HL_FUNCTION, 0, 49, 126, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(void)" },
-	/* 120 */ { EMU_HL_FUNCTION, 0, 5, 126, 1, { 0, 0, 0 }, { 0, 0, 0 }, "int (unsigned short)" },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 5, 127, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, const TIFFFieldInfo *, unsigned int)" },
-	/* 122 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 123, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const TIFFFieldInfo *" },
-	/* 123 */ { EMU_HL_STRUCT, 0, 0, 62, 8, { 20, 24, 20 }, { 4, 8, 4 }, "const TIFFFieldInfo" },
-	/* 124 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, "short" },
-	/* 125 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, "unsigned char" },
-	/* 126 */ { EMU_HL_FUNCTION, 0, 6, 130, 2, { 0, 0, 0 }, { 0, 0, 0 }, "struct tiff *(const char *, const char *)" },
-	/* 127 */ { EMU_HL_FUNCTION, 0, 6, 132, 3, { 0, 0, 0 }, { 0, 0, 0 }, "struct tiff *(const char *, const char *, struct TIFFOpenOptions *)" },
-	/* 128 */ { EMU_HL_FUNCTION, 0, 67, 135, 0, { 0, 0, 0 }, { 0, 0, 0 }, "struct TIFFOpenOptions *(void)" },
-	/* 129 */ { EMU_HL_FUNCTION, 0, 13, 135, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct TIFFOpenOptions *)" },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 13, 141, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct TIFFOpenOptions *, int (*)(struct tiff *, void *, const char *, const char *, struct __va_list_tag *), void *)" },
-	/* 131 */ { EMU_HL_POINTER, 0, 132, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct tiff *, void *, const char *, const char *, struct __va_list_tag *)" },
-	/* 132 */ { EMU_HL_FUNCTION, 0, 5, 136, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, void *, const char *, const char *, struct __va_list_tag *)" },
-	/* 133 */ { EMU_HL_FUNCTION, 0, 13, 144, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct TIFFOpenOptions *, long)" },
-	/* 134 */ { EMU_HL_FUNCTION, 0, 13, 146, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct TIFFOpenOptions *, int)" },
-	/* 135 */ { EMU_HL_FUNCTION, 0, 5, 174, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _TIFFRGBAImage *, struct tiff *, int, char *)" },
-	/* 136 */ { EMU_HL_POINTER, 0, 137, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "struct _TIFFRGBAImage *" },
-	/* 137 */ { EMU_HL_STRUCT, 0, 0, 79, 25, { 92, 144, 92 }, { 4, 8, 4 }, "struct _TIFFRGBAImage" },
-	/* 138 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned short *" },
-	/* 139 */ { EMU_HL_POINTER, 0, 140, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "int (*)(struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int)" },
-	/* 140 */ { EMU_HL_FUNCTION, 0, 5, 148, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int)" },
-	/* 141 */ { EMU_HL_UNION, 0, 0, 70, 3, { 4, 8, 4 }, { 4, 8, 4 }, "union _TIFFRGBAImage::(unnamed at /usr/include/tiffio.h:234:5)" },
-	/* 142 */ { EMU_HL_POINTER, 0, 143, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct _TIFFRGBAImage *)" },
-	/* 143 */ { EMU_HL_FUNCTION, 0, 13, 152, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _TIFFRGBAImage *)" },
-	/* 144 */ { EMU_HL_POINTER, 0, 145, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *)" },
-	/* 145 */ { EMU_HL_FUNCTION, 0, 13, 153, 9, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *)" },
-	/* 146 */ { EMU_HL_POINTER, 0, 125, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned char *" },
-	/* 147 */ { EMU_HL_POINTER, 0, 148, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *, unsigned char *, unsigned char *, unsigned char *)" },
-	/* 148 */ { EMU_HL_FUNCTION, 0, 13, 162, 12, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct _TIFFRGBAImage *, unsigned int *, unsigned int, unsigned int, unsigned int, unsigned int, int, int, unsigned char *, unsigned char *, unsigned char *, unsigned char *)" },
-	/* 149 */ { EMU_HL_POINTER, 0, 81, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "unsigned int **" },
-	/* 150 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "TIFFYCbCrToRGB *" },
-	/* 151 */ { EMU_HL_STRUCT, 0, 0, 73, 6, { 24, 48, 24 }, { 4, 8, 4 }, "TIFFYCbCrToRGB" },
-	/* 152 */ { EMU_HL_FUNCTION, 0, 5, 178, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, char *)" },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 25, 180, 1, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct tiff *)" },
-	/* 154 */ { EMU_HL_FUNCTION, 0, 25, 181, 2, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct tiff *, unsigned int)" },
-	/* 155 */ { EMU_HL_FUNCTION, 0, 5, 183, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, void *, long)" },
-	/* 156 */ { EMU_HL_FUNCTION, 0, 5, 186, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned long, const struct _TIFFFieldArray *)" },
-	/* 157 */ { EMU_HL_FUNCTION, 0, 5, 189, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned long)" },
-	/* 158 */ { EMU_HL_FUNCTION, 0, 25, 191, 4, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct tiff *, unsigned int, void *, long)" },
-	/* 159 */ { EMU_HL_FUNCTION, 0, 5, 195, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, void *, long, void *, long)" },
-	/* 160 */ { EMU_HL_FUNCTION, 0, 5, 201, 5, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, unsigned int, unsigned int *, int)" },
-	/* 161 */ { EMU_HL_FUNCTION, 0, 5, 206, 6, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, unsigned int, unsigned int *, int, int)" },
-	/* 162 */ { EMU_HL_FUNCTION, 0, 5, 212, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, unsigned int *)" },
-	/* 163 */ { EMU_HL_FUNCTION, 0, 5, 215, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, unsigned int *, int)" },
-	/* 164 */ { EMU_HL_FUNCTION, 0, 5, 219, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int, unsigned int, unsigned int *)" },
-	/* 165 */ { EMU_HL_FUNCTION, 0, 5, 223, 4, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, void *, unsigned int, unsigned short)" },
-	/* 166 */ { EMU_HL_FUNCTION, 0, 25, 227, 6, { 0, 0, 0 }, { 0, 0, 0 }, "long (struct tiff *, void *, unsigned int, unsigned int, unsigned int, unsigned short)" },
-	/* 167 */ { EMU_HL_FUNCTION, 0, 108, 233, 3, { 0, 0, 0 }, { 0, 0, 0 }, "TIFFCodec *(unsigned short, const char *, int (*)(struct tiff *, int))" },
-	/* 168 */ { EMU_HL_FUNCTION, 0, 13, 236, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned char *, long)" },
-	/* 169 */ { EMU_HL_FUNCTION, 0, 13, 238, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct tiff *, void *, const char *)" },
-	/* 170 */ { EMU_HL_FUNCTION, 0, 24, 241, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(struct tiff *, void *)" },
-	/* 171 */ { EMU_HL_FUNCTION, 0, 5, 243, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned int)" },
-	/* 172 */ { EMU_HL_FUNCTION, 0, 173, 248, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (*(void (*)(const char *, const char *, struct __va_list_tag *)))(const char *, const char *, struct __va_list_tag *)" },
-	/* 173 */ { EMU_HL_POINTER, 0, 174, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(const char *, const char *, struct __va_list_tag *)" },
-	/* 174 */ { EMU_HL_FUNCTION, 0, 13, 245, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (const char *, const char *, struct __va_list_tag *)" },
-	/* 175 */ { EMU_HL_FUNCTION, 0, 176, 253, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (*(void (*)(void *, const char *, const char *, struct __va_list_tag *)))(void *, const char *, const char *, struct __va_list_tag *)" },
-	/* 176 */ { EMU_HL_POINTER, 0, 177, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(void *, const char *, const char *, struct __va_list_tag *)" },
-	/* 177 */ { EMU_HL_FUNCTION, 0, 13, 249, 4, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *, const char *, const char *, struct __va_list_tag *)" },
-	/* 178 */ { EMU_HL_FUNCTION, 0, 49, 254, 2, { 0, 0, 0 }, { 0, 0, 0 }, "const char *(struct tiff *, const char *)" },
-	/* 179 */ { EMU_HL_FUNCTION, 0, 180, 256, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (*(void (*)(struct tiff *)))(struct tiff *)" },
-	/* 180 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "void (*)(struct tiff *)" },
-	/* 181 */ { EMU_HL_FUNCTION, 0, 13, 257, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (struct tiff *, unsigned long)" },
-	/* 182 */ { EMU_HL_FUNCTION, 0, 13, 259, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (double *, long)" },
-	/* 183 */ { EMU_HL_POINTER, 0, 184, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "double *" },
-	/* 184 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, "double" },
-	/* 185 */ { EMU_HL_FUNCTION, 0, 13, 261, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (float *, long)" },
-	/* 186 */ { EMU_HL_FUNCTION, 0, 13, 263, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int *, long)" },
-	/* 187 */ { EMU_HL_FUNCTION, 0, 13, 265, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned long *, long)" },
-	/* 188 */ { EMU_HL_FUNCTION, 0, 13, 267, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned short *, long)" },
-	/* 189 */ { EMU_HL_FUNCTION, 0, 13, 269, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (double *)" },
-	/* 190 */ { EMU_HL_FUNCTION, 0, 13, 270, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (float *)" },
-	/* 191 */ { EMU_HL_FUNCTION, 0, 13, 271, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned int *)" },
-	/* 192 */ { EMU_HL_FUNCTION, 0, 13, 272, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned long *)" },
-	/* 193 */ { EMU_HL_FUNCTION, 0, 13, 273, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (unsigned short *)" },
-	/* 194 */ { EMU_HL_FUNCTION, 0, 13, 274, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (TIFFCodec *)" },
-	/* 195 */ { EMU_HL_FUNCTION, 0, 5, 275, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, int, const char *)" },
-	/* 196 */ { EMU_HL_FUNCTION, 0, 5, 278, 2, { 0, 0, 0 }, { 0, 0, 0 }, "int (struct tiff *, unsigned long *)" },
-	/* 197 */ { EMU_HL_FUNCTION, 0, 13, 280, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (TIFFCIELabToRGB *, float, float, float, unsigned int *, unsigned int *, unsigned int *)" },
-	/* 198 */ { EMU_HL_FUNCTION, 0, 5, 287, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (TIFFYCbCrToRGB *, float *, float *)" },
-	/* 199 */ { EMU_HL_FUNCTION, 0, 13, 290, 7, { 0, 0, 0 }, { 0, 0, 0 }, "void (TIFFYCbCrToRGB *, unsigned int, int, int, unsigned int *, unsigned int *, unsigned int *)" },
-	/* 200 */ { EMU_HL_FUNCTION, 0, 13, 297, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *)" },
-	/* 201 */ { EMU_HL_FUNCTION, 0, 24, 298, 1, { 0, 0, 0 }, { 0, 0, 0 }, "void *(long)" },
-	/* 202 */ { EMU_HL_FUNCTION, 0, 5, 299, 3, { 0, 0, 0 }, { 0, 0, 0 }, "int (const void *, const void *, long)" },
-	/* 203 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 204, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, "const void *" },
-	/* 204 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, "const void" },
-	/* 205 */ { EMU_HL_FUNCTION, 0, 13, 302, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *, const void *, long)" },
-	/* 206 */ { EMU_HL_FUNCTION, 0, 13, 305, 3, { 0, 0, 0 }, { 0, 0, 0 }, "void (void *, int, long)" },
-	/* 207 */ { EMU_HL_FUNCTION, 0, 24, 308, 2, { 0, 0, 0 }, { 0, 0, 0 }, "void *(void *, long)" },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
+	/* 1 */ { EMU_HL_POINTER, 0, 2, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 32 },
+	/* 2 */ { EMU_HL_STRUCT, 0, 0, 32, 3, { 12, 24, 12 }, { 4, 8, 4 }, 49 },
+	/* 3 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 64 },
+	/* 4 */ { EMU_HL_FUNCTION, 0, 5, 0, 3, { 0, 0, 0 }, { 0, 0, 0 }, 125 },
+	/* 5 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 183 },
+	/* 6 */ { EMU_HL_POINTER, 0, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 187 },
+	/* 7 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 201 },
+	/* 8 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 213 },
+	/* 9 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 226 },
+	/* 10 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 249 },
+	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 270 },
+	/* 12 */ { EMU_HL_FUNCTION, 0, 13, 3, 3, { 0, 0, 0 }, { 0, 0, 0 }, 319 },
+	/* 13 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 365 },
+	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 370 },
+	/* 15 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 0, 32, { 148, 216, 128 }, { 4, 8, 4 }, 388 },
+	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 404 },
+	/* 17 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 411 },
+	/* 18 */ { EMU_HL_POINTER, 0, 19, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 416 },
+	/* 19 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 436 },
+	/* 20 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 17, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, 454 },
+	/* 21 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 462 },
+	/* 22 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 467 },
+	/* 23 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 482 },
+	/* 24 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 494 },
+	/* 25 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 462 },
+	/* 26 */ { EMU_HL_POINTER, 0, 27, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 501 },
+	/* 27 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 522 },
+	/* 28 */ { EMU_HL_POINTER, 0, 29, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 541 },
+	/* 29 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 564 },
+	/* 30 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 585 },
+	/* 31 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, 183 },
+	/* 32 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 604 },
+	/* 33 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 17, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, 618 },
+	/* 34 */ { EMU_HL_FUNCTION, 0, 5, 7, 3, { 0, 0, 0 }, { 0, 0, 0 }, 626 },
+	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 680 },
+	/* 36 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 48, 11, { 18124, 18124, 18124 }, { 4, 4, 4 }, 698 },
+	/* 37 */ { EMU_HL_FLOAT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 714 },
+	/* 38 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 35, 13, { 84, 84, 84 }, { 4, 4, 4 }, 720 },
+	/* 39 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 40, 0, 3, { 36, 36, 36 }, { 4, 4, 4 }, 732 },
+	/* 40 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 37, 0, 3, { 12, 12, 12 }, { 4, 4, 4 }, 744 },
+	/* 41 */ { EMU_HL_ARRAY, EMU_HL_F_SAME, 37, 0, 1501, { 6004, 6004, 6004 }, { 4, 4, 4 }, 753 },
+	/* 42 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 38, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 765 },
+	/* 43 */ { EMU_HL_POINTER, 0, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 785 },
+	/* 44 */ { EMU_HL_FUNCTION, 0, 13, 10, 7, { 0, 0, 0 }, { 0, 0, 0 }, 793 },
+	/* 45 */ { EMU_HL_FUNCTION, 0, 5, 17, 5, { 0, 0, 0 }, { 0, 0, 0 }, 869 },
+	/* 46 */ { EMU_HL_FUNCTION, 0, 5, 22, 1, { 0, 0, 0 }, { 0, 0, 0 }, 947 },
+	/* 47 */ { EMU_HL_FUNCTION, 0, 13, 23, 1, { 0, 0, 0 }, { 0, 0, 0 }, 967 },
+	/* 48 */ { EMU_HL_FUNCTION, 0, 6, 38, 10, { 0, 0, 0 }, { 0, 0, 0 }, 988 },
+	/* 49 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 50, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1277 },
+	/* 50 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1290 },
+	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1301 },
+	/* 52 */ { EMU_HL_FUNCTION, 0, 25, 24, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1332 },
+	/* 53 */ { EMU_HL_POINTER, 0, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1360 },
+	/* 54 */ { EMU_HL_FUNCTION, 0, 55, 27, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1406 },
+	/* 55 */ { EMU_HL_UINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 604 },
+	/* 56 */ { EMU_HL_POINTER, 0, 57, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1449 },
+	/* 57 */ { EMU_HL_FUNCTION, 0, 5, 30, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1465 },
+	/* 58 */ { EMU_HL_POINTER, 0, 59, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1478 },
+	/* 59 */ { EMU_HL_FUNCTION, 0, 55, 31, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1504 },
+	/* 60 */ { EMU_HL_POINTER, 0, 61, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1527 },
+	/* 61 */ { EMU_HL_FUNCTION, 0, 5, 32, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1569 },
+	/* 62 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1608 },
+	/* 63 */ { EMU_HL_POINTER, 0, 55, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1616 },
+	/* 64 */ { EMU_HL_POINTER, 0, 65, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1632 },
+	/* 65 */ { EMU_HL_FUNCTION, 0, 13, 35, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1672 },
+	/* 66 */ { EMU_HL_FUNCTION, 0, 6, 48, 11, { 0, 0, 0 }, { 0, 0, 0 }, 1709 },
+	/* 67 */ { EMU_HL_POINTER, 0, 68, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2024 },
+	/* 68 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2049 },
+	/* 69 */ { EMU_HL_FUNCTION, 0, 24, 59, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2072 },
+	/* 70 */ { EMU_HL_FUNCTION, 0, 8, 60, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2094 },
+	/* 71 */ { EMU_HL_FUNCTION, 0, 8, 63, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2153 },
+	/* 72 */ { EMU_HL_FUNCTION, 0, 5, 68, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2240 },
+	/* 73 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 74, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2292 },
+	/* 74 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2323 },
+	/* 75 */ { EMU_HL_FUNCTION, 0, 55, 70, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2352 },
+	/* 76 */ { EMU_HL_FUNCTION, 0, 8, 71, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2382 },
+	/* 77 */ { EMU_HL_FUNCTION, 0, 5, 72, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2411 },
+	/* 78 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2430 },
+	/* 79 */ { EMU_HL_FUNCTION, 0, 8, 73, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2443 },
+	/* 80 */ { EMU_HL_FUNCTION, 0, 13, 75, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2486 },
+	/* 81 */ { EMU_HL_POINTER, 0, 8, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2539 },
+	/* 82 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 13, 78, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2554 },
+	/* 83 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 13, 80, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2593 },
+	/* 84 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 13, 83, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2640 },
+	/* 85 */ { EMU_HL_FUNCTION, 0, 6, 86, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2694 },
+	/* 86 */ { EMU_HL_FUNCTION, 0, 6, 89, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2741 },
+	/* 87 */ { EMU_HL_FUNCTION, 0, 78, 93, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2814 },
+	/* 88 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 89, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2855 },
+	/* 89 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2881 },
+	/* 90 */ { EMU_HL_FUNCTION, 0, 5, 94, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2905 },
+	/* 91 */ { EMU_HL_FUNCTION, 0, 49, 95, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2937 },
+	/* 92 */ { EMU_HL_FUNCTION, 0, 8, 96, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2977 },
+	/* 93 */ { EMU_HL_FUNCTION, 0, 88, 97, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3018 },
+	/* 94 */ { EMU_HL_FUNCTION, 0, 88, 99, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3073 },
+	/* 95 */ { EMU_HL_FUNCTION, 0, 49, 101, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3128 },
+	/* 96 */ { EMU_HL_FUNCTION, 0, 97, 104, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3156 },
+	/* 97 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3190 },
+	/* 98 */ { EMU_HL_STRUCT, 0, 0, 59, 3, { 12, 24, 12 }, { 4, 8, 4 }, 3208 },
+	/* 99 */ { EMU_HL_POINTER, 0, 100, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3224 },
+	/* 100 */ { EMU_HL_FUNCTION, 0, 5, 102, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3252 },
+	/* 101 */ { EMU_HL_FUNCTION, 0, 88, 105, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3277 },
+	/* 102 */ { EMU_HL_FUNCTION, 0, 103, 108, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3346 },
+	/* 103 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 104, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3373 },
+	/* 104 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 3395 },
+	/* 105 */ { EMU_HL_FUNCTION, 0, 24, 109, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3415 },
+	/* 106 */ { EMU_HL_FUNCTION, 0, 56, 111, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3451 },
+	/* 107 */ { EMU_HL_FUNCTION, 0, 108, 112, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3482 },
+	/* 108 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3500 },
+	/* 109 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 5, 112, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3512 },
+	/* 110 */ { EMU_HL_FUNCTION, 0, 60, 114, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3551 },
+	/* 111 */ { EMU_HL_FUNCTION, 0, 51, 115, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3608 },
+	/* 112 */ { EMU_HL_FUNCTION, 0, 53, 116, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3654 },
+	/* 113 */ { EMU_HL_FUNCTION, 0, 58, 117, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3715 },
+	/* 114 */ { EMU_HL_FUNCTION, 0, 55, 118, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3756 },
+	/* 115 */ { EMU_HL_FUNCTION, 0, 55, 120, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3800 },
+	/* 116 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3851 },
+	/* 117 */ { EMU_HL_FUNCTION, 0, 8, 123, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3857 },
+	/* 118 */ { EMU_HL_FUNCTION, 0, 64, 125, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3891 },
+	/* 119 */ { EMU_HL_FUNCTION, 0, 49, 126, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3946 },
+	/* 120 */ { EMU_HL_FUNCTION, 0, 5, 126, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3965 },
+	/* 121 */ { EMU_HL_FUNCTION, 0, 5, 127, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3986 },
+	/* 122 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 123, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4043 },
+	/* 123 */ { EMU_HL_STRUCT, 0, 0, 62, 8, { 20, 24, 20 }, { 4, 8, 4 }, 4065 },
+	/* 124 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 4085 },
+	/* 125 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 4091 },
+	/* 126 */ { EMU_HL_FUNCTION, 0, 6, 130, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4105 },
+	/* 127 */ { EMU_HL_FUNCTION, 0, 6, 132, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4147 },
+	/* 128 */ { EMU_HL_FUNCTION, 0, 67, 135, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4215 },
+	/* 129 */ { EMU_HL_FUNCTION, 0, 13, 135, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4246 },
+	/* 130 */ { EMU_HL_FUNCTION, 0, 13, 141, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4278 },
+	/* 131 */ { EMU_HL_POINTER, 0, 132, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4402 },
+	/* 132 */ { EMU_HL_FUNCTION, 0, 5, 136, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4485 },
+	/* 133 */ { EMU_HL_FUNCTION, 0, 13, 144, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4565 },
+	/* 134 */ { EMU_HL_FUNCTION, 0, 13, 146, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4603 },
+	/* 135 */ { EMU_HL_FUNCTION, 0, 5, 174, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4640 },
+	/* 136 */ { EMU_HL_POINTER, 0, 137, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4698 },
+	/* 137 */ { EMU_HL_STRUCT, 0, 0, 79, 25, { 92, 144, 92 }, { 4, 8, 4 }, 4722 },
+	/* 138 */ { EMU_HL_POINTER, 0, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4744 },
+	/* 139 */ { EMU_HL_POINTER, 0, 140, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4761 },
+	/* 140 */ { EMU_HL_FUNCTION, 0, 5, 148, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4838 },
+	/* 141 */ { EMU_HL_UNION, 0, 0, 70, 3, { 4, 8, 4 }, { 4, 8, 4 }, 4912 },
+	/* 142 */ { EMU_HL_POINTER, 0, 143, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4975 },
+	/* 143 */ { EMU_HL_FUNCTION, 0, 13, 152, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5009 },
+	/* 144 */ { EMU_HL_POINTER, 0, 145, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5040 },
+	/* 145 */ { EMU_HL_FUNCTION, 0, 13, 153, 9, { 0, 0, 0 }, { 0, 0, 0 }, 5173 },
+	/* 146 */ { EMU_HL_POINTER, 0, 125, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5303 },
+	/* 147 */ { EMU_HL_POINTER, 0, 148, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5319 },
+	/* 148 */ { EMU_HL_FUNCTION, 0, 13, 162, 12, { 0, 0, 0 }, { 0, 0, 0 }, 5503 },
+	/* 149 */ { EMU_HL_POINTER, 0, 81, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5684 },
+	/* 150 */ { EMU_HL_POINTER, 0, 151, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5700 },
+	/* 151 */ { EMU_HL_STRUCT, 0, 0, 73, 6, { 24, 48, 24 }, { 4, 8, 4 }, 5717 },
+	/* 152 */ { EMU_HL_FUNCTION, 0, 5, 178, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5732 },
+	/* 153 */ { EMU_HL_FUNCTION, 0, 25, 180, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5760 },
+	/* 154 */ { EMU_HL_FUNCTION, 0, 25, 181, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5781 },
+	/* 155 */ { EMU_HL_FUNCTION, 0, 5, 183, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5816 },
+	/* 156 */ { EMU_HL_FUNCTION, 0, 5, 186, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5850 },
+	/* 157 */ { EMU_HL_FUNCTION, 0, 5, 189, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5917 },
+	/* 158 */ { EMU_HL_FUNCTION, 0, 25, 191, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5952 },
+	/* 159 */ { EMU_HL_FUNCTION, 0, 5, 195, 6, { 0, 0, 0 }, { 0, 0, 0 }, 6001 },
+	/* 160 */ { EMU_HL_FUNCTION, 0, 5, 201, 5, { 0, 0, 0 }, { 0, 0, 0 }, 6063 },
+	/* 161 */ { EMU_HL_FUNCTION, 0, 5, 206, 6, { 0, 0, 0 }, { 0, 0, 0 }, 6132 },
+	/* 162 */ { EMU_HL_FUNCTION, 0, 5, 212, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6206 },
+	/* 163 */ { EMU_HL_FUNCTION, 0, 5, 215, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6256 },
+	/* 164 */ { EMU_HL_FUNCTION, 0, 5, 219, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6311 },
+	/* 165 */ { EMU_HL_FUNCTION, 0, 5, 223, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6375 },
+	/* 166 */ { EMU_HL_FUNCTION, 0, 25, 227, 6, { 0, 0, 0 }, { 0, 0, 0 }, 6433 },
+	/* 167 */ { EMU_HL_FUNCTION, 0, 108, 233, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6520 },
+	/* 168 */ { EMU_HL_FUNCTION, 0, 13, 236, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6591 },
+	/* 169 */ { EMU_HL_FUNCTION, 0, 13, 238, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6620 },
+	/* 170 */ { EMU_HL_FUNCTION, 0, 24, 241, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6663 },
+	/* 171 */ { EMU_HL_FUNCTION, 0, 5, 243, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6693 },
+	/* 172 */ { EMU_HL_FUNCTION, 0, 173, 248, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6727 },
+	/* 173 */ { EMU_HL_POINTER, 0, 174, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 6850 },
+	/* 174 */ { EMU_HL_FUNCTION, 0, 13, 245, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6911 },
+	/* 175 */ { EMU_HL_FUNCTION, 0, 176, 253, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6969 },
+	/* 176 */ { EMU_HL_POINTER, 0, 177, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7108 },
+	/* 177 */ { EMU_HL_FUNCTION, 0, 13, 249, 4, { 0, 0, 0 }, { 0, 0, 0 }, 7177 },
+	/* 178 */ { EMU_HL_FUNCTION, 0, 49, 254, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7243 },
+	/* 179 */ { EMU_HL_FUNCTION, 0, 180, 256, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7285 },
+	/* 180 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7334 },
+	/* 181 */ { EMU_HL_FUNCTION, 0, 13, 257, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7358 },
+	/* 182 */ { EMU_HL_FUNCTION, 0, 13, 259, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7394 },
+	/* 183 */ { EMU_HL_POINTER, 0, 184, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 7416 },
+	/* 184 */ { EMU_HL_FLOAT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 7425 },
+	/* 185 */ { EMU_HL_FUNCTION, 0, 13, 261, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7432 },
+	/* 186 */ { EMU_HL_FUNCTION, 0, 13, 263, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7453 },
+	/* 187 */ { EMU_HL_FUNCTION, 0, 13, 265, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7481 },
+	/* 188 */ { EMU_HL_FUNCTION, 0, 13, 267, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7510 },
+	/* 189 */ { EMU_HL_FUNCTION, 0, 13, 269, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7540 },
+	/* 190 */ { EMU_HL_FUNCTION, 0, 13, 270, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7556 },
+	/* 191 */ { EMU_HL_FUNCTION, 0, 13, 271, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7571 },
+	/* 192 */ { EMU_HL_FUNCTION, 0, 13, 272, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7593 },
+	/* 193 */ { EMU_HL_FUNCTION, 0, 13, 273, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7616 },
+	/* 194 */ { EMU_HL_FUNCTION, 0, 13, 274, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7640 },
+	/* 195 */ { EMU_HL_FUNCTION, 0, 5, 275, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7659 },
+	/* 196 */ { EMU_HL_FUNCTION, 0, 5, 278, 2, { 0, 0, 0 }, { 0, 0, 0 }, 7698 },
+	/* 197 */ { EMU_HL_FUNCTION, 0, 13, 280, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7735 },
+	/* 198 */ { EMU_HL_FUNCTION, 0, 5, 287, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7829 },
+	/* 199 */ { EMU_HL_FUNCTION, 0, 13, 290, 7, { 0, 0, 0 }, { 0, 0, 0 }, 7870 },
+	/* 200 */ { EMU_HL_FUNCTION, 0, 13, 297, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7966 },
+	/* 201 */ { EMU_HL_FUNCTION, 0, 24, 298, 1, { 0, 0, 0 }, { 0, 0, 0 }, 7980 },
+	/* 202 */ { EMU_HL_FUNCTION, 0, 5, 299, 3, { 0, 0, 0 }, { 0, 0, 0 }, 7993 },
+	/* 203 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 204, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 8032 },
+	/* 204 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 8045 },
+	/* 205 */ { EMU_HL_FUNCTION, 0, 13, 302, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8056 },
+	/* 206 */ { EMU_HL_FUNCTION, 0, 13, 305, 3, { 0, 0, 0 }, { 0, 0, 0 }, 8090 },
+	/* 207 */ { EMU_HL_FUNCTION, 0, 24, 308, 2, { 0, 0, 0 }, { 0, 0, 0 }, 8115 },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 5, 0, 0, 0, { 0, 0, 0 }, "_flags" },
-	{ 16, 0, 0, 0, { 32, 64, 32 }, "_IO_read_ptr" },
-	{ 16, 0, 0, 0, { 64, 128, 64 }, "_IO_read_end" },
-	{ 16, 0, 0, 0, { 96, 192, 96 }, "_IO_read_base" },
-	{ 16, 0, 0, 0, { 128, 256, 128 }, "_IO_write_base" },
-	{ 16, 0, 0, 0, { 160, 320, 160 }, "_IO_write_ptr" },
-	{ 16, 0, 0, 0, { 192, 384, 192 }, "_IO_write_end" },
-	{ 16, 0, 0, 0, { 224, 448, 224 }, "_IO_buf_base" },
-	{ 16, 0, 0, 0, { 256, 512, 256 }, "_IO_buf_end" },
-	{ 16, 0, 0, 0, { 288, 576, 288 }, "_IO_save_base" },
-	{ 16, 0, 0, 0, { 320, 640, 320 }, "_IO_backup_base" },
-	{ 16, 0, 0, 0, { 352, 704, 352 }, "_IO_save_end" },
-	{ 18, 0, 0, 0, { 384, 768, 384 }, "_markers" },
-	{ 14, 0, 0, 0, { 416, 832, 416 }, "_chain" },
-	{ 5, 0, 0, 0, { 448, 896, 448 }, "_fileno" },
-	{ 5, 24, 0, 0, { 480, 928, 480 }, "_flags2" },
-	{ 20, 0, 0, 0, { 504, 952, 504 }, "_short_backupbuf" },
-	{ 21, 0, 0, 0, { 512, 960, 512 }, "_old_offset" },
-	{ 22, 0, 0, 0, { 544, 1024, 544 }, "_cur_column" },
-	{ 23, 0, 0, 0, { 560, 1040, 560 }, "_vtable_offset" },
-	{ 20, 0, 0, 0, { 568, 1048, 568 }, "_shortbuf" },
-	{ 24, 0, 0, 0, { 576, 1088, 576 }, "_lock" },
-	{ 25, 0, 0, 0, { 608, 1152, 608 }, "_offset" },
-	{ 26, 0, 0, 0, { 672, 1216, 672 }, "_codecvt" },
-	{ 28, 0, 0, 0, { 704, 1280, 704 }, "_wide_data" },
-	{ 14, 0, 0, 0, { 736, 1344, 736 }, "_freeres_list" },
-	{ 24, 0, 0, 0, { 768, 1408, 768 }, "_freeres_buf" },
-	{ 30, 0, 0, 0, { 800, 1472, 800 }, "_prevchain" },
-	{ 5, 0, 0, 0, { 832, 1536, 832 }, "_mode" },
-	{ 31, 0, 0, 0, { 864, 1568, 864 }, "_unused3" },
-	{ 32, 0, 0, 0, { 928, 1600, 928 }, "_total_written" },
-	{ 33, 0, 0, 0, { 960, 1664, 960 }, "_unused2" },
-	{ 3, 0, 0, 0, { 0, 0, 0 }, "vsetfield" },
-	{ 3, 0, 0, 0, { 32, 64, 32 }, "vgetfield" },
-	{ 11, 0, 0, 0, { 64, 128, 64 }, "printdir" },
-	{ 39, 0, 0, 0, { 0, 0, 0 }, "d_mat" },
-	{ 37, 0, 0, 0, { 288, 288, 288 }, "d_YCR" },
-	{ 37, 0, 0, 0, { 320, 320, 320 }, "d_YCG" },
-	{ 37, 0, 0, 0, { 352, 352, 352 }, "d_YCB" },
-	{ 8, 0, 0, 0, { 384, 384, 384 }, "d_Vrwr" },
-	{ 8, 0, 0, 0, { 416, 416, 416 }, "d_Vrwg" },
-	{ 8, 0, 0, 0, { 448, 448, 448 }, "d_Vrwb" },
-	{ 37, 0, 0, 0, { 480, 480, 480 }, "d_Y0R" },
-	{ 37, 0, 0, 0, { 512, 512, 512 }, "d_Y0G" },
-	{ 37, 0, 0, 0, { 544, 544, 544 }, "d_Y0B" },
-	{ 37, 0, 0, 0, { 576, 576, 576 }, "d_gammaR" },
-	{ 37, 0, 0, 0, { 608, 608, 608 }, "d_gammaG" },
-	{ 37, 0, 0, 0, { 640, 640, 640 }, "d_gammaB" },
-	{ 5, 0, 0, 0, { 0, 0, 0 }, "range" },
-	{ 37, 0, 0, 0, { 32, 32, 32 }, "rstep" },
-	{ 37, 0, 0, 0, { 64, 64, 64 }, "gstep" },
-	{ 37, 0, 0, 0, { 96, 96, 96 }, "bstep" },
-	{ 37, 0, 0, 0, { 128, 128, 128 }, "X0" },
-	{ 37, 0, 0, 0, { 160, 160, 160 }, "Y0" },
-	{ 37, 0, 0, 0, { 192, 192, 192 }, "Z0" },
-	{ 38, 0, 0, 0, { 224, 224, 224 }, "display" },
-	{ 41, 0, 0, 0, { 896, 896, 896 }, "Yr2r" },
-	{ 41, 0, 0, 0, { 48928, 48928, 48928 }, "Yg2g" },
-	{ 41, 0, 0, 0, { 96960, 96960, 96960 }, "Yb2b" },
-	{ 49, 0, 0, 0, { 0, 0, 0 }, "name" },
-	{ 22, 0, 0, 0, { 32, 64, 32 }, "scheme" },
-	{ 99, 0, 0, 0, { 64, 128, 64 }, "init" },
-	{ 8, 0, 0, 0, { 0, 0, 0 }, "field_tag" },
-	{ 124, 0, 0, 0, { 32, 32, 32 }, "field_readcount" },
-	{ 124, 0, 0, 0, { 48, 48, 48 }, "field_writecount" },
-	{ 78, 0, 0, 0, { 64, 64, 64 }, "field_type" },
-	{ 22, 0, 0, 0, { 96, 96, 96 }, "field_bit" },
-	{ 125, 0, 0, 0, { 112, 112, 112 }, "field_oktochange" },
-	{ 125, 0, 0, 0, { 120, 120, 120 }, "field_passcount" },
-	{ 49, 0, 0, 0, { 128, 128, 128 }, "field_name" },
-	{ 142, 0, 0, 0, { 0, 0, 0 }, "any" },
-	{ 144, 0, 0, 0, { 0, 0, 0 }, "contig" },
-	{ 147, 0, 0, 0, { 0, 0, 0 }, "separate" },
-	{ 146, 0, 0, 0, { 0, 0, 0 }, "clamptab" },
-	{ 116, 0, 0, 0, { 32, 64, 32 }, "Cr_r_tab" },
-	{ 116, 0, 0, 0, { 64, 128, 64 }, "Cb_b_tab" },
-	{ 116, 0, 0, 0, { 96, 192, 96 }, "Cr_g_tab" },
-	{ 116, 0, 0, 0, { 128, 256, 128 }, "Cb_g_tab" },
-	{ 116, 0, 0, 0, { 160, 320, 160 }, "Y_tab" },
-	{ 6, 0, 0, 0, { 0, 0, 0 }, "tif" },
-	{ 5, 0, 0, 0, { 32, 64, 32 }, "stoponerr" },
-	{ 5, 0, 0, 0, { 64, 96, 64 }, "isContig" },
-	{ 5, 0, 0, 0, { 96, 128, 96 }, "alpha" },
-	{ 8, 0, 0, 0, { 128, 160, 128 }, "width" },
-	{ 8, 0, 0, 0, { 160, 192, 160 }, "height" },
-	{ 22, 0, 0, 0, { 192, 224, 192 }, "bitspersample" },
-	{ 22, 0, 0, 0, { 208, 240, 208 }, "samplesperpixel" },
-	{ 22, 0, 0, 0, { 224, 256, 224 }, "orientation" },
-	{ 22, 0, 0, 0, { 240, 272, 240 }, "req_orientation" },
-	{ 22, 0, 0, 0, { 256, 288, 256 }, "photometric" },
-	{ 138, 0, 0, 0, { 288, 320, 288 }, "redcmap" },
-	{ 138, 0, 0, 0, { 320, 384, 320 }, "greencmap" },
-	{ 138, 0, 0, 0, { 352, 448, 352 }, "bluecmap" },
-	{ 139, 0, 0, 0, { 384, 512, 384 }, "get" },
-	{ 141, 0, 0, 0, { 416, 576, 416 }, "put" },
-	{ 146, 0, 0, 0, { 448, 640, 448 }, "Map" },
-	{ 149, 0, 0, 0, { 480, 704, 480 }, "BWmap" },
-	{ 149, 0, 0, 0, { 512, 768, 512 }, "PALmap" },
-	{ 150, 0, 0, 0, { 544, 832, 544 }, "ycbcr" },
-	{ 35, 0, 0, 0, { 576, 896, 576 }, "cielab" },
-	{ 146, 0, 0, 0, { 608, 960, 608 }, "UaToAa" },
-	{ 146, 0, 0, 0, { 640, 1024, 640 }, "Bitdepth16To8" },
-	{ 5, 0, 0, 0, { 672, 1088, 672 }, "row_offset" },
-	{ 5, 0, 0, 0, { 704, 1120, 704 }, "col_offset" },
+	{ 5, 0, 0, 0, { 0, 0, 0 }, 8136 },
+	{ 16, 0, 0, 0, { 32, 64, 32 }, 8143 },
+	{ 16, 0, 0, 0, { 64, 128, 64 }, 8156 },
+	{ 16, 0, 0, 0, { 96, 192, 96 }, 8169 },
+	{ 16, 0, 0, 0, { 128, 256, 128 }, 8183 },
+	{ 16, 0, 0, 0, { 160, 320, 160 }, 8198 },
+	{ 16, 0, 0, 0, { 192, 384, 192 }, 8212 },
+	{ 16, 0, 0, 0, { 224, 448, 224 }, 8226 },
+	{ 16, 0, 0, 0, { 256, 512, 256 }, 8239 },
+	{ 16, 0, 0, 0, { 288, 576, 288 }, 8251 },
+	{ 16, 0, 0, 0, { 320, 640, 320 }, 8265 },
+	{ 16, 0, 0, 0, { 352, 704, 352 }, 8281 },
+	{ 18, 0, 0, 0, { 384, 768, 384 }, 8294 },
+	{ 14, 0, 0, 0, { 416, 832, 416 }, 8303 },
+	{ 5, 0, 0, 0, { 448, 896, 448 }, 8310 },
+	{ 5, 24, 0, 0, { 480, 928, 480 }, 8318 },
+	{ 20, 0, 0, 0, { 504, 952, 504 }, 8326 },
+	{ 21, 0, 0, 0, { 512, 960, 512 }, 8343 },
+	{ 22, 0, 0, 0, { 544, 1024, 544 }, 8355 },
+	{ 23, 0, 0, 0, { 560, 1040, 560 }, 8367 },
+	{ 20, 0, 0, 0, { 568, 1048, 568 }, 8382 },
+	{ 24, 0, 0, 0, { 576, 1088, 576 }, 8392 },
+	{ 25, 0, 0, 0, { 608, 1152, 608 }, 8398 },
+	{ 26, 0, 0, 0, { 672, 1216, 672 }, 8406 },
+	{ 28, 0, 0, 0, { 704, 1280, 704 }, 8415 },
+	{ 14, 0, 0, 0, { 736, 1344, 736 }, 8426 },
+	{ 24, 0, 0, 0, { 768, 1408, 768 }, 8440 },
+	{ 30, 0, 0, 0, { 800, 1472, 800 }, 8453 },
+	{ 5, 0, 0, 0, { 832, 1536, 832 }, 8464 },
+	{ 31, 0, 0, 0, { 864, 1568, 864 }, 8470 },
+	{ 32, 0, 0, 0, { 928, 1600, 928 }, 8479 },
+	{ 33, 0, 0, 0, { 960, 1664, 960 }, 8494 },
+	{ 3, 0, 0, 0, { 0, 0, 0 }, 8503 },
+	{ 3, 0, 0, 0, { 32, 64, 32 }, 8513 },
+	{ 11, 0, 0, 0, { 64, 128, 64 }, 8523 },
+	{ 39, 0, 0, 0, { 0, 0, 0 }, 8532 },
+	{ 37, 0, 0, 0, { 288, 288, 288 }, 8538 },
+	{ 37, 0, 0, 0, { 320, 320, 320 }, 8544 },
+	{ 37, 0, 0, 0, { 352, 352, 352 }, 8550 },
+	{ 8, 0, 0, 0, { 384, 384, 384 }, 8556 },
+	{ 8, 0, 0, 0, { 416, 416, 416 }, 8563 },
+	{ 8, 0, 0, 0, { 448, 448, 448 }, 8570 },
+	{ 37, 0, 0, 0, { 480, 480, 480 }, 8577 },
+	{ 37, 0, 0, 0, { 512, 512, 512 }, 8583 },
+	{ 37, 0, 0, 0, { 544, 544, 544 }, 8589 },
+	{ 37, 0, 0, 0, { 576, 576, 576 }, 8595 },
+	{ 37, 0, 0, 0, { 608, 608, 608 }, 8604 },
+	{ 37, 0, 0, 0, { 640, 640, 640 }, 8613 },
+	{ 5, 0, 0, 0, { 0, 0, 0 }, 8622 },
+	{ 37, 0, 0, 0, { 32, 32, 32 }, 8628 },
+	{ 37, 0, 0, 0, { 64, 64, 64 }, 8634 },
+	{ 37, 0, 0, 0, { 96, 96, 96 }, 8640 },
+	{ 37, 0, 0, 0, { 128, 128, 128 }, 8646 },
+	{ 37, 0, 0, 0, { 160, 160, 160 }, 8649 },
+	{ 37, 0, 0, 0, { 192, 192, 192 }, 8652 },
+	{ 38, 0, 0, 0, { 224, 224, 224 }, 8655 },
+	{ 41, 0, 0, 0, { 896, 896, 896 }, 8663 },
+	{ 41, 0, 0, 0, { 48928, 48928, 48928 }, 8668 },
+	{ 41, 0, 0, 0, { 96960, 96960, 96960 }, 8673 },
+	{ 49, 0, 0, 0, { 0, 0, 0 }, 8678 },
+	{ 22, 0, 0, 0, { 32, 64, 32 }, 8683 },
+	{ 99, 0, 0, 0, { 64, 128, 64 }, 8690 },
+	{ 8, 0, 0, 0, { 0, 0, 0 }, 8695 },
+	{ 124, 0, 0, 0, { 32, 32, 32 }, 8705 },
+	{ 124, 0, 0, 0, { 48, 48, 48 }, 8721 },
+	{ 78, 0, 0, 0, { 64, 64, 64 }, 8738 },
+	{ 22, 0, 0, 0, { 96, 96, 96 }, 8749 },
+	{ 125, 0, 0, 0, { 112, 112, 112 }, 8759 },
+	{ 125, 0, 0, 0, { 120, 120, 120 }, 8776 },
+	{ 49, 0, 0, 0, { 128, 128, 128 }, 8792 },
+	{ 142, 0, 0, 0, { 0, 0, 0 }, 8803 },
+	{ 144, 0, 0, 0, { 0, 0, 0 }, 8807 },
+	{ 147, 0, 0, 0, { 0, 0, 0 }, 8814 },
+	{ 146, 0, 0, 0, { 0, 0, 0 }, 8823 },
+	{ 116, 0, 0, 0, { 32, 64, 32 }, 8832 },
+	{ 116, 0, 0, 0, { 64, 128, 64 }, 8841 },
+	{ 116, 0, 0, 0, { 96, 192, 96 }, 8850 },
+	{ 116, 0, 0, 0, { 128, 256, 128 }, 8859 },
+	{ 116, 0, 0, 0, { 160, 320, 160 }, 8868 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 8874 },
+	{ 5, 0, 0, 0, { 32, 64, 32 }, 8878 },
+	{ 5, 0, 0, 0, { 64, 96, 64 }, 8888 },
+	{ 5, 0, 0, 0, { 96, 128, 96 }, 8897 },
+	{ 8, 0, 0, 0, { 128, 160, 128 }, 8903 },
+	{ 8, 0, 0, 0, { 160, 192, 160 }, 8909 },
+	{ 22, 0, 0, 0, { 192, 224, 192 }, 8916 },
+	{ 22, 0, 0, 0, { 208, 240, 208 }, 8930 },
+	{ 22, 0, 0, 0, { 224, 256, 224 }, 8946 },
+	{ 22, 0, 0, 0, { 240, 272, 240 }, 8958 },
+	{ 22, 0, 0, 0, { 256, 288, 256 }, 8974 },
+	{ 138, 0, 0, 0, { 288, 320, 288 }, 8986 },
+	{ 138, 0, 0, 0, { 320, 384, 320 }, 8994 },
+	{ 138, 0, 0, 0, { 352, 448, 352 }, 9004 },
+	{ 139, 0, 0, 0, { 384, 512, 384 }, 9013 },
+	{ 141, 0, 0, 0, { 416, 576, 416 }, 9017 },
+	{ 146, 0, 0, 0, { 448, 640, 448 }, 9021 },
+	{ 149, 0, 0, 0, { 480, 704, 480 }, 9025 },
+	{ 149, 0, 0, 0, { 512, 768, 512 }, 9031 },
+	{ 150, 0, 0, 0, { 544, 832, 544 }, 9038 },
+	{ 35, 0, 0, 0, { 576, 896, 576 }, 9044 },
+	{ 146, 0, 0, 0, { 608, 960, 608 }, 9051 },
+	{ 146, 0, 0, 0, { 640, 1024, 640 }, 9058 },
+	{ 5, 0, 0, 0, { 672, 1088, 672 }, 9072 },
+	{ 5, 0, 0, 0, { 704, 1120, 704 }, 9083 },
 };
 
 static const uint16_t params[] = {
@@ -372,193 +870,193 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ "TIFFAccessTagMethods", 0, 0, 0 },
-	{ "TIFFCIELabToRGBInit", 34, 0, 0 },
-	{ "TIFFCIELabToXYZ", 44, 0, 0 },
-	{ "TIFFCheckTile", 45, 0, 0 },
-	{ "TIFFCheckpointDirectory", 46, 0, 0 },
-	{ "TIFFCleanup", 47, 0, 0 },
-	{ "TIFFClientOpen", 48, 0, 0 },
-	{ "TIFFClientOpenExt", 66, 0, 0 },
-	{ "TIFFClientdata", 69, 0, 0 },
-	{ "TIFFClose", 47, 0, 1 },
-	{ "TIFFComputeStrip", 70, 1, 0 },
-	{ "TIFFComputeTile", 71, 1, 0 },
-	{ "TIFFCreateCustomDirectory", 72, 1, 0 },
-	{ "TIFFCreateDirectory", 46, 1, 0 },
-	{ "TIFFCreateEXIFDirectory", 46, 1, 0 },
-	{ "TIFFCreateGPSDirectory", 46, 1, 0 },
-	{ "TIFFCurrentDirOffset", 75, 1, 0 },
-	{ "TIFFCurrentDirectory", 76, 1, 0 },
-	{ "TIFFCurrentRow", 76, 1, 0 },
-	{ "TIFFCurrentStrip", 76, 1, 0 },
-	{ "TIFFCurrentTile", 76, 1, 0 },
-	{ "TIFFDataWidth", 77, 1, 0 },
-	{ "TIFFDefaultStripSize", 79, 1, 0 },
-	{ "TIFFDefaultTileSize", 80, 1, 0 },
-	{ "TIFFDeferStrileArrayWriting", 46, 1, 0 },
-	{ "TIFFError", 82, 1, 0 },
-	{ "TIFFErrorExt", 83, 1, 0 },
-	{ "TIFFErrorExtR", 84, 1, 0 },
-	{ "TIFFFdOpen", 85, 1, 0 },
-	{ "TIFFFdOpenExt", 86, 1, 0 },
-	{ "TIFFFieldDataType", 87, 1, 0 },
-	{ "TIFFFieldIsAnonymous", 90, 1, 0 },
-	{ "TIFFFieldName", 91, 1, 0 },
-	{ "TIFFFieldPassCount", 90, 1, 0 },
-	{ "TIFFFieldReadCount", 90, 1, 0 },
-	{ "TIFFFieldSetGetCountSize", 90, 1, 0 },
-	{ "TIFFFieldSetGetSize", 90, 1, 0 },
-	{ "TIFFFieldTag", 92, 1, 0 },
-	{ "TIFFFieldWithName", 93, 1, 0 },
-	{ "TIFFFieldWithTag", 94, 1, 0 },
-	{ "TIFFFieldWriteCount", 90, 1, 0 },
-	{ "TIFFFileName", 95, 1, 0 },
-	{ "TIFFFileno", 46, 1, 0 },
-	{ "TIFFFindCODEC", 96, 1, 0 },
-	{ "TIFFFindField", 101, 1, 0 },
-	{ "TIFFFlush", 46, 1, 0 },
-	{ "TIFFFlushData", 46, 1, 0 },
-	{ "TIFFForceStrileArrayWriting", 46, 1, 0 },
-	{ "TIFFFreeDirectory", 47, 1, 0 },
-	{ "TIFFGetBitRevTable", 102, 1, 0 },
-	{ "TIFFGetClientInfo", 105, 1, 0 },
-	{ "TIFFGetCloseProc", 106, 1, 0 },
-	{ "TIFFGetConfiguredCODECs", 107, 1, 0 },
-	{ "TIFFGetField", 109, 1, 0 },
-	{ "TIFFGetFieldDefaulted", 109, 1, 0 },
-	{ "TIFFGetMapFileProc", 110, 1, 0 },
-	{ "TIFFGetMaxCompressionRatio", 75, 1, 0 },
-	{ "TIFFGetMode", 46, 1, 0 },
-	{ "TIFFGetReadProc", 111, 1, 0 },
-	{ "TIFFGetSeekProc", 112, 1, 0 },
-	{ "TIFFGetSizeProc", 113, 1, 0 },
-	{ "TIFFGetStrileByteCount", 114, 1, 0 },
-	{ "TIFFGetStrileByteCountWithErr", 115, 1, 0 },
-	{ "TIFFGetStrileOffset", 114, 1, 0 },
-	{ "TIFFGetStrileOffsetWithErr", 115, 1, 0 },
-	{ "TIFFGetTagListCount", 46, 1, 0 },
-	{ "TIFFGetTagListEntry", 117, 1, 0 },
-	{ "TIFFGetUnmapFileProc", 118, 1, 0 },
-	{ "TIFFGetVersion", 119, 1, 0 },
-	{ "TIFFGetWriteProc", 111, 1, 0 },
-	{ "TIFFIsBigEndian", 46, 1, 0 },
-	{ "TIFFIsBigTIFF", 46, 1, 0 },
-	{ "TIFFIsByteSwapped", 46, 1, 0 },
-	{ "TIFFIsCODECConfigured", 120, 1, 0 },
-	{ "TIFFIsMSB2LSB", 46, 1, 0 },
-	{ "TIFFIsTiled", 46, 1, 0 },
-	{ "TIFFIsUpSampled", 46, 1, 0 },
-	{ "TIFFLastDirectory", 46, 1, 0 },
-	{ "TIFFMergeFieldInfo", 121, 1, 0 },
-	{ "TIFFNumberOfDirectories", 76, 1, 0 },
-	{ "TIFFNumberOfStrips", 76, 1, 0 },
-	{ "TIFFNumberOfTiles", 76, 1, 0 },
-	{ "TIFFOpen", 126, 1, 0 },
-	{ "TIFFOpenExt", 127, 1, 0 },
-	{ "TIFFOpenOptionsAlloc", 128, 1, 0 },
-	{ "TIFFOpenOptionsFree", 129, 1, 0 },
-	{ "TIFFOpenOptionsSetErrorHandlerExtR", 130, 1, 0 },
-	{ "TIFFOpenOptionsSetMaxCumulatedMemAlloc", 133, 1, 0 },
-	{ "TIFFOpenOptionsSetMaxSingleMemAlloc", 133, 1, 0 },
-	{ "TIFFOpenOptionsSetWarnAboutUnknownTags", 134, 1, 0 },
-	{ "TIFFOpenOptionsSetWarningHandlerExtR", 130, 1, 0 },
-	{ "TIFFPrintDirectory", 12, 1, 0 },
-	{ "TIFFRGBAImageBegin", 135, 1, 0 },
-	{ "TIFFRGBAImageEnd", 143, 1, 0 },
-	{ "TIFFRGBAImageGet", 140, 1, 3 },
-	{ "TIFFRGBAImageOK", 152, 4, 0 },
-	{ "TIFFRasterScanlineSize", 153, 4, 0 },
-	{ "TIFFRasterScanlineSize64", 75, 4, 0 },
-	{ "TIFFRawStripSize", 154, 4, 0 },
-	{ "TIFFRawStripSize64", 114, 4, 0 },
-	{ "TIFFReadBufferSetup", 155, 4, 0 },
-	{ "TIFFReadCustomDirectory", 156, 4, 0 },
-	{ "TIFFReadDirectory", 46, 4, 0 },
-	{ "TIFFReadEXIFDirectory", 157, 4, 0 },
-	{ "TIFFReadEncodedStrip", 158, 4, 0 },
-	{ "TIFFReadEncodedTile", 158, 4, 0 },
-	{ "TIFFReadFromUserBuffer", 159, 4, 0 },
-	{ "TIFFReadGPSDirectory", 157, 4, 0 },
-	{ "TIFFReadRGBAImage", 160, 4, 3 },
-	{ "TIFFReadRGBAImageOriented", 161, 7, 3 },
-	{ "TIFFReadRGBAStrip", 162, 10, 0 },
-	{ "TIFFReadRGBAStripExt", 163, 10, 0 },
-	{ "TIFFReadRGBATile", 164, 10, 0 },
-	{ "TIFFReadRGBATileExt", 160, 10, 0 },
-	{ "TIFFReadRawStrip", 158, 10, 0 },
-	{ "TIFFReadRawTile", 158, 10, 0 },
-	{ "TIFFReadScanline", 165, 10, 0 },
-	{ "TIFFReadTile", 166, 10, 0 },
-	{ "TIFFRegisterCODEC", 167, 10, 0 },
-	{ "TIFFReverseBits", 168, 10, 0 },
-	{ "TIFFRewriteDirectory", 46, 10, 0 },
-	{ "TIFFScanlineSize", 153, 10, 0 },
-	{ "TIFFScanlineSize64", 75, 10, 0 },
-	{ "TIFFSetClientInfo", 169, 10, 0 },
-	{ "TIFFSetClientdata", 170, 10, 0 },
-	{ "TIFFSetDirectory", 171, 10, 0 },
-	{ "TIFFSetErrorHandler", 172, 10, 0 },
-	{ "TIFFSetErrorHandlerExt", 175, 10, 0 },
-	{ "TIFFSetField", 109, 10, 0 },
-	{ "TIFFSetFileName", 178, 10, 0 },
-	{ "TIFFSetFileno", 100, 10, 0 },
-	{ "TIFFSetMode", 100, 10, 0 },
-	{ "TIFFSetSubDirectory", 157, 10, 0 },
-	{ "TIFFSetTagExtender", 179, 10, 0 },
-	{ "TIFFSetWarningHandler", 172, 10, 0 },
-	{ "TIFFSetWarningHandlerExt", 175, 10, 0 },
-	{ "TIFFSetWriteOffset", 181, 10, 0 },
-	{ "TIFFSetupStrips", 46, 10, 0 },
-	{ "TIFFStripSize", 153, 10, 0 },
-	{ "TIFFStripSize64", 75, 10, 0 },
-	{ "TIFFSwabArrayOfDouble", 182, 10, 2 },
-	{ "TIFFSwabArrayOfFloat", 185, 12, 2 },
-	{ "TIFFSwabArrayOfLong", 186, 14, 2 },
-	{ "TIFFSwabArrayOfLong8", 187, 16, 2 },
-	{ "TIFFSwabArrayOfShort", 188, 18, 2 },
-	{ "TIFFSwabArrayOfTriples", 168, 20, 0 },
-	{ "TIFFSwabDouble", 189, 20, 0 },
-	{ "TIFFSwabFloat", 190, 20, 0 },
-	{ "TIFFSwabLong", 191, 20, 0 },
-	{ "TIFFSwabLong8", 192, 20, 0 },
-	{ "TIFFSwabShort", 193, 20, 0 },
-	{ "TIFFTileRowSize", 153, 20, 0 },
-	{ "TIFFTileRowSize64", 75, 20, 0 },
-	{ "TIFFTileSize", 153, 20, 0 },
-	{ "TIFFTileSize64", 75, 20, 0 },
-	{ "TIFFUnRegisterCODEC", 194, 20, 0 },
-	{ "TIFFUnlinkDirectory", 171, 20, 0 },
-	{ "TIFFUnsetField", 171, 20, 0 },
-	{ "TIFFVGetField", 4, 20, 0 },
-	{ "TIFFVGetFieldDefaulted", 4, 20, 0 },
-	{ "TIFFVSetField", 4, 20, 0 },
-	{ "TIFFVStripSize", 154, 20, 0 },
-	{ "TIFFVStripSize64", 114, 20, 0 },
-	{ "TIFFVTileSize", 154, 20, 0 },
-	{ "TIFFVTileSize64", 114, 20, 0 },
-	{ "TIFFWarning", 82, 20, 0 },
-	{ "TIFFWarningExt", 83, 20, 0 },
-	{ "TIFFWarningExtR", 84, 20, 0 },
-	{ "TIFFWriteBufferSetup", 155, 20, 0 },
-	{ "TIFFWriteCheck", 195, 20, 0 },
-	{ "TIFFWriteCustomDirectory", 196, 20, 0 },
-	{ "TIFFWriteDirectory", 46, 20, 0 },
-	{ "TIFFWriteEncodedStrip", 158, 20, 0 },
-	{ "TIFFWriteEncodedTile", 158, 20, 0 },
-	{ "TIFFWriteRawStrip", 158, 20, 0 },
-	{ "TIFFWriteRawTile", 158, 20, 0 },
-	{ "TIFFWriteScanline", 165, 20, 0 },
-	{ "TIFFWriteTile", 166, 20, 0 },
-	{ "TIFFXYZToRGB", 197, 20, 0 },
-	{ "TIFFYCbCrToRGBInit", 198, 20, 0 },
-	{ "TIFFYCbCrtoRGB", 199, 20, 0 },
-	{ "_TIFFfree", 200, 20, 0 },
-	{ "_TIFFmalloc", 201, 20, 0 },
-	{ "_TIFFmemcmp", 202, 20, 0 },
-	{ "_TIFFmemcpy", 205, 20, 0 },
-	{ "_TIFFmemset", 206, 20, 0 },
-	{ "_TIFFrealloc", 207, 20, 0 },
+	{ 9094, 0, 0, 0 },
+	{ 9115, 34, 0, 0 },
+	{ 9135, 44, 0, 0 },
+	{ 9151, 45, 0, 0 },
+	{ 9165, 46, 0, 0 },
+	{ 9189, 47, 0, 0 },
+	{ 9201, 48, 0, 0 },
+	{ 9216, 66, 0, 0 },
+	{ 9234, 69, 0, 0 },
+	{ 9249, 47, 0, 1 },
+	{ 9259, 70, 1, 0 },
+	{ 9276, 71, 1, 0 },
+	{ 9292, 72, 1, 0 },
+	{ 9318, 46, 1, 0 },
+	{ 9338, 46, 1, 0 },
+	{ 9362, 46, 1, 0 },
+	{ 9385, 75, 1, 0 },
+	{ 9406, 76, 1, 0 },
+	{ 9427, 76, 1, 0 },
+	{ 9442, 76, 1, 0 },
+	{ 9459, 76, 1, 0 },
+	{ 9475, 77, 1, 0 },
+	{ 9489, 79, 1, 0 },
+	{ 9510, 80, 1, 0 },
+	{ 9530, 46, 1, 0 },
+	{ 9558, 82, 1, 0 },
+	{ 9568, 83, 1, 0 },
+	{ 9581, 84, 1, 0 },
+	{ 9595, 85, 1, 0 },
+	{ 9606, 86, 1, 0 },
+	{ 9620, 87, 1, 0 },
+	{ 9638, 90, 1, 0 },
+	{ 9659, 91, 1, 0 },
+	{ 9673, 90, 1, 0 },
+	{ 9692, 90, 1, 0 },
+	{ 9711, 90, 1, 0 },
+	{ 9736, 90, 1, 0 },
+	{ 9756, 92, 1, 0 },
+	{ 9769, 93, 1, 0 },
+	{ 9787, 94, 1, 0 },
+	{ 9804, 90, 1, 0 },
+	{ 9824, 95, 1, 0 },
+	{ 9837, 46, 1, 0 },
+	{ 9848, 96, 1, 0 },
+	{ 9862, 101, 1, 0 },
+	{ 9876, 46, 1, 0 },
+	{ 9886, 46, 1, 0 },
+	{ 9900, 46, 1, 0 },
+	{ 9928, 47, 1, 0 },
+	{ 9946, 102, 1, 0 },
+	{ 9965, 105, 1, 0 },
+	{ 9983, 106, 1, 0 },
+	{ 10000, 107, 1, 0 },
+	{ 10024, 109, 1, 0 },
+	{ 10037, 109, 1, 0 },
+	{ 10059, 110, 1, 0 },
+	{ 10078, 75, 1, 0 },
+	{ 10105, 46, 1, 0 },
+	{ 10117, 111, 1, 0 },
+	{ 10133, 112, 1, 0 },
+	{ 10149, 113, 1, 0 },
+	{ 10165, 114, 1, 0 },
+	{ 10188, 115, 1, 0 },
+	{ 10218, 114, 1, 0 },
+	{ 10238, 115, 1, 0 },
+	{ 10265, 46, 1, 0 },
+	{ 10285, 117, 1, 0 },
+	{ 10305, 118, 1, 0 },
+	{ 10326, 119, 1, 0 },
+	{ 10341, 111, 1, 0 },
+	{ 10358, 46, 1, 0 },
+	{ 10374, 46, 1, 0 },
+	{ 10388, 46, 1, 0 },
+	{ 10406, 120, 1, 0 },
+	{ 10428, 46, 1, 0 },
+	{ 10442, 46, 1, 0 },
+	{ 10454, 46, 1, 0 },
+	{ 10470, 46, 1, 0 },
+	{ 10488, 121, 1, 0 },
+	{ 10507, 76, 1, 0 },
+	{ 10531, 76, 1, 0 },
+	{ 10550, 76, 1, 0 },
+	{ 10568, 126, 1, 0 },
+	{ 10577, 127, 1, 0 },
+	{ 10589, 128, 1, 0 },
+	{ 10610, 129, 1, 0 },
+	{ 10630, 130, 1, 0 },
+	{ 10665, 133, 1, 0 },
+	{ 10704, 133, 1, 0 },
+	{ 10740, 134, 1, 0 },
+	{ 10779, 130, 1, 0 },
+	{ 10816, 12, 1, 0 },
+	{ 10835, 135, 1, 0 },
+	{ 10854, 143, 1, 0 },
+	{ 10871, 140, 1, 3 },
+	{ 10888, 152, 4, 0 },
+	{ 10904, 153, 4, 0 },
+	{ 10927, 75, 4, 0 },
+	{ 10952, 154, 4, 0 },
+	{ 10969, 114, 4, 0 },
+	{ 10988, 155, 4, 0 },
+	{ 11008, 156, 4, 0 },
+	{ 11032, 46, 4, 0 },
+	{ 11050, 157, 4, 0 },
+	{ 11072, 158, 4, 0 },
+	{ 11093, 158, 4, 0 },
+	{ 11113, 159, 4, 0 },
+	{ 11136, 157, 4, 0 },
+	{ 11157, 160, 4, 3 },
+	{ 11175, 161, 7, 3 },
+	{ 11201, 162, 10, 0 },
+	{ 11219, 163, 10, 0 },
+	{ 11240, 164, 10, 0 },
+	{ 11257, 160, 10, 0 },
+	{ 11277, 158, 10, 0 },
+	{ 11294, 158, 10, 0 },
+	{ 11310, 165, 10, 0 },
+	{ 11327, 166, 10, 0 },
+	{ 11340, 167, 10, 0 },
+	{ 11358, 168, 10, 0 },
+	{ 11374, 46, 10, 0 },
+	{ 11395, 153, 10, 0 },
+	{ 11412, 75, 10, 0 },
+	{ 11431, 169, 10, 0 },
+	{ 11449, 170, 10, 0 },
+	{ 11467, 171, 10, 0 },
+	{ 11484, 172, 10, 0 },
+	{ 11504, 175, 10, 0 },
+	{ 11527, 109, 10, 0 },
+	{ 11540, 178, 10, 0 },
+	{ 11556, 100, 10, 0 },
+	{ 11570, 100, 10, 0 },
+	{ 11582, 157, 10, 0 },
+	{ 11602, 179, 10, 0 },
+	{ 11621, 172, 10, 0 },
+	{ 11643, 175, 10, 0 },
+	{ 11668, 181, 10, 0 },
+	{ 11687, 46, 10, 0 },
+	{ 11703, 153, 10, 0 },
+	{ 11717, 75, 10, 0 },
+	{ 11733, 182, 10, 2 },
+	{ 11755, 185, 12, 2 },
+	{ 11776, 186, 14, 2 },
+	{ 11796, 187, 16, 2 },
+	{ 11817, 188, 18, 2 },
+	{ 11838, 168, 20, 0 },
+	{ 11861, 189, 20, 0 },
+	{ 11876, 190, 20, 0 },
+	{ 11890, 191, 20, 0 },
+	{ 11903, 192, 20, 0 },
+	{ 11917, 193, 20, 0 },
+	{ 11931, 153, 20, 0 },
+	{ 11947, 75, 20, 0 },
+	{ 11965, 153, 20, 0 },
+	{ 11978, 75, 20, 0 },
+	{ 11993, 194, 20, 0 },
+	{ 12013, 171, 20, 0 },
+	{ 12033, 171, 20, 0 },
+	{ 12048, 4, 20, 0 },
+	{ 12062, 4, 20, 0 },
+	{ 12085, 4, 20, 0 },
+	{ 12099, 154, 20, 0 },
+	{ 12114, 114, 20, 0 },
+	{ 12131, 154, 20, 0 },
+	{ 12145, 114, 20, 0 },
+	{ 12161, 82, 20, 0 },
+	{ 12173, 83, 20, 0 },
+	{ 12188, 84, 20, 0 },
+	{ 12204, 155, 20, 0 },
+	{ 12225, 195, 20, 0 },
+	{ 12240, 196, 20, 0 },
+	{ 12265, 46, 20, 0 },
+	{ 12284, 158, 20, 0 },
+	{ 12306, 158, 20, 0 },
+	{ 12327, 158, 20, 0 },
+	{ 12345, 158, 20, 0 },
+	{ 12362, 165, 20, 0 },
+	{ 12380, 166, 20, 0 },
+	{ 12394, 197, 20, 0 },
+	{ 12407, 198, 20, 0 },
+	{ 12426, 199, 20, 0 },
+	{ 12441, 200, 20, 0 },
+	{ 12451, 201, 20, 0 },
+	{ 12463, 202, 20, 0 },
+	{ 12475, 205, 20, 0 },
+	{ 12487, 206, 20, 0 },
+	{ 12499, 207, 20, 0 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -628,6 +1126,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 
 const struct emu_hl_library emu_hl_lib_tiff = {
 	"tiff", "libtiff.so.6",
+	strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

@@ -77,7 +77,7 @@ struct emu_hl_type {
 	uint32_t count;
 	uint32_t size[EMU_HL_ABI_COUNT];
 	uint32_t align[EMU_HL_ABI_COUNT];
-	const char* name;
+	uintptr_t name;  // emu_hl_str
 };
 
 // Annotations of a struct field, from the .hostlib file
@@ -96,7 +96,7 @@ struct emu_hl_field {
 	uint8_t ann;
 	uint32_t count;
 	uint32_t offset_bits[EMU_HL_ABI_COUNT];
-	const char* name;
+	uintptr_t name;
 };
 
 // Annotations of a function, from the .hostlib file. `arg` is 1-based; 0 is the result.
@@ -135,7 +135,7 @@ struct emu_hl_ann {
 };
 
 struct emu_hl_func {
-	const char* name;
+	uintptr_t name;
 	uint16_t type;     // a FUNCTION
 	uint16_t ann_first;
 	uint16_t ann_count;
@@ -143,7 +143,7 @@ struct emu_hl_func {
 
 // A type the .hostlib file names (a typedef), for code that looks types up by name
 struct emu_hl_named {
-	const char* name;
+	uintptr_t name;
 	uint16_t type;
 };
 
@@ -165,6 +165,11 @@ struct emu_hl_layout {
 struct emu_hl_library {
 	const char* name;
 	const char* soname;
+	// The names of types, fields, functions and named types: offsets into this in the generated descriptions, so that
+	// their tables are read-only data with no relocations (as pointers they were ~29,000 of mldr's relocations, and
+	// with them ~1 MB of private copies in every Darling process, which runs mldr). NULL in a hand-written
+	// description, whose names are their addresses (EMU_HL_NAME).
+	const char* strings;
 	const struct emu_hl_type* types;
 	size_t ntypes;
 	const struct emu_hl_field* fields;
@@ -176,6 +181,14 @@ struct emu_hl_library {
 	size_t nnamed;
 	const struct emu_hl_layout* darwin_arm64;  // NULL if this library has no ARM64 description
 };
+
+// A name of lib's tables (the name field of its types, fields, functions and named types)
+static inline const char* emu_hl_str(const struct emu_hl_library* lib, uintptr_t name)
+{
+	return lib->strings ? lib->strings + name : (const char*)name;
+}
+// The name field of a row of a hand-written description (one whose library has no strings)
+#define EMU_HL_NAME(s) ((uintptr_t)(s))
 
 // The libraries mldr has descriptions of.
 extern const struct emu_hl_library* const emu_hl_libraries[];
