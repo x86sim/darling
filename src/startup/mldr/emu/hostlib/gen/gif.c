@@ -4,294 +4,296 @@
 #include "../../emu_hostlib.h"
 
 static const char strings[] =
-	"int (struct GifFileType *, int *)" "\0"
-	"int" "\0"
-	"struct GifFileType *" "\0"
-	"struct GifFileType" "\0"
-	"unsigned char" "\0"
-	"struct ColorMapObject *" "\0"
-	"struct ColorMapObject" "\0"
-	"_Bool" "\0"
-	"struct GifColorType *" "\0"
-	"struct GifColorType" "\0"
-	"struct GifImageDesc" "\0"
-	"struct SavedImage *" "\0"
-	"struct SavedImage" "\0"
-	"unsigned char *" "\0"
-	"struct ExtensionBlock *" "\0"
-	"struct ExtensionBlock" "\0"
-	"void *" "\0"
-	"void" "\0"
-	"int *" "\0"
-	"int (unsigned long, const unsigned char *, struct GraphicsControlBlock *)" "\0"
-	"unsigned long" "\0"
-	"const unsigned char *" "\0"
-	"const unsigned char" "\0"
-	"struct GraphicsControlBlock *" "\0"
-	"struct GraphicsControlBlock" "\0"
-	"int (struct GifFileType *, int *, unsigned char **)" "\0"
-	"unsigned char **" "\0"
-	"int (struct GifFileType *, unsigned char **)" "\0"
-	"const char *(struct GifFileType *)" "\0"
-	"const char *" "\0"
-	"const char" "\0"
-	"int (struct GifFileType *)" "\0"
-	"int (struct GifFileType *, unsigned char *, int)" "\0"
-	"int (struct GifFileType *, unsigned char)" "\0"
-	"int (struct GifFileType *, GifRecordType *)" "\0"
-	"GifRecordType *" "\0"
-	"GifRecordType" "\0"
-	"struct GifFileType *(void *, int (*)(struct GifFileType *, unsigned char *, int), int *)" "\0"
-	"int (*)(struct GifFileType *, unsigned char *, int)" "\0"
-	"struct GifFileType *(int, int *)" "\0"
-	"struct GifFileType *(const char *, int *)" "\0"
-	"int (struct GifFileType *, int, struct GraphicsControlBlock *)" "\0"
-	"unsigned long (const struct GraphicsControlBlock *, unsigned char *)" "\0"
-	"const struct GraphicsControlBlock *" "\0"
-	"int (const struct GraphicsControlBlock *, struct GifFileType *, int)" "\0"
-	"struct GifFileType *(void *, int (*)(struct GifFileType *, const unsigned char *, int), int *)" "\0"
-	"int (*)(struct GifFileType *, const unsigned char *, int)" "\0"
-	"int (struct GifFileType *, const unsigned char *, int)" "\0"
-	"struct GifFileType *(const char *, _Bool, int *)" "\0"
-	"int (struct GifFileType *, int, const unsigned char *)" "\0"
-	"int (struct GifFileType *, const unsigned char *)" "\0"
-	"int (struct GifFileType *, const char *)" "\0"
-	"int (struct GifFileType *, int, int, const void *)" "\0"
-	"const void *" "\0"
-	"const void" "\0"
-	"int (struct GifFileType *, int, const void *)" "\0"
-	"int (struct GifFileType *, int)" "\0"
-	"int (struct GifFileType *, int, int, int, int, _Bool, const struct ColorMapObject *)" "\0"
-	"const struct ColorMapObject *" "\0"
-	"int (struct GifFileType *, int, int, int, int, const struct ColorMapObject *)" "\0"
-	"void (struct GifFileType *, _Bool)" "\0"
-	"int (int *, struct ExtensionBlock **, int, unsigned int, unsigned char *)" "\0"
-	"struct ExtensionBlock **" "\0"
-	"unsigned int" "\0"
-	"void (struct SavedImage *, const unsigned char *)" "\0"
-	"int (int)" "\0"
-	"void (struct SavedImage *, int, int, int, int, int)" "\0"
-	"void (struct SavedImage *, int, int, const char *, int, int, int)" "\0"
-	"void (struct SavedImage *, int, int, const char *, int)" "\0"
-	"const char *(int)" "\0"
-	"void (int *, struct ExtensionBlock **)" "\0"
-	"void (struct ColorMapObject *)" "\0"
-	"void (struct GifFileType *)" "\0"
-	"struct ColorMapObject *(int, const struct GifColorType *)" "\0"
-	"const struct GifColorType *" "\0"
-	"struct SavedImage *(struct GifFileType *, const struct SavedImage *)" "\0"
-	"const struct SavedImage *" "\0"
-	"struct ColorMapObject *(const struct ColorMapObject *, const struct ColorMapObject *, unsigned char *)" "\0"
-	"Red" "\0"
-	"Green" "\0"
-	"Blue" "\0"
-	"ColorCount" "\0"
-	"BitsPerPixel" "\0"
-	"SortFlag" "\0"
-	"Colors" "\0"
-	"Left" "\0"
-	"Top" "\0"
-	"Width" "\0"
-	"Height" "\0"
-	"Interlace" "\0"
-	"ColorMap" "\0"
-	"ByteCount" "\0"
-	"Bytes" "\0"
-	"Function" "\0"
-	"ImageDesc" "\0"
-	"RasterBits" "\0"
-	"ExtensionBlockCount" "\0"
-	"ExtensionBlocks" "\0"
-	"SWidth" "\0"
-	"SHeight" "\0"
-	"SColorResolution" "\0"
-	"SBackGroundColor" "\0"
-	"AspectByte" "\0"
-	"SColorMap" "\0"
-	"ImageCount" "\0"
-	"Image" "\0"
-	"SavedImages" "\0"
-	"Error" "\0"
-	"UserData" "\0"
-	"Private" "\0"
-	"DisposalMode" "\0"
-	"UserInputFlag" "\0"
-	"DelayTime" "\0"
-	"TransparentColor" "\0"
-	"DGifCloseFile" "\0"
-	"DGifExtensionToGCB" "\0"
-	"DGifGetCode" "\0"
-	"DGifGetCodeNext" "\0"
-	"DGifGetExtension" "\0"
-	"DGifGetExtensionNext" "\0"
-	"DGifGetGifVersion" "\0"
-	"DGifGetImageDesc" "\0"
-	"DGifGetImageHeader" "\0"
-	"DGifGetLZCodes" "\0"
-	"DGifGetLine" "\0"
-	"DGifGetPixel" "\0"
-	"DGifGetRecordType" "\0"
-	"DGifGetScreenDesc" "\0"
-	"DGifOpen" "\0"
-	"DGifOpenFileHandle" "\0"
-	"DGifOpenFileName" "\0"
-	"DGifSavedExtensionToGCB" "\0"
-	"DGifSlurp" "\0"
-	"EGifCloseFile" "\0"
-	"EGifGCBToExtension" "\0"
-	"EGifGCBToSavedExtension" "\0"
-	"EGifGetGifVersion" "\0"
-	"EGifOpen" "\0"
-	"EGifOpenFileHandle" "\0"
-	"EGifOpenFileName" "\0"
-	"EGifPutCode" "\0"
-	"EGifPutCodeNext" "\0"
-	"EGifPutComment" "\0"
-	"EGifPutExtension" "\0"
-	"EGifPutExtensionBlock" "\0"
-	"EGifPutExtensionLeader" "\0"
-	"EGifPutExtensionTrailer" "\0"
-	"EGifPutImageDesc" "\0"
-	"EGifPutLine" "\0"
-	"EGifPutPixel" "\0"
-	"EGifPutScreenDesc" "\0"
-	"EGifSetGifVersion" "\0"
-	"EGifSpew" "\0"
-	"GifAddExtensionBlock" "\0"
-	"GifApplyTranslation" "\0"
-	"GifBitSize" "\0"
-	"GifDrawBox" "\0"
-	"GifDrawBoxedText8x8" "\0"
-	"GifDrawRectangle" "\0"
-	"GifDrawText8x8" "\0"
-	"GifErrorString" "\0"
-	"GifFreeExtensions" "\0"
-	"GifFreeMapObject" "\0"
-	"GifFreeSavedImages" "\0"
-	"GifMakeMapObject" "\0"
-	"GifMakeSavedImage" "\0"
-	"GifUnionColorMap" "\0";
+	"\0"
+	"int (struct GifFileType *, int *)\0"
+	"int\0"
+	"struct GifFileType *\0"
+	"struct GifFileType\0"
+	"unsigned char\0"
+	"struct ColorMapObject *\0"
+	"struct ColorMapObject\0"
+	"_Bool\0"
+	"struct GifColorType *\0"
+	"struct GifColorType\0"
+	"struct GifImageDesc\0"
+	"struct SavedImage *\0"
+	"struct SavedImage\0"
+	"unsigned char *\0"
+	"struct ExtensionBlock *\0"
+	"struct ExtensionBlock\0"
+	"void *\0"
+	"void\0"
+	"int *\0"
+	"int (unsigned long, const unsigned char *, struct GraphicsControlBlock *)\0"
+	"unsigned long\0"
+	"const unsigned char *\0"
+	"const unsigned char\0"
+	"struct GraphicsControlBlock *\0"
+	"struct GraphicsControlBlock\0"
+	"int (struct GifFileType *, int *, unsigned char **)\0"
+	"unsigned char **\0"
+	"int (struct GifFileType *, unsigned char **)\0"
+	"const char *(struct GifFileType *)\0"
+	"const char *\0"
+	"const char\0"
+	"int (struct GifFileType *)\0"
+	"int (struct GifFileType *, unsigned char *, int)\0"
+	"int (struct GifFileType *, unsigned char)\0"
+	"int (struct GifFileType *, GifRecordType *)\0"
+	"GifRecordType *\0"
+	"GifRecordType\0"
+	"struct GifFileType *(void *, int (*)(struct GifFileType *, unsigned char *, int), int *)\0"
+	"int (*)(struct GifFileType *, unsigned char *, int)\0"
+	"struct GifFileType *(int, int *)\0"
+	"struct GifFileType *(const char *, int *)\0"
+	"int (struct GifFileType *, int, struct GraphicsControlBlock *)\0"
+	"unsigned long (const struct GraphicsControlBlock *, unsigned char *)\0"
+	"const struct GraphicsControlBlock *\0"
+	"int (const struct GraphicsControlBlock *, struct GifFileType *, int)\0"
+	"struct GifFileType *(void *, int (*)(struct GifFileType *, const unsigned char *, int), int *)\0"
+	"int (*)(struct GifFileType *, const unsigned char *, int)\0"
+	"int (struct GifFileType *, const unsigned char *, int)\0"
+	"struct GifFileType *(const char *, _Bool, int *)\0"
+	"int (struct GifFileType *, int, const unsigned char *)\0"
+	"int (struct GifFileType *, const unsigned char *)\0"
+	"int (struct GifFileType *, const char *)\0"
+	"int (struct GifFileType *, int, int, const void *)\0"
+	"const void *\0"
+	"const void\0"
+	"int (struct GifFileType *, int, const void *)\0"
+	"int (struct GifFileType *, int)\0"
+	"int (struct GifFileType *, int, int, int, int, _Bool, const struct ColorMapObject *)\0"
+	"const struct ColorMapObject *\0"
+	"int (struct GifFileType *, int, int, int, int, const struct ColorMapObject *)\0"
+	"void (struct GifFileType *, _Bool)\0"
+	"int (int *, struct ExtensionBlock **, int, unsigned int, unsigned char *)\0"
+	"struct ExtensionBlock **\0"
+	"unsigned int\0"
+	"void (struct SavedImage *, const unsigned char *)\0"
+	"int (int)\0"
+	"void (struct SavedImage *, int, int, int, int, int)\0"
+	"void (struct SavedImage *, int, int, const char *, int, int, int)\0"
+	"void (struct SavedImage *, int, int, const char *, int)\0"
+	"const char *(int)\0"
+	"void (int *, struct ExtensionBlock **)\0"
+	"void (struct ColorMapObject *)\0"
+	"void (struct GifFileType *)\0"
+	"struct ColorMapObject *(int, const struct GifColorType *)\0"
+	"const struct GifColorType *\0"
+	"struct SavedImage *(struct GifFileType *, const struct SavedImage *)\0"
+	"const struct SavedImage *\0"
+	"struct ColorMapObject *(const struct ColorMapObject *, const struct ColorMapObject *, unsigned char *)\0"
+	"Red\0"
+	"Green\0"
+	"Blue\0"
+	"ColorCount\0"
+	"BitsPerPixel\0"
+	"SortFlag\0"
+	"Colors\0"
+	"Left\0"
+	"Top\0"
+	"Width\0"
+	"Height\0"
+	"Interlace\0"
+	"ColorMap\0"
+	"ByteCount\0"
+	"Bytes\0"
+	"Function\0"
+	"ImageDesc\0"
+	"RasterBits\0"
+	"ExtensionBlockCount\0"
+	"ExtensionBlocks\0"
+	"SWidth\0"
+	"SHeight\0"
+	"SColorResolution\0"
+	"SBackGroundColor\0"
+	"AspectByte\0"
+	"SColorMap\0"
+	"ImageCount\0"
+	"Image\0"
+	"SavedImages\0"
+	"Error\0"
+	"UserData\0"
+	"Private\0"
+	"DisposalMode\0"
+	"UserInputFlag\0"
+	"DelayTime\0"
+	"TransparentColor\0"
+	"DGifCloseFile\0"
+	"DGifExtensionToGCB\0"
+	"DGifGetCode\0"
+	"DGifGetCodeNext\0"
+	"DGifGetExtension\0"
+	"DGifGetExtensionNext\0"
+	"DGifGetGifVersion\0"
+	"DGifGetImageDesc\0"
+	"DGifGetImageHeader\0"
+	"DGifGetLZCodes\0"
+	"DGifGetLine\0"
+	"DGifGetPixel\0"
+	"DGifGetRecordType\0"
+	"DGifGetScreenDesc\0"
+	"DGifOpen\0"
+	"DGifOpenFileHandle\0"
+	"DGifOpenFileName\0"
+	"DGifSavedExtensionToGCB\0"
+	"DGifSlurp\0"
+	"EGifCloseFile\0"
+	"EGifGCBToExtension\0"
+	"EGifGCBToSavedExtension\0"
+	"EGifGetGifVersion\0"
+	"EGifOpen\0"
+	"EGifOpenFileHandle\0"
+	"EGifOpenFileName\0"
+	"EGifPutCode\0"
+	"EGifPutCodeNext\0"
+	"EGifPutComment\0"
+	"EGifPutExtension\0"
+	"EGifPutExtensionBlock\0"
+	"EGifPutExtensionLeader\0"
+	"EGifPutExtensionTrailer\0"
+	"EGifPutImageDesc\0"
+	"EGifPutLine\0"
+	"EGifPutPixel\0"
+	"EGifPutScreenDesc\0"
+	"EGifSetGifVersion\0"
+	"EGifSpew\0"
+	"GifAddExtensionBlock\0"
+	"GifApplyTranslation\0"
+	"GifBitSize\0"
+	"GifDrawBox\0"
+	"GifDrawBoxedText8x8\0"
+	"GifDrawRectangle\0"
+	"GifDrawText8x8\0"
+	"GifErrorString\0"
+	"GifFreeExtensions\0"
+	"GifFreeMapObject\0"
+	"GifFreeSavedImages\0"
+	"GifMakeMapObject\0"
+	"GifMakeSavedImage\0"
+	"GifUnionColorMap\0"
+	;
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 2, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
-	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 34 },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 38 },
-	/* 3 */ { EMU_HL_STRUCT, 0, 0, 20, 14, { 76, 120, 76 }, { 4, 8, 4 }, 59 },
-	/* 4 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 78 },
-	/* 5 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 92 },
-	/* 6 */ { EMU_HL_STRUCT, 0, 0, 3, 4, { 16, 24, 16 }, { 4, 8, 4 }, 116 },
-	/* 7 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 1, 1, 4 }, { 1, 1, 4 }, 138 },
-	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 144 },
-	/* 9 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 3, { 3, 3, 3 }, { 1, 1, 1 }, 166 },
-	/* 10 */ { EMU_HL_STRUCT, 0, 0, 7, 6, { 24, 32, 24 }, { 4, 8, 4 }, 186 },
-	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 206 },
-	/* 12 */ { EMU_HL_STRUCT, 0, 0, 16, 4, { 36, 56, 36 }, { 4, 8, 4 }, 226 },
-	/* 13 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 244 },
-	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 260 },
-	/* 15 */ { EMU_HL_STRUCT, 0, 0, 13, 3, { 12, 24, 12 }, { 4, 8, 4 }, 284 },
-	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 306 },
-	/* 17 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 313 },
-	/* 18 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 318 },
-	/* 19 */ { EMU_HL_FUNCTION, 0, 1, 2, 3, { 0, 0, 0 }, { 0, 0, 0 }, 324 },
-	/* 20 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 398 },
-	/* 21 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 412 },
-	/* 22 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 434 },
-	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 454 },
-	/* 24 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 34, 4, { 16, 16, 16 }, { 4, 4, 4 }, 484 },
-	/* 25 */ { EMU_HL_FUNCTION, 0, 1, 5, 3, { 0, 0, 0 }, { 0, 0, 0 }, 512 },
-	/* 26 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 564 },
-	/* 27 */ { EMU_HL_FUNCTION, 0, 1, 8, 2, { 0, 0, 0 }, { 0, 0, 0 }, 581 },
-	/* 28 */ { EMU_HL_FUNCTION, 0, 29, 10, 1, { 0, 0, 0 }, { 0, 0, 0 }, 626 },
-	/* 29 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 661 },
-	/* 30 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 674 },
-	/* 31 */ { EMU_HL_FUNCTION, 0, 1, 11, 1, { 0, 0, 0 }, { 0, 0, 0 }, 685 },
-	/* 32 */ { EMU_HL_FUNCTION, 0, 1, 12, 3, { 0, 0, 0 }, { 0, 0, 0 }, 712 },
-	/* 33 */ { EMU_HL_FUNCTION, 0, 1, 15, 2, { 0, 0, 0 }, { 0, 0, 0 }, 761 },
-	/* 34 */ { EMU_HL_FUNCTION, 0, 1, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 803 },
-	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 847 },
-	/* 36 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 863 },
-	/* 37 */ { EMU_HL_FUNCTION, 0, 2, 19, 3, { 0, 0, 0 }, { 0, 0, 0 }, 877 },
-	/* 38 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 966 },
-	/* 39 */ { EMU_HL_FUNCTION, 0, 2, 22, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1018 },
-	/* 40 */ { EMU_HL_FUNCTION, 0, 2, 24, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1051 },
-	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 26, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1093 },
-	/* 42 */ { EMU_HL_FUNCTION, 0, 20, 29, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1156 },
-	/* 43 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1225 },
-	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 31, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1261 },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 2, 37, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1330 },
-	/* 46 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1425 },
-	/* 47 */ { EMU_HL_FUNCTION, 0, 1, 34, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1483 },
-	/* 48 */ { EMU_HL_FUNCTION, 0, 2, 40, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1538 },
-	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 43, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1587 },
-	/* 50 */ { EMU_HL_FUNCTION, 0, 1, 46, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1642 },
-	/* 51 */ { EMU_HL_FUNCTION, 0, 1, 48, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1692 },
-	/* 52 */ { EMU_HL_FUNCTION, 0, 1, 50, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1733 },
-	/* 53 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1784 },
-	/* 54 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1797 },
-	/* 55 */ { EMU_HL_FUNCTION, 0, 1, 54, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1808 },
-	/* 56 */ { EMU_HL_FUNCTION, 0, 1, 57, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1854 },
-	/* 57 */ { EMU_HL_FUNCTION, 0, 1, 59, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1886 },
-	/* 58 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1971 },
-	/* 59 */ { EMU_HL_FUNCTION, 0, 1, 66, 6, { 0, 0, 0 }, { 0, 0, 0 }, 2001 },
-	/* 60 */ { EMU_HL_FUNCTION, 0, 17, 72, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2079 },
-	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 74, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2114 },
-	/* 62 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2188 },
-	/* 63 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2213 },
-	/* 64 */ { EMU_HL_FUNCTION, 0, 17, 79, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2226 },
-	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 81, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2276 },
-	/* 66 */ { EMU_HL_FUNCTION, 0, 17, 82, 6, { 0, 0, 0 }, { 0, 0, 0 }, 2286 },
-	/* 67 */ { EMU_HL_FUNCTION, 0, 17, 88, 7, { 0, 0, 0 }, { 0, 0, 0 }, 2338 },
-	/* 68 */ { EMU_HL_FUNCTION, 0, 17, 95, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2404 },
-	/* 69 */ { EMU_HL_FUNCTION, 0, 29, 100, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2460 },
-	/* 70 */ { EMU_HL_FUNCTION, 0, 17, 101, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2478 },
-	/* 71 */ { EMU_HL_FUNCTION, 0, 17, 103, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2517 },
-	/* 72 */ { EMU_HL_FUNCTION, 0, 17, 104, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2548 },
-	/* 73 */ { EMU_HL_FUNCTION, 0, 5, 105, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2576 },
-	/* 74 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2634 },
-	/* 75 */ { EMU_HL_FUNCTION, 0, 11, 107, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2662 },
-	/* 76 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2731 },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 5, 109, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2757 },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1 /* int (struct GifFileType *, int *) */ },
+	/* 1 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 35 /* int */ },
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 39 /* struct GifFileType * */ },
+	/* 3 */ { EMU_HL_STRUCT, 0, 0, 20, 14, { 76, 120, 76 }, { 4, 8, 4 }, 60 /* struct GifFileType */ },
+	/* 4 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 79 /* unsigned char */ },
+	/* 5 */ { EMU_HL_POINTER, 0, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 93 /* struct ColorMapObject * */ },
+	/* 6 */ { EMU_HL_STRUCT, 0, 0, 3, 4, { 16, 24, 16 }, { 4, 8, 4 }, 117 /* struct ColorMapObject */ },
+	/* 7 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 1, 1, 4 }, { 1, 1, 4 }, 139 /* _Bool */ },
+	/* 8 */ { EMU_HL_POINTER, 0, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 145 /* struct GifColorType * */ },
+	/* 9 */ { EMU_HL_STRUCT, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 3, { 3, 3, 3 }, { 1, 1, 1 }, 167 /* struct GifColorType */ },
+	/* 10 */ { EMU_HL_STRUCT, 0, 0, 7, 6, { 24, 32, 24 }, { 4, 8, 4 }, 187 /* struct GifImageDesc */ },
+	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 207 /* struct SavedImage * */ },
+	/* 12 */ { EMU_HL_STRUCT, 0, 0, 16, 4, { 36, 56, 36 }, { 4, 8, 4 }, 227 /* struct SavedImage */ },
+	/* 13 */ { EMU_HL_POINTER, 0, 4, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 245 /* unsigned char * */ },
+	/* 14 */ { EMU_HL_POINTER, 0, 15, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 261 /* struct ExtensionBlock * */ },
+	/* 15 */ { EMU_HL_STRUCT, 0, 0, 13, 3, { 12, 24, 12 }, { 4, 8, 4 }, 285 /* struct ExtensionBlock */ },
+	/* 16 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 307 /* void * */ },
+	/* 17 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 314 /* void */ },
+	/* 18 */ { EMU_HL_POINTER, 0, 1, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 319 /* int * */ },
+	/* 19 */ { EMU_HL_FUNCTION, 0, 1, 2, 3, { 0, 0, 0 }, { 0, 0, 0 }, 325 /* int (unsigned long, const unsigned char *, struct GraphicsControlBlock *) */ },
+	/* 20 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 399 /* unsigned long */ },
+	/* 21 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 22, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 413 /* const unsigned char * */ },
+	/* 22 */ { EMU_HL_UINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 435 /* const unsigned char */ },
+	/* 23 */ { EMU_HL_POINTER, 0, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 455 /* struct GraphicsControlBlock * */ },
+	/* 24 */ { EMU_HL_STRUCT, EMU_HL_F_SAME, 0, 34, 4, { 16, 16, 16 }, { 4, 4, 4 }, 485 /* struct GraphicsControlBlock */ },
+	/* 25 */ { EMU_HL_FUNCTION, 0, 1, 5, 3, { 0, 0, 0 }, { 0, 0, 0 }, 513 /* int (struct GifFileType *, int *, unsigned char **) */ },
+	/* 26 */ { EMU_HL_POINTER, 0, 13, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 565 /* unsigned char ** */ },
+	/* 27 */ { EMU_HL_FUNCTION, 0, 1, 8, 2, { 0, 0, 0 }, { 0, 0, 0 }, 582 /* int (struct GifFileType *, unsigned char **) */ },
+	/* 28 */ { EMU_HL_FUNCTION, 0, 29, 10, 1, { 0, 0, 0 }, { 0, 0, 0 }, 627 /* const char *(struct GifFileType *) */ },
+	/* 29 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 30, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 662 /* const char * */ },
+	/* 30 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 675 /* const char */ },
+	/* 31 */ { EMU_HL_FUNCTION, 0, 1, 11, 1, { 0, 0, 0 }, { 0, 0, 0 }, 686 /* int (struct GifFileType *) */ },
+	/* 32 */ { EMU_HL_FUNCTION, 0, 1, 12, 3, { 0, 0, 0 }, { 0, 0, 0 }, 713 /* int (struct GifFileType *, unsigned char *, int) */ },
+	/* 33 */ { EMU_HL_FUNCTION, 0, 1, 15, 2, { 0, 0, 0 }, { 0, 0, 0 }, 762 /* int (struct GifFileType *, unsigned char) */ },
+	/* 34 */ { EMU_HL_FUNCTION, 0, 1, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 804 /* int (struct GifFileType *, GifRecordType *) */ },
+	/* 35 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 848 /* GifRecordType * */ },
+	/* 36 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 864 /* GifRecordType */ },
+	/* 37 */ { EMU_HL_FUNCTION, 0, 2, 19, 3, { 0, 0, 0 }, { 0, 0, 0 }, 878 /* struct GifFileType *(void *, int (*)(struct GifFileType *, unsigned char *, int), int *) */ },
+	/* 38 */ { EMU_HL_POINTER, 0, 32, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 967 /* int (*)(struct GifFileType *, unsigned char *, int) */ },
+	/* 39 */ { EMU_HL_FUNCTION, 0, 2, 22, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1019 /* struct GifFileType *(int, int *) */ },
+	/* 40 */ { EMU_HL_FUNCTION, 0, 2, 24, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1052 /* struct GifFileType *(const char *, int *) */ },
+	/* 41 */ { EMU_HL_FUNCTION, 0, 1, 26, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1094 /* int (struct GifFileType *, int, struct GraphicsControlBlock *) */ },
+	/* 42 */ { EMU_HL_FUNCTION, 0, 20, 29, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1157 /* unsigned long (const struct GraphicsControlBlock *, unsigned char *) */ },
+	/* 43 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 24, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1226 /* const struct GraphicsControlBlock * */ },
+	/* 44 */ { EMU_HL_FUNCTION, 0, 1, 31, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1262 /* int (const struct GraphicsControlBlock *, struct GifFileType *, int) */ },
+	/* 45 */ { EMU_HL_FUNCTION, 0, 2, 37, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1331 /* struct GifFileType *(void *, int (*)(struct GifFileType *, const unsigned char *, int), int *) */ },
+	/* 46 */ { EMU_HL_POINTER, 0, 47, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1426 /* int (*)(struct GifFileType *, const unsigned char *, int) */ },
+	/* 47 */ { EMU_HL_FUNCTION, 0, 1, 34, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1484 /* int (struct GifFileType *, const unsigned char *, int) */ },
+	/* 48 */ { EMU_HL_FUNCTION, 0, 2, 40, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1539 /* struct GifFileType *(const char *, _Bool, int *) */ },
+	/* 49 */ { EMU_HL_FUNCTION, 0, 1, 43, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1588 /* int (struct GifFileType *, int, const unsigned char *) */ },
+	/* 50 */ { EMU_HL_FUNCTION, 0, 1, 46, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1643 /* int (struct GifFileType *, const unsigned char *) */ },
+	/* 51 */ { EMU_HL_FUNCTION, 0, 1, 48, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1693 /* int (struct GifFileType *, const char *) */ },
+	/* 52 */ { EMU_HL_FUNCTION, 0, 1, 50, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1734 /* int (struct GifFileType *, int, int, const void *) */ },
+	/* 53 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 54, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1785 /* const void * */ },
+	/* 54 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1798 /* const void */ },
+	/* 55 */ { EMU_HL_FUNCTION, 0, 1, 54, 3, { 0, 0, 0 }, { 0, 0, 0 }, 1809 /* int (struct GifFileType *, int, const void *) */ },
+	/* 56 */ { EMU_HL_FUNCTION, 0, 1, 57, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1855 /* int (struct GifFileType *, int) */ },
+	/* 57 */ { EMU_HL_FUNCTION, 0, 1, 59, 7, { 0, 0, 0 }, { 0, 0, 0 }, 1887 /* int (struct GifFileType *, int, int, int, int, _Bool, const struct ColorMapObject *) */ },
+	/* 58 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 6, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1972 /* const struct ColorMapObject * */ },
+	/* 59 */ { EMU_HL_FUNCTION, 0, 1, 66, 6, { 0, 0, 0 }, { 0, 0, 0 }, 2002 /* int (struct GifFileType *, int, int, int, int, const struct ColorMapObject *) */ },
+	/* 60 */ { EMU_HL_FUNCTION, 0, 17, 72, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2080 /* void (struct GifFileType *, _Bool) */ },
+	/* 61 */ { EMU_HL_FUNCTION, 0, 1, 74, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2115 /* int (int *, struct ExtensionBlock **, int, unsigned int, unsigned char *) */ },
+	/* 62 */ { EMU_HL_POINTER, 0, 14, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2189 /* struct ExtensionBlock ** */ },
+	/* 63 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2214 /* unsigned int */ },
+	/* 64 */ { EMU_HL_FUNCTION, 0, 17, 79, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2227 /* void (struct SavedImage *, const unsigned char *) */ },
+	/* 65 */ { EMU_HL_FUNCTION, 0, 1, 81, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2277 /* int (int) */ },
+	/* 66 */ { EMU_HL_FUNCTION, 0, 17, 82, 6, { 0, 0, 0 }, { 0, 0, 0 }, 2287 /* void (struct SavedImage *, int, int, int, int, int) */ },
+	/* 67 */ { EMU_HL_FUNCTION, 0, 17, 88, 7, { 0, 0, 0 }, { 0, 0, 0 }, 2339 /* void (struct SavedImage *, int, int, const char *, int, int, int) */ },
+	/* 68 */ { EMU_HL_FUNCTION, 0, 17, 95, 5, { 0, 0, 0 }, { 0, 0, 0 }, 2405 /* void (struct SavedImage *, int, int, const char *, int) */ },
+	/* 69 */ { EMU_HL_FUNCTION, 0, 29, 100, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2461 /* const char *(int) */ },
+	/* 70 */ { EMU_HL_FUNCTION, 0, 17, 101, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2479 /* void (int *, struct ExtensionBlock **) */ },
+	/* 71 */ { EMU_HL_FUNCTION, 0, 17, 103, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2518 /* void (struct ColorMapObject *) */ },
+	/* 72 */ { EMU_HL_FUNCTION, 0, 17, 104, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2549 /* void (struct GifFileType *) */ },
+	/* 73 */ { EMU_HL_FUNCTION, 0, 5, 105, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2577 /* struct ColorMapObject *(int, const struct GifColorType *) */ },
+	/* 74 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 9, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2635 /* const struct GifColorType * */ },
+	/* 75 */ { EMU_HL_FUNCTION, 0, 11, 107, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2663 /* struct SavedImage *(struct GifFileType *, const struct SavedImage *) */ },
+	/* 76 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2732 /* const struct SavedImage * */ },
+	/* 77 */ { EMU_HL_FUNCTION, 0, 5, 109, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2758 /* struct ColorMapObject *(const struct ColorMapObject *, const struct ColorMapObject *, unsigned char *) */ },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 4, 0, 0, 0, { 0, 0, 0 }, 2860 },
-	{ 4, 0, 0, 0, { 8, 8, 8 }, 2864 },
-	{ 4, 0, 0, 0, { 16, 16, 16 }, 2870 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 2875 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 2886 },
-	{ 7, 0, 0, 0, { 64, 64, 64 }, 2899 },
-	{ 8, 0, EMU_HL_FA_COUNT_FIELD, 0, { 96, 128, 96 }, 2908 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 2915 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 2920 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 2924 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 2930 },
-	{ 7, 0, 0, 0, { 128, 128, 128 }, 2937 },
-	{ 5, 0, 0, 0, { 160, 192, 160 }, 2947 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 2956 },
-	{ 13, 0, 0, 0, { 32, 64, 32 }, 2966 },
-	{ 1, 0, 0, 0, { 64, 128, 64 }, 2972 },
-	{ 10, 0, 0, 0, { 0, 0, 0 }, 2981 },
-	{ 13, 0, 0, 0, { 192, 256, 192 }, 2991 },
-	{ 1, 0, 0, 0, { 224, 320, 224 }, 3002 },
-	{ 14, 0, EMU_HL_FA_COUNT_FIELD, 2, { 256, 384, 256 }, 3022 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 3038 },
-	{ 1, 0, 0, 0, { 32, 32, 32 }, 3045 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 3053 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 3070 },
-	{ 4, 0, 0, 0, { 128, 128, 128 }, 3087 },
-	{ 5, 0, 0, 0, { 160, 192, 160 }, 3098 },
-	{ 1, 0, 0, 0, { 192, 256, 192 }, 3108 },
-	{ 10, 0, 0, 0, { 224, 320, 224 }, 3119 },
-	{ 11, 0, EMU_HL_FA_COUNT_FIELD, 6, { 416, 576, 416 }, 3125 },
-	{ 1, 0, 0, 0, { 448, 640, 448 }, 3002 },
-	{ 14, 0, EMU_HL_FA_COUNT_FIELD, 9, { 480, 704, 480 }, 3022 },
-	{ 1, 0, 0, 0, { 512, 768, 512 }, 3137 },
-	{ 16, 0, 0, 0, { 544, 832, 544 }, 3143 },
-	{ 16, 0, 0, 0, { 576, 896, 576 }, 3152 },
-	{ 1, 0, 0, 0, { 0, 0, 0 }, 3160 },
-	{ 7, 0, 0, 0, { 32, 32, 32 }, 3173 },
-	{ 1, 0, 0, 0, { 64, 64, 64 }, 3187 },
-	{ 1, 0, 0, 0, { 96, 96, 96 }, 3197 },
+	{ 4, 0, 0, 0, { 0, 0, 0 }, 2861 /* Red */ },
+	{ 4, 0, 0, 0, { 8, 8, 8 }, 2865 /* Green */ },
+	{ 4, 0, 0, 0, { 16, 16, 16 }, 2871 /* Blue */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 2876 /* ColorCount */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 2887 /* BitsPerPixel */ },
+	{ 7, 0, 0, 0, { 64, 64, 64 }, 2900 /* SortFlag */ },
+	{ 8, 0, EMU_HL_FA_COUNT_FIELD, 0, { 96, 128, 96 }, 2909 /* Colors */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 2916 /* Left */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 2921 /* Top */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 2925 /* Width */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 2931 /* Height */ },
+	{ 7, 0, 0, 0, { 128, 128, 128 }, 2938 /* Interlace */ },
+	{ 5, 0, 0, 0, { 160, 192, 160 }, 2948 /* ColorMap */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 2957 /* ByteCount */ },
+	{ 13, 0, 0, 0, { 32, 64, 32 }, 2967 /* Bytes */ },
+	{ 1, 0, 0, 0, { 64, 128, 64 }, 2973 /* Function */ },
+	{ 10, 0, 0, 0, { 0, 0, 0 }, 2982 /* ImageDesc */ },
+	{ 13, 0, 0, 0, { 192, 256, 192 }, 2992 /* RasterBits */ },
+	{ 1, 0, 0, 0, { 224, 320, 224 }, 3003 /* ExtensionBlockCount */ },
+	{ 14, 0, EMU_HL_FA_COUNT_FIELD, 2, { 256, 384, 256 }, 3023 /* ExtensionBlocks */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 3039 /* SWidth */ },
+	{ 1, 0, 0, 0, { 32, 32, 32 }, 3046 /* SHeight */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 3054 /* SColorResolution */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 3071 /* SBackGroundColor */ },
+	{ 4, 0, 0, 0, { 128, 128, 128 }, 3088 /* AspectByte */ },
+	{ 5, 0, 0, 0, { 160, 192, 160 }, 3099 /* SColorMap */ },
+	{ 1, 0, 0, 0, { 192, 256, 192 }, 3109 /* ImageCount */ },
+	{ 10, 0, 0, 0, { 224, 320, 224 }, 3120 /* Image */ },
+	{ 11, 0, EMU_HL_FA_COUNT_FIELD, 6, { 416, 576, 416 }, 3126 /* SavedImages */ },
+	{ 1, 0, 0, 0, { 448, 640, 448 }, 3003 /* ExtensionBlockCount */ },
+	{ 14, 0, EMU_HL_FA_COUNT_FIELD, 9, { 480, 704, 480 }, 3023 /* ExtensionBlocks */ },
+	{ 1, 0, 0, 0, { 512, 768, 512 }, 3138 /* Error */ },
+	{ 16, 0, 0, 0, { 544, 832, 544 }, 3144 /* UserData */ },
+	{ 16, 0, 0, 0, { 576, 896, 576 }, 3153 /* Private */ },
+	{ 1, 0, 0, 0, { 0, 0, 0 }, 3161 /* DisposalMode */ },
+	{ 7, 0, 0, 0, { 32, 32, 32 }, 3174 /* UserInputFlag */ },
+	{ 1, 0, 0, 0, { 64, 64, 64 }, 3188 /* DelayTime */ },
+	{ 1, 0, 0, 0, { 96, 96, 96 }, 3198 /* TransparentColor */ },
 };
 
 static const uint16_t params[] = {
@@ -317,59 +319,59 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ 3214, 0, 0, 1 },
-	{ 3228, 19, 1, 0 },
-	{ 3247, 25, 1, 0 },
-	{ 3259, 27, 1, 0 },
-	{ 3275, 25, 1, 0 },
-	{ 3292, 27, 1, 0 },
-	{ 3313, 28, 1, 0 },
-	{ 3331, 31, 1, 0 },
-	{ 3348, 31, 1, 0 },
-	{ 3367, 0, 1, 0 },
-	{ 3382, 32, 1, 0 },
-	{ 3394, 33, 1, 0 },
-	{ 3407, 34, 1, 0 },
-	{ 3425, 31, 1, 0 },
-	{ 3443, 37, 1, 1 },
-	{ 3452, 39, 2, 1 },
-	{ 3471, 40, 3, 1 },
-	{ 3488, 41, 4, 0 },
-	{ 3512, 31, 4, 0 },
-	{ 3522, 0, 4, 1 },
-	{ 3536, 42, 5, 0 },
-	{ 3555, 44, 5, 0 },
-	{ 3579, 28, 5, 0 },
-	{ 3597, 45, 5, 0 },
-	{ 3606, 39, 5, 0 },
-	{ 3625, 48, 5, 0 },
-	{ 3642, 49, 5, 0 },
-	{ 3654, 50, 5, 0 },
-	{ 3670, 51, 5, 0 },
-	{ 3685, 52, 5, 0 },
-	{ 3702, 55, 5, 0 },
-	{ 3724, 56, 5, 0 },
-	{ 3747, 31, 5, 0 },
-	{ 3771, 57, 5, 0 },
-	{ 3788, 32, 5, 0 },
-	{ 3800, 33, 5, 0 },
-	{ 3813, 59, 5, 0 },
-	{ 3831, 60, 5, 0 },
-	{ 3849, 0, 5, 0 },
-	{ 3858, 61, 5, 0 },
-	{ 3879, 64, 5, 0 },
-	{ 3899, 65, 5, 0 },
-	{ 3910, 66, 5, 0 },
-	{ 3921, 67, 5, 0 },
-	{ 3941, 66, 5, 0 },
-	{ 3958, 68, 5, 0 },
-	{ 3973, 69, 5, 0 },
-	{ 3988, 70, 5, 0 },
-	{ 4006, 71, 5, 0 },
-	{ 4023, 72, 5, 0 },
-	{ 4042, 73, 5, 0 },
-	{ 4059, 75, 5, 0 },
-	{ 4077, 77, 5, 0 },
+	{ 3215 /* DGifCloseFile */, 0, 0, 1 },
+	{ 3229 /* DGifExtensionToGCB */, 19, 1, 0 },
+	{ 3248 /* DGifGetCode */, 25, 1, 0 },
+	{ 3260 /* DGifGetCodeNext */, 27, 1, 0 },
+	{ 3276 /* DGifGetExtension */, 25, 1, 0 },
+	{ 3293 /* DGifGetExtensionNext */, 27, 1, 0 },
+	{ 3314 /* DGifGetGifVersion */, 28, 1, 0 },
+	{ 3332 /* DGifGetImageDesc */, 31, 1, 0 },
+	{ 3349 /* DGifGetImageHeader */, 31, 1, 0 },
+	{ 3368 /* DGifGetLZCodes */, 0, 1, 0 },
+	{ 3383 /* DGifGetLine */, 32, 1, 0 },
+	{ 3395 /* DGifGetPixel */, 33, 1, 0 },
+	{ 3408 /* DGifGetRecordType */, 34, 1, 0 },
+	{ 3426 /* DGifGetScreenDesc */, 31, 1, 0 },
+	{ 3444 /* DGifOpen */, 37, 1, 1 },
+	{ 3453 /* DGifOpenFileHandle */, 39, 2, 1 },
+	{ 3472 /* DGifOpenFileName */, 40, 3, 1 },
+	{ 3489 /* DGifSavedExtensionToGCB */, 41, 4, 0 },
+	{ 3513 /* DGifSlurp */, 31, 4, 0 },
+	{ 3523 /* EGifCloseFile */, 0, 4, 1 },
+	{ 3537 /* EGifGCBToExtension */, 42, 5, 0 },
+	{ 3556 /* EGifGCBToSavedExtension */, 44, 5, 0 },
+	{ 3580 /* EGifGetGifVersion */, 28, 5, 0 },
+	{ 3598 /* EGifOpen */, 45, 5, 0 },
+	{ 3607 /* EGifOpenFileHandle */, 39, 5, 0 },
+	{ 3626 /* EGifOpenFileName */, 48, 5, 0 },
+	{ 3643 /* EGifPutCode */, 49, 5, 0 },
+	{ 3655 /* EGifPutCodeNext */, 50, 5, 0 },
+	{ 3671 /* EGifPutComment */, 51, 5, 0 },
+	{ 3686 /* EGifPutExtension */, 52, 5, 0 },
+	{ 3703 /* EGifPutExtensionBlock */, 55, 5, 0 },
+	{ 3725 /* EGifPutExtensionLeader */, 56, 5, 0 },
+	{ 3748 /* EGifPutExtensionTrailer */, 31, 5, 0 },
+	{ 3772 /* EGifPutImageDesc */, 57, 5, 0 },
+	{ 3789 /* EGifPutLine */, 32, 5, 0 },
+	{ 3801 /* EGifPutPixel */, 33, 5, 0 },
+	{ 3814 /* EGifPutScreenDesc */, 59, 5, 0 },
+	{ 3832 /* EGifSetGifVersion */, 60, 5, 0 },
+	{ 3850 /* EGifSpew */, 0, 5, 0 },
+	{ 3859 /* GifAddExtensionBlock */, 61, 5, 0 },
+	{ 3880 /* GifApplyTranslation */, 64, 5, 0 },
+	{ 3900 /* GifBitSize */, 65, 5, 0 },
+	{ 3911 /* GifDrawBox */, 66, 5, 0 },
+	{ 3922 /* GifDrawBoxedText8x8 */, 67, 5, 0 },
+	{ 3942 /* GifDrawRectangle */, 66, 5, 0 },
+	{ 3959 /* GifDrawText8x8 */, 68, 5, 0 },
+	{ 3974 /* GifErrorString */, 69, 5, 0 },
+	{ 3989 /* GifFreeExtensions */, 70, 5, 0 },
+	{ 4007 /* GifFreeMapObject */, 71, 5, 0 },
+	{ 4024 /* GifFreeSavedImages */, 72, 5, 0 },
+	{ 4043 /* GifMakeMapObject */, 73, 5, 0 },
+	{ 4060 /* GifMakeSavedImage */, 75, 5, 0 },
+	{ 4078 /* GifUnionColorMap */, 77, 5, 0 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -401,8 +403,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 };
 
 const struct emu_hl_library emu_hl_lib_gif = {
-	"gif", "libgif.so.7",
-	strings,
+	"gif", "libgif.so.7", strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

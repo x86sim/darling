@@ -629,6 +629,25 @@ def c_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+class Strings:
+    """The names of a description, in one string: the tables refer to them by offset. Pointers would need a load-time
+    relocation each, and a page with relocations is private memory of every process mldr starts."""
+
+    def __init__(self):
+        self.offsets = {}
+        self.size = 0
+
+    def ref(self, s):
+        """The offset of s, for a table row, with s as a comment."""
+        if s not in self.offsets:
+            self.offsets[s] = self.size
+            self.size += len(s.encode()) + 1
+        return "%d /* %s */" % (self.offsets[s], s)
+
+    def rows(self):
+        return ["static const char strings[] ="] + ["\t" + c_str(s)[:-1] + "\\0\"" for s in self.offsets] + ["\t;", ""]
+
+
 def main():
     if len(sys.argv) not in (3, 4):
         die("usage: hostlib-gen.py <library>.hostlib gen/<library>.c [abi]")
@@ -802,28 +821,19 @@ def main():
     o.append("")
     o.append('#include "../../emu_hostlib.h"')
     o.append("")
-    # Names are offsets into one string table (emu_hl_library.strings), each name once, in the order the tables use
-    # them: pointers would make every row a relocation, and the tables private copies in every process
-    strings, string_at = [], {}
-
-    def name_at(s):
-        if s not in string_at:
-            string_at[s] = sum(len(x.encode()) + 1 for x in strings)
-            strings.append(s)
-        return str(string_at[s])
-
-    strings_at = len(o)
+    head, o, strings = o, [], Strings()
+    strings.ref("")
     o.append("static const struct emu_hl_type types[] = {")
     for i, t in enumerate(types.types):
         flags = " | ".join(t["flags"]) or "0"
         o.append("\t/* %d */ { EMU_HL_%s, %s, %d, %d, %d, { %d, %d, %d }, { %d, %d, %d }, %s }," % (
-            i, t["kind"], flags, t["ref"], t["first"], t["count"], *t["size"], *t["align"], name_at(t["name"])))
+            i, t["kind"], flags, t["ref"], t["first"], t["count"], *t["size"], *t["align"], strings.ref(t["name"])))
     o.append("};")
     o.append("")
     o.append("static const struct emu_hl_field fields[] = {")
     for f in types.fields:
         o.append("\t{ %d, %d, %s, %s, { %d, %d, %d }, %s }," % (f["type"], f["bits"], f["ann"], f["count"], *f["off"],
-                                                             name_at(f["name"])))
+                                                             strings.ref(f["name"])))
     if not types.fields:
         o.append("\t{ 0, 0, 0, 0, { 0, 0, 0 }, 0 },")
     o.append("};")
@@ -844,14 +854,14 @@ def main():
     o.append("")
     o.append("static const struct emu_hl_named named[] = {")
     for n, tid in sorted(named):
-        o.append("\t{ %s, %d }," % (name_at(n), tid))
+        o.append("\t{ %s, %d }," % (strings.ref(n), tid))
     if not named:
         o.append("\t{ 0, 0 },")
     o.append("};")
     o.append("")
     o.append("static const struct emu_hl_func funcs[] = {")
     for n, tid, first, count in func_rows:
-        o.append("\t{ %s, %d, %d, %d }," % (name_at(n), tid, first, count))
+        o.append("\t{ %s, %d, %d, %d }," % (strings.ref(n), tid, first, count))
     o.append("};")
     o.append("")
     if arm64 is not None:
@@ -884,8 +894,7 @@ def main():
         o.append("};")
         o.append("")
     o.append("const struct emu_hl_library emu_hl_lib_%s = {" % ident)
-    o.append("\t%s, %s," % (c_str(lib), c_str(cfg["soname"])))
-    o.append("\tstrings,")
+    o.append("\t%s, %s, strings," % (c_str(lib), c_str(cfg["soname"])))
     o.append("\ttypes, sizeof(types) / sizeof(types[0]),")
     o.append("\tfields, params, anns,")
     o.append("\tfuncs, sizeof(funcs) / sizeof(funcs[0]),")
@@ -893,12 +902,8 @@ def main():
     if arm64 is not None:
         o.append("\t&darwin_arm64,")
     o.append("};")
-    table = ["static const char strings[] ="] + ['\t%s "\\0"' % c_str(n) for n in strings] if strings else \
-        ["static const char strings[] =", '\t""']
-    table[-1] += ";"
-    o[strings_at:strings_at] = table + [""]
     with open(sys.argv[2], "w") as fh:
-        fh.write("\n".join(o) + "\n")
+        fh.write("\n".join(head + strings.rows() + o) + "\n")
     print("%s: %d functions, %d types, %d fields" % (lib, len(func_rows), len(types.types), len(types.fields)))
 
 

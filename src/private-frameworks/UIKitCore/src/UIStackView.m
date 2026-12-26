@@ -27,6 +27,18 @@ static const UILayoutPriority keepSizePriority = 49;
 static const UILayoutPriority shrinkPriority = 25;
 static const UILayoutPriority tieBreak = 0.01;
 
+static BOOL hasTextBaseline(UIView *view)
+{
+	if ([view isKindOfClass:[UIStackView class]]) {
+		for (UIView *arranged in [(UIStackView *)view arrangedSubviews])
+			if (hasTextBaseline(arranged))
+				return YES;
+		return NO;
+	}
+	return [view isKindOfClass:[UILabel class]] || [view isKindOfClass:[UITextField class]]
+	        || [view isKindOfClass:[UITextView class]] || [view isKindOfClass:[UIButton class]];
+}
+
 @implementation UIStackView {
 	NSMutableArray<UIView *> *_arrangedSubviews;
 	UILayoutConstraintAxis _axis;
@@ -34,6 +46,7 @@ static const UILayoutPriority tieBreak = 0.01;
 	UIStackViewAlignment _alignment;
 	CGFloat _spacing;
 	BOOL _marginsRelative;
+	BOOL _baselineRelative;
 	/* The constraints and spacer guides made for the arrangement in _signature. */
 	NSArray<NSLayoutConstraint *> *_arrangement;
 	NSArray<UILayoutGuide *> *_spacers;
@@ -125,6 +138,8 @@ static const UILayoutPriority tieBreak = 0.01;
 - (void)setAlignment:(UIStackViewAlignment)a { _alignment = a; [self _arrangementChanged]; }
 - (CGFloat)spacing { return _spacing; }
 - (void)setSpacing:(CGFloat)spacing { _spacing = spacing; [self _arrangementChanged]; }
+- (BOOL)isBaselineRelativeArrangement { return _baselineRelative; }
+- (void)setBaselineRelativeArrangement:(BOOL)value { _baselineRelative = value; [self _arrangementChanged]; }
 - (BOOL)isLayoutMarginsRelativeArrangement { return _marginsRelative; }
 - (void)setLayoutMarginsRelativeArrangement:(BOOL)value { _marginsRelative = value; [self _arrangementChanged]; }
 
@@ -198,7 +213,11 @@ static NSLayoutConstraint *relate(id item, NSLayoutAttribute attribute, NSLayout
 	for (NSUInteger i = 1; i < count; i++) {
 		UIView *before = views[i - 1], *view = views[i];
 		if (!equalGaps && !equalCenters) {
-			EQUAL(view, start, before, end, _spacing);
+			/* A vertical stack may space its views from baseline to baseline. */
+			if (_baselineRelative && !horizontal)
+				EQUAL(view, NSLayoutAttributeFirstBaseline, before, NSLayoutAttributeLastBaseline, _spacing);
+			else
+				EQUAL(view, start, before, end, _spacing);
 			continue;
 		}
 		UILayoutGuide *spacer = [[UILayoutGuide alloc] init];
@@ -263,6 +282,7 @@ static NSLayoutConstraint *relate(id item, NSLayoutAttribute attribute, NSLayout
 	/* Across the axis. */
 	BOOL baselines = horizontal && (_alignment == UIStackViewAlignmentFirstBaseline
 	        || _alignment == UIStackViewAlignmentLastBaseline);
+	UIView *baselineView = nil;
 	for (UIView *view in views) {
 		BOOL pinStart = _alignment == UIStackViewAlignmentFill || _alignment == UIStackViewAlignmentLeading;
 		BOOL pinEnd = _alignment == UIStackViewAlignmentFill || _alignment == UIStackViewAlignmentTrailing;
@@ -274,10 +294,21 @@ static NSLayoutConstraint *relate(id item, NSLayoutAttribute attribute, NSLayout
 		        -crossEndInset, UILayoutPriorityRequired)];
 		if (_alignment == UIStackViewAlignmentCenter)
 			EQUAL(view, crossCenter, self, crossCenter, (crossStartInset - crossEndInset) / 2);
-		if (baselines && view != views[0]) {
-			NSLayoutAttribute baseline = _alignment == UIStackViewAlignmentFirstBaseline
-			        ? NSLayoutAttributeFirstBaseline : NSLayoutAttributeLastBaseline;
-			EQUAL(view, baseline, views[0], baseline, 0);
+		/* Views with text line up their baselines; the others their top
+		 * or bottom edges. Observed on macOS 26.7.3. */
+		if (baselines) {
+			BOOL first = _alignment == UIStackViewAlignmentFirstBaseline;
+			NSLayoutAttribute baseline = first ? NSLayoutAttributeFirstBaseline : NSLayoutAttributeLastBaseline;
+			NSLayoutAttribute edge = first ? crossStart : crossEnd;
+			CGFloat inset = first ? crossStartInset : -crossEndInset;
+			if (!hasTextBaseline(view)) {
+				EQUAL(view, edge, self, edge, inset);
+			} else if (baselineView == nil) {
+				baselineView = view;
+				[constraints addObject:relate(view, edge, NSLayoutRelationEqual, self, edge, 1, inset, shrinkPriority)];
+			} else {
+				EQUAL(view, baseline, baselineView, baseline, 0);
+			}
 		}
 	}
 	if (count > 0 && _alignment != UIStackViewAlignmentFill)

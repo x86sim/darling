@@ -4,516 +4,518 @@
 #include "../../emu_hostlib.h"
 
 static const char strings[] =
-	"_Bool (struct xkb_context *, const struct xkb_rule_names *, struct xkb_rule_names *, struct xkb_component_names *)" "\0"
-	"_Bool" "\0"
-	"struct xkb_context *" "\0"
-	"struct xkb_context" "\0"
-	"const struct xkb_rule_names *" "\0"
-	"const struct xkb_rule_names" "\0"
-	"const char *" "\0"
-	"const char" "\0"
-	"struct xkb_rule_names *" "\0"
-	"struct xkb_component_names *" "\0"
-	"struct xkb_component_names" "\0"
-	"char *" "\0"
-	"char" "\0"
-	"enum xkb_compose_feed_result (struct xkb_compose_state *, unsigned int)" "\0"
-	"enum xkb_compose_feed_result" "\0"
-	"struct xkb_compose_state *" "\0"
-	"struct xkb_compose_state" "\0"
-	"unsigned int" "\0"
-	"struct xkb_compose_table *(struct xkb_compose_state *)" "\0"
-	"struct xkb_compose_table *" "\0"
-	"struct xkb_compose_table" "\0"
-	"unsigned int (struct xkb_compose_state *)" "\0"
-	"enum xkb_compose_status (struct xkb_compose_state *)" "\0"
-	"enum xkb_compose_status" "\0"
-	"int (struct xkb_compose_state *, char *, unsigned long)" "\0"
-	"int" "\0"
-	"unsigned long" "\0"
-	"struct xkb_compose_state *(struct xkb_compose_table *, enum xkb_compose_state_flags)" "\0"
-	"enum xkb_compose_state_flags" "\0"
-	"struct xkb_compose_state *(struct xkb_compose_state *)" "\0"
-	"void (struct xkb_compose_state *)" "\0"
-	"void" "\0"
-	"unsigned int (struct xkb_compose_table_entry *)" "\0"
-	"struct xkb_compose_table_entry *" "\0"
-	"struct xkb_compose_table_entry" "\0"
-	"const unsigned int *(struct xkb_compose_table_entry *, unsigned long *)" "\0"
-	"const unsigned int *" "\0"
-	"const unsigned int" "\0"
-	"unsigned long *" "\0"
-	"const char *(struct xkb_compose_table_entry *)" "\0"
-	"void (struct xkb_compose_table_iterator *)" "\0"
-	"struct xkb_compose_table_iterator *" "\0"
-	"struct xkb_compose_table_iterator" "\0"
-	"struct xkb_compose_table_iterator *(struct xkb_compose_table *)" "\0"
-	"struct xkb_compose_table_entry *(struct xkb_compose_table_iterator *)" "\0"
-	"struct xkb_compose_table *(struct xkb_context *, const char *, unsigned long, const char *, enum xkb_compose_format, enum xkb_compose_compile_flags)" "\0"
-	"enum xkb_compose_format" "\0"
-	"enum xkb_compose_compile_flags" "\0"
-	"struct xkb_compose_table *(struct xkb_context *, struct _IO_FILE *, const char *, enum xkb_compose_format, enum xkb_compose_compile_flags)" "\0"
-	"struct _IO_FILE *" "\0"
-	"struct _IO_FILE" "\0"
-	"struct _IO_marker *" "\0"
-	"struct _IO_marker" "\0"
-	"char[1]" "\0"
-	"long" "\0"
-	"unsigned short" "\0"
-	"signed char" "\0"
-	"void *" "\0"
-	"struct _IO_codecvt *" "\0"
-	"struct _IO_codecvt" "\0"
-	"struct _IO_wide_data *" "\0"
-	"struct _IO_wide_data" "\0"
-	"struct _IO_FILE **" "\0"
-	"char[8]" "\0"
-	"struct xkb_compose_table *(struct xkb_context *, const char *, enum xkb_compose_compile_flags)" "\0"
-	"struct xkb_compose_table *(struct xkb_compose_table *)" "\0"
-	"void (struct xkb_compose_table *)" "\0"
-	"enum xkb_log_level (struct xkb_context *)" "\0"
-	"enum xkb_log_level" "\0"
-	"int (struct xkb_context *)" "\0"
-	"void *(struct xkb_context *)" "\0"
-	"int (struct xkb_context *, const char *)" "\0"
-	"void (struct xkb_context *)" "\0"
-	"const char *(struct xkb_context *, unsigned int)" "\0"
-	"struct xkb_context *(enum xkb_context_flags)" "\0"
-	"enum xkb_context_flags" "\0"
-	"unsigned int (struct xkb_context *)" "\0"
-	"struct xkb_context *(struct xkb_context *)" "\0"
-	"void (struct xkb_context *, void (*)(struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *))" "\0"
-	"void (*)(struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *)" "\0"
-	"void (struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *)" "\0"
-	"struct __va_list_tag *" "\0"
-	"struct __va_list_tag" "\0"
-	"void (struct xkb_context *, enum xkb_log_level)" "\0"
-	"void (struct xkb_context *, int)" "\0"
-	"void (struct xkb_context *, void *)" "\0"
-	"char *(struct xkb_keymap *, enum xkb_keymap_format)" "\0"
-	"struct xkb_keymap *" "\0"
-	"struct xkb_keymap" "\0"
-	"enum xkb_keymap_format" "\0"
-	"char *(struct xkb_keymap *, enum xkb_keymap_format, enum xkb_keymap_serialize_flags)" "\0"
-	"enum xkb_keymap_serialize_flags" "\0"
-	"unsigned int (struct xkb_keymap *, const char *)" "\0"
-	"void (struct xkb_keymap *, void (*)(struct xkb_keymap *, unsigned int, void *), void *)" "\0"
-	"void (*)(struct xkb_keymap *, unsigned int, void *)" "\0"
-	"void (struct xkb_keymap *, unsigned int, void *)" "\0"
-	"unsigned long (struct xkb_keymap *, unsigned int, unsigned int, unsigned int, unsigned int *, unsigned long)" "\0"
-	"unsigned int *" "\0"
-	"const char *(struct xkb_keymap *, unsigned int)" "\0"
-	"int (struct xkb_keymap *, unsigned int, unsigned int, unsigned int, const unsigned int **)" "\0"
-	"const unsigned int **" "\0"
-	"int (struct xkb_keymap *, unsigned int)" "\0"
-	"unsigned int (struct xkb_keymap *)" "\0"
-	"unsigned int (struct xkb_keymap *, unsigned int)" "\0"
-	"struct xkb_keymap *(struct xkb_context *, const char *, unsigned long, enum xkb_keymap_format, enum xkb_keymap_compile_flags)" "\0"
-	"enum xkb_keymap_compile_flags" "\0"
-	"struct xkb_keymap *(struct xkb_context *, struct _IO_FILE *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)" "\0"
-	"struct xkb_keymap *(struct xkb_context *, const struct xkb_rule_names *, enum xkb_keymap_compile_flags)" "\0"
-	"struct xkb_keymap *(struct xkb_context *, const struct xkb_rule_names *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)" "\0"
-	"struct xkb_keymap *(const struct xkb_rmlvo_builder *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)" "\0"
-	"const struct xkb_rmlvo_builder *" "\0"
-	"const struct xkb_rmlvo_builder" "\0"
-	"struct xkb_keymap *(struct xkb_context *, const char *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)" "\0"
-	"unsigned int (struct xkb_keymap *, unsigned int, unsigned int)" "\0"
-	"struct xkb_keymap *(struct xkb_keymap *)" "\0"
-	"void (struct xkb_keymap *)" "\0"
-	"unsigned int (const char *, enum xkb_keysym_flags)" "\0"
-	"enum xkb_keysym_flags" "\0"
-	"int (unsigned int, char *, unsigned long)" "\0"
-	"unsigned int (unsigned int)" "\0"
-	"_Bool (struct xkb_rmlvo_builder *, const char *, const char *, const char *const *, unsigned long)" "\0"
-	"struct xkb_rmlvo_builder *" "\0"
-	"const char *const *" "\0"
-	"const char *const" "\0"
-	"_Bool (struct xkb_rmlvo_builder *, const char *)" "\0"
-	"struct xkb_rmlvo_builder *(struct xkb_context *, const char *, const char *, enum xkb_rmlvo_builder_flags)" "\0"
-	"enum xkb_rmlvo_builder_flags" "\0"
-	"struct xkb_rmlvo_builder *(struct xkb_rmlvo_builder *)" "\0"
-	"void (struct xkb_rmlvo_builder *)" "\0"
-	"struct xkb_keymap *(struct xkb_state *)" "\0"
-	"struct xkb_state *" "\0"
-	"struct xkb_state" "\0"
-	"unsigned int (struct xkb_state *, unsigned int)" "\0"
-	"unsigned int (struct xkb_state *, unsigned int, enum xkb_consumed_mode)" "\0"
-	"enum xkb_consumed_mode" "\0"
-	"unsigned int (struct xkb_state *, unsigned int, unsigned int)" "\0"
-	"int (struct xkb_state *, unsigned int, const unsigned int **)" "\0"
-	"int (struct xkb_state *, unsigned int, char *, unsigned long)" "\0"
-	"int (struct xkb_state *, unsigned int, enum xkb_state_component)" "\0"
-	"enum xkb_state_component" "\0"
-	"int (struct xkb_state *, const char *, enum xkb_state_component)" "\0"
-	"int (struct xkb_state *, unsigned int)" "\0"
-	"int (struct xkb_state *, const char *)" "\0"
-	"int (struct xkb_state *, unsigned int, unsigned int)" "\0"
-	"int (struct xkb_state *, unsigned int, unsigned int, enum xkb_consumed_mode)" "\0"
-	"int (struct xkb_state *, enum xkb_state_component, enum xkb_state_match, ...)" "\0"
-	"enum xkb_state_match" "\0"
-	"struct xkb_state *(struct xkb_keymap *)" "\0"
-	"struct xkb_state *(struct xkb_state *)" "\0"
-	"unsigned int (struct xkb_state *, enum xkb_state_component)" "\0"
-	"void (struct xkb_state *)" "\0"
-	"enum xkb_state_component (struct xkb_state *, unsigned int, enum xkb_key_direction)" "\0"
-	"enum xkb_key_direction" "\0"
-	"enum xkb_state_component (struct xkb_state *, unsigned int, unsigned int, _Bool, int, unsigned int, unsigned int, _Bool, int)" "\0"
-	"enum xkb_state_component (struct xkb_state *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)" "\0"
-	"rules" "\0"
-	"model" "\0"
-	"layout" "\0"
-	"variant" "\0"
-	"options" "\0"
-	"keycodes" "\0"
-	"compatibility" "\0"
-	"geometry" "\0"
-	"symbols" "\0"
-	"types" "\0"
-	"_flags" "\0"
-	"_IO_read_ptr" "\0"
-	"_IO_read_end" "\0"
-	"_IO_read_base" "\0"
-	"_IO_write_base" "\0"
-	"_IO_write_ptr" "\0"
-	"_IO_write_end" "\0"
-	"_IO_buf_base" "\0"
-	"_IO_buf_end" "\0"
-	"_IO_save_base" "\0"
-	"_IO_backup_base" "\0"
-	"_IO_save_end" "\0"
-	"_markers" "\0"
-	"_chain" "\0"
-	"_fileno" "\0"
-	"_flags2" "\0"
-	"_short_backupbuf" "\0"
-	"_old_offset" "\0"
-	"_cur_column" "\0"
-	"_vtable_offset" "\0"
-	"_shortbuf" "\0"
-	"_lock" "\0"
-	"_offset" "\0"
-	"_codecvt" "\0"
-	"_wide_data" "\0"
-	"_freeres_list" "\0"
-	"_freeres_buf" "\0"
-	"_prevchain" "\0"
-	"_mode" "\0"
-	"_unused3" "\0"
-	"_total_written" "\0"
-	"_unused2" "\0"
-	"xkb_components_names_from_rules" "\0"
-	"xkb_compose_state_feed" "\0"
-	"xkb_compose_state_get_compose_table" "\0"
-	"xkb_compose_state_get_one_sym" "\0"
-	"xkb_compose_state_get_status" "\0"
-	"xkb_compose_state_get_utf8" "\0"
-	"xkb_compose_state_new" "\0"
-	"xkb_compose_state_ref" "\0"
-	"xkb_compose_state_reset" "\0"
-	"xkb_compose_state_unref" "\0"
-	"xkb_compose_table_entry_keysym" "\0"
-	"xkb_compose_table_entry_sequence" "\0"
-	"xkb_compose_table_entry_utf8" "\0"
-	"xkb_compose_table_iterator_free" "\0"
-	"xkb_compose_table_iterator_new" "\0"
-	"xkb_compose_table_iterator_next" "\0"
-	"xkb_compose_table_new_from_buffer" "\0"
-	"xkb_compose_table_new_from_file" "\0"
-	"xkb_compose_table_new_from_locale" "\0"
-	"xkb_compose_table_ref" "\0"
-	"xkb_compose_table_unref" "\0"
-	"xkb_context_get_log_level" "\0"
-	"xkb_context_get_log_verbosity" "\0"
-	"xkb_context_get_user_data" "\0"
-	"xkb_context_include_path_append" "\0"
-	"xkb_context_include_path_append_default" "\0"
-	"xkb_context_include_path_clear" "\0"
-	"xkb_context_include_path_get" "\0"
-	"xkb_context_include_path_reset_defaults" "\0"
-	"xkb_context_new" "\0"
-	"xkb_context_num_include_paths" "\0"
-	"xkb_context_ref" "\0"
-	"xkb_context_set_log_fn" "\0"
-	"xkb_context_set_log_level" "\0"
-	"xkb_context_set_log_verbosity" "\0"
-	"xkb_context_set_user_data" "\0"
-	"xkb_context_unref" "\0"
-	"xkb_keymap_get_as_string" "\0"
-	"xkb_keymap_get_as_string2" "\0"
-	"xkb_keymap_key_by_name" "\0"
-	"xkb_keymap_key_for_each" "\0"
-	"xkb_keymap_key_get_mods_for_level" "\0"
-	"xkb_keymap_key_get_name" "\0"
-	"xkb_keymap_key_get_syms_by_level" "\0"
-	"xkb_keymap_key_repeats" "\0"
-	"xkb_keymap_layout_get_index" "\0"
-	"xkb_keymap_layout_get_name" "\0"
-	"xkb_keymap_led_get_index" "\0"
-	"xkb_keymap_led_get_name" "\0"
-	"xkb_keymap_max_keycode" "\0"
-	"xkb_keymap_min_keycode" "\0"
-	"xkb_keymap_mod_get_index" "\0"
-	"xkb_keymap_mod_get_mask" "\0"
-	"xkb_keymap_mod_get_mask2" "\0"
-	"xkb_keymap_mod_get_name" "\0"
-	"xkb_keymap_new_from_buffer" "\0"
-	"xkb_keymap_new_from_file" "\0"
-	"xkb_keymap_new_from_names" "\0"
-	"xkb_keymap_new_from_names2" "\0"
-	"xkb_keymap_new_from_rmlvo" "\0"
-	"xkb_keymap_new_from_string" "\0"
-	"xkb_keymap_num_layouts" "\0"
-	"xkb_keymap_num_layouts_for_key" "\0"
-	"xkb_keymap_num_leds" "\0"
-	"xkb_keymap_num_levels_for_key" "\0"
-	"xkb_keymap_num_mods" "\0"
-	"xkb_keymap_ref" "\0"
-	"xkb_keymap_unref" "\0"
-	"xkb_keysym_from_name" "\0"
-	"xkb_keysym_get_name" "\0"
-	"xkb_keysym_to_lower" "\0"
-	"xkb_keysym_to_upper" "\0"
-	"xkb_keysym_to_utf32" "\0"
-	"xkb_keysym_to_utf8" "\0"
-	"xkb_rmlvo_builder_append_layout" "\0"
-	"xkb_rmlvo_builder_append_option" "\0"
-	"xkb_rmlvo_builder_new" "\0"
-	"xkb_rmlvo_builder_ref" "\0"
-	"xkb_rmlvo_builder_unref" "\0"
-	"xkb_state_get_keymap" "\0"
-	"xkb_state_key_get_consumed_mods" "\0"
-	"xkb_state_key_get_consumed_mods2" "\0"
-	"xkb_state_key_get_layout" "\0"
-	"xkb_state_key_get_level" "\0"
-	"xkb_state_key_get_one_sym" "\0"
-	"xkb_state_key_get_syms" "\0"
-	"xkb_state_key_get_utf32" "\0"
-	"xkb_state_key_get_utf8" "\0"
-	"xkb_state_layout_index_is_active" "\0"
-	"xkb_state_layout_name_is_active" "\0"
-	"xkb_state_led_index_is_active" "\0"
-	"xkb_state_led_name_is_active" "\0"
-	"xkb_state_mod_index_is_active" "\0"
-	"xkb_state_mod_index_is_consumed" "\0"
-	"xkb_state_mod_index_is_consumed2" "\0"
-	"xkb_state_mod_indices_are_active" "\0"
-	"xkb_state_mod_mask_remove_consumed" "\0"
-	"xkb_state_mod_name_is_active" "\0"
-	"xkb_state_mod_names_are_active" "\0"
-	"xkb_state_new" "\0"
-	"xkb_state_ref" "\0"
-	"xkb_state_serialize_layout" "\0"
-	"xkb_state_serialize_mods" "\0"
-	"xkb_state_unref" "\0"
-	"xkb_state_update_key" "\0"
-	"xkb_state_update_latched_locked" "\0"
-	"xkb_state_update_mask" "\0"
-	"xkb_utf32_to_keysym" "\0";
+	"\0"
+	"_Bool (struct xkb_context *, const struct xkb_rule_names *, struct xkb_rule_names *, struct xkb_component_names *)\0"
+	"_Bool\0"
+	"struct xkb_context *\0"
+	"struct xkb_context\0"
+	"const struct xkb_rule_names *\0"
+	"const struct xkb_rule_names\0"
+	"const char *\0"
+	"const char\0"
+	"struct xkb_rule_names *\0"
+	"struct xkb_component_names *\0"
+	"struct xkb_component_names\0"
+	"char *\0"
+	"char\0"
+	"enum xkb_compose_feed_result (struct xkb_compose_state *, unsigned int)\0"
+	"enum xkb_compose_feed_result\0"
+	"struct xkb_compose_state *\0"
+	"struct xkb_compose_state\0"
+	"unsigned int\0"
+	"struct xkb_compose_table *(struct xkb_compose_state *)\0"
+	"struct xkb_compose_table *\0"
+	"struct xkb_compose_table\0"
+	"unsigned int (struct xkb_compose_state *)\0"
+	"enum xkb_compose_status (struct xkb_compose_state *)\0"
+	"enum xkb_compose_status\0"
+	"int (struct xkb_compose_state *, char *, unsigned long)\0"
+	"int\0"
+	"unsigned long\0"
+	"struct xkb_compose_state *(struct xkb_compose_table *, enum xkb_compose_state_flags)\0"
+	"enum xkb_compose_state_flags\0"
+	"struct xkb_compose_state *(struct xkb_compose_state *)\0"
+	"void (struct xkb_compose_state *)\0"
+	"void\0"
+	"unsigned int (struct xkb_compose_table_entry *)\0"
+	"struct xkb_compose_table_entry *\0"
+	"struct xkb_compose_table_entry\0"
+	"const unsigned int *(struct xkb_compose_table_entry *, unsigned long *)\0"
+	"const unsigned int *\0"
+	"const unsigned int\0"
+	"unsigned long *\0"
+	"const char *(struct xkb_compose_table_entry *)\0"
+	"void (struct xkb_compose_table_iterator *)\0"
+	"struct xkb_compose_table_iterator *\0"
+	"struct xkb_compose_table_iterator\0"
+	"struct xkb_compose_table_iterator *(struct xkb_compose_table *)\0"
+	"struct xkb_compose_table_entry *(struct xkb_compose_table_iterator *)\0"
+	"struct xkb_compose_table *(struct xkb_context *, const char *, unsigned long, const char *, enum xkb_compose_format, enum xkb_compose_compile_flags)\0"
+	"enum xkb_compose_format\0"
+	"enum xkb_compose_compile_flags\0"
+	"struct xkb_compose_table *(struct xkb_context *, struct _IO_FILE *, const char *, enum xkb_compose_format, enum xkb_compose_compile_flags)\0"
+	"struct _IO_FILE *\0"
+	"struct _IO_FILE\0"
+	"struct _IO_marker *\0"
+	"struct _IO_marker\0"
+	"char[1]\0"
+	"long\0"
+	"unsigned short\0"
+	"signed char\0"
+	"void *\0"
+	"struct _IO_codecvt *\0"
+	"struct _IO_codecvt\0"
+	"struct _IO_wide_data *\0"
+	"struct _IO_wide_data\0"
+	"struct _IO_FILE **\0"
+	"char[8]\0"
+	"struct xkb_compose_table *(struct xkb_context *, const char *, enum xkb_compose_compile_flags)\0"
+	"struct xkb_compose_table *(struct xkb_compose_table *)\0"
+	"void (struct xkb_compose_table *)\0"
+	"enum xkb_log_level (struct xkb_context *)\0"
+	"enum xkb_log_level\0"
+	"int (struct xkb_context *)\0"
+	"void *(struct xkb_context *)\0"
+	"int (struct xkb_context *, const char *)\0"
+	"void (struct xkb_context *)\0"
+	"const char *(struct xkb_context *, unsigned int)\0"
+	"struct xkb_context *(enum xkb_context_flags)\0"
+	"enum xkb_context_flags\0"
+	"unsigned int (struct xkb_context *)\0"
+	"struct xkb_context *(struct xkb_context *)\0"
+	"void (struct xkb_context *, void (*)(struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *))\0"
+	"void (*)(struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *)\0"
+	"void (struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *)\0"
+	"struct __va_list_tag *\0"
+	"struct __va_list_tag\0"
+	"void (struct xkb_context *, enum xkb_log_level)\0"
+	"void (struct xkb_context *, int)\0"
+	"void (struct xkb_context *, void *)\0"
+	"char *(struct xkb_keymap *, enum xkb_keymap_format)\0"
+	"struct xkb_keymap *\0"
+	"struct xkb_keymap\0"
+	"enum xkb_keymap_format\0"
+	"char *(struct xkb_keymap *, enum xkb_keymap_format, enum xkb_keymap_serialize_flags)\0"
+	"enum xkb_keymap_serialize_flags\0"
+	"unsigned int (struct xkb_keymap *, const char *)\0"
+	"void (struct xkb_keymap *, void (*)(struct xkb_keymap *, unsigned int, void *), void *)\0"
+	"void (*)(struct xkb_keymap *, unsigned int, void *)\0"
+	"void (struct xkb_keymap *, unsigned int, void *)\0"
+	"unsigned long (struct xkb_keymap *, unsigned int, unsigned int, unsigned int, unsigned int *, unsigned long)\0"
+	"unsigned int *\0"
+	"const char *(struct xkb_keymap *, unsigned int)\0"
+	"int (struct xkb_keymap *, unsigned int, unsigned int, unsigned int, const unsigned int **)\0"
+	"const unsigned int **\0"
+	"int (struct xkb_keymap *, unsigned int)\0"
+	"unsigned int (struct xkb_keymap *)\0"
+	"unsigned int (struct xkb_keymap *, unsigned int)\0"
+	"struct xkb_keymap *(struct xkb_context *, const char *, unsigned long, enum xkb_keymap_format, enum xkb_keymap_compile_flags)\0"
+	"enum xkb_keymap_compile_flags\0"
+	"struct xkb_keymap *(struct xkb_context *, struct _IO_FILE *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)\0"
+	"struct xkb_keymap *(struct xkb_context *, const struct xkb_rule_names *, enum xkb_keymap_compile_flags)\0"
+	"struct xkb_keymap *(struct xkb_context *, const struct xkb_rule_names *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)\0"
+	"struct xkb_keymap *(const struct xkb_rmlvo_builder *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)\0"
+	"const struct xkb_rmlvo_builder *\0"
+	"const struct xkb_rmlvo_builder\0"
+	"struct xkb_keymap *(struct xkb_context *, const char *, enum xkb_keymap_format, enum xkb_keymap_compile_flags)\0"
+	"unsigned int (struct xkb_keymap *, unsigned int, unsigned int)\0"
+	"struct xkb_keymap *(struct xkb_keymap *)\0"
+	"void (struct xkb_keymap *)\0"
+	"unsigned int (const char *, enum xkb_keysym_flags)\0"
+	"enum xkb_keysym_flags\0"
+	"int (unsigned int, char *, unsigned long)\0"
+	"unsigned int (unsigned int)\0"
+	"_Bool (struct xkb_rmlvo_builder *, const char *, const char *, const char *const *, unsigned long)\0"
+	"struct xkb_rmlvo_builder *\0"
+	"const char *const *\0"
+	"const char *const\0"
+	"_Bool (struct xkb_rmlvo_builder *, const char *)\0"
+	"struct xkb_rmlvo_builder *(struct xkb_context *, const char *, const char *, enum xkb_rmlvo_builder_flags)\0"
+	"enum xkb_rmlvo_builder_flags\0"
+	"struct xkb_rmlvo_builder *(struct xkb_rmlvo_builder *)\0"
+	"void (struct xkb_rmlvo_builder *)\0"
+	"struct xkb_keymap *(struct xkb_state *)\0"
+	"struct xkb_state *\0"
+	"struct xkb_state\0"
+	"unsigned int (struct xkb_state *, unsigned int)\0"
+	"unsigned int (struct xkb_state *, unsigned int, enum xkb_consumed_mode)\0"
+	"enum xkb_consumed_mode\0"
+	"unsigned int (struct xkb_state *, unsigned int, unsigned int)\0"
+	"int (struct xkb_state *, unsigned int, const unsigned int **)\0"
+	"int (struct xkb_state *, unsigned int, char *, unsigned long)\0"
+	"int (struct xkb_state *, unsigned int, enum xkb_state_component)\0"
+	"enum xkb_state_component\0"
+	"int (struct xkb_state *, const char *, enum xkb_state_component)\0"
+	"int (struct xkb_state *, unsigned int)\0"
+	"int (struct xkb_state *, const char *)\0"
+	"int (struct xkb_state *, unsigned int, unsigned int)\0"
+	"int (struct xkb_state *, unsigned int, unsigned int, enum xkb_consumed_mode)\0"
+	"int (struct xkb_state *, enum xkb_state_component, enum xkb_state_match, ...)\0"
+	"enum xkb_state_match\0"
+	"struct xkb_state *(struct xkb_keymap *)\0"
+	"struct xkb_state *(struct xkb_state *)\0"
+	"unsigned int (struct xkb_state *, enum xkb_state_component)\0"
+	"void (struct xkb_state *)\0"
+	"enum xkb_state_component (struct xkb_state *, unsigned int, enum xkb_key_direction)\0"
+	"enum xkb_key_direction\0"
+	"enum xkb_state_component (struct xkb_state *, unsigned int, unsigned int, _Bool, int, unsigned int, unsigned int, _Bool, int)\0"
+	"enum xkb_state_component (struct xkb_state *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)\0"
+	"rules\0"
+	"model\0"
+	"layout\0"
+	"variant\0"
+	"options\0"
+	"keycodes\0"
+	"compatibility\0"
+	"geometry\0"
+	"symbols\0"
+	"types\0"
+	"_flags\0"
+	"_IO_read_ptr\0"
+	"_IO_read_end\0"
+	"_IO_read_base\0"
+	"_IO_write_base\0"
+	"_IO_write_ptr\0"
+	"_IO_write_end\0"
+	"_IO_buf_base\0"
+	"_IO_buf_end\0"
+	"_IO_save_base\0"
+	"_IO_backup_base\0"
+	"_IO_save_end\0"
+	"_markers\0"
+	"_chain\0"
+	"_fileno\0"
+	"_flags2\0"
+	"_short_backupbuf\0"
+	"_old_offset\0"
+	"_cur_column\0"
+	"_vtable_offset\0"
+	"_shortbuf\0"
+	"_lock\0"
+	"_offset\0"
+	"_codecvt\0"
+	"_wide_data\0"
+	"_freeres_list\0"
+	"_freeres_buf\0"
+	"_prevchain\0"
+	"_mode\0"
+	"_unused3\0"
+	"_total_written\0"
+	"_unused2\0"
+	"xkb_components_names_from_rules\0"
+	"xkb_compose_state_feed\0"
+	"xkb_compose_state_get_compose_table\0"
+	"xkb_compose_state_get_one_sym\0"
+	"xkb_compose_state_get_status\0"
+	"xkb_compose_state_get_utf8\0"
+	"xkb_compose_state_new\0"
+	"xkb_compose_state_ref\0"
+	"xkb_compose_state_reset\0"
+	"xkb_compose_state_unref\0"
+	"xkb_compose_table_entry_keysym\0"
+	"xkb_compose_table_entry_sequence\0"
+	"xkb_compose_table_entry_utf8\0"
+	"xkb_compose_table_iterator_free\0"
+	"xkb_compose_table_iterator_new\0"
+	"xkb_compose_table_iterator_next\0"
+	"xkb_compose_table_new_from_buffer\0"
+	"xkb_compose_table_new_from_file\0"
+	"xkb_compose_table_new_from_locale\0"
+	"xkb_compose_table_ref\0"
+	"xkb_compose_table_unref\0"
+	"xkb_context_get_log_level\0"
+	"xkb_context_get_log_verbosity\0"
+	"xkb_context_get_user_data\0"
+	"xkb_context_include_path_append\0"
+	"xkb_context_include_path_append_default\0"
+	"xkb_context_include_path_clear\0"
+	"xkb_context_include_path_get\0"
+	"xkb_context_include_path_reset_defaults\0"
+	"xkb_context_new\0"
+	"xkb_context_num_include_paths\0"
+	"xkb_context_ref\0"
+	"xkb_context_set_log_fn\0"
+	"xkb_context_set_log_level\0"
+	"xkb_context_set_log_verbosity\0"
+	"xkb_context_set_user_data\0"
+	"xkb_context_unref\0"
+	"xkb_keymap_get_as_string\0"
+	"xkb_keymap_get_as_string2\0"
+	"xkb_keymap_key_by_name\0"
+	"xkb_keymap_key_for_each\0"
+	"xkb_keymap_key_get_mods_for_level\0"
+	"xkb_keymap_key_get_name\0"
+	"xkb_keymap_key_get_syms_by_level\0"
+	"xkb_keymap_key_repeats\0"
+	"xkb_keymap_layout_get_index\0"
+	"xkb_keymap_layout_get_name\0"
+	"xkb_keymap_led_get_index\0"
+	"xkb_keymap_led_get_name\0"
+	"xkb_keymap_max_keycode\0"
+	"xkb_keymap_min_keycode\0"
+	"xkb_keymap_mod_get_index\0"
+	"xkb_keymap_mod_get_mask\0"
+	"xkb_keymap_mod_get_mask2\0"
+	"xkb_keymap_mod_get_name\0"
+	"xkb_keymap_new_from_buffer\0"
+	"xkb_keymap_new_from_file\0"
+	"xkb_keymap_new_from_names\0"
+	"xkb_keymap_new_from_names2\0"
+	"xkb_keymap_new_from_rmlvo\0"
+	"xkb_keymap_new_from_string\0"
+	"xkb_keymap_num_layouts\0"
+	"xkb_keymap_num_layouts_for_key\0"
+	"xkb_keymap_num_leds\0"
+	"xkb_keymap_num_levels_for_key\0"
+	"xkb_keymap_num_mods\0"
+	"xkb_keymap_ref\0"
+	"xkb_keymap_unref\0"
+	"xkb_keysym_from_name\0"
+	"xkb_keysym_get_name\0"
+	"xkb_keysym_to_lower\0"
+	"xkb_keysym_to_upper\0"
+	"xkb_keysym_to_utf32\0"
+	"xkb_keysym_to_utf8\0"
+	"xkb_rmlvo_builder_append_layout\0"
+	"xkb_rmlvo_builder_append_option\0"
+	"xkb_rmlvo_builder_new\0"
+	"xkb_rmlvo_builder_ref\0"
+	"xkb_rmlvo_builder_unref\0"
+	"xkb_state_get_keymap\0"
+	"xkb_state_key_get_consumed_mods\0"
+	"xkb_state_key_get_consumed_mods2\0"
+	"xkb_state_key_get_layout\0"
+	"xkb_state_key_get_level\0"
+	"xkb_state_key_get_one_sym\0"
+	"xkb_state_key_get_syms\0"
+	"xkb_state_key_get_utf32\0"
+	"xkb_state_key_get_utf8\0"
+	"xkb_state_layout_index_is_active\0"
+	"xkb_state_layout_name_is_active\0"
+	"xkb_state_led_index_is_active\0"
+	"xkb_state_led_name_is_active\0"
+	"xkb_state_mod_index_is_active\0"
+	"xkb_state_mod_index_is_consumed\0"
+	"xkb_state_mod_index_is_consumed2\0"
+	"xkb_state_mod_indices_are_active\0"
+	"xkb_state_mod_mask_remove_consumed\0"
+	"xkb_state_mod_name_is_active\0"
+	"xkb_state_mod_names_are_active\0"
+	"xkb_state_new\0"
+	"xkb_state_ref\0"
+	"xkb_state_serialize_layout\0"
+	"xkb_state_serialize_mods\0"
+	"xkb_state_unref\0"
+	"xkb_state_update_key\0"
+	"xkb_state_update_latched_locked\0"
+	"xkb_state_update_mask\0"
+	"xkb_utf32_to_keysym\0"
+	;
 
 static const struct emu_hl_type types[] = {
-	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 4, { 0, 0, 0 }, { 0, 0, 0 }, 0 },
-	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 1, 1, 4 }, { 1, 1, 4 }, 115 },
-	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 121 },
-	/* 3 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 142 },
-	/* 4 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 161 },
-	/* 5 */ { EMU_HL_STRUCT, 0, 0, 0, 5, { 20, 40, 20 }, { 4, 8, 4 }, 191 },
-	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 219 },
-	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 232 },
-	/* 8 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 243 },
-	/* 9 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 267 },
-	/* 10 */ { EMU_HL_STRUCT, 0, 0, 5, 5, { 20, 40, 20 }, { 4, 8, 4 }, 296 },
-	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 323 },
-	/* 12 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 330 },
-	/* 13 */ { EMU_HL_FUNCTION, 0, 14, 4, 2, { 0, 0, 0 }, { 0, 0, 0 }, 335 },
-	/* 14 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 407 },
-	/* 15 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 436 },
-	/* 16 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 463 },
-	/* 17 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 488 },
-	/* 18 */ { EMU_HL_FUNCTION, 0, 19, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, 501 },
-	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 556 },
-	/* 20 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 583 },
-	/* 21 */ { EMU_HL_FUNCTION, 0, 17, 7, 1, { 0, 0, 0 }, { 0, 0, 0 }, 608 },
-	/* 22 */ { EMU_HL_FUNCTION, 0, 23, 8, 1, { 0, 0, 0 }, { 0, 0, 0 }, 650 },
-	/* 23 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 703 },
-	/* 24 */ { EMU_HL_FUNCTION, 0, 25, 9, 3, { 0, 0, 0 }, { 0, 0, 0 }, 727 },
-	/* 25 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 783 },
-	/* 26 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 787 },
-	/* 27 */ { EMU_HL_FUNCTION, 0, 15, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, 801 },
-	/* 28 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 886 },
-	/* 29 */ { EMU_HL_FUNCTION, 0, 15, 14, 1, { 0, 0, 0 }, { 0, 0, 0 }, 915 },
-	/* 30 */ { EMU_HL_FUNCTION, 0, 31, 15, 1, { 0, 0, 0 }, { 0, 0, 0 }, 970 },
-	/* 31 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1004 },
-	/* 32 */ { EMU_HL_FUNCTION, 0, 17, 16, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1009 },
-	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1057 },
-	/* 34 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1090 },
-	/* 35 */ { EMU_HL_FUNCTION, 0, 36, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1121 },
-	/* 36 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1193 },
-	/* 37 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1214 },
-	/* 38 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1233 },
-	/* 39 */ { EMU_HL_FUNCTION, 0, 6, 19, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1249 },
-	/* 40 */ { EMU_HL_FUNCTION, 0, 31, 20, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1296 },
-	/* 41 */ { EMU_HL_POINTER, 0, 42, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1339 },
-	/* 42 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1375 },
-	/* 43 */ { EMU_HL_FUNCTION, 0, 41, 21, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1409 },
-	/* 44 */ { EMU_HL_FUNCTION, 0, 33, 22, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1473 },
-	/* 45 */ { EMU_HL_FUNCTION, 0, 19, 23, 6, { 0, 0, 0 }, { 0, 0, 0 }, 1543 },
-	/* 46 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1692 },
-	/* 47 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1716 },
-	/* 48 */ { EMU_HL_FUNCTION, 0, 19, 29, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1747 },
-	/* 49 */ { EMU_HL_POINTER, 0, 50, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1886 },
-	/* 50 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 10, 32, { 148, 216, 128 }, { 4, 8, 4 }, 1904 },
-	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1920 },
-	/* 52 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1940 },
-	/* 53 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 12, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, 1958 },
-	/* 54 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1966 },
-	/* 55 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 1971 },
-	/* 56 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1986 },
-	/* 57 */ { EMU_HL_POINTER, 0, 31, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1998 },
-	/* 58 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 1966 },
-	/* 59 */ { EMU_HL_POINTER, 0, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2005 },
-	/* 60 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2026 },
-	/* 61 */ { EMU_HL_POINTER, 0, 62, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2045 },
-	/* 62 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2068 },
-	/* 63 */ { EMU_HL_POINTER, 0, 49, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2089 },
-	/* 64 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, 783 },
-	/* 65 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 787 },
-	/* 66 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 12, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, 2108 },
-	/* 67 */ { EMU_HL_FUNCTION, 0, 19, 34, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2116 },
-	/* 68 */ { EMU_HL_FUNCTION, 0, 19, 37, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2211 },
-	/* 69 */ { EMU_HL_FUNCTION, 0, 31, 38, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2266 },
-	/* 70 */ { EMU_HL_FUNCTION, 0, 71, 39, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2300 },
-	/* 71 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2342 },
-	/* 72 */ { EMU_HL_FUNCTION, 0, 25, 40, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2361 },
-	/* 73 */ { EMU_HL_FUNCTION, 0, 57, 41, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2388 },
-	/* 74 */ { EMU_HL_FUNCTION, 0, 25, 42, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2417 },
-	/* 75 */ { EMU_HL_FUNCTION, 0, 31, 44, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2458 },
-	/* 76 */ { EMU_HL_FUNCTION, 0, 6, 45, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2486 },
-	/* 77 */ { EMU_HL_FUNCTION, 0, 2, 47, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2535 },
-	/* 78 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2580 },
-	/* 79 */ { EMU_HL_FUNCTION, 0, 17, 48, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2603 },
-	/* 80 */ { EMU_HL_FUNCTION, 0, 2, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2639 },
-	/* 81 */ { EMU_HL_FUNCTION, 0, 31, 54, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2682 },
-	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2800 },
-	/* 83 */ { EMU_HL_FUNCTION, 0, 31, 50, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2889 },
-	/* 84 */ { EMU_HL_POINTER, 0, 85, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2975 },
-	/* 85 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2998 },
-	/* 86 */ { EMU_HL_FUNCTION, 0, 31, 56, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3019 },
-	/* 87 */ { EMU_HL_FUNCTION, 0, 31, 58, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3067 },
-	/* 88 */ { EMU_HL_FUNCTION, 0, 31, 60, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3100 },
-	/* 89 */ { EMU_HL_FUNCTION, 0, 11, 62, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3136 },
-	/* 90 */ { EMU_HL_POINTER, 0, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3188 },
-	/* 91 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3208 },
-	/* 92 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 3226 },
-	/* 93 */ { EMU_HL_FUNCTION, 0, 11, 64, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3249 },
-	/* 94 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 3334 },
-	/* 95 */ { EMU_HL_FUNCTION, 0, 17, 67, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3366 },
-	/* 96 */ { EMU_HL_FUNCTION, 0, 31, 72, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3415 },
-	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3503 },
-	/* 98 */ { EMU_HL_FUNCTION, 0, 31, 69, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3555 },
-	/* 99 */ { EMU_HL_FUNCTION, 0, 26, 75, 6, { 0, 0, 0 }, { 0, 0, 0 }, 3604 },
-	/* 100 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3713 },
-	/* 101 */ { EMU_HL_FUNCTION, 0, 6, 81, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3728 },
-	/* 102 */ { EMU_HL_FUNCTION, 0, 25, 83, 5, { 0, 0, 0 }, { 0, 0, 0 }, 3776 },
-	/* 103 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3867 },
-	/* 104 */ { EMU_HL_FUNCTION, 0, 25, 88, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3889 },
-	/* 105 */ { EMU_HL_FUNCTION, 0, 17, 90, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3929 },
-	/* 106 */ { EMU_HL_FUNCTION, 0, 17, 91, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3964 },
-	/* 107 */ { EMU_HL_FUNCTION, 0, 90, 93, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4013 },
-	/* 108 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 4139 },
-	/* 109 */ { EMU_HL_FUNCTION, 0, 90, 98, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4169 },
-	/* 110 */ { EMU_HL_FUNCTION, 0, 90, 102, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4285 },
-	/* 111 */ { EMU_HL_FUNCTION, 0, 90, 105, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4389 },
-	/* 112 */ { EMU_HL_FUNCTION, 0, 90, 109, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4517 },
-	/* 113 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4626 },
-	/* 114 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4659 },
-	/* 115 */ { EMU_HL_FUNCTION, 0, 90, 112, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4690 },
-	/* 116 */ { EMU_HL_FUNCTION, 0, 17, 116, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4801 },
-	/* 117 */ { EMU_HL_FUNCTION, 0, 90, 119, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4864 },
-	/* 118 */ { EMU_HL_FUNCTION, 0, 31, 120, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4905 },
-	/* 119 */ { EMU_HL_FUNCTION, 0, 17, 121, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4932 },
-	/* 120 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 4983 },
-	/* 121 */ { EMU_HL_FUNCTION, 0, 25, 123, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5005 },
-	/* 122 */ { EMU_HL_FUNCTION, 0, 17, 126, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5047 },
-	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 127, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5075 },
-	/* 124 */ { EMU_HL_POINTER, 0, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5174 },
-	/* 125 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5201 },
-	/* 126 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5221 },
-	/* 127 */ { EMU_HL_FUNCTION, 0, 1, 132, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5239 },
-	/* 128 */ { EMU_HL_FUNCTION, 0, 124, 134, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5288 },
-	/* 129 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5395 },
-	/* 130 */ { EMU_HL_FUNCTION, 0, 124, 138, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5424 },
-	/* 131 */ { EMU_HL_FUNCTION, 0, 31, 139, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5479 },
-	/* 132 */ { EMU_HL_FUNCTION, 0, 90, 140, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5513 },
-	/* 133 */ { EMU_HL_POINTER, 0, 134, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5553 },
-	/* 134 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5572 },
-	/* 135 */ { EMU_HL_FUNCTION, 0, 17, 141, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5589 },
-	/* 136 */ { EMU_HL_FUNCTION, 0, 17, 143, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5637 },
-	/* 137 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5709 },
-	/* 138 */ { EMU_HL_FUNCTION, 0, 17, 146, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5732 },
-	/* 139 */ { EMU_HL_FUNCTION, 0, 25, 149, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5794 },
-	/* 140 */ { EMU_HL_FUNCTION, 0, 25, 152, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5856 },
-	/* 141 */ { EMU_HL_FUNCTION, 0, 25, 156, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5918 },
-	/* 142 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5983 },
-	/* 143 */ { EMU_HL_FUNCTION, 0, 25, 159, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6008 },
-	/* 144 */ { EMU_HL_FUNCTION, 0, 25, 162, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6073 },
-	/* 145 */ { EMU_HL_FUNCTION, 0, 25, 164, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6112 },
-	/* 146 */ { EMU_HL_FUNCTION, 0, 25, 166, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6151 },
-	/* 147 */ { EMU_HL_FUNCTION, 0, 25, 169, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6204 },
-	/* 148 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 25, 173, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6281 },
-	/* 149 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6359 },
-	/* 150 */ { EMU_HL_FUNCTION, 0, 133, 176, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6380 },
-	/* 151 */ { EMU_HL_FUNCTION, 0, 133, 177, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6420 },
-	/* 152 */ { EMU_HL_FUNCTION, 0, 17, 178, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6459 },
-	/* 153 */ { EMU_HL_FUNCTION, 0, 31, 180, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6519 },
-	/* 154 */ { EMU_HL_FUNCTION, 0, 142, 181, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6545 },
-	/* 155 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6629 },
-	/* 156 */ { EMU_HL_FUNCTION, 0, 142, 184, 9, { 0, 0, 0 }, { 0, 0, 0 }, 6652 },
-	/* 157 */ { EMU_HL_FUNCTION, 0, 142, 193, 7, { 0, 0, 0 }, { 0, 0, 0 }, 6778 },
+	/* 0 */ { EMU_HL_FUNCTION, 0, 1, 0, 4, { 0, 0, 0 }, { 0, 0, 0 }, 1 /* _Bool (struct xkb_context *, const struct xkb_rule_names *, struct xkb_rule_names *, struct xkb_component_names *) */ },
+	/* 1 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 1, 1, 4 }, { 1, 1, 4 }, 116 /* _Bool */ },
+	/* 2 */ { EMU_HL_POINTER, 0, 3, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 122 /* struct xkb_context * */ },
+	/* 3 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 143 /* struct xkb_context */ },
+	/* 4 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 162 /* const struct xkb_rule_names * */ },
+	/* 5 */ { EMU_HL_STRUCT, 0, 0, 0, 5, { 20, 40, 20 }, { 4, 8, 4 }, 192 /* const struct xkb_rule_names */ },
+	/* 6 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 220 /* const char * */ },
+	/* 7 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 233 /* const char */ },
+	/* 8 */ { EMU_HL_POINTER, 0, 5, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 244 /* struct xkb_rule_names * */ },
+	/* 9 */ { EMU_HL_POINTER, 0, 10, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 268 /* struct xkb_component_names * */ },
+	/* 10 */ { EMU_HL_STRUCT, 0, 0, 5, 5, { 20, 40, 20 }, { 4, 8, 4 }, 297 /* struct xkb_component_names */ },
+	/* 11 */ { EMU_HL_POINTER, 0, 12, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 324 /* char * */ },
+	/* 12 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 331 /* char */ },
+	/* 13 */ { EMU_HL_FUNCTION, 0, 14, 4, 2, { 0, 0, 0 }, { 0, 0, 0 }, 336 /* enum xkb_compose_feed_result (struct xkb_compose_state *, unsigned int) */ },
+	/* 14 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 408 /* enum xkb_compose_feed_result */ },
+	/* 15 */ { EMU_HL_POINTER, 0, 16, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 437 /* struct xkb_compose_state * */ },
+	/* 16 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 464 /* struct xkb_compose_state */ },
+	/* 17 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 489 /* unsigned int */ },
+	/* 18 */ { EMU_HL_FUNCTION, 0, 19, 6, 1, { 0, 0, 0 }, { 0, 0, 0 }, 502 /* struct xkb_compose_table *(struct xkb_compose_state *) */ },
+	/* 19 */ { EMU_HL_POINTER, 0, 20, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 557 /* struct xkb_compose_table * */ },
+	/* 20 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 584 /* struct xkb_compose_table */ },
+	/* 21 */ { EMU_HL_FUNCTION, 0, 17, 7, 1, { 0, 0, 0 }, { 0, 0, 0 }, 609 /* unsigned int (struct xkb_compose_state *) */ },
+	/* 22 */ { EMU_HL_FUNCTION, 0, 23, 8, 1, { 0, 0, 0 }, { 0, 0, 0 }, 651 /* enum xkb_compose_status (struct xkb_compose_state *) */ },
+	/* 23 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 704 /* enum xkb_compose_status */ },
+	/* 24 */ { EMU_HL_FUNCTION, 0, 25, 9, 3, { 0, 0, 0 }, { 0, 0, 0 }, 728 /* int (struct xkb_compose_state *, char *, unsigned long) */ },
+	/* 25 */ { EMU_HL_SINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 784 /* int */ },
+	/* 26 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 788 /* unsigned long */ },
+	/* 27 */ { EMU_HL_FUNCTION, 0, 15, 12, 2, { 0, 0, 0 }, { 0, 0, 0 }, 802 /* struct xkb_compose_state *(struct xkb_compose_table *, enum xkb_compose_state_flags) */ },
+	/* 28 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 887 /* enum xkb_compose_state_flags */ },
+	/* 29 */ { EMU_HL_FUNCTION, 0, 15, 14, 1, { 0, 0, 0 }, { 0, 0, 0 }, 916 /* struct xkb_compose_state *(struct xkb_compose_state *) */ },
+	/* 30 */ { EMU_HL_FUNCTION, 0, 31, 15, 1, { 0, 0, 0 }, { 0, 0, 0 }, 971 /* void (struct xkb_compose_state *) */ },
+	/* 31 */ { EMU_HL_VOID, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1005 /* void */ },
+	/* 32 */ { EMU_HL_FUNCTION, 0, 17, 16, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1010 /* unsigned int (struct xkb_compose_table_entry *) */ },
+	/* 33 */ { EMU_HL_POINTER, 0, 34, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1058 /* struct xkb_compose_table_entry * */ },
+	/* 34 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1091 /* struct xkb_compose_table_entry */ },
+	/* 35 */ { EMU_HL_FUNCTION, 0, 36, 17, 2, { 0, 0, 0 }, { 0, 0, 0 }, 1122 /* const unsigned int *(struct xkb_compose_table_entry *, unsigned long *) */ },
+	/* 36 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 37, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1194 /* const unsigned int * */ },
+	/* 37 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1215 /* const unsigned int */ },
+	/* 38 */ { EMU_HL_POINTER, 0, 26, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1234 /* unsigned long * */ },
+	/* 39 */ { EMU_HL_FUNCTION, 0, 6, 19, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1250 /* const char *(struct xkb_compose_table_entry *) */ },
+	/* 40 */ { EMU_HL_FUNCTION, 0, 31, 20, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1297 /* void (struct xkb_compose_table_iterator *) */ },
+	/* 41 */ { EMU_HL_POINTER, 0, 42, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1340 /* struct xkb_compose_table_iterator * */ },
+	/* 42 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1376 /* struct xkb_compose_table_iterator */ },
+	/* 43 */ { EMU_HL_FUNCTION, 0, 41, 21, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1410 /* struct xkb_compose_table_iterator *(struct xkb_compose_table *) */ },
+	/* 44 */ { EMU_HL_FUNCTION, 0, 33, 22, 1, { 0, 0, 0 }, { 0, 0, 0 }, 1474 /* struct xkb_compose_table_entry *(struct xkb_compose_table_iterator *) */ },
+	/* 45 */ { EMU_HL_FUNCTION, 0, 19, 23, 6, { 0, 0, 0 }, { 0, 0, 0 }, 1544 /* struct xkb_compose_table *(struct xkb_context *, const char *, unsigned long, const char *, enum xkb_compose_format, enum xkb_compose_compile_flags) */ },
+	/* 46 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1693 /* enum xkb_compose_format */ },
+	/* 47 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 1717 /* enum xkb_compose_compile_flags */ },
+	/* 48 */ { EMU_HL_FUNCTION, 0, 19, 29, 5, { 0, 0, 0 }, { 0, 0, 0 }, 1748 /* struct xkb_compose_table *(struct xkb_context *, struct _IO_FILE *, const char *, enum xkb_compose_format, enum xkb_compose_compile_flags) */ },
+	/* 49 */ { EMU_HL_POINTER, 0, 50, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1887 /* struct _IO_FILE * */ },
+	/* 50 */ { EMU_HL_STRUCT, EMU_HL_F_BITFIELDS, 0, 10, 32, { 148, 216, 128 }, { 4, 8, 4 }, 1905 /* struct _IO_FILE */ },
+	/* 51 */ { EMU_HL_POINTER, 0, 52, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1921 /* struct _IO_marker * */ },
+	/* 52 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 1941 /* struct _IO_marker */ },
+	/* 53 */ { EMU_HL_ARRAY, EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 12, 0, 1, { 1, 1, 1 }, { 1, 1, 1 }, 1959 /* char[1] */ },
+	/* 54 */ { EMU_HL_SINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1967 /* long */ },
+	/* 55 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 2, 2, 2 }, { 2, 2, 2 }, 1972 /* unsigned short */ },
+	/* 56 */ { EMU_HL_SINT, EMU_HL_F_CHAR | EMU_HL_F_SAME | EMU_HL_F_SAME_PPC32, 0, 0, 0, { 1, 1, 1 }, { 1, 1, 1 }, 1987 /* signed char */ },
+	/* 57 */ { EMU_HL_POINTER, 0, 31, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 1999 /* void * */ },
+	/* 58 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 8, 8 }, { 4, 8, 8 }, 1967 /* long */ },
+	/* 59 */ { EMU_HL_POINTER, 0, 60, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2006 /* struct _IO_codecvt * */ },
+	/* 60 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2027 /* struct _IO_codecvt */ },
+	/* 61 */ { EMU_HL_POINTER, 0, 62, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2046 /* struct _IO_wide_data * */ },
+	/* 62 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2069 /* struct _IO_wide_data */ },
+	/* 63 */ { EMU_HL_POINTER, 0, 49, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2090 /* struct _IO_FILE ** */ },
+	/* 64 */ { EMU_HL_SINT, 0, 0, 0, 0, { 8, 4, 8 }, { 4, 4, 8 }, 784 /* int */ },
+	/* 65 */ { EMU_HL_UINT, 0, 0, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 788 /* unsigned long */ },
+	/* 66 */ { EMU_HL_ARRAY, EMU_HL_F_SAME_PPC32, 12, 0, 8, { 28, 8, 8 }, { 1, 1, 1 }, 2109 /* char[8] */ },
+	/* 67 */ { EMU_HL_FUNCTION, 0, 19, 34, 3, { 0, 0, 0 }, { 0, 0, 0 }, 2117 /* struct xkb_compose_table *(struct xkb_context *, const char *, enum xkb_compose_compile_flags) */ },
+	/* 68 */ { EMU_HL_FUNCTION, 0, 19, 37, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2212 /* struct xkb_compose_table *(struct xkb_compose_table *) */ },
+	/* 69 */ { EMU_HL_FUNCTION, 0, 31, 38, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2267 /* void (struct xkb_compose_table *) */ },
+	/* 70 */ { EMU_HL_FUNCTION, 0, 71, 39, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2301 /* enum xkb_log_level (struct xkb_context *) */ },
+	/* 71 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2343 /* enum xkb_log_level */ },
+	/* 72 */ { EMU_HL_FUNCTION, 0, 25, 40, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2362 /* int (struct xkb_context *) */ },
+	/* 73 */ { EMU_HL_FUNCTION, 0, 57, 41, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2389 /* void *(struct xkb_context *) */ },
+	/* 74 */ { EMU_HL_FUNCTION, 0, 25, 42, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2418 /* int (struct xkb_context *, const char *) */ },
+	/* 75 */ { EMU_HL_FUNCTION, 0, 31, 44, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2459 /* void (struct xkb_context *) */ },
+	/* 76 */ { EMU_HL_FUNCTION, 0, 6, 45, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2487 /* const char *(struct xkb_context *, unsigned int) */ },
+	/* 77 */ { EMU_HL_FUNCTION, 0, 2, 47, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2536 /* struct xkb_context *(enum xkb_context_flags) */ },
+	/* 78 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 2581 /* enum xkb_context_flags */ },
+	/* 79 */ { EMU_HL_FUNCTION, 0, 17, 48, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2604 /* unsigned int (struct xkb_context *) */ },
+	/* 80 */ { EMU_HL_FUNCTION, 0, 2, 49, 1, { 0, 0, 0 }, { 0, 0, 0 }, 2640 /* struct xkb_context *(struct xkb_context *) */ },
+	/* 81 */ { EMU_HL_FUNCTION, 0, 31, 54, 2, { 0, 0, 0 }, { 0, 0, 0 }, 2683 /* void (struct xkb_context *, void (*)(struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *)) */ },
+	/* 82 */ { EMU_HL_POINTER, 0, 83, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2801 /* void (*)(struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *) */ },
+	/* 83 */ { EMU_HL_FUNCTION, 0, 31, 50, 4, { 0, 0, 0 }, { 0, 0, 0 }, 2890 /* void (struct xkb_context *, enum xkb_log_level, const char *, struct __va_list_tag *) */ },
+	/* 84 */ { EMU_HL_POINTER, 0, 85, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 2976 /* struct __va_list_tag * */ },
+	/* 85 */ { EMU_HL_FOREIGN, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 2999 /* struct __va_list_tag */ },
+	/* 86 */ { EMU_HL_FUNCTION, 0, 31, 56, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3020 /* void (struct xkb_context *, enum xkb_log_level) */ },
+	/* 87 */ { EMU_HL_FUNCTION, 0, 31, 58, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3068 /* void (struct xkb_context *, int) */ },
+	/* 88 */ { EMU_HL_FUNCTION, 0, 31, 60, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3101 /* void (struct xkb_context *, void *) */ },
+	/* 89 */ { EMU_HL_FUNCTION, 0, 11, 62, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3137 /* char *(struct xkb_keymap *, enum xkb_keymap_format) */ },
+	/* 90 */ { EMU_HL_POINTER, 0, 91, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3189 /* struct xkb_keymap * */ },
+	/* 91 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 3209 /* struct xkb_keymap */ },
+	/* 92 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 3227 /* enum xkb_keymap_format */ },
+	/* 93 */ { EMU_HL_FUNCTION, 0, 11, 64, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3250 /* char *(struct xkb_keymap *, enum xkb_keymap_format, enum xkb_keymap_serialize_flags) */ },
+	/* 94 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 3335 /* enum xkb_keymap_serialize_flags */ },
+	/* 95 */ { EMU_HL_FUNCTION, 0, 17, 67, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3367 /* unsigned int (struct xkb_keymap *, const char *) */ },
+	/* 96 */ { EMU_HL_FUNCTION, 0, 31, 72, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3416 /* void (struct xkb_keymap *, void (*)(struct xkb_keymap *, unsigned int, void *), void *) */ },
+	/* 97 */ { EMU_HL_POINTER, 0, 98, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3504 /* void (*)(struct xkb_keymap *, unsigned int, void *) */ },
+	/* 98 */ { EMU_HL_FUNCTION, 0, 31, 69, 3, { 0, 0, 0 }, { 0, 0, 0 }, 3556 /* void (struct xkb_keymap *, unsigned int, void *) */ },
+	/* 99 */ { EMU_HL_FUNCTION, 0, 26, 75, 6, { 0, 0, 0 }, { 0, 0, 0 }, 3605 /* unsigned long (struct xkb_keymap *, unsigned int, unsigned int, unsigned int, unsigned int *, unsigned long) */ },
+	/* 100 */ { EMU_HL_POINTER, 0, 17, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3714 /* unsigned int * */ },
+	/* 101 */ { EMU_HL_FUNCTION, 0, 6, 81, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3729 /* const char *(struct xkb_keymap *, unsigned int) */ },
+	/* 102 */ { EMU_HL_FUNCTION, 0, 25, 83, 5, { 0, 0, 0 }, { 0, 0, 0 }, 3777 /* int (struct xkb_keymap *, unsigned int, unsigned int, unsigned int, const unsigned int **) */ },
+	/* 103 */ { EMU_HL_POINTER, 0, 36, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 3868 /* const unsigned int ** */ },
+	/* 104 */ { EMU_HL_FUNCTION, 0, 25, 88, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3890 /* int (struct xkb_keymap *, unsigned int) */ },
+	/* 105 */ { EMU_HL_FUNCTION, 0, 17, 90, 1, { 0, 0, 0 }, { 0, 0, 0 }, 3930 /* unsigned int (struct xkb_keymap *) */ },
+	/* 106 */ { EMU_HL_FUNCTION, 0, 17, 91, 2, { 0, 0, 0 }, { 0, 0, 0 }, 3965 /* unsigned int (struct xkb_keymap *, unsigned int) */ },
+	/* 107 */ { EMU_HL_FUNCTION, 0, 90, 93, 5, { 0, 0, 0 }, { 0, 0, 0 }, 4014 /* struct xkb_keymap *(struct xkb_context *, const char *, unsigned long, enum xkb_keymap_format, enum xkb_keymap_compile_flags) */ },
+	/* 108 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 4140 /* enum xkb_keymap_compile_flags */ },
+	/* 109 */ { EMU_HL_FUNCTION, 0, 90, 98, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4170 /* struct xkb_keymap *(struct xkb_context *, struct _IO_FILE *, enum xkb_keymap_format, enum xkb_keymap_compile_flags) */ },
+	/* 110 */ { EMU_HL_FUNCTION, 0, 90, 102, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4286 /* struct xkb_keymap *(struct xkb_context *, const struct xkb_rule_names *, enum xkb_keymap_compile_flags) */ },
+	/* 111 */ { EMU_HL_FUNCTION, 0, 90, 105, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4390 /* struct xkb_keymap *(struct xkb_context *, const struct xkb_rule_names *, enum xkb_keymap_format, enum xkb_keymap_compile_flags) */ },
+	/* 112 */ { EMU_HL_FUNCTION, 0, 90, 109, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4518 /* struct xkb_keymap *(const struct xkb_rmlvo_builder *, enum xkb_keymap_format, enum xkb_keymap_compile_flags) */ },
+	/* 113 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 4627 /* const struct xkb_rmlvo_builder * */ },
+	/* 114 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 4660 /* const struct xkb_rmlvo_builder */ },
+	/* 115 */ { EMU_HL_FUNCTION, 0, 90, 112, 4, { 0, 0, 0 }, { 0, 0, 0 }, 4691 /* struct xkb_keymap *(struct xkb_context *, const char *, enum xkb_keymap_format, enum xkb_keymap_compile_flags) */ },
+	/* 116 */ { EMU_HL_FUNCTION, 0, 17, 116, 3, { 0, 0, 0 }, { 0, 0, 0 }, 4802 /* unsigned int (struct xkb_keymap *, unsigned int, unsigned int) */ },
+	/* 117 */ { EMU_HL_FUNCTION, 0, 90, 119, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4865 /* struct xkb_keymap *(struct xkb_keymap *) */ },
+	/* 118 */ { EMU_HL_FUNCTION, 0, 31, 120, 1, { 0, 0, 0 }, { 0, 0, 0 }, 4906 /* void (struct xkb_keymap *) */ },
+	/* 119 */ { EMU_HL_FUNCTION, 0, 17, 121, 2, { 0, 0, 0 }, { 0, 0, 0 }, 4933 /* unsigned int (const char *, enum xkb_keysym_flags) */ },
+	/* 120 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 4984 /* enum xkb_keysym_flags */ },
+	/* 121 */ { EMU_HL_FUNCTION, 0, 25, 123, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5006 /* int (unsigned int, char *, unsigned long) */ },
+	/* 122 */ { EMU_HL_FUNCTION, 0, 17, 126, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5048 /* unsigned int (unsigned int) */ },
+	/* 123 */ { EMU_HL_FUNCTION, 0, 1, 127, 5, { 0, 0, 0 }, { 0, 0, 0 }, 5076 /* _Bool (struct xkb_rmlvo_builder *, const char *, const char *, const char *const *, unsigned long) */ },
+	/* 124 */ { EMU_HL_POINTER, 0, 114, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5175 /* struct xkb_rmlvo_builder * */ },
+	/* 125 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 126, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5202 /* const char *const * */ },
+	/* 126 */ { EMU_HL_POINTER, EMU_HL_F_CONST, 7, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5222 /* const char *const */ },
+	/* 127 */ { EMU_HL_FUNCTION, 0, 1, 132, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5240 /* _Bool (struct xkb_rmlvo_builder *, const char *) */ },
+	/* 128 */ { EMU_HL_FUNCTION, 0, 124, 134, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5289 /* struct xkb_rmlvo_builder *(struct xkb_context *, const char *, const char *, enum xkb_rmlvo_builder_flags) */ },
+	/* 129 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5396 /* enum xkb_rmlvo_builder_flags */ },
+	/* 130 */ { EMU_HL_FUNCTION, 0, 124, 138, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5425 /* struct xkb_rmlvo_builder *(struct xkb_rmlvo_builder *) */ },
+	/* 131 */ { EMU_HL_FUNCTION, 0, 31, 139, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5480 /* void (struct xkb_rmlvo_builder *) */ },
+	/* 132 */ { EMU_HL_FUNCTION, 0, 90, 140, 1, { 0, 0, 0 }, { 0, 0, 0 }, 5514 /* struct xkb_keymap *(struct xkb_state *) */ },
+	/* 133 */ { EMU_HL_POINTER, 0, 134, 0, 0, { 4, 8, 4 }, { 4, 8, 4 }, 5554 /* struct xkb_state * */ },
+	/* 134 */ { EMU_HL_OPAQUE, 0, 0, 0, 0, { 0, 0, 0 }, { 0, 0, 0 }, 5573 /* struct xkb_state */ },
+	/* 135 */ { EMU_HL_FUNCTION, 0, 17, 141, 2, { 0, 0, 0 }, { 0, 0, 0 }, 5590 /* unsigned int (struct xkb_state *, unsigned int) */ },
+	/* 136 */ { EMU_HL_FUNCTION, 0, 17, 143, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5638 /* unsigned int (struct xkb_state *, unsigned int, enum xkb_consumed_mode) */ },
+	/* 137 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5710 /* enum xkb_consumed_mode */ },
+	/* 138 */ { EMU_HL_FUNCTION, 0, 17, 146, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5733 /* unsigned int (struct xkb_state *, unsigned int, unsigned int) */ },
+	/* 139 */ { EMU_HL_FUNCTION, 0, 25, 149, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5795 /* int (struct xkb_state *, unsigned int, const unsigned int **) */ },
+	/* 140 */ { EMU_HL_FUNCTION, 0, 25, 152, 4, { 0, 0, 0 }, { 0, 0, 0 }, 5857 /* int (struct xkb_state *, unsigned int, char *, unsigned long) */ },
+	/* 141 */ { EMU_HL_FUNCTION, 0, 25, 156, 3, { 0, 0, 0 }, { 0, 0, 0 }, 5919 /* int (struct xkb_state *, unsigned int, enum xkb_state_component) */ },
+	/* 142 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 5984 /* enum xkb_state_component */ },
+	/* 143 */ { EMU_HL_FUNCTION, 0, 25, 159, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6009 /* int (struct xkb_state *, const char *, enum xkb_state_component) */ },
+	/* 144 */ { EMU_HL_FUNCTION, 0, 25, 162, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6074 /* int (struct xkb_state *, unsigned int) */ },
+	/* 145 */ { EMU_HL_FUNCTION, 0, 25, 164, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6113 /* int (struct xkb_state *, const char *) */ },
+	/* 146 */ { EMU_HL_FUNCTION, 0, 25, 166, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6152 /* int (struct xkb_state *, unsigned int, unsigned int) */ },
+	/* 147 */ { EMU_HL_FUNCTION, 0, 25, 169, 4, { 0, 0, 0 }, { 0, 0, 0 }, 6205 /* int (struct xkb_state *, unsigned int, unsigned int, enum xkb_consumed_mode) */ },
+	/* 148 */ { EMU_HL_FUNCTION, EMU_HL_F_VARIADIC, 25, 173, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6282 /* int (struct xkb_state *, enum xkb_state_component, enum xkb_state_match, ...) */ },
+	/* 149 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6360 /* enum xkb_state_match */ },
+	/* 150 */ { EMU_HL_FUNCTION, 0, 133, 176, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6381 /* struct xkb_state *(struct xkb_keymap *) */ },
+	/* 151 */ { EMU_HL_FUNCTION, 0, 133, 177, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6421 /* struct xkb_state *(struct xkb_state *) */ },
+	/* 152 */ { EMU_HL_FUNCTION, 0, 17, 178, 2, { 0, 0, 0 }, { 0, 0, 0 }, 6460 /* unsigned int (struct xkb_state *, enum xkb_state_component) */ },
+	/* 153 */ { EMU_HL_FUNCTION, 0, 31, 180, 1, { 0, 0, 0 }, { 0, 0, 0 }, 6520 /* void (struct xkb_state *) */ },
+	/* 154 */ { EMU_HL_FUNCTION, 0, 142, 181, 3, { 0, 0, 0 }, { 0, 0, 0 }, 6546 /* enum xkb_state_component (struct xkb_state *, unsigned int, enum xkb_key_direction) */ },
+	/* 155 */ { EMU_HL_UINT, EMU_HL_F_SAME, 0, 0, 0, { 4, 4, 4 }, { 4, 4, 4 }, 6630 /* enum xkb_key_direction */ },
+	/* 156 */ { EMU_HL_FUNCTION, 0, 142, 184, 9, { 0, 0, 0 }, { 0, 0, 0 }, 6653 /* enum xkb_state_component (struct xkb_state *, unsigned int, unsigned int, _Bool, int, unsigned int, unsigned int, _Bool, int) */ },
+	/* 157 */ { EMU_HL_FUNCTION, 0, 142, 193, 7, { 0, 0, 0 }, { 0, 0, 0 }, 6779 /* enum xkb_state_component (struct xkb_state *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) */ },
 };
 
 static const struct emu_hl_field fields[] = {
-	{ 6, 0, 0, 0, { 0, 0, 0 }, 6908 },
-	{ 6, 0, 0, 0, { 32, 64, 32 }, 6914 },
-	{ 6, 0, 0, 0, { 64, 128, 64 }, 6920 },
-	{ 6, 0, 0, 0, { 96, 192, 96 }, 6927 },
-	{ 6, 0, 0, 0, { 128, 256, 128 }, 6935 },
-	{ 11, 0, 0, 0, { 0, 0, 0 }, 6943 },
-	{ 11, 0, 0, 0, { 32, 64, 32 }, 6952 },
-	{ 11, 0, 0, 0, { 64, 128, 64 }, 6966 },
-	{ 11, 0, 0, 0, { 96, 192, 96 }, 6975 },
-	{ 11, 0, 0, 0, { 128, 256, 128 }, 6983 },
-	{ 25, 0, 0, 0, { 0, 0, 0 }, 6989 },
-	{ 11, 0, 0, 0, { 32, 64, 32 }, 6996 },
-	{ 11, 0, 0, 0, { 64, 128, 64 }, 7009 },
-	{ 11, 0, 0, 0, { 96, 192, 96 }, 7022 },
-	{ 11, 0, 0, 0, { 128, 256, 128 }, 7036 },
-	{ 11, 0, 0, 0, { 160, 320, 160 }, 7051 },
-	{ 11, 0, 0, 0, { 192, 384, 192 }, 7065 },
-	{ 11, 0, 0, 0, { 224, 448, 224 }, 7079 },
-	{ 11, 0, 0, 0, { 256, 512, 256 }, 7092 },
-	{ 11, 0, 0, 0, { 288, 576, 288 }, 7104 },
-	{ 11, 0, 0, 0, { 320, 640, 320 }, 7118 },
-	{ 11, 0, 0, 0, { 352, 704, 352 }, 7134 },
-	{ 51, 0, 0, 0, { 384, 768, 384 }, 7147 },
-	{ 49, 0, 0, 0, { 416, 832, 416 }, 7156 },
-	{ 25, 0, 0, 0, { 448, 896, 448 }, 7163 },
-	{ 25, 24, 0, 0, { 480, 928, 480 }, 7171 },
-	{ 53, 0, 0, 0, { 504, 952, 504 }, 7179 },
-	{ 54, 0, 0, 0, { 512, 960, 512 }, 7196 },
-	{ 55, 0, 0, 0, { 544, 1024, 544 }, 7208 },
-	{ 56, 0, 0, 0, { 560, 1040, 560 }, 7220 },
-	{ 53, 0, 0, 0, { 568, 1048, 568 }, 7235 },
-	{ 57, 0, 0, 0, { 576, 1088, 576 }, 7245 },
-	{ 58, 0, 0, 0, { 608, 1152, 608 }, 7251 },
-	{ 59, 0, 0, 0, { 672, 1216, 672 }, 7259 },
-	{ 61, 0, 0, 0, { 704, 1280, 704 }, 7268 },
-	{ 49, 0, 0, 0, { 736, 1344, 736 }, 7279 },
-	{ 57, 0, 0, 0, { 768, 1408, 768 }, 7293 },
-	{ 63, 0, 0, 0, { 800, 1472, 800 }, 7306 },
-	{ 25, 0, 0, 0, { 832, 1536, 832 }, 7317 },
-	{ 64, 0, 0, 0, { 864, 1568, 864 }, 7323 },
-	{ 65, 0, 0, 0, { 928, 1600, 928 }, 7332 },
-	{ 66, 0, 0, 0, { 960, 1664, 960 }, 7347 },
+	{ 6, 0, 0, 0, { 0, 0, 0 }, 6909 /* rules */ },
+	{ 6, 0, 0, 0, { 32, 64, 32 }, 6915 /* model */ },
+	{ 6, 0, 0, 0, { 64, 128, 64 }, 6921 /* layout */ },
+	{ 6, 0, 0, 0, { 96, 192, 96 }, 6928 /* variant */ },
+	{ 6, 0, 0, 0, { 128, 256, 128 }, 6936 /* options */ },
+	{ 11, 0, 0, 0, { 0, 0, 0 }, 6944 /* keycodes */ },
+	{ 11, 0, 0, 0, { 32, 64, 32 }, 6953 /* compatibility */ },
+	{ 11, 0, 0, 0, { 64, 128, 64 }, 6967 /* geometry */ },
+	{ 11, 0, 0, 0, { 96, 192, 96 }, 6976 /* symbols */ },
+	{ 11, 0, 0, 0, { 128, 256, 128 }, 6984 /* types */ },
+	{ 25, 0, 0, 0, { 0, 0, 0 }, 6990 /* _flags */ },
+	{ 11, 0, 0, 0, { 32, 64, 32 }, 6997 /* _IO_read_ptr */ },
+	{ 11, 0, 0, 0, { 64, 128, 64 }, 7010 /* _IO_read_end */ },
+	{ 11, 0, 0, 0, { 96, 192, 96 }, 7023 /* _IO_read_base */ },
+	{ 11, 0, 0, 0, { 128, 256, 128 }, 7037 /* _IO_write_base */ },
+	{ 11, 0, 0, 0, { 160, 320, 160 }, 7052 /* _IO_write_ptr */ },
+	{ 11, 0, 0, 0, { 192, 384, 192 }, 7066 /* _IO_write_end */ },
+	{ 11, 0, 0, 0, { 224, 448, 224 }, 7080 /* _IO_buf_base */ },
+	{ 11, 0, 0, 0, { 256, 512, 256 }, 7093 /* _IO_buf_end */ },
+	{ 11, 0, 0, 0, { 288, 576, 288 }, 7105 /* _IO_save_base */ },
+	{ 11, 0, 0, 0, { 320, 640, 320 }, 7119 /* _IO_backup_base */ },
+	{ 11, 0, 0, 0, { 352, 704, 352 }, 7135 /* _IO_save_end */ },
+	{ 51, 0, 0, 0, { 384, 768, 384 }, 7148 /* _markers */ },
+	{ 49, 0, 0, 0, { 416, 832, 416 }, 7157 /* _chain */ },
+	{ 25, 0, 0, 0, { 448, 896, 448 }, 7164 /* _fileno */ },
+	{ 25, 24, 0, 0, { 480, 928, 480 }, 7172 /* _flags2 */ },
+	{ 53, 0, 0, 0, { 504, 952, 504 }, 7180 /* _short_backupbuf */ },
+	{ 54, 0, 0, 0, { 512, 960, 512 }, 7197 /* _old_offset */ },
+	{ 55, 0, 0, 0, { 544, 1024, 544 }, 7209 /* _cur_column */ },
+	{ 56, 0, 0, 0, { 560, 1040, 560 }, 7221 /* _vtable_offset */ },
+	{ 53, 0, 0, 0, { 568, 1048, 568 }, 7236 /* _shortbuf */ },
+	{ 57, 0, 0, 0, { 576, 1088, 576 }, 7246 /* _lock */ },
+	{ 58, 0, 0, 0, { 608, 1152, 608 }, 7252 /* _offset */ },
+	{ 59, 0, 0, 0, { 672, 1216, 672 }, 7260 /* _codecvt */ },
+	{ 61, 0, 0, 0, { 704, 1280, 704 }, 7269 /* _wide_data */ },
+	{ 49, 0, 0, 0, { 736, 1344, 736 }, 7280 /* _freeres_list */ },
+	{ 57, 0, 0, 0, { 768, 1408, 768 }, 7294 /* _freeres_buf */ },
+	{ 63, 0, 0, 0, { 800, 1472, 800 }, 7307 /* _prevchain */ },
+	{ 25, 0, 0, 0, { 832, 1536, 832 }, 7318 /* _mode */ },
+	{ 64, 0, 0, 0, { 864, 1568, 864 }, 7324 /* _unused3 */ },
+	{ 65, 0, 0, 0, { 928, 1600, 928 }, 7333 /* _total_written */ },
+	{ 66, 0, 0, 0, { 960, 1664, 960 }, 7348 /* _unused2 */ },
 };
 
 static const uint16_t params[] = {
@@ -541,114 +543,114 @@ static const struct emu_hl_named named[] = {
 };
 
 static const struct emu_hl_func funcs[] = {
-	{ 7356, 0, 0, 0 },
-	{ 7388, 13, 0, 0 },
-	{ 7411, 18, 0, 0 },
-	{ 7447, 21, 0, 0 },
-	{ 7477, 22, 0, 0 },
-	{ 7506, 24, 0, 0 },
-	{ 7533, 27, 0, 0 },
-	{ 7555, 29, 0, 0 },
-	{ 7577, 30, 0, 0 },
-	{ 7601, 30, 0, 0 },
-	{ 7625, 32, 0, 0 },
-	{ 7656, 35, 0, 0 },
-	{ 7689, 39, 0, 0 },
-	{ 7718, 40, 0, 0 },
-	{ 7750, 43, 0, 0 },
-	{ 7781, 44, 0, 0 },
-	{ 7813, 45, 0, 0 },
-	{ 7847, 48, 0, 0 },
-	{ 7879, 67, 0, 0 },
-	{ 7913, 68, 0, 0 },
-	{ 7935, 69, 0, 0 },
-	{ 7959, 70, 0, 0 },
-	{ 7985, 72, 0, 0 },
-	{ 8015, 73, 0, 0 },
-	{ 8041, 74, 0, 0 },
-	{ 8073, 72, 0, 0 },
-	{ 8113, 75, 0, 0 },
-	{ 8144, 76, 0, 0 },
-	{ 8173, 72, 0, 0 },
-	{ 8213, 77, 0, 0 },
-	{ 8229, 79, 0, 0 },
-	{ 8259, 80, 0, 0 },
-	{ 8275, 81, 0, 0 },
-	{ 8298, 86, 0, 0 },
-	{ 8324, 87, 0, 0 },
-	{ 8354, 88, 0, 0 },
-	{ 8380, 75, 0, 0 },
-	{ 8398, 89, 0, 0 },
-	{ 8423, 93, 0, 0 },
-	{ 8449, 95, 0, 0 },
-	{ 8472, 96, 0, 0 },
-	{ 8496, 99, 0, 0 },
-	{ 8530, 101, 0, 0 },
-	{ 8554, 102, 0, 0 },
-	{ 8587, 104, 0, 0 },
-	{ 8610, 95, 0, 0 },
-	{ 8638, 101, 0, 0 },
-	{ 8665, 95, 0, 0 },
-	{ 8690, 101, 0, 0 },
-	{ 8714, 105, 0, 0 },
-	{ 8737, 105, 0, 0 },
-	{ 8760, 95, 0, 0 },
-	{ 8785, 95, 0, 0 },
-	{ 8809, 106, 0, 0 },
-	{ 8834, 101, 0, 0 },
-	{ 8858, 107, 0, 0 },
-	{ 8885, 109, 0, 0 },
-	{ 8910, 110, 0, 0 },
-	{ 8936, 111, 0, 0 },
-	{ 8963, 112, 0, 0 },
-	{ 8989, 115, 0, 0 },
-	{ 9016, 105, 0, 0 },
-	{ 9039, 106, 0, 0 },
-	{ 9070, 105, 0, 0 },
-	{ 9090, 116, 0, 0 },
-	{ 9120, 105, 0, 0 },
-	{ 9140, 117, 0, 0 },
-	{ 9155, 118, 0, 0 },
-	{ 9172, 119, 0, 0 },
-	{ 9193, 121, 0, 0 },
-	{ 9213, 122, 0, 0 },
-	{ 9233, 122, 0, 0 },
-	{ 9253, 122, 0, 0 },
-	{ 9273, 121, 0, 0 },
-	{ 9292, 123, 0, 0 },
-	{ 9324, 127, 0, 0 },
-	{ 9356, 128, 0, 0 },
-	{ 9378, 130, 0, 0 },
-	{ 9400, 131, 0, 0 },
-	{ 9424, 132, 0, 0 },
-	{ 9445, 135, 0, 0 },
-	{ 9477, 136, 0, 0 },
-	{ 9510, 135, 0, 0 },
-	{ 9535, 138, 0, 0 },
-	{ 9559, 135, 0, 0 },
-	{ 9585, 139, 0, 0 },
-	{ 9608, 135, 0, 0 },
-	{ 9632, 140, 0, 0 },
-	{ 9655, 141, 0, 0 },
-	{ 9688, 143, 0, 0 },
-	{ 9720, 144, 0, 0 },
-	{ 9750, 145, 0, 0 },
-	{ 9779, 141, 0, 0 },
-	{ 9809, 146, 0, 0 },
-	{ 9841, 147, 0, 0 },
-	{ 9874, 148, 0, 0 },
-	{ 9907, 138, 0, 0 },
-	{ 9942, 143, 0, 0 },
-	{ 9971, 148, 0, 0 },
-	{ 10002, 150, 0, 0 },
-	{ 10016, 151, 0, 0 },
-	{ 10030, 152, 0, 0 },
-	{ 10057, 152, 0, 0 },
-	{ 10082, 153, 0, 0 },
-	{ 10098, 154, 0, 0 },
-	{ 10119, 156, 0, 0 },
-	{ 10151, 157, 0, 0 },
-	{ 10173, 122, 0, 0 },
+	{ 7357 /* xkb_components_names_from_rules */, 0, 0, 0 },
+	{ 7389 /* xkb_compose_state_feed */, 13, 0, 0 },
+	{ 7412 /* xkb_compose_state_get_compose_table */, 18, 0, 0 },
+	{ 7448 /* xkb_compose_state_get_one_sym */, 21, 0, 0 },
+	{ 7478 /* xkb_compose_state_get_status */, 22, 0, 0 },
+	{ 7507 /* xkb_compose_state_get_utf8 */, 24, 0, 0 },
+	{ 7534 /* xkb_compose_state_new */, 27, 0, 0 },
+	{ 7556 /* xkb_compose_state_ref */, 29, 0, 0 },
+	{ 7578 /* xkb_compose_state_reset */, 30, 0, 0 },
+	{ 7602 /* xkb_compose_state_unref */, 30, 0, 0 },
+	{ 7626 /* xkb_compose_table_entry_keysym */, 32, 0, 0 },
+	{ 7657 /* xkb_compose_table_entry_sequence */, 35, 0, 0 },
+	{ 7690 /* xkb_compose_table_entry_utf8 */, 39, 0, 0 },
+	{ 7719 /* xkb_compose_table_iterator_free */, 40, 0, 0 },
+	{ 7751 /* xkb_compose_table_iterator_new */, 43, 0, 0 },
+	{ 7782 /* xkb_compose_table_iterator_next */, 44, 0, 0 },
+	{ 7814 /* xkb_compose_table_new_from_buffer */, 45, 0, 0 },
+	{ 7848 /* xkb_compose_table_new_from_file */, 48, 0, 0 },
+	{ 7880 /* xkb_compose_table_new_from_locale */, 67, 0, 0 },
+	{ 7914 /* xkb_compose_table_ref */, 68, 0, 0 },
+	{ 7936 /* xkb_compose_table_unref */, 69, 0, 0 },
+	{ 7960 /* xkb_context_get_log_level */, 70, 0, 0 },
+	{ 7986 /* xkb_context_get_log_verbosity */, 72, 0, 0 },
+	{ 8016 /* xkb_context_get_user_data */, 73, 0, 0 },
+	{ 8042 /* xkb_context_include_path_append */, 74, 0, 0 },
+	{ 8074 /* xkb_context_include_path_append_default */, 72, 0, 0 },
+	{ 8114 /* xkb_context_include_path_clear */, 75, 0, 0 },
+	{ 8145 /* xkb_context_include_path_get */, 76, 0, 0 },
+	{ 8174 /* xkb_context_include_path_reset_defaults */, 72, 0, 0 },
+	{ 8214 /* xkb_context_new */, 77, 0, 0 },
+	{ 8230 /* xkb_context_num_include_paths */, 79, 0, 0 },
+	{ 8260 /* xkb_context_ref */, 80, 0, 0 },
+	{ 8276 /* xkb_context_set_log_fn */, 81, 0, 0 },
+	{ 8299 /* xkb_context_set_log_level */, 86, 0, 0 },
+	{ 8325 /* xkb_context_set_log_verbosity */, 87, 0, 0 },
+	{ 8355 /* xkb_context_set_user_data */, 88, 0, 0 },
+	{ 8381 /* xkb_context_unref */, 75, 0, 0 },
+	{ 8399 /* xkb_keymap_get_as_string */, 89, 0, 0 },
+	{ 8424 /* xkb_keymap_get_as_string2 */, 93, 0, 0 },
+	{ 8450 /* xkb_keymap_key_by_name */, 95, 0, 0 },
+	{ 8473 /* xkb_keymap_key_for_each */, 96, 0, 0 },
+	{ 8497 /* xkb_keymap_key_get_mods_for_level */, 99, 0, 0 },
+	{ 8531 /* xkb_keymap_key_get_name */, 101, 0, 0 },
+	{ 8555 /* xkb_keymap_key_get_syms_by_level */, 102, 0, 0 },
+	{ 8588 /* xkb_keymap_key_repeats */, 104, 0, 0 },
+	{ 8611 /* xkb_keymap_layout_get_index */, 95, 0, 0 },
+	{ 8639 /* xkb_keymap_layout_get_name */, 101, 0, 0 },
+	{ 8666 /* xkb_keymap_led_get_index */, 95, 0, 0 },
+	{ 8691 /* xkb_keymap_led_get_name */, 101, 0, 0 },
+	{ 8715 /* xkb_keymap_max_keycode */, 105, 0, 0 },
+	{ 8738 /* xkb_keymap_min_keycode */, 105, 0, 0 },
+	{ 8761 /* xkb_keymap_mod_get_index */, 95, 0, 0 },
+	{ 8786 /* xkb_keymap_mod_get_mask */, 95, 0, 0 },
+	{ 8810 /* xkb_keymap_mod_get_mask2 */, 106, 0, 0 },
+	{ 8835 /* xkb_keymap_mod_get_name */, 101, 0, 0 },
+	{ 8859 /* xkb_keymap_new_from_buffer */, 107, 0, 0 },
+	{ 8886 /* xkb_keymap_new_from_file */, 109, 0, 0 },
+	{ 8911 /* xkb_keymap_new_from_names */, 110, 0, 0 },
+	{ 8937 /* xkb_keymap_new_from_names2 */, 111, 0, 0 },
+	{ 8964 /* xkb_keymap_new_from_rmlvo */, 112, 0, 0 },
+	{ 8990 /* xkb_keymap_new_from_string */, 115, 0, 0 },
+	{ 9017 /* xkb_keymap_num_layouts */, 105, 0, 0 },
+	{ 9040 /* xkb_keymap_num_layouts_for_key */, 106, 0, 0 },
+	{ 9071 /* xkb_keymap_num_leds */, 105, 0, 0 },
+	{ 9091 /* xkb_keymap_num_levels_for_key */, 116, 0, 0 },
+	{ 9121 /* xkb_keymap_num_mods */, 105, 0, 0 },
+	{ 9141 /* xkb_keymap_ref */, 117, 0, 0 },
+	{ 9156 /* xkb_keymap_unref */, 118, 0, 0 },
+	{ 9173 /* xkb_keysym_from_name */, 119, 0, 0 },
+	{ 9194 /* xkb_keysym_get_name */, 121, 0, 0 },
+	{ 9214 /* xkb_keysym_to_lower */, 122, 0, 0 },
+	{ 9234 /* xkb_keysym_to_upper */, 122, 0, 0 },
+	{ 9254 /* xkb_keysym_to_utf32 */, 122, 0, 0 },
+	{ 9274 /* xkb_keysym_to_utf8 */, 121, 0, 0 },
+	{ 9293 /* xkb_rmlvo_builder_append_layout */, 123, 0, 0 },
+	{ 9325 /* xkb_rmlvo_builder_append_option */, 127, 0, 0 },
+	{ 9357 /* xkb_rmlvo_builder_new */, 128, 0, 0 },
+	{ 9379 /* xkb_rmlvo_builder_ref */, 130, 0, 0 },
+	{ 9401 /* xkb_rmlvo_builder_unref */, 131, 0, 0 },
+	{ 9425 /* xkb_state_get_keymap */, 132, 0, 0 },
+	{ 9446 /* xkb_state_key_get_consumed_mods */, 135, 0, 0 },
+	{ 9478 /* xkb_state_key_get_consumed_mods2 */, 136, 0, 0 },
+	{ 9511 /* xkb_state_key_get_layout */, 135, 0, 0 },
+	{ 9536 /* xkb_state_key_get_level */, 138, 0, 0 },
+	{ 9560 /* xkb_state_key_get_one_sym */, 135, 0, 0 },
+	{ 9586 /* xkb_state_key_get_syms */, 139, 0, 0 },
+	{ 9609 /* xkb_state_key_get_utf32 */, 135, 0, 0 },
+	{ 9633 /* xkb_state_key_get_utf8 */, 140, 0, 0 },
+	{ 9656 /* xkb_state_layout_index_is_active */, 141, 0, 0 },
+	{ 9689 /* xkb_state_layout_name_is_active */, 143, 0, 0 },
+	{ 9721 /* xkb_state_led_index_is_active */, 144, 0, 0 },
+	{ 9751 /* xkb_state_led_name_is_active */, 145, 0, 0 },
+	{ 9780 /* xkb_state_mod_index_is_active */, 141, 0, 0 },
+	{ 9810 /* xkb_state_mod_index_is_consumed */, 146, 0, 0 },
+	{ 9842 /* xkb_state_mod_index_is_consumed2 */, 147, 0, 0 },
+	{ 9875 /* xkb_state_mod_indices_are_active */, 148, 0, 0 },
+	{ 9908 /* xkb_state_mod_mask_remove_consumed */, 138, 0, 0 },
+	{ 9943 /* xkb_state_mod_name_is_active */, 143, 0, 0 },
+	{ 9972 /* xkb_state_mod_names_are_active */, 148, 0, 0 },
+	{ 10003 /* xkb_state_new */, 150, 0, 0 },
+	{ 10017 /* xkb_state_ref */, 151, 0, 0 },
+	{ 10031 /* xkb_state_serialize_layout */, 152, 0, 0 },
+	{ 10058 /* xkb_state_serialize_mods */, 152, 0, 0 },
+	{ 10083 /* xkb_state_unref */, 153, 0, 0 },
+	{ 10099 /* xkb_state_update_key */, 154, 0, 0 },
+	{ 10120 /* xkb_state_update_latched_locked */, 156, 0, 0 },
+	{ 10152 /* xkb_state_update_mask */, 157, 0, 0 },
+	{ 10174 /* xkb_utf32_to_keysym */, 122, 0, 0 },
 };
 
 static const struct emu_hl_type_layout arm64_types[] = {
@@ -696,8 +698,7 @@ static const struct emu_hl_layout darwin_arm64 = {
 };
 
 const struct emu_hl_library emu_hl_lib_xkbcommon = {
-	"xkbcommon", "libxkbcommon.so.0",
-	strings,
+	"xkbcommon", "libxkbcommon.so.0", strings,
 	types, sizeof(types) / sizeof(types[0]),
 	fields, params, anns,
 	funcs, sizeof(funcs) / sizeof(funcs[0]),

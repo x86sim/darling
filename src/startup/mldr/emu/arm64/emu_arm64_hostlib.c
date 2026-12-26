@@ -323,7 +323,7 @@ static enum hostlib_op ffmpeg_op(const struct emu_hl_library* lib, const struct 
 {
 	if (strcmp(lib->name, "ffmpeg") != 0)
 		return HOSTLIB_MEM_NONE;
-	const char* name = emu_hl_str(lib, fn->name);
+	const char* name = emu_hl_name(lib, fn->name);
 	if (!strcmp(name, "av_malloc") || !strcmp(name, "av_mallocz"))
 		return HOSTLIB_MEM_ALLOC;
 	if (!strcmp(name, "av_malloc_array") || !strcmp(name, "av_calloc"))
