@@ -663,6 +663,20 @@ def dlog_checks(res):
         check("DLOG %d: rect, dBoxProc, visible, no close box, refCon 0, DITL ID %d, empty title" % (rid, rid), d == want, d.hex())
 
 
+def ditl_checks(res):
+    # 'DITL' format: IM Macintosh Toolbox Essentials, Dialog Manager, "Dialog Resources": the number of items minus 1, then per
+    # item 4 bytes, the rectangle, the type, the length of the data and the data padded to an even length. The item numbers and
+    # kinds are those of IM volume I, "The Standard File Package" (button 4, static text 8, edit text 16, user item 0; 128 disables).
+    for rid, kinds in ((-3999, [4, 4, 8, 0, 132, 4, 16, 0, 0]), (-4000, [4, 128, 4, 0, 132, 4, 0, 0])):
+        d = res[("DITL", rid)][2]
+        at, got = 2, []
+        for _ in range(struct.unpack(">h", d[:2])[0] + 1):
+            got.append(d[at + 12])
+            at += 14 + d[at + 13] + (d[at + 13] & 1)
+        check("DITL %d: the kinds of the items" % rid, got == kinds, got)
+        check("DITL %d: nothing after the last item" % rid, at == len(d), (at, len(d)))
+
+
 def font_checks(res):
     # 'FOND' (IM Text, "The Font Family ('FOND') Resource": a 52-byte family record, then the association table: the number of
     # entries minus 1 and entries of size, style, resource ID) and 'NFNT' (IM Text, "The Bitmapped Font ('NFNT') Resource": 13
@@ -761,11 +775,11 @@ def pack_checks(res):
 
 
 def mdef_checks(res):
-    # 'MDEF' 0: the stub of Windows.r (MDEF-1 in PROVENANCE.md): move.l (sp)+,a0; lea 18(sp),sp; jmp (a0). The 18 bytes are the parameters of a
-    # menu definition procedure (Inside Macintosh volume I, Menu Manager, "Writing Your Own Menu Definition Procedure"): 2 + 4 + 4 + 4 + 4.
+    # 'MDEF' 0: the stub of Windows.r (MDEF-1 in PROVENANCE.md): move.w #$7FFD,-(sp); _Pack0; move.l (sp)+,a0; lea 18(sp),sp; jmp (a0). The 18
+    # bytes are the parameters of a menu definition procedure.
     n, _, d = res[("MDEF", 0)]
     check("MDEF 0: name", n == "standard menu definition", n)
-    check("MDEF 0: the stub", d == bytes.fromhex("205F4FEF00124ED0"), d.hex())
+    check("MDEF 0: the stub", d == bytes.fromhex("3F3C7FFDA9E7205F4FEF00124ED0"), d.hex())
 
 
 def wdef_checks(res):
@@ -787,6 +801,7 @@ EXPECTED = {
     "itl2": ([0], itl2_checks),
     "itl4": ([0], itl4_checks),
     "DLOG": ([-4000, -3999], dlog_checks),
+    "DITL": ([-4000, -3999], ditl_checks),
     "CDEF": ([0], cdef_checks),
     "LDEF": ([0], ldef_checks),
     "MDEF": ([0], mdef_checks),
