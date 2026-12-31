@@ -58,6 +58,8 @@ CLASSIC_LATE_VOID(HLock, (void *h), (h))
 CLASSIC_LATE_VOID(HNoPurge, (void *h), (h))
 CLASSIC_LATE_VOID(_HISetClassicWindowDefinitions, (void *resolver), (resolver))
 CLASSIC_LATE_VOID(_HISetWindowListObserver, (void *observer), (observer))
+CLASSIC_LATE_VOID(_HISetProgramWindowAddresses, (void *for_program, void *from_program), (for_program, from_program))
+CLASSIC_LATE_VOID(_HIWindowProgramAddressChanged, (void *window), (window))
 CLASSIC_LATE_VOID(_HIWindowGetWMgrPort, (void *port_out), (port_out))
 CLASSIC_LATE(void *, GetGrayRgn, (void), ())
 CLASSIC_LATE(void *, NewRgn, (void), ())
@@ -67,7 +69,7 @@ CLASSIC_LATE_VOID(SetPortClipRegion, (void *port, void *rgn), (port, rgn))
 /* QuickDraw (QDPorts.c): SetPortBits for a window port; the Rect is top, left, bottom, right */
 CLASSIC_LATE(uint8_t, _QDPortSetBitMap, (void *port, char *baseAddr, int16_t rowBytes, const int16_t *bounds), (port, baseAddr, rowBytes, bounds))
 /* HIToolbox (MacWindows.c): the program stored a window definition function of its own in windowDefProc */
-CLASSIC_LATE_VOID(_HIWindowSetProgramDefinition, (void *window, uint8_t own), (window, own))
+CLASSIC_LATE_VOID(_HIWindowSetProgramDefinition, (void *window, uint8_t own, void *proc, int16_t variation), (window, own, proc, variation))
 
 /* The classic screen (HIToolbox ClassicScreen.c) and the window ports' buffers (QDDrawing.c) */
 CLASSIC_LATE(uint8_t, _HIClassicScreenOn, (void), ())
@@ -172,9 +174,19 @@ static bool set_port_bits(void *window, uint32_t base, uint16_t row_bytes, const
 		&& _QDPortSetBitMap(window, (char *)(uintptr_t)base, (int16_t)row_bytes, bounds);
 }
 
-static void set_own_definition(void *window, bool own)
+static void *stored_definition(uint32_t handle);
+
+/* field: windowDefProc, the handle of the definition function; with 24-bit addressing the variation code is in its high byte (Inside
+   Macintosh volume I, "The Window Record") */
+static void set_own_definition(void *window, bool own, uint32_t field)
 {
-	_HIWindowSetProgramDefinition(window, own ? 1 : 0);
+	int16_t variation = -1;
+
+	if (wdef_env && wdef_env->addr_mask) {
+		variation = (int16_t)((field >> 24) & 15);
+		field &= wdef_env->addr_mask;
+	}
+	_HIWindowSetProgramDefinition(window, own ? 1 : 0, own ? stored_definition(field) : NULL, variation);
 }
 
 /* The storage is the window record (Inside Macintosh: Macintosh Toolbox Essentials, "NewWindow"), and the Window Manager makes a window's
@@ -258,6 +270,16 @@ static void give_clip_region(void *window)
 	DisposeRgn(wide);
 }
 
+/* The records of controls, texts and lists that the program reads name the window by its storage (HIToolboxPrivate.h) */
+static void name_as_program(const void *storage, void *window)
+{
+	if (!storage || !window)
+		return;
+	_HISetProgramWindowAddresses((void *)classic_alias_storage, (void *)classic_alias_pointer);
+	_HIWindowProgramAddressChanged(window);
+	classic_alias_sync();
+}
+
 static void *register_window(void *storage, void *window)
 {
 	void *app;
@@ -266,6 +288,7 @@ static void *register_window(void *storage, void *window)
 
 	classic_alias_set_ops(&ops);
 	app = classic_alias_add(storage, window);
+	name_as_program(storage, window);
 
 	if (window && !app) {
 		fprintf(stderr, "classic: no memory for the table of windows in the application's storage; the window is not made\n");
@@ -273,6 +296,33 @@ static void *register_window(void *storage, void *window)
 	}
 	publish_window_list();
 	return app;
+}
+
+/* The zone that is the program's heap: with 24-bit addressing, and of a 32-bit program that has one */
+static struct classic_mem *zone_heap(void)
+{
+	struct classic_mem *m = classic_mem_peek();
+
+	return m != NULL && m->zone != NULL ? m : NULL;
+}
+
+void (*classic_window_release_storage)(void *storage);
+
+/* DisposeWindow and DisposeDialog release the record as well (Inside Macintosh: Macintosh Toolbox Essentials, "DisposeWindow" and
+   "DisposeDialog"; CloseWindow and CloseDialog are the calls that leave it to the program). So a storage that is a nonrelocatable block of the
+   program's heap is disposed of; a variable, or a place inside a larger block, stays as it is. GUESS: WS2 */
+static void release_storage(void *storage)
+{
+	struct classic_mem *m = zone_heap();
+
+	if (!storage)
+		return;
+	if (m) {
+		if (classic_zone_ptr_size(m->zone, cg_guest(m->env, storage)) >= 0)
+			classic_DisposePtr(storage);
+	} else if (classic_window_release_storage) {
+		classic_window_release_storage(storage);
+	}
 }
 
 static void forget(void *window)
@@ -299,15 +349,8 @@ static void *making(void *storage)
    never calls through the field. */
 enum { RECORD_DEF_PROC = 126, WIND_TYPE = 0x57494E44, WIND_PROC_ID = 8 };
 
-/* The handle that GetResource gives the program: with a zone (24-bit addressing, or a 32-bit program that has one) it is a handle of the
-   zone that holds a copy (classic_reshandle.h), else Darling's own */
-static struct classic_mem *zone_heap(void)
-{
-	struct classic_mem *m = classic_mem_peek();
-
-	return m != NULL && m->zone != NULL ? m : NULL;
-}
-
+/* The handle that GetResource gives the program: with a zone it is a handle of the zone that holds a copy (classic_reshandle.h), else
+   Darling's own */
 static void *resource_handle(uint32_t type, int16_t id)
 {
 	return zone_heap() != NULL ? classic24_GetResource((int32_t)type, id) : GetResource(type, id);
@@ -368,24 +411,34 @@ static void unwatch_definition(void *window)
 	pthread_mutex_unlock(&definition_lock);
 }
 
-/* before a call: a definition of the application's own is not a document window of the system (MacWindows.c, classicOwnDefinition) */
+/* before a call: a definition of the application's own that was stored since the last one */
 static void check_definitions(void)
 {
 	unsigned i;
 
 	if (!definition_count)
 		return;
-	pthread_mutex_lock(&definition_lock);
-	for (i = 0; i < definition_count; i++) {
-		struct definition *d = &definitions[i];
-		uint32_t now = classic_get32((uint8_t *)d->window + RECORD_DEF_PROC);
+	for (;;) {
+		void *window = NULL;
+		uint32_t field = 0, made = 0;
 
-		if (now != d->seen) {
-			d->seen = now;
-			_HIWindowSetProgramDefinition(d->window, now != d->made);
+		/* one at a time, with the lock released: the definition that is called makes traps of its own */
+		pthread_mutex_lock(&definition_lock);
+		for (i = 0; i < definition_count && window == NULL; i++) {
+			struct definition *d = &definitions[i];
+			uint32_t now = classic_get32((uint8_t *)d->window + RECORD_DEF_PROC);
+
+			if (now != d->seen) {
+				d->seen = field = now;
+				made = d->made;
+				window = d->window;
+			}
 		}
+		pthread_mutex_unlock(&definition_lock);
+		if (window == NULL)
+			return;
+		set_own_definition(window, field != made, field);
 	}
-	pthread_mutex_unlock(&definition_lock);
 }
 
 /* the window definition ID of a window made from a 'WIND' resource */
@@ -465,6 +518,7 @@ static void *made_dialog(void *storage, void *dialog)
 	give_clip_region(dialog);
 	classic_alias_set_ops(&ops);
 	app = classic_alias_add_dialog(storage, dialog);
+	name_as_program(storage, dialog);
 	if (dialog && !app) {
 		fprintf(stderr, "classic: no memory for the table of windows in the application's storage; the dialog is not made\n");
 		DisposeDialog(dialog);
@@ -500,8 +554,11 @@ void *classic_GetNewDialog(int16_t id, void *storage, void *behind)
 
 void classic_DisposeDialog(void *dialog)
 {
+	void *storage = classic_alias_storage(dialog);
+
 	DisposeDialog(dialog);
 	forget(dialog);
+	release_storage(storage);
 }
 
 /* The item list and dStorage stay the program's (GUESS CD1) */
@@ -545,7 +602,10 @@ void classic_CloseWindow(void *window)
 
 void classic_DisposeWindow(void *window)
 {
+	void *storage = classic_alias_storage(window);
+
 	dispose_and_forget(window);
+	release_storage(storage);
 }
 
 /* an event record: what (2 bytes), message (4 bytes), ...; an update or activate event's message is the window */
@@ -1059,16 +1119,33 @@ enum { WDEF_POOL = 8, WDEF_PROC_INFO = 0x3BB0 };
    "Procedure Information": Pascal stack, a 4-byte result, then 2-, 4-, 2- and 4-byte parameters) */
 
 static uint32_t wdef_code[WDEF_POOL];  /* the 68k address of each pool entry's definition function, 0 for unused */
+/* or the handle of a definition that the program stored in windowDefProc, whose block may move between calls */
+static uint32_t wdef_handle[WDEF_POOL];
+
+/* the 68k address of the code that the handle holds, 0 for none */
+static uint32_t handle_code(uint32_t handle)
+{
+	uint32_t code = 0;
+
+	if (handle == 0 || !wdef_env || !wdef_env->read_guest || !wdef_env->read_guest((void *)wdef_env, handle, 4, &code))
+		return 0;
+	if (wdef_env->addr_mask)
+		code &= wdef_env->addr_mask;
+	return code;
+}
 
 static int32_t wdef_call(unsigned n, int16_t var_code, void *window, int16_t message, int32_t param)
 {
-	uint32_t args[4], result = 0, port_was = 0;
+	uint32_t args[4], result = 0, port_was = 0, code;
 	const char *why;
 	void *storage;
 	struct classic_grafport *gp;
 	uint8_t *slot;
 
 	if (!wdef_env || !wdef_env->call68k)
+		return 0;
+	code = wdef_handle[n] ? handle_code(wdef_handle[n]) : wdef_code[n];
+	if (code == 0)
 		return 0;
 	args[0] = (uint32_t)(uint16_t)var_code;
 	/* the application knows its window by its storage */
@@ -1087,11 +1164,11 @@ static int32_t wdef_call(unsigned n, int16_t var_code, void *window, int16_t mes
 		port_was = classic_get32(slot);
 		classic_grafport_update_slot(gp);
 	}
-	why = wdef_env->call68k(wdef_env->call_ctx, wdef_code[n], WDEF_PROC_INFO, args, NULL, 0, &result);
+	why = wdef_env->call68k(wdef_env->call_ctx, code, WDEF_PROC_INFO, args, NULL, 0, &result);
 	if (slot)
 		classic_put32(slot, port_was);
 	if (why)
-		fprintf(stderr, "classic: the window definition function at 0x%08x did not run: %s\n", (unsigned)wdef_code[n], why);
+		fprintf(stderr, "classic: the window definition function at 0x%08x did not run: %s\n", (unsigned)code, why);
 	return (int32_t)result;
 }
 
@@ -1103,6 +1180,24 @@ static int32_t wdef_call(unsigned n, int16_t var_code, void *window, int16_t mes
 WDEF_THUNK(0) WDEF_THUNK(1) WDEF_THUNK(2) WDEF_THUNK(3) WDEF_THUNK(4) WDEF_THUNK(5) WDEF_THUNK(6) WDEF_THUNK(7)
 static void *const wdef_thunks[WDEF_POOL] = { (void *)wdef_thunk_0, (void *)wdef_thunk_1, (void *)wdef_thunk_2, (void *)wdef_thunk_3,
 	(void *)wdef_thunk_4, (void *)wdef_thunk_5, (void *)wdef_thunk_6, (void *)wdef_thunk_7 };
+
+/* a native function that calls the definition function whose handle this is, NULL when there is none */
+static void *stored_definition(uint32_t handle)
+{
+	unsigned i;
+
+	if (handle_code(handle) == 0)
+		return NULL;
+	for (i = 0; i < WDEF_POOL; i++)
+		if (wdef_handle[i] == handle)
+			return wdef_thunks[i];
+	for (i = 0; i < WDEF_POOL; i++)
+		if (wdef_code[i] == 0 && wdef_handle[i] == 0) {
+			wdef_handle[i] = handle;
+			return wdef_thunks[i];
+		}
+	return NULL;
+}
 
 /* kDocumentWindowClass of Carbon's MacWindows.h */
 enum { DOCUMENT_WINDOW_CLASS = 6 };
@@ -1144,7 +1239,7 @@ static uint8_t wdef_resolve(int16_t proc_id, void **proc, uint32_t *cls, uint32_
 	for (i = 0; i < WDEF_POOL && wdef_code[i] != code; i++)
 		;
 	if (i == WDEF_POOL)
-		for (i = 0; i < WDEF_POOL && wdef_code[i] != 0; i++)
+		for (i = 0; i < WDEF_POOL && (wdef_code[i] != 0 || wdef_handle[i] != 0); i++)
 			;
 	if (i == WDEF_POOL)  /* more different definition functions than the pool has thunks */
 		return 0;

@@ -113,8 +113,8 @@ struct TabEntry
 struct OpaqueControlRef
 {
 	// A ControlHandle is a pointer to a pointer to the ControlRecord (Macintosh Toolbox Essentials, Control Manager, "Control
-	// Records"): this field makes a control a handle. Every control of a classic 68k program has a
-	// record, which the program and a definition function read and write; it is NULL in other programs.
+	// Records"): this field makes a control a handle. Every control of a program of the classic environment
+	// has a record, which the program and a definition function read and write; it is NULL in other programs.
 	union {
 		void* master;
 #if !__LP64__
@@ -275,18 +275,37 @@ struct OpaqueControlRef
 #ifndef __LP64__
 // Set in a classic 68k program (_HISetClassicControlDefinitions)
 static HIClassicControlDefLoader g_classicControlLoader;
-#endif
 
-#ifndef __LP64__
+static bool keepsRecords(void)
+{
+	return g_classicControlLoader || _HIDialogsClassicProgram();
+}
+
 static void syncRecord(ControlRef c);
+static void controlFromRecord(ControlRef c);
 static bool attachRecord(ControlRef c);
 #else
 static void syncRecord(ControlRef c) {}
+static void controlFromRecord(ControlRef c) {}
+static void syncList(WindowRef window) {}
+static void syncWithin(ControlRef c) {}
 #endif
 
+// Each routine that is given a control asks this first: what the program wrote into the control's record counts from here on
 static bool isControl(ControlRef c)
 {
-	return c && c->magic == kControlMagic;
+	if (!c || c->magic != kControlMagic)
+		return false;
+	controlFromRecord(c);
+	return true;
+}
+
+// The same for the controls that a routine finds in the window
+static void takeRecords(ControlRef c)
+{
+	controlFromRecord(c);
+	for (ControlRef child = c->firstChild; child; child = child->next)
+		takeRecords(child);
 }
 
 bool _HIIsControl(ControlRef control)
@@ -346,9 +365,9 @@ static bool initControl(ControlRef c, int cls, CGRect frame)
 {
 	c->magic = kControlMagic;
 #ifndef __LP64__
-	// A classic program reads its controls through their ControlHandles (Macintosh Toolbox Essentials, Control Manager,
-	// "Control Records")
-	if (!c->hiObject && g_classicControlLoader && !attachRecord(c))
+	// A classic program (of 68k code or of InterfaceLib) reads its controls through their ControlHandles (Macintosh Toolbox
+	// Essentials, Control Manager, "Control Records")
+	if (!c->hiObject && keepsRecords() && !attachRecord(c))
 		return false;
 #endif
 	c->cls = cls;
@@ -474,6 +493,48 @@ static OSStatus updateViewDamageRect(ControlRef view, CGRect rect, bool add)
 }
 #endif
 
+#ifndef __LP64__
+// The look of the controls that the classic launcher asked for (_HIClassicSetControlLook)
+static SInt32 g_classicControlLook = kHIClassicControlLookAutomatic;
+
+void _HIClassicSetControlLook(SInt32 look)
+{
+	g_classicControlLook = look;
+}
+#endif
+
+// How far outside its bounds a control draws: the default push button of the classic look has a bold outline around it, which in a
+// classic program the Dialog Manager (or the program) draws itself
+static const CGFloat kDefaultOutlineOutset = 4;
+
+static CGFloat outlineOutset(ControlRef c)
+{
+#ifndef __LP64__
+	if (g_classicControlLook == kHIClassicControlLookClassic && c->cls == kClassPushButton && c->window && !_HIDialogsClassicProgram())
+	{
+		ControlRef root = _HIWindowGetRootControl(c->window);
+
+		if (root && root->defaultButton == c)
+			return kDefaultOutlineOutset;
+	}
+#endif
+	return 0;
+}
+
+// The pop-up button of the theme is 22 points high whatever the control's height: the frame's top and bottom edges are outside a lower
+// control (a pop-up of 20 points is the usual one), which the view's clip must not cut off
+static const CGFloat kThemePopupHeight = 22;
+
+static CGRect drawnFrame(ControlRef c)
+{
+	CGRect frame = windowFrame(c);
+	CGFloat outset = outlineOutset(c);
+
+	if (c->cls == kClassPopupButton && frame.size.height < kThemePopupHeight)
+		return CGRectInset(frame, 0, -ceil((kThemePopupHeight - frame.size.height) / 2));
+	return CGRectInset(frame, -outset, -outset);
+}
+
 static void invalidateControl(ControlRef c)
 {
 	syncRecord(c);
@@ -485,7 +546,7 @@ static void invalidateControl(ControlRef c)
 		CGRect bounds = { c->boundsOrigin, c->frame.size };
 		updateViewDamageRect(c, bounds, true);
 #endif
-		_HIWindowInvalidateRect(c->window, windowFrame(c));
+		_HIWindowInvalidateRect(c->window, drawnFrame(c));
 	}
 }
 
@@ -629,6 +690,72 @@ void SectRgn(RgnHandle a, RgnHandle b, RgnHandle dest);
 void GetClip(RgnHandle region);
 void SetClip(RgnHandle region);
 
+// The list of the window's controls starts with the newest, and nextControl is the one made before (Macintosh Toolbox Essentials, Control
+// Manager, "The Control Record"). A control that is embedded in another one is in the list as any other is: the list is the
+// tree of the views from the front to the back, each view after what is in it, without the root that the window has for all of them
+// and without the controls that only hold the text of a dialog's item (they do not draw). GUESS: CR1
+static ControlRef lastWithin(ControlRef c)
+{
+	while (c->lastChild)
+		c = c->lastChild;
+	return c;
+}
+
+static ControlRef nextInList(ControlRef c)
+{
+	do
+		c = c->prev ? lastWithin(c->prev) : c->parent && c->parent->parent ? c->parent : NULL;
+	while (c && !c->drawingEnabled);
+	return c;
+}
+
+static ControlRef firstInList(ControlRef root)
+{
+	ControlRef c = root->lastChild ? lastWithin(root) : NULL;
+
+	return c && !c->drawingEnabled ? nextInList(c) : c;
+}
+
+// Brings the list of the window's controls in their records up to date, after a control came or went
+static void syncListWithin(ControlRef c)
+{
+	struct ControlRecordClassic* r = c->master;
+
+	if (r && c->masterShadow)
+		r->nextControl = c->masterShadow->nextControl = nextInList(c);
+	for (ControlRef child = c->firstChild; child; child = child->next)
+		syncListWithin(child);
+}
+
+static void syncList(WindowRef window)
+{
+	if (!keepsRecords())
+		return;
+
+	ControlRef root = IsValidWindowPtr(window) ? _HIWindowGetRootControl(window) : NULL;
+
+	if (!root)
+		return;
+	syncListWithin(root);
+	_HIWindowSetControlList(window, firstInList(root));
+}
+
+// The window got the address that the program knows it by after it was made with controls in it (a dialog's)
+static void syncWithin(ControlRef c)
+{
+	syncRecord(c);
+	for (ControlRef child = c->firstChild; child; child = child->next)
+		syncWithin(child);
+}
+
+void _HIControlsProgramAddressChanged(WindowRef window)
+{
+	ControlRef root = _HIWindowGetRootControl(window);
+
+	if (root)
+		syncWithin(root);
+}
+
 // What the definition function reads: the record as the Control Manager keeps it
 static void recordFromControl(ControlRef c)
 {
@@ -636,8 +763,8 @@ static void recordFromControl(ControlRef c)
 
 	if (!r)
 		return;
-	r->nextControl = c->next;
-	r->contrlOwner = c->window;
+	r->nextControl = nextInList(c);
+	r->contrlOwner = _HIAddressForProgram(c->window);
 	rectToQD(windowFrame(c), &r->contrlRect);
 	r->contrlVis = c->visible ? 255 : 0;
 	r->contrlHilite = (UInt8) c->hilite;
@@ -658,14 +785,26 @@ static void recordFromControl(ControlRef c)
 	}
 }
 
-// What the program or a definition function wrote into the record since Darling last filled it: the fields that they may change
+// What the program or a definition function wrote into the record since Darling last filled it: the fields that they may change. They are
+// the state of the control, and nothing is drawn for them: a program that writes contrlVis or contrlRect does it to change the control
+// without the drawing of ShowControl, HideControl, MoveControl and SizeControl. GUESS: CR2
 static void controlFromRecord(ControlRef c)
 {
 	const struct ControlRecordClassic* r = c->master;
-	const struct ControlRecordClassic* was = c->masterShadow;
+	struct ControlRecordClassic* was = c->masterShadow;
 
-	if (!r || !was)
+	if (!r || !was || memcmp(&r->contrlRect, &was->contrlRect, offsetof(struct ControlRecordClassic, contrlTitle) - offsetof(struct ControlRecordClassic, contrlRect)) == 0)
 		return;
+	if (memcmp(&r->contrlRect, &was->contrlRect, sizeof(Rect)) != 0)
+	{
+		CGRect now = windowFrame(c);
+
+		c->frame.origin.x += r->contrlRect.left - now.origin.x;
+		c->frame.origin.y += r->contrlRect.top - now.origin.y;
+		c->frame.size = CGSizeMake(r->contrlRect.right - r->contrlRect.left, r->contrlRect.bottom - r->contrlRect.top);
+	}
+	if (r->contrlVis != was->contrlVis)
+		c->visible = r->contrlVis != 0;
 	if (r->contrlHilite != was->contrlHilite)
 		c->hilite = r->contrlHilite;
 	if (r->contrlValue != was->contrlValue)
@@ -678,6 +817,7 @@ static void controlFromRecord(ControlRef c)
 		c->dataHandle = r->contrlData;
 	if (r->contrlRfCon != was->contrlRfCon)
 		c->refCon = r->contrlRfCon;
+	*was = *r;  // taken: what the Control Manager changes after this is not undone by it
 }
 
 // Takes in what was written into the record, then makes the record say what the control is
@@ -934,6 +1074,7 @@ static void unlinkControl(ControlRef c)
 	else
 		parent->lastChild = c->prev;
 	c->parent = c->prev = c->next = NULL;
+	syncList(c->window);
 }
 
 static void linkControl(ControlRef parent, ControlRef c, ControlRef before /* NULL: in front */)
@@ -949,6 +1090,7 @@ static void linkControl(ControlRef parent, ControlRef c, ControlRef before /* NU
 		before->prev = c;
 	else
 		parent->lastChild = c;
+	syncList(parent->window);
 }
 
 static bool isAncestor(ControlRef ancestor, ControlRef c)
@@ -1357,6 +1499,22 @@ static void invalidateTree(ControlRef c)
 	}
 }
 
+#ifndef __LP64__
+// Erases the area of a control in a window that does not composite, with what it drew outset points around its bounds
+static void eraseControl(WindowRef window, ControlRef control, CGFloat outset)
+{
+	GrafPtr saved = NULL;
+	Rect bounds;
+
+	GetPort(&saved);
+	SetPortWindowPort(window);
+	GetControlBounds(control, &bounds);
+	InsetRect(&bounds, -(short) outset, -(short) outset);
+	EraseRect(&bounds);
+	SetPort(saved);
+}
+#endif
+
 void _HIControlsWindowActivationChanged(WindowRef window)
 {
 	ControlRef root = _HIWindowGetRootControl(window);
@@ -1375,14 +1533,7 @@ void _HIControlsWindowActivationChanged(WindowRef window)
 		if (root->defaultButton && !_HIDialogsClassicProgram() && IsWindowVisible(window) && isControl(root->defaultButton))
 		{
 			// erased first, or the antialiased edge of the other look stays around it
-			GrafPtr saved = NULL;
-			Rect bounds;
-
-			GetPort(&saved);
-			SetPortWindowPort(window);
-			GetControlBounds(root->defaultButton, &bounds);
-			EraseRect(&bounds);
-			SetPort(saved);
+			eraseControl(window, root->defaultButton, outlineOutset(root->defaultButton));
 			Draw1Control(root->defaultButton);
 		}
 #endif
@@ -1499,6 +1650,7 @@ OSStatus HIViewSetFrame(HIViewRef inView, const HIRect* inRect)
 #ifndef __LP64__
 	layoutScrollingText(inView);
 #endif
+	syncWithin(inView);
 	EventRef event = createNotification(inView, kEventControlBoundsChanged);
 	if (event)
 	{
@@ -1666,6 +1818,7 @@ OSStatus HIViewSetVisible(HIViewRef inView, Boolean inVisible)
 	if (!inVisible)
 		invalidateControl(inView);
 	inView->visible = inVisible != 0;
+	syncRecord(inView);
 #ifndef __LP64__
 	if (inVisible && !drawnByApplication(inView))
 #else
@@ -1798,6 +1951,7 @@ OSStatus HIViewSetDrawingEnabled(HIViewRef inView, Boolean inEnabled)
 	if (!isView(inView))
 		return paramErr;
 	inView->drawingEnabled = inEnabled != 0;
+	syncList(inView->window);
 	return noErr;
 }
 
@@ -2810,6 +2964,16 @@ static OSStatus setWindowButton(WindowRef window, ControlRef control, bool cance
 		root->defaultButton = control;
 		if (IsWindowVisible(window))
 		{
+#ifndef __LP64__
+			// the outline of the classic look is outside the button, which draws only itself
+			if (isControl(old) && g_classicControlLook == kHIClassicControlLookClassic && !_HIDialogsClassicProgram())
+			{
+				if (_HIWindowIsCompositing(window))
+					_HIWindowInvalidateRect(window, CGRectInset(windowFrame(old), -kDefaultOutlineOutset, -kDefaultOutlineOutset));
+				else
+					eraseControl(window, old, kDefaultOutlineOutset);
+			}
+#endif
 			if (isControl(old))
 				Draw1Control(old);
 			if (control)
@@ -3042,8 +3206,9 @@ static bool hiliteDisabled(ControlRef c)
 	return c->hilite == kControlDisabledPart;
 }
 
-// Whether the controls of the window are drawn in the theme's monochrome form: its port has a depth at which the
-// theme does not draw in color (IsThemeInColor), the port of one bit of a 68k program of the classic launcher
+// Whether the controls of the window are drawn in the theme's monochrome form, which is the classic look: the classic launcher asked
+// for it, or the window's port has a depth at which the theme does not draw in color (IsThemeInColor), the port of one bit of a 68k
+// program of the classic launcher. Modern is not different from Automatic there: the pale grays of the modern controls are white at 1 bit.
 static bool monochromeOf(ControlRef c)
 {
 #ifndef __LP64__
@@ -3051,6 +3216,8 @@ static bool monochromeOf(ControlRef c)
 	SInt16 depth = c->window ? _HIWindowPortDepth(c->window) : 0;
 	GDHandle device = GetMainDevice();
 
+	if (g_classicControlLook == kHIClassicControlLookClassic)
+		return true;
 	return depth > 0 && !IsThemeInColor(depth, device != NULL && TestDeviceAttribute(device, kDeviceIsColorAttribute));
 #else
 	return false;
@@ -3531,6 +3698,25 @@ static bool classicTitleCut(ControlRef c, CGRect* cut)
 	return false;
 }
 
+// The bold outline of the default button: a round-cornered frame with a pen of 3 pixels whose outer edge is 4 pixels outside the button,
+// its corner diameter half the frame's height and 2 ("Macintosh Toolbox Essentials", "Using an Application-Defined Item to Draw the Bold
+// Outline for a Default Button")
+static void drawDefaultOutline(CGContextRef ctx, CGRect button)
+{
+	CGRect frame = CGRectInset(button, -kDefaultOutlineOutset, -kDefaultOutlineOutset);
+	CGFloat radius = (floor(frame.size.height / 2) + 2) / 2;
+	CGPathRef path = CGPathCreateWithRoundedRect(CGRectInset(frame, 1.5, 1.5), radius - 1.5, radius - 1.5, NULL);
+
+	CGContextSaveGState(ctx);
+	CGContextSetShouldAntialias(ctx, false);
+	CGContextSetRGBStrokeColor(ctx, 0, 0, 0, 1);
+	CGContextSetLineWidth(ctx, 3);
+	CGContextAddPath(ctx, path);
+	CGContextStrokePath(ctx);
+	CGContextRestoreGState(ctx);
+	CGPathRelease(path);
+}
+
 static void drawButtonLike(ControlRef c, CGContextRef ctx)
 {
 	CGRect bounds = localRect(c);
@@ -3629,9 +3815,12 @@ static void drawButtonLike(ControlRef c, CGContextRef ctx)
 		drawStringCut(ctx, title, label, c->cls == kClassPushButton ? 0 : -1, c, c->cls == kClassPushButton && pressed ? 1 : 0, true, cut);
 		if (text)
 			CFRelease(text);
+		CGFloat outset = outlineOutset(c);
+		if (outset > 0)
+			drawDefaultOutline(ctx, localRect(c));
 		if (!c->enabled || hiliteInactive(c) || hiliteDisabled(c))
 		{
-			CGRect whole = localRect(c);
+			CGRect whole = CGRectInset(localRect(c), -outset, -outset);
 
 			_HIThemeDimMonochrome(ctx, &whole);
 		}
@@ -4325,7 +4514,7 @@ static void drawView(ControlRef c, CGContextRef ctx, CGRect dirty, CGRect clip, 
 		return;
 
 	CGRect frame = windowFrame(c);
-	CGRect visible = CGRectIntersection(frame, clip);
+	CGRect visible = CGRectIntersection(drawnFrame(c), clip);
 
 	if (CGRectIsNull(visible))
 		return;
@@ -4377,6 +4566,7 @@ void _HIControlsDrawWindow(WindowRef window, CGContextRef context, CGRect dirty)
 
 	if (!root)
 		return;
+	takeRecords(root);
 	// A window that is not a compositing window shows its application's background: the root draws none
 	drawView(root, context, dirty, windowFrame(root), !_HIWindowIsCompositing(window), false);
 }
@@ -4389,8 +4579,9 @@ static void drawControlsNow(ControlRef root, CGRect rect, ControlRef only)
 
 	if (!ctx)
 		return;
+	takeRecords(root);
 	if (only)
-		drawView(only, ctx, CGRectIntersection(rect, windowFrame(only)), windowFrame(root), false, false);
+		drawView(only, ctx, CGRectIntersection(rect, drawnFrame(only)), windowFrame(root), false, false);
 	else
 		drawView(root, ctx, rect, windowFrame(root), true, false);
 	_HIWindowEndDrawing(window, ctx, rect);
@@ -4424,7 +4615,7 @@ void UpdateControls(WindowRef inWindow, RgnHandle inRegion)
 void Draw1Control(ControlRef theControl)
 {
 	if (isControl(theControl) && theControl->window && _HIWindowGetRootControl(theControl->window))
-		drawControlsNow(_HIWindowGetRootControl(theControl->window), windowFrame(theControl), theControl);
+		drawControlsNow(_HIWindowGetRootControl(theControl->window), drawnFrame(theControl), theControl);
 }
 #endif
 
@@ -4617,6 +4808,8 @@ ControlRef FindControlUnderMouse(Point inWhere, WindowRef inWindow, ControlPartC
 	if (!root)
 		return NULL;
 
+	takeRecords(root);
+
 	ControlRef found = hitView(root, CGPointMake(inWhere.h, inWhere.v), &part, true);
 
 	if (found && outPart)
@@ -4634,6 +4827,8 @@ ControlPartCode FindControl(Point testPoint, WindowRef theWindow, ControlRef* th
 		*theControl = NULL;
 	if (!root)
 		return kControlNoPart;
+
+	takeRecords(root);
 
 	ControlRef found = hitView(root, CGPointMake(testPoint.h, testPoint.v), &part, true);
 
