@@ -181,6 +181,17 @@ void _HIWindowUpdateReported(WindowRef window);
 // Whether WaitNextEvent() reports updateEvt for the window, and offers its paint or update event to the handlers first
 Boolean _HIWindowUpdatesThroughEventManager(WindowRef window);
 OSStatus _HIWindowOfferUpdate(WindowRef window, EventRef event);
+// The update event of the window was taken from the queue while a modal dialog ran, and nobody updated the window: it is asked for
+// again by _HIWindowsPostHeldUpdates() when the dialog is done, if there is something left to update then
+void _HIWindowHoldUpdate(WindowRef window);
+void _HIWindowsPostHeldUpdates(void);
+// The address of a window or its port as the program knows it, and back (_HISetProgramWindowAddresses)
+void* _HIAddressForProgram(void* windowOrPort);
+void* _HIAddressFromProgram(void* windowOrPort);
+// The first control of the window's list, for controlList of its WindowRecord
+void _HIWindowSetControlList(WindowRef window, ControlRef first);
+void _HIControlsProgramAddressChanged(WindowRef window);
+void _HIDialogsProgramAddressChanged(WindowRef window);
 // Sends a mouse down or up that WaitNextEvent() is about to hand out to its handlers; eventNotHandledErr when the
 // program gets it
 OSStatus _HIWindowOfferMouse(EventRef event);
@@ -217,7 +228,8 @@ CGSWindowID _HIWindowGetCGSWindowID(WindowRef window);
 // Takes the strips the windows should have and gives up those they should not; returns whether any
 // window changed.
 bool _HIWindowsUpdateStrips(void);
-void _HIWindowSetProgramDefinition(WindowRef window, Boolean own);
+void _HIWindowSetProgramDefinition(WindowRef window, Boolean own,
+	SInt32 (*proc)(SInt16 varCode, WindowRef window, SInt16 message, SInt32 param), SInt16 variation);
 // Whether a visible window has a strip
 bool _HIWindowsAnyStripVisible(void);
 // Calls the block with every visible window that has a strip, and the rectangle of the strip in global coordinates
