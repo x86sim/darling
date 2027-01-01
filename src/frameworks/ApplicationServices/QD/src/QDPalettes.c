@@ -350,6 +350,31 @@ static Boolean reservedEntry(CTabHandle table, short i)
 	return i == 0 || i == (*table)->ctSize;
 }
 
+// A change of the screen's color table by ActivatePalette gives update events to the windows whose palettes ask for them
+// (NSetPalette: pmFgUpdates while the window is the frontmost one, pmBkUpdates while it is not). The windows are the Window
+// Manager's, which is above QuickDraw, so it registers what does that.
+static void (*gUpdateProc)(void);
+
+void _QDSetPaletteUpdateProc(void (*proc)(void))
+{
+	gUpdateProc = proc;
+}
+
+Boolean _QDPaletteWantsUpdate(WindowRef window, Boolean frontmost)
+{
+	pthread_mutex_lock(&gLock);
+	struct WindowPalette *w = entryOf(window, false);
+	Boolean own = w && w->palette;
+	short updates = own ? w->updates : 0;
+	pthread_mutex_unlock(&gLock);
+	if (!own) {
+		PaletteHandle p = defaultPalette();
+		updates = GetPaletteUpdates(p);
+	}
+	// pmNoUpdates is the bit the three other values share with it
+	return (updates & ((frontmost ? pmFgUpdates : pmBkUpdates) & ~pmNoUpdates)) != 0;
+}
+
 void ActivatePalette(WindowRef srcWindow)
 {
 	PaletteHandle p = shownPalette(srcWindow);
@@ -378,6 +403,8 @@ void ActivatePalette(WindowRef srcWindow)
 		CTabChanged(table);
 		QDDeviceTableChanged(gd);
 	}
+	if (changed && gUpdateProc)
+		gUpdateProc();
 }
 
 static void releaseAnimatedEntries(GDHandle gd)
@@ -494,6 +521,30 @@ static Boolean portColor(short entry, RGBColor *color, Boolean *ownIndex)
 	if (usage & pmExplicit)
 		return entryColor(entry, color);
 	*color = (*palette)->pmInfo[entry].ciRGB;
+	return true;
+}
+
+// What a pixel of a map whose color table names palette entries becomes in a port with a palette (copy_pixels, QDDrawing.c). True with
+// the entry's color when the port's palette has the entry; *index is the pixel value of the main screen's table that belongs to the entry
+// (an animated or an explicit one), or -1 when the color is matched as any other.
+Boolean QDPaletteLinkedEntry(GrafPtr port, unsigned entry, RGBColor *color, short *index)
+{
+	PaletteHandle palette = port ? GetPalette((WindowRef) port) : NULL;
+	GDHandle gd;
+	*index = -1;
+	if (!palette || !*palette || entry >= (unsigned) (*palette)->pmEntries)
+		return false;
+	short usage = (*palette)->pmInfo[entry].ciUsage;
+	*color = (*palette)->pmInfo[entry].ciRGB;
+	CTabHandle table = screenTable(&gd);
+	if (!table || entry > (unsigned) (*table)->ctSize)
+		return true;
+	if ((usage & pmAnimated) && installed(usage, gd) && !reservedEntry(table, (short) entry) && !_QDDeviceEntryMarked(gd, (short) entry, kQDEntryProtected))
+		*index = (short) entry;
+	else if ((usage & pmExplicit) && !(usage & pmAnimated)) {
+		*index = (short) entry;
+		*color = (*table)->ctTable[entry].rgb;
+	}
 	return true;
 }
 

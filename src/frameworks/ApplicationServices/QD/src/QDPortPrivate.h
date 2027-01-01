@@ -254,6 +254,7 @@ QD_HIDDEN void QDPortColorsBegin(struct QDPort *p);
 QD_HIDDEN void QDPortColorsEnd(void);
 // The current port's foreground (fore) or background color is the palette entry that has the index of the device to itself
 QD_HIDDEN void QDPortUsePaletteIndex(Boolean fore, short entry);
+QD_HIDDEN Boolean QDPaletteLinkedEntry(GrafPtr port, unsigned entry, RGBColor *color, short *index);
 QD_HIDDEN void QDRecordColor(struct QDPort *p, Boolean fore, const RGBColor *c);
 QD_HIDDEN void QDRecordRect(struct QDPort *p, unsigned op, const Rect *r, const QDPattern *pat);
 QD_HIDDEN void QDRecordLine(struct QDPort *p, Point from, Point to);
@@ -386,4 +387,9 @@ void CopyBits(const BitMap *srcBits, const BitMap *dstBits, const Rect *srcRect,
 		short mode, RgnHandle maskRgn);
 
 #endif
+// NewGWorld with the bounds rectangle kept as given at depth 0 too, which is how UpdateGWorld makes the replacement of a world.
+__attribute__((visibility("hidden")))
+QDErr QDNewWorldAt(GWorldPtr *offscreenGWorld, short PixelDepth, const Rect *boundsRect, CTabHandle cTable, GDHandle aGDevice,
+		GWorldFlags flags);
+
 #endif

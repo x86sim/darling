@@ -19,6 +19,7 @@
 #import <AVFoundation/AVCaptureDeviceFormat.h>
 #import <AVFoundation/AVCaptureDeviceInput.h>
 #import <AVFoundation/AVCaptureInputPort.h>
+#import <AVFoundation/AVFrameRateRange.h>
 #import <AVFoundation/AVCaptureOutput.h>
 #import <AVFoundation/AVCaptureConnection.h>
 #import <AVFoundation/AVCaptureVideoDataOutput.h>
@@ -72,9 +73,19 @@ NSArray<NSNumber *> *DarlingCameraOutputPixelFormats(void);
 /* Picks the device format that best matches a session preset. Returns nil
  * when the preset is unknown or the device has no formats. */
 - (AVCaptureDeviceFormat *)darling_formatForPreset:(AVCaptureSessionPreset)preset;
+// What setActiveFormat: does, without the check of the configuration lock.
+- (void)darling_chooseFormat:(AVCaptureDeviceFormat *)format;
 /* Applies the width and height keys of videoSettings by selecting a supported
  * capture format. Returns nil when no format matches. */
 - (AVCaptureDeviceFormat *)darling_formatForVideoSettings:(NSDictionary *)settings;
+@end
+
+@interface AVCaptureDevice (DarlingFormat)
+/* Whether the client set activeFormat; its choice goes before a session's preset, until a preset is set again. */
+- (BOOL)darling_hasChosenFormat;
+- (void)darling_forgetChosenFormat;
+/* activeFormat as set by a session. */
+- (void)darling_activateFormat:(AVCaptureDeviceFormat *)format;
 @end
 
 @interface AVCaptureDeviceFormat (DarlingCamera)
@@ -82,16 +93,18 @@ NSArray<NSNumber *> *DarlingCameraOutputPixelFormats(void);
 - (uint32_t)darling_width;
 - (uint32_t)darling_height;
 - (uint32_t)darling_framerate;
+/* Nil for a format without a picture size, i.e. one that isn't a camera's. */
+- (CMFormatDescriptionRef)darling_videoFormatDescription;
+- (NSArray<AVFrameRateRange *> *)darling_frameRateRanges;
+@end
+
+@interface AVFrameRateRange (DarlingCamera)
++ (AVFrameRateRange *)darling_rangeWithMinFrameRate:(int32_t)minimum maxFrameRate:(int32_t)maximum;
 @end
 
 @interface AVCaptureOutput (DarlingCamera)
 - (void)darling_addConnection:(AVCaptureConnection *)connection;
 - (void)darling_removeConnection:(AVCaptureConnection *)connection;
-@end
-
-@interface AVCaptureConnection (DarlingCamera)
-+ (AVCaptureConnection *)darling_connectionWithInputPorts:(NSArray *)ports output:(AVCaptureOutput *)output;
-- (AVCaptureOutput *)darling_output;
 @end
 
 /* Owns one PipeWire capture stream and its delivery thread. The session owns
@@ -112,7 +125,11 @@ NSArray<NSNumber *> *DarlingCameraOutputPixelFormats(void);
 	atomic_bool m_threadValid;
 	atomic_int m_inFlight;
 	int64_t m_lastPtsNs;
+	int64_t m_nextPtsNs;
+	AVCaptureDevice *m_device;
 }
+/* The device whose activeVideoMinFrameDuration limits the frame rate, also while the engine runs. */
+@property (nonatomic, retain) AVCaptureDevice *device;
 #endif
 - (instancetype)initWithOutput:(AVCaptureVideoDataOutput *)output
 	connection:(AVCaptureConnection *)connection
