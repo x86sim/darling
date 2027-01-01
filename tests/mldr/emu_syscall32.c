@@ -6,10 +6,13 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <linux/capability.h>
 #include <linux/sem.h>
+#include <linux/shm.h>
 #include <math.h>
 #include <net/if.h>
 #include <pthread.h>
+#include <sched.h>
 #include <semaphore.h>
 #include <signal.h>
 #include <stddef.h>
@@ -21,6 +24,7 @@
 #include <sys/mman.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
+#include <sys/syscall.h>
 #include <sys/time.h>
 #include <sys/un.h>
 #include <sys/wait.h>
@@ -106,7 +110,7 @@ static uint64_t field(const uint8_t* buf, size_t offset, size_t size)
 static const uint32_t g_translated[] = {
 	1, 3, 4, 6, 252,
 	5, 295,
-	19, 140, 180, 181, 183, 193, 194, 324, 333, 334, 347, 348,
+	19, 140, 180, 181, 183, 184, 185, 193, 194, 324, 333, 334, 347, 348,
 	20, 64, 158, 199, 200, 201, 202, 220, 224, 240, 318, 355,
 	9, 10, 12, 15, 33, 36, 38, 39, 40, 60, 61, 83, 85, 94, 118, 133, 148,
 	195, 196, 197, 198, 207, 212, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237,
@@ -119,7 +123,7 @@ static const uint32_t g_translated[] = {
 	243, 244,
 	2, 7, 11, 37, 57, 65, 66, 96, 97, 114, 132, 136, 147, 172, 173, 174, 175, 176, 177, 178, 179, 186, 270, 284,
 	187, 239, 383,
-	117, 393, 394, 420,
+	117, 393, 394, 395, 396, 397, 398, 420,
 };
 
 static void test_table(void)
@@ -183,6 +187,61 @@ static void test_ids(void)
 	check(SYS(201, 0, 0, 0, 0, 0, 0) == (long)geteuid() && SYS(202, 0, 0, 0, 0, 0, 0) == (long)getegid(), "geteuid32, getegid32");
 	uint8_t* rnd = gbuf(16);
 	check(SYS(355, guest(rnd), 16, 0, 0, 0, 0) == 16 && SYS(158, 0, 0, 0, 0, 0, 0) == 0, "getrandom and sched_yield");
+}
+
+// capget is 184 and capset 185 on i386. Their structs hold only 32-bit fields: the guest's layout is the host's.
+static void test_caps(void)
+{
+	struct __user_cap_header_struct* hdr = (void*)gbuf(sizeof(*hdr));
+	struct __user_cap_data_struct* data = (void*)gbuf(2 * sizeof(*data));
+	struct __user_cap_data_struct host[2], now[2];
+	hdr->version = 0x20080522;
+	check(syscall(SYS_capget, hdr, host) == 0 && SYS(184, guest(hdr), guest(data), 0, 0, 0, 0) == 0 &&
+		!memcmp(data, host, sizeof(host)), "capget gives the host's three capability sets");
+	check(SYS(184, 0xfffffff0u, guest(data), 0, 0, 0, 0) == -EFAULT &&
+		SYS(184, guest(hdr), 0xfffffff0u, 0, 0, 0, 0) == -EFAULT &&
+		SYS(185, guest(hdr), 0xfffffff0u, 0, 0, 0, 0) == -EFAULT, "capget and capset reject bad pointers");
+	hdr->version = 1;
+	check(SYS(184, guest(hdr), guest(data), 0, 0, 0, 0) == -EINVAL, "capget rejects an invalid version");
+	hdr->version = 1;
+	check(SYS(185, guest(hdr), guest(data), 0, 0, 0, 0) == -EINVAL, "capset rejects an invalid version");
+
+	struct __user_cap_header_struct query = { 1, 0 };
+	hdr->version = 1;
+	check(syscall(SYS_capget, &query, NULL) == 0 && SYS(184, guest(hdr), 0, 0, 0, 0, 0) == 0 &&
+		hdr->version == query.version, "capget without data reports the host's version");
+	hdr->version = _LINUX_CAPABILITY_VERSION_1;
+	memset(data, 0xee, 2 * sizeof(*data));
+	check(SYS(184, guest(hdr), guest(data), 0, 0, 0, 0) == 0 && !memcmp(data, host, sizeof(*data)) &&
+		data[1].effective == 0xeeeeeeeeu, "a version 1 capget writes one element");
+
+	fflush(stdout);
+	pid_t pid = fork();
+	if (pid == 0) {
+		int before = failures;
+		// a user namespace of its own gives the child every capability in it, whoever runs the test
+		if (unshare(CLONE_NEWUSER) != 0)
+			_exit(77);
+		const uint32_t dac = 1u << CAP_DAC_OVERRIDE | 1u << CAP_DAC_READ_SEARCH;
+		hdr->version = 0x20080522;
+		if (syscall(SYS_capget, hdr, host) != 0 || (host[0].effective & dac) != dac)
+			_exit(77);
+		memcpy(data, host, sizeof(host));
+		data[0].effective &= ~dac;
+		check(SYS(185, guest(hdr), guest(data), 0, 0, 0, 0) == 0 && syscall(SYS_capget, hdr, now) == 0 &&
+			!(now[0].effective & dac) && now[0].permitted == host[0].permitted, "capset clears the DAC capabilities");
+		data[0].effective |= dac;
+		check(SYS(185, guest(hdr), guest(data), 0, 0, 0, 0) == 0 && syscall(SYS_capget, hdr, now) == 0 &&
+			!memcmp(now, host, sizeof(host)), "capset sets them again");
+		fflush(stdout);
+		_exit(failures != before);
+	}
+	int status = 0;
+	waitpid(pid, &status, 0);
+	if (WIFEXITED(status) && WEXITSTATUS(status) == 77)
+		printf("SKIP: capset (no capabilities in an unprivileged user namespace)\n");
+	else
+		check(WIFEXITED(status) && WEXITSTATUS(status) == 0, "the capset child passes");
 }
 
 static void test_exit(void)
@@ -644,6 +703,17 @@ static void test_bounds(void)
 		return;
 	}
 	memset(above, 0x55, page);
+	struct __user_cap_header_struct* cap = (void*)gbuf(sizeof(*cap));
+	cap->version = _LINUX_CAPABILITY_VERSION_3;
+	*(uint32_t*)(uintptr_t)0xfffffffcu = _LINUX_CAPABILITY_VERSION_3; // a header whose pid is above 4 GiB
+	check(SYS(184, guest(cap), 0xfffffff8u, 0, 0, 0, 0) == -EFAULT && SYS(185, guest(cap), 0xfffffff8u, 0, 0, 0, 0) == -EFAULT,
+		"capget and capset with data that crosses 4 GiB are EFAULT");
+	check(SYS(184, 0xfffffffcu, 0, 0, 0, 0, 0) == -EFAULT && SYS(185, 0xfffffffcu, guest(cap), 0, 0, 0, 0) == -EFAULT,
+		"and with a header that crosses");
+	size_t kept = 0;
+	while (kept < page && above[kept] == 0x55)
+		kept++;
+	check(kept == page, "capget leaves the host memory above 4 GiB alone");
 	uint32_t too_long = 2 * page, near_end = 0xffffffe0u;
 	int zero = open("/dev/zero", O_RDONLY), p[2];
 	pipe(p);
@@ -2896,6 +2966,69 @@ static void test_sysv_sem(void)
 		check(SYS(394, (uint32_t)id2, 0, IPC_RMID, 0, 0, 0) == 0, "ipc(SEMGET) set cleaned up");
 }
 
+static void test_sysv_shm(void)
+{
+	struct i386_shmid64_ds {
+		struct {
+			int32_t key;
+			uint32_t uid, gid, cuid, cgid;
+			uint16_t mode, pad1, seq, pad2;
+			uint32_t unused1, unused2;
+		} perm;
+		uint32_t segsz, atime, atime_high, dtime, dtime_high, ctime, ctime_high;
+		int32_t cpid, lpid;
+		uint32_t nattch, unused4, unused5;
+	}* ds = (void*)gbuf(84);
+	const uint32_t page = (uint32_t)sysconf(_SC_PAGESIZE);
+
+	long id = SYS(395, IPC_PRIVATE, page + 1, IPC_CREAT | IPC_EXCL | 0600, 0, 0, 0);
+	check(id >= 0, "shmget creates a segment");
+	if (id < 0)
+		return;
+	const uint32_t shmid = (uint32_t)id;
+	check(SYS(395, 0x44530001, page, 0, 0, 0, 0) == -ENOENT, "shmget of an unknown key is ENOENT");
+
+	long a = SYS(397, shmid, 0, 0, 0, 0, 0);
+	check(a > 0 && a < (long)EMU_GUEST32_TOP - 2 * (long)page && a % page == 0, "shmat places the segment below 4 GiB");
+	long b = SYS(397, shmid, 0, SHM_RDONLY, 0, 0, 0);
+	check(b > 0 && b < (long)EMU_GUEST32_TOP && (b >= a + 2 * (long)page || a >= b + 2 * (long)page), "a second attach is elsewhere");
+	if (a > 0 && b > 0) {
+		*(uint32_t*)a = 0x12345678;
+		check(*(uint32_t*)b == 0x12345678, "both show the same memory");
+		check(SYS(397, shmid, (uint32_t)a, 0, 0, 0, 0) == -EINVAL, "an address in use is EINVAL");
+		check(SYS(397, shmid, (uint32_t)a + 4, 0, 0, 0, 0) == -EINVAL, "an address inside a page is EINVAL");
+
+		check(SYS(396, shmid, IPC_STAT, guest(ds), 0, 0, 0) == 0 && ds->segsz == page + 1 && ds->nattch == 2 &&
+			ds->cpid == getpid() && ds->lpid == getpid() && (ds->perm.mode & 0777) == 0600 && ds->perm.uid == geteuid() &&
+			ds->atime != 0 && ds->ctime != 0, "shmctl IPC_STAT converts the structure");
+		ds->perm.mode = 0640;
+		check(SYS(396, shmid, IPC_SET, guest(ds), 0, 0, 0) == 0 && SYS(396, shmid, IPC_STAT, guest(ds), 0, 0, 0) == 0 &&
+			(ds->perm.mode & 0777) == 0640, "shmctl IPC_SET changes the mode");
+		check(SYS(396, shmid, IPC_STAT, 0xfffffff0U, 0, 0, 0) == -EFAULT && SYS(396, shmid, IPC_SET, 0, 0, 0, 0) == -EFAULT,
+			"shmctl rejects a bad buffer with EFAULT");
+
+		check(SYS(398, (uint32_t)b, 0, 0, 0, 0, 0) == 0, "shmdt detaches");
+		check(SYS(398, (uint32_t)b, 0, 0, 0, 0, 0) == -EINVAL, "a second time it is EINVAL");
+		long c = SYS(397, shmid, (uint32_t)b + 5, SHM_RND, 0, 0, 0);
+		check(c == b, "the place is free again, and SHM_RND rounds the address down");
+		check(SYS(398, (uint32_t)c, 0, 0, 0, 0, 0) == 0, "the segment at a fixed address detaches");
+		long m = SYS(192, (uint32_t)b, 2 * page, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE,
+			(uint32_t)-1, 0);
+		check(m == b && *(uint32_t*)m == 0, "mmap can use the place of a detached segment");
+		SYS(91, (uint32_t)m, 2 * page, 0, 0, 0, 0);
+
+		// Memory mapped over the end of a segment is not the segment's any more.
+		uint32_t end = (uint32_t)a + page;
+		check(SYS(192, end, page, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, (uint32_t)-1, 0) == end,
+			"mmap replaces the second page of a segment");
+		*(uint32_t*)(uintptr_t)end = 7;
+		check(SYS(398, (uint32_t)a, 0, 0, 0, 0, 0) == 0 && *(volatile uint32_t*)(uintptr_t)end == 7, "shmdt leaves that page");
+		SYS(91, end, page, 0, 0, 0, 0);
+	}
+	check(SYS(396, shmid, IPC_RMID, 0, 0, 0, 0) == 0, "shmctl IPC_RMID removes the segment");
+	check(SYS(397, shmid, 0, 0, 0, 0, 0) == -EINVAL, "shmat of a removed segment is EINVAL");
+}
+
 static void test_net_ioctls(void)
 {
 	int s = socket(AF_INET, SOCK_DGRAM, 0);
@@ -3094,6 +3227,7 @@ int main(void)
 	test_table();
 	test_diagnostic();
 	test_ids();
+	test_caps();
 	test_exit();
 	test_core();
 	test_io();
@@ -3123,6 +3257,7 @@ int main(void)
 	test_dlsym32_sig_tables();
 	test_dlsym32_marshaller();
 	test_sysv_sem();
+	test_sysv_shm();
 	test_net_ioctls();
 	if (failures) {
 		printf("%d check(s) failed\n", failures);

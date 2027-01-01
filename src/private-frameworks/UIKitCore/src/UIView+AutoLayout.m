@@ -22,6 +22,7 @@
  * selectors of CoreAutoLayout/DarlingLayoutItem.h at the end of this file.
  */
 #import "UIKitLayoutPrivate.h"
+#import "UIKitPrivate.h"
 #import "UIKitScrolling.h"
 #import "DarlingLayoutEngine.h"
 #import "NSLayoutConstraintInternal.h"
@@ -30,8 +31,9 @@
 enum { SystemGuideSafeArea, SystemGuideMargins, SystemGuideReadable, SystemGuideCount };
 
 /* The widest readable content, observed for the default text size in a Mac Catalyst
- * process on macOS 27.3. */
-static const CGFloat readableContentWidth = 920;
+ * process on macOS 27.3.  On iOS it is 672 (https://useyourloaf.com/blog/readable-content-guides/),
+ * and other text sizes, which this doesn't follow, have other widths there. */
+static CGFloat readableContentWidth(void) { return _UIKitIsIOS() ? 672 : 920; }
 
 static BOOL usesConstraints;
 static BOOL solving;
@@ -58,12 +60,23 @@ static BOOL solving;
 	uint64_t intrinsicInvalidatedAt;
 	/* The width the second intrinsic size calculation was made for; 0 for none. */
 	CGFloat secondPassWidth;
-	/* For the root of a pass: when something that pass reads last changed. */
-	uint64_t changedAt;
-	/* For a view that is laid out alone: the constraints held outside of it that mention it or its contents. */
+	/* For the root of a pass: when something in it last changed, and the changes its last pass knew of. */
+	uint64_t changedAt, laidOutAt;
+	/* For the root of an area that is solved apart: when something the solver reads there last changed, and
+	 * the size it was last solved for. The second is without the intrinsic sizes that were invalidated. */
+	uint64_t areaChangedAt, areaInputsChangedAt;
+	/* How many of its constraints are about its own size alone. */
+	NSInteger ownSizes;
+	CGSize solvedSize;
+	/* The constraints held outside of the view that mention it or its contents. */
 	NSHashTable<NSLayoutConstraint *> *outside;
 	UILayoutPriority hugging[2], compression[2];
 	UIEdgeInsets reportedSafeArea;
+	/* The margins that a view which takes some from its superview had in the last pass. */
+	UIEdgeInsets passMargins;
+	/* What -safeAreaInsets found at a generation, while the guides of a pass are brought up to date. */
+	UIEdgeInsets foundSafeArea;
+	uint64_t foundSafeAreaAt;
 }
 @end
 
@@ -114,6 +127,8 @@ static UIView *viewOfItem(id item)
 	return [item isKindOfClass:[UIView class]] ? item : nil;
 }
 
+static BOOL reachedInto(UIView *view);
+
 /* QUIRK: the contents of a cell, and of a header or footer view, are laid out by
  * a pass of their own: a change outside of it does not measure them again, nor a
  * change in one of them the others. It is part of the pass around it only while a
@@ -122,17 +137,114 @@ static UIView *viewOfItem(id item)
  * tier 2). Test: tests/src/uikit_cells_laid_out_alone.m */
 static BOOL laidOutAlone(UIView *view)
 {
-	if (![view _mayBeLaidOutAlone] || [view superview] == nil || ![view translatesAutoresizingMaskIntoConstraints])
-		return NO;
+	return [view _mayBeLaidOutAlone] && [view superview] != nil && [view translatesAutoresizingMaskIntoConstraints] &&
+	       !reachedInto(view);
+}
+
+/* Whether a constraint from outside of the view places something inside of it. */
+static BOOL reachedInto(UIView *view)
+{
 	_UIViewLayoutState *state = existingState(view);
+	/* A size it is given by a constraint of its own competes with its frame. */
+	if (state != nil && state->ownSizes > 0 && ![view _mayBeLaidOutAlone])
+		return YES;
 	if (state != nil)
 		for (NSLayoutConstraint *constraint in state->outside)
 			for (int i = 0; i < 2 && [constraint isActive]; i++) {
 				id item = i == 0 ? [constraint firstItem] : [constraint secondItem];
 				if (item != view && [viewOfItem(item) isDescendantOfView:view])
-					return NO;
+					return YES;
 			}
+	return NO;
+}
+
+/* A pass is solved in areas.  The frame of a view that translates its autoresizing
+ * mask is given, not solved, when that holds for all views above it too: nothing
+ * inside can change it then, and unless a constraint from outside reaches into it
+ * its contents are a problem of their own.  Such an area is solved again only when
+ * something in it, or the size of its root, changed.  The result is the one of a
+ * single problem; only the work is less.  Test: tests/src/uikit_layout_areas.m
+ *
+ * The root of the area that lays out the contents of the view (and the view, if
+ * that has no area of its own). */
+static UIView *areaOf(UIView *view)
+{
+	UIView *area = nil;
+	for (;; view = [view superview]) {
+		if ([view superview] == nil || laidOutAlone(view))
+			return area ?: view;
+		if (![view translatesAutoresizingMaskIntoConstraints])
+			area = nil;
+		else if (area == nil && !reachedInto(view))
+			area = view;
+	}
+}
+
+/* The root of the area being solved. */
+static UIView *areaBeingSolved;
+
+/* Whether the contents of a view inside the area being solved, or else inside the pass, are left out of it. */
+static BOOL leftOut(UIView *view)
+{
+	if (areaBeingSolved == nil || view == areaBeingSolved)
+		return laidOutAlone(view);
+	if (reachedInto(view))
+		return NO;
+	for (UIView *each = view; each != nil && each != areaBeingSolved; each = [each superview])
+		if (![each translatesAutoresizingMaskIntoConstraints])
+			return NO;
 	return YES;
+}
+
+/* The areas still to be solved. */
+static NSHashTable<UIView *> *pendingAreas;
+static BOOL areaMarked;
+/* The areas that hold views asking for two passes.  QUIRK: those are measured
+ * again by every pass around them, whatever it was made for.  Not documented.
+ * Evidence: black-box observation on macOS 26.7.3 (Mac Catalyst, tier 2).
+ * Test: tests/src/uikit_cells_laid_out_alone.m */
+static NSHashTable<UIView *> *twoPassAreas;
+
+/* What a change calls for: the calls of a pass alone, that intrinsic sizes are asked for again, or that the area is solved. */
+typedef enum { ChangedCalls, ChangedSize, ChangedInput } LayoutChange;
+
+static void markAreaFor(UIView *root, LayoutChange change)
+{
+	if (change == ChangedCalls)
+		return;
+	_UIViewLayoutState *state = layoutState(root);
+	state->areaChangedAt = DarlingLayoutGeneration();
+	if (change == ChangedInput)
+		state->areaInputsChangedAt = state->areaChangedAt;
+	if (pendingAreas == nil)
+		pendingAreas = [NSHashTable weakObjectsHashTable];
+	[pendingAreas addObject:root];
+	areaMarked = YES;
+}
+
+static void markArea(UIView *root)
+{
+	markAreaFor(root, ChangedInput);
+}
+
+/* Whether no constraint decides the frame of the view within its pass. */
+static BOOL frameIsGiven(UIView *view)
+{
+	for (; [view superview] != nil && !laidOutAlone(view); view = [view superview])
+		if (![view translatesAutoresizingMaskIntoConstraints])
+			return NO;
+	return YES;
+}
+
+/* The areas below a view, whose own frame is given or not, may be others than before, or read other insets. */
+static void markAreasBelow(UIView *view, BOOL given)
+{
+	for (UIView *subview in [view subviews]) {
+		BOOL subviewGiven = (given && [subview translatesAutoresizingMaskIntoConstraints]) || laidOutAlone(subview);
+		if (subviewGiven && !reachedInto(subview))
+			markArea(subview);
+		markAreasBelow(subview, subviewGiven);
+	}
 }
 
 /* The views laid out alone whose pass is still to be made. */
@@ -148,15 +260,28 @@ static void markRoot(UIView *root)
 	[pendingAlone addObject:root];
 }
 
+static BOOL isOwnSize(NSLayoutConstraint *constraint, UIView *view)
+{
+	id second = [constraint secondItem];
+	return [constraint firstItem] == view && (second == nil || second == view);
+}
+
 /* Has the views between an item and the owner of its constraint that may be laid
  * out alone know of the constraint, or forget it. */
 static void noteOutsideConstraint(NSLayoutConstraint *constraint, UIView *owner, BOOL added)
 {
-	for (int i = 0; i < 2; i++)
-		for (UIView *view = viewOfItem(i == 0 ? [constraint firstItem] : [constraint secondItem]);
-		     view != nil && view != owner; view = [view superview]) {
-			if (![view _mayBeLaidOutAlone])
-				continue;
+	for (int i = 0; i < 2; i++) {
+		UIView *item = viewOfItem(i == 0 ? [constraint firstItem] : [constraint secondItem]), *stop = owner;
+		if (item == nil)
+			continue;
+		/* The state remembers the safe area, which the margins include. */
+		layoutState(item);
+		/* The item may be outside of the owner, whose contents then depend on what is outside. */
+		if (![item isDescendantOfView:owner]) {
+			item = owner;
+			stop = nil;
+		}
+		for (UIView *view = item; view != nil && view != stop; view = [view superview]) {
 			_UIViewLayoutState *state = layoutState(view);
 			if (added && state->outside == nil)
 				state->outside = [NSHashTable weakObjectsHashTable];
@@ -164,10 +289,14 @@ static void noteOutsideConstraint(NSLayoutConstraint *constraint, UIView *owner,
 				[state->outside addObject:constraint];
 			else
 				[state->outside removeObject:constraint];
-			/* Its contents may change to another pass. */
-			DarlingLayoutInputsChanged();
-			markRoot(view);
+			/* Its contents may change to another area or pass. */
+			_UIViewLayoutListsDidChange(view);
+			DarlingLayoutViewInputsChanged();
+			markArea(view);
+			if ([view _mayBeLaidOutAlone])
+				markRoot(view);
 		}
+	}
 }
 
 /* The view whose pass lays out the view. */
@@ -178,9 +307,18 @@ static UIView *rootOf(UIView *view)
 	return view;
 }
 
-/* The generation has advanced for a change of the view: tells the passes that read it. */
-static void markChanged(UIView *view)
+/* Set while the intrinsic sizes of an area are asked for again before it is solved. */
+static BOOL preparingArea;
+
+/* The generation has advanced for a change of the view: tells the areas and passes that read it. */
+static void markChanged(UIView *view, LayoutChange change)
 {
+	UIView *area = areaOf(view);
+	markAreaFor(area, change);
+	if (area == view && [view superview] != nil && [[existingState(view)->outside allObjects] count] > 0)
+		markAreaFor(areaOf([view superview]), change);
+	if (preparingArea)
+		return;
 	if (laidOutAlone(view)) {
 		markRoot(view);
 		_UIViewLayoutState *state = existingState(view);
@@ -203,6 +341,15 @@ static void askForPass(UIView *view)
 	[[view layer] setNeedsLayout];
 }
 
+/* Which views inside of the view are left out of a pass depends on whether constraints place it (leftOut). */
+static void listsBelowChanged(UIView *view)
+{
+	for (UIView *subview in [view subviews]) {
+		_UIViewLayoutListsDidChange(subview);
+		listsBelowChanged(subview);
+	}
+}
+
 static void markAloneBelow(UIView *view)
 {
 	for (UIView *subview in [view subviews]) {
@@ -217,12 +364,14 @@ void _UIViewSetUsesConstraints(void)
 	usesConstraints = YES;
 }
 
-/* Something a pass reads changed. */
-static void constraintsChanged(UIView *view)
+static void changed(UIView *view, LayoutChange change)
 {
 	usesConstraints = YES;
-	DarlingLayoutInputsChanged();
-	markChanged(view);
+	if (change == ChangedInput)
+		DarlingLayoutViewInputsChanged();
+	else
+		DarlingLayoutFrameChanged();
+	markChanged(view, change);
 	/* The layers are flagged directly: invalidating constraints or the intrinsic content size does not send
 	 * -setNeedsLayout (checked on macOS 26.7.3, Mac Catalyst).  Test: uikit_swift_property_wrappers. */
 	if (!layoutState(view)->layingOut || !laidOutAlone(view))
@@ -230,27 +379,69 @@ static void constraintsChanged(UIView *view)
 	askForPass(view);
 }
 
+/* The constraints or guides of the view, or what they are made from, are others. */
+static void constraintsChanged(UIView *view)
+{
+	_UIViewLayoutListsDidChange(view);
+	changed(view, ChangedInput);
+}
+
 void _UIViewLayoutInputsDidChange(UIView *view)
 {
-	/* The frames a pass sets are its result, not input of the next. */
-	if (!usesConstraints || (DarlingLayoutIsPlacing(view) && !laidOutAlone(view)))
+	_UIViewLayoutListsDidChange(view);
+	_UIViewGeometryDidChange(view);
+}
+
+/* The subviews keep their frames, but may get other insets. */
+void _UIViewDidScrollLayout(UIView *view)
+{
+	if (!usesConstraints)
 		return;
-	DarlingLayoutInputsChanged();
-	markChanged(view);
+	DarlingLayoutFrameChanged();
+	markChanged(view, ChangedCalls);
+}
+
+void _UIViewGeometryDidChange(UIView *view)
+{
+	if (!usesConstraints)
+		return;
+	/* The frames a pass sets are its result, not input of the next, but the size of an area it did not solve yet. */
+	if (DarlingLayoutIsPlacing(view) && !laidOutAlone(view)) {
+		_UIViewLayoutState *state = existingState(view);
+		if ((state != nil && CGSizeEqualToSize([view bounds].size, state->solvedSize)) || areaOf(view) != view)
+			return;
+		DarlingLayoutFrameChanged();
+		markArea(view);
+		return;
+	}
+	DarlingLayoutViewInputsChanged();
+	markChanged(view, ChangedInput);
 }
 
 /* A view was added to a superview.  One that is laid out alone is no input of the pass around it. */
 void _UIViewLayoutSubviewAdded(UIView *superview, UIView *view)
 {
-	_UIViewLayoutInputsDidChange(laidOutAlone(view) ? view : superview);
+	if (!usesConstraints)
+		return;
+	if (laidOutAlone(view) || areaOf(view) != view) {
+		_UIViewLayoutInputsDidChange(laidOutAlone(view) ? view : superview);
+		return;
+	}
+	/* Its contents are a problem of their own, which may be solved already. */
+	DarlingLayoutViewInputsChanged();
+	markRoot(rootOf(superview));
+	if (DarlingLayoutLastGeneration(view, DarlingLayoutKindLayout) == 0)
+		markArea(view);
 }
 
 /* Margins and safe areas reach the views below, also those that are laid out alone. */
 void _UIViewLayoutInsetsDidChange(UIView *view)
 {
 	_UIViewLayoutInputsDidChange(view);
-	if (usesConstraints)
+	if (usesConstraints) {
 		markAloneBelow(view);
+		markAreasBelow(view, frameIsGiven(view));
+	}
 }
 
 void _UIViewNoteConstraintClass(UIView *view)
@@ -271,8 +462,9 @@ void _UIViewIntrinsicSizeDidInvalidate(UIView *view)
 {
 	if (!usesConstraints)
 		return;
+	_UIViewLayoutListsDidChange(view);
 	layoutState(view)->intrinsicInvalidatedAt = DarlingLayoutIntrinsicSizeInvalidated();
-	markChanged(view);
+	markChanged(view, ChangedSize);
 	if (preparingSecondPass)
 		return;
 	layoutState(view)->secondPassWidth = 0;
@@ -303,8 +495,13 @@ void _UIViewWillLeaveSuperview(UIView *view, UIView *superview)
 			if (itemIsWithin([constraint firstItem], view) || itemIsWithin([constraint secondItem], view))
 				[constraint setActive:NO];
 	}
-	DarlingLayoutInputsChanged();
+	DarlingLayoutViewInputsChanged();
 	markRoot(view);
+	if (areaOf(view) != view)
+		markArea(view);
+	/* It is the root of a pass now: what is below may be solved apart where it was not. */
+	if (!frameIsGiven(view))
+		markAreasBelow(view, YES);
 }
 
 #pragma mark - Safe area and margins
@@ -390,7 +587,7 @@ static UIEdgeInsets systemGuideInsets(UIView *view, int kind)
 		return [view safeAreaInsets];
 	UIEdgeInsets margins = [view layoutMargins];
 	if (kind == SystemGuideReadable) {
-		CGFloat excess = [view bounds].size.width - margins.left - margins.right - readableContentWidth;
+		CGFloat excess = [view bounds].size.width - margins.left - margins.right - readableContentWidth();
 		if (excess > 0) {
 			margins.left += excess / 2;
 			margins.right += excess / 2;
@@ -448,8 +645,26 @@ static BOOL wantsSafeAreaChanges(UIView *view)
 	return [view _viewController] != nil || [view methodForSelector:@selector(safeAreaInsetsDidChange)] != plain;
 }
 
+static BOOL updatingGuides;
+
+static void updateGuidesBelow(UIView *view);
+
 /* Brings the system guides of a subtree up to date and tells views whose safe area changed. */
 static void updateSystemGuides(UIView *view)
+{
+	BOOL outer = updatingGuides;
+	if (!outer)
+		/* Nothing found by an earlier pass counts. */
+		DarlingLayoutFrameChanged();
+	updatingGuides = YES;
+	@try {
+		updateGuidesBelow(view);
+	} @finally {
+		updatingGuides = outer;
+	}
+}
+
+static void updateGuidesBelow(UIView *view)
 {
 	_UIKitUpdateLayoutSupport(view);
 	_UIViewLayoutState *state = existingState(view);
@@ -459,14 +674,29 @@ static void updateSystemGuides(UIView *view)
 		UIEdgeInsets safe = [view safeAreaInsets];
 		if (!UIEdgeInsetsEqualToEdgeInsets(safe, state->reportedSafeArea)) {
 			state->reportedSafeArea = safe;
+			/* Constraints to its margins read it. */
+			DarlingLayoutViewInputsChanged();
+			markArea(areaOf(view));
 			tellSafeAreaChanged(view);
+		}
+		if (state->preservesSuperviewMargins) {
+			UIEdgeInsets margins = [view layoutMargins];
+			if (!UIEdgeInsetsEqualToEdgeInsets(margins, state->passMargins)) {
+				state->passMargins = margins;
+				DarlingLayoutViewInputsChanged();
+				markArea(areaOf(view));
+			}
 		}
 		for (int i = 0; i < SystemGuideCount; i++)
 			if (state->system[i] != nil)
 				updateSystemGuide(view, state->system[i], i);
 	}
+	if ([view isKindOfClass:[UIStackView class]] && [(UIStackView *)view _checkArrangementMargins]) {
+		DarlingLayoutViewInputsChanged();
+		markArea(areaOf(view));
+	}
 	for (UIView *subview in [view subviews])
-		updateSystemGuides(subview);
+		updateGuidesBelow(subview);
 }
 
 /* Around -layoutSubviews.  Returns the previous value. */
@@ -499,12 +729,16 @@ static BOOL prepareFirstPass(UIView *view)
 		[view _prepareForFirstIntrinsicContentSizeCalculation];
 		if (state->secondPassWidth != 0) {
 			state->secondPassWidth = 0;
+			_UIViewLayoutListsDidChange(view);
 			state->intrinsicInvalidatedAt = DarlingLayoutIntrinsicSizeInvalidated();
 		}
 		wanted = YES;
 	}
+	/* The passes around this one may have given it other margins. */
+	if ([view isKindOfClass:[UIStackView class]] && [(UIStackView *)view _checkArrangementMargins])
+		layoutState(areaBeingSolved)->areaInputsChangedAt = DarlingLayoutFrameChanged();
 	for (UIView *subview in [view subviews])
-		if (!laidOutAlone(subview))
+		if (!leftOut(subview))
 			wanted |= prepareFirstPass(subview);
 	return wanted;
 }
@@ -520,36 +754,120 @@ static void prepareSecondPass(UIView *view, UIView *root)
 		if (bounds.size.width > 0 && bounds.size.width != state->secondPassWidth) {
 			state->secondPassWidth = bounds.size.width;
 			[view _prepareForSecondIntrinsicContentSizeCalculationWithLayoutEngineBounds:bounds];
+			_UIViewLayoutListsDidChange(view);
 			state->intrinsicInvalidatedAt = DarlingLayoutIntrinsicSizeInvalidated();
 		}
 	}
 	for (UIView *subview in [view subviews])
-		if (!laidOutAlone(subview))
+		if (!leftOut(subview))
 			prepareSecondPass(subview, root);
+}
+
+static void solveArea(UIView *root)
+{
+	[pendingAreas removeObject:root];
+	_UIViewLayoutState *state = layoutState(root);
+	uint64_t last = DarlingLayoutLastGeneration(root, DarlingLayoutKindLayout);
+	if (last != 0 && state->areaChangedAt <= last)
+		return;
+	state->solvedSize = [root bounds].size;
+	/* Most views have nothing inside. */
+	if ([[root subviews] count] == 0 && [state->constraints count] == 0 && [state->guides count] == 0 &&
+	    [root superview] != nil)
+		return;
+	UIView *outer = areaBeingSolved;
+	areaBeingSolved = root;
+	@try {
+		preparingSecondPass = preparingArea = YES;
+		if (prepareFirstPass(root)) {
+			if (twoPassAreas == nil)
+				twoPassAreas = [NSHashTable weakObjectsHashTable];
+			[twoPassAreas addObject:root];
+			DarlingLayoutSolveSubtree(root);
+			prepareSecondPass(root, root);
+		} else if ([twoPassAreas containsObject:root]) {
+			[twoPassAreas removeObject:root];
+			state->areaInputsChangedAt = DarlingLayoutGeneration();
+		}
+		preparingArea = NO;
+		uint64_t generation = DarlingLayoutGeneration();
+		/* The sizes that were invalidated may be the same as before. */
+		if (last == 0 || state->areaInputsChangedAt > last || !DarlingLayoutSizesUnchanged(root, last))
+			DarlingLayoutSubtree(root);
+		DarlingLayoutSetLastGeneration(root, DarlingLayoutKindLayout, generation);
+	} @finally {
+		preparingSecondPass = preparingArea = NO;
+		areaBeingSolved = outer;
+	}
+}
+
+static NSUInteger depthOf(UIView *view)
+{
+	NSUInteger depth = 0;
+	while ((view = [view superview]) != nil)
+		depth++;
+	return depth;
+}
+
+/* The areas of a pass that are to be solved, outer ones first: they give the inner ones their size. */
+static NSArray<UIView *> *pendingAreasOf(UIView *root)
+{
+	NSMutableArray<UIView *> *areas = [NSMutableArray array];
+	for (UIView *area in [pendingAreas allObjects]) {
+		if (rootOf(area) != root)
+			continue;
+		if (areaOf(area) == area)
+			[areas addObject:area];
+		else
+			[pendingAreas removeObject:area];
+	}
+	[areas sortUsingComparator:^NSComparisonResult(UIView *a, UIView *b) {
+		NSUInteger first = depthOf(a), second = depthOf(b);
+		return first < second ? NSOrderedAscending : first > second ? NSOrderedDescending : NSOrderedSame;
+	}];
+	return areas;
+}
+
+static void solveAreas(UIView *root)
+{
+	/* One that is marked again by its own pass waits for the next, as the changes a pass makes do. */
+	NSHashTable<UIView *> *solved = [NSHashTable hashTableWithOptions:NSPointerFunctionsObjectPointerPersonality];
+	do {
+		areaMarked = NO;
+		for (UIView *area in pendingAreasOf(root)) {
+			if ([solved containsObject:area])
+				continue;
+			[solved addObject:area];
+			solveArea(area);
+			if (areaMarked)
+				break;
+		}
+	} while (areaMarked);
 }
 
 static void applyLayoutPass(UIView *root)
 {
 	[pendingAlone removeObject:root];
-	uint64_t last = DarlingLayoutLastGeneration(root, DarlingLayoutKindLayout);
-	_UIViewLayoutState *state = existingState(root);
-	if (last != 0 && (state == nil || state->changedAt <= last))
+	_UIViewLayoutState *state = layoutState(root);
+	if (state->laidOutAt != 0 && state->changedAt <= state->laidOutAt)
 		return;
 	solving = YES;
 	@try {
 		/* -updateConstraints of one view may invalidate another's. */
 		[root updateConstraintsIfNeeded];
 		updateSystemGuides(root);
-		preparingSecondPass = YES;
-		if (prepareFirstPass(root)) {
-			DarlingLayoutSolveSubtree(root);
-			prepareSecondPass(root, root);
-		}
+		if (DarlingLayoutLastGeneration(root, DarlingLayoutKindLayout) == 0)
+			markArea(root);
+		NSArray<UIView *> *again = [twoPassAreas allObjects];
+		if ([again count] > 0)
+			DarlingLayoutFrameChanged();
+		for (UIView *area in again)
+			if (areaOf(area) == area && rootOf(area) == root)
+				markArea(area);
 		uint64_t generation = DarlingLayoutGeneration();
-		DarlingLayoutSubtree(root);
-		DarlingLayoutSetLastGeneration(root, DarlingLayoutKindLayout, generation);
+		solveAreas(root);
+		state->laidOutAt = generation;
 	} @finally {
-		preparingSecondPass = NO;
 		solving = NO;
 	}
 }
@@ -591,6 +909,12 @@ void _UIViewApplyConstraintLayout(UIView *view)
 		return;
 	layoutState(self)->noTranslation = !translates;
 	constraintsChanged(self);
+	listsBelowChanged(self);
+	/* What is around the view is solved without its contents now, or with them. */
+	if (translates && [self superview] != nil)
+		markArea(areaOf([self superview]));
+	if ([[self subviews] count] > 0)
+		markAreasBelow(self, frameIsGiven(self));
 }
 
 - (NSArray<NSLayoutConstraint *> *)constraints
@@ -608,6 +932,7 @@ void _UIViewApplyConstraintLayout(UIView *view)
 		return;
 	[constraint _attachToOwner:self];
 	[state->constraints addObject:constraint];
+	state->ownSizes += isOwnSize(constraint, self);
 	noteOutsideConstraint(constraint, self, YES);
 	constraintsChanged(self);
 }
@@ -624,6 +949,7 @@ void _UIViewApplyConstraintLayout(UIView *view)
 	if (state == nil || [state->constraints indexOfObjectIdenticalTo:constraint] == NSNotFound)
 		return;
 	noteOutsideConstraint(constraint, self, NO);
+	state->ownSizes -= isOwnSize(constraint, self);
 	[constraint _detachFromOwner:self];
 	[state->constraints removeObjectIdenticalTo:constraint];
 	constraintsChanged(self);
@@ -638,7 +964,7 @@ void _UIViewApplyConstraintLayout(UIView *view)
 /* Sent by CoreAutoLayout when an installed constraint's constant or priority changes. */
 - (void)_layoutConstraintDidChange:(NSLayoutConstraint *)constraint
 {
-	constraintsChanged(self);
+	changed(self, ChangedInput);
 }
 
 - (void)updateConstraints
@@ -655,7 +981,8 @@ void _UIViewApplyConstraintLayout(UIView *view)
 - (void)setNeedsUpdateConstraints
 {
 	layoutState(self)->updated = NO;
-	constraintsChanged(self);
+	/* Nothing is solved for this alone, only if -updateConstraints changes something: as on macOS 27.3 (Mac Catalyst). */
+	changed(self, ChangedCalls);
 }
 
 /* Subviews first, so that a view can rely on its subviews' constraints.  A view
@@ -747,6 +1074,11 @@ static BOOL controllerReducesInheritedSafeArea(UIViewController *controller)
 
 - (UIEdgeInsets)safeAreaInsets
 {
+	/* Each view asks those above it.  A change of any of them advances the generation. */
+	_UIViewLayoutState *state = updatingGuides ? existingState(self) : nil;
+	uint64_t generation = DarlingLayoutGeneration();
+	if (state != nil && state->foundSafeAreaAt == generation)
+		return state->foundSafeArea;
 	UIEdgeInsets insets = UIEdgeInsetsZero;
 	UIView *superview = [self superview];
 	if (superview != nil) {
@@ -766,6 +1098,10 @@ static BOOL controllerReducesInheritedSafeArea(UIViewController *controller)
 			                          MAX(insets.bottom, inherited.bottom), MAX(insets.right, inherited.right));
 		else if (insets.top < 0 && [superview isKindOfClass:[UIWindow class]])
 			insets.top = MIN(insets.top + [(UIWindow *)superview _outsideTitlebarHeight], 0);
+	}
+	if (state != nil && DarlingLayoutGeneration() == generation) {
+		state->foundSafeArea = insets;
+		state->foundSafeAreaAt = generation;
 	}
 	return insets;
 }
@@ -808,6 +1144,8 @@ static BOOL controllerReducesInheritedSafeArea(UIViewController *controller)
 
 - (void)setInsetsLayoutMarginsFromSafeArea:(BOOL)value
 {
+	if (layoutState(self)->marginsIgnoreSafeArea == !value)
+		return;
 	layoutState(self)->marginsIgnoreSafeArea = !value;
 	_UIViewLayoutInsetsDidChange(self);
 	[self setNeedsLayout];
@@ -823,6 +1161,8 @@ static BOOL controllerReducesInheritedSafeArea(UIViewController *controller)
 
 - (void)setContentHuggingPriority:(UILayoutPriority)priority forAxis:(UILayoutConstraintAxis)axis
 {
+	if (layoutState(self)->hugging[axis == UILayoutConstraintAxisVertical] == priority)
+		return;
 	layoutState(self)->hugging[axis == UILayoutConstraintAxisVertical] = priority;
 	_UIViewLayoutInputsDidChange(self);
 	[self setNeedsLayout];
@@ -836,6 +1176,8 @@ static BOOL controllerReducesInheritedSafeArea(UIViewController *controller)
 
 - (void)setContentCompressionResistancePriority:(UILayoutPriority)priority forAxis:(UILayoutConstraintAxis)axis
 {
+	if (layoutState(self)->compression[axis == UILayoutConstraintAxisVertical] == priority)
+		return;
 	layoutState(self)->compression[axis == UILayoutConstraintAxisVertical] = priority;
 	_UIViewLayoutInputsDidChange(self);
 	[self setNeedsLayout];
@@ -887,13 +1229,18 @@ static BOOL controllerReducesInheritedSafeArea(UIViewController *controller)
 	CGSize intrinsic = [self intrinsicContentSize];
 	if (intrinsic.width == UIViewNoIntrinsicMetric && intrinsic.height == UIViewNoIntrinsicMetric && ![self _holdsConstraints])
 		return [self bounds].size;
-	return DarlingLayoutSizeFitting(self, targetSize, horizontal, vertical);
+	/* The contents of every view inside may give it its size here. */
+	UIView *area = areaBeingSolved;
+	areaBeingSolved = nil;
+	CGSize size = DarlingLayoutSizeFitting(self, targetSize, horizontal, vertical);
+	areaBeingSolved = area;
+	return size;
 }
 
 #pragma mark - The engine's view of a view (CoreAutoLayout/DarlingLayoutItem.h)
 
 - (BOOL)_mayBeLaidOutAlone { return NO; }
-- (BOOL)_layoutIsAlone { return laidOutAlone(self); }
+- (BOOL)_layoutIsAlone { return leftOut(self); }
 - (BOOL)_needsDoubleUpdateConstraintsPass { return NO; }
 - (void)_prepareForFirstIntrinsicContentSizeCalculation {}
 - (void)_prepareForSecondIntrinsicContentSizeCalculationWithLayoutEngineBounds:(CGRect)bounds {}

@@ -360,6 +360,11 @@ if (DARLING_HOST_TESTS)
 
 	# host tests of the classic 68k image builder (src/frameworks/Carbon/Classic): plain C, they need no Darling build
 	add_subdirectory(${CMAKE_SOURCE_DIR}/src/frameworks/Carbon/Classic ${CMAKE_CURRENT_BINARY_DIR}/classic-image-tests)
+
+	# host tests of the Apple IIgs support (src/frameworks/Carbon/IIgs): plain C, they need no Darling build
+	if (ENABLE_TESTS)
+		add_subdirectory(${CMAKE_SOURCE_DIR}/src/frameworks/Carbon/IIgs ${CMAKE_CURRENT_BINARY_DIR}/iigs-tests)
+	endif()
 endif()
 
 # macfork (tools/macfork), the host tool that unpacks MacBinary, AppleSingle, AppleDouble and BinHex files into a data fork
