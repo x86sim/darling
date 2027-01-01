@@ -378,7 +378,7 @@
 	url = git@github.com:x86sim/darlingserver.git
 [submodule "src/external/libmalloc"]
 	path = src/external/libmalloc
-	url = https://github.com/darlinghq/darling-libmalloc.git
+	url = git@github.com:x86sim/darling-libmalloc.git
 [submodule "src/external/libc"]
 	path = src/external/libc
 	url = https://github.com/darlinghq/darling-Libc.git
