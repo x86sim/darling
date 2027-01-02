@@ -126,6 +126,8 @@ bool __darling_arm64_rseq_cpu_offset(intptr_t* offset);
 // process spawned with _POSIX_SPAWN_NANO_ALLOCATOR; the environment variable MallocNanoZone still overrides it). 64-bit
 // macOS enables the nano zone for apps, and arm64 macOS for command-line programs too, so every 64-bit process gets it.
 // 32-bit libmalloc has no nano zone.
+// x86Sim: not the host of an arm64 simulator program (X86SIM_A64_EXE). The program has a heap of its own, so only Darling's libraries
+// allocate here, little, and the zone spreads it over 13 pages and 8 page tables in each process, all nearly empty.
 #define MLDR_NANO_KEY "MallocNanoZone=1"
 #define MLDR_NANO_SIZE sizeof(MLDR_NANO_KEY)
 #define MLDR_NANO_COUNT 1
@@ -386,7 +388,8 @@ void FUNCTION_NAME(const char* filepath, struct load_results* lr)
 	// below the other optional strings
 	char __user* nano_user = elfcalls_user - optional_string_size;
 	memcpy(nano_user, MLDR_NANO_KEY, MLDR_NANO_SIZE);
-	applep_contents[applep_index++] = nano_user;
+	if (getenv("X86SIM_A64_EXE") == NULL)
+		applep_contents[applep_index++] = nano_user;
 #endif
 	if (executable_hashes) {
 		char* cdhash_user = elfcalls_user - optional_string_size - cdhash_size;
