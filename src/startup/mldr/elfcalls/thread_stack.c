@@ -106,9 +106,8 @@ dthread_t dthread_structure_allocate(size_t stack_size, size_t guard_size, void*
 
 	// the dthread sits above the stack
 	// (and by "above", i mean the lowest address of the dthread is the highest address of the stack)
+	// (it is zero, as the mapping is new: clearing it would only put all its pages into memory)
 	dthread_t dthread = (dthread_t)*stack_addr;
-	// zero-out the entrire dthread structure
-	memset(dthread, 0, sizeof(struct _dthread));
 
 	dthread_structure_init(dthread, dthread, guard_size, *stack_addr, stack_size, base_addr, total_size);
 	return dthread;
