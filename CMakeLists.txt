@@ -339,6 +339,9 @@ add_test(NAME webkit_runner_value
 	COMMAND sh "${CMAKE_SOURCE_DIR}/tests/webkit-runner/value-host.sh"
 		"${CMAKE_SOURCE_DIR}" "${HOST_CC}")
 
+# CoreMedia and CoreVideo sources built and run on a Mac host; registers nothing elsewhere
+add_subdirectory(tests/coremedia)
+
 # Tests of the install and packaging scripts; they need no Darling build
 find_package(Python3 QUIET COMPONENTS Interpreter)
 if (Python3_Interpreter_FOUND)
@@ -583,6 +586,63 @@ InstallSymlink(/Volumes/SystemRoot/usr/share/zoneinfo ${CMAKE_INSTALL_PREFIX}/li
 InstallSymlink(/usr/share/zoneinfo ${CMAKE_INSTALL_PREFIX}/libexec/darling/private/var/db/timezone/zoneinfo)
 
 install(DIRECTORY DESTINATION libexec/darling/Library/Preferences)
+
+# The other folders of /Library that a freshly installed macOS has: installers write into them without
+# creating them. Test: tests/src/library_standard_folders.c
+foreach(folder
+		"Application Support"
+		"Audio"
+		"Bundles"
+		"ColorPickers"
+		"ColorSync"
+		"Components"
+		"Compositions"
+		"Contextual Menu Items"
+		"CoreMediaIO"
+		"Desktop Pictures"
+		"DirectoryServices"
+		"Documentation"
+		"Extensions"
+		"Filesystems"
+		"Frameworks"
+		"Graphics"
+		"Image Capture"
+		"Input Methods"
+		"Internet Plug-Ins"
+		"Java"
+		"Keyboard Layouts"
+		"Keychains"
+		"LaunchAgents"
+		"LaunchDaemons"
+		"Logs"
+		"Modem Scripts"
+		"PDF Services"
+		"PreferencePanes"
+		"Printers"
+		"QuickLook"
+		"QuickTime"
+		"Screen Savers"
+		"ScriptingAdditions"
+		"Scripts"
+		"Security"
+		"Speech"
+		"Spotlight"
+		"StartupItems"
+		"User Pictures"
+		"Video"
+		"WebServer"
+		"Widgets"
+)
+	install(DIRECTORY DESTINATION "libexec/darling/Library/${folder}")
+endforeach()
+# Caches is open to all users, Fonts and Receipts to administrators. install() cannot set the sticky bit.
+foreach(folder_mode "Caches:1777" "Fonts:1775" "Receipts:775")
+	string(REPLACE ":" ";" folder_mode "${folder_mode}")
+	list(GET folder_mode 0 folder)
+	list(GET folder_mode 1 mode)
+	install(DIRECTORY DESTINATION "libexec/darling/Library/${folder}")
+	install(CODE "execute_process(COMMAND chmod ${mode} \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/libexec/darling/Library/${folder}\")")
+endforeach()
 
 if (DARLING_BUILD_MACHO)
 	# Install the in-prefix SDK so clang inside a guest finds one under
