@@ -35,6 +35,11 @@ CGL_EXPORT void CGLDestroyWindow(CGLWindowRef window);
 // Posted once, before the first swap of the CGL window of the native window.
 #define kCGLWindowWillFirstSwapNotification CFSTR("CGLWindowWillFirstSwapNotification")
 
+// Gives the window of a surface a new size with resize (wl_egl_window_resize): at once, or, while another thread than the
+// caller draws the surface, after that thread's next swap.
+CGL_EXPORT void _CGLResizeWindowSurface(void *native_window, int width, int height,
+    void (*resize)(void *native_window, int width, int height, int dx, int dy));
+
 // A swap changes the state of the native window's surface in several requests to the window system (a Wayland surface gets
 // its buffer attached and is then committed). A backend that changes the same surface does that between these two calls, so
 // that its requests do not come between those of a swap on another thread. The first call waits until the swap that is under
@@ -42,6 +47,8 @@ CGL_EXPORT void CGLDestroyWindow(CGLWindowRef window);
 // that comes meanwhile waits for the second call, so nothing is waited for between the two.
 CGL_EXPORT int _CGLBeginWindowSurfaceChange(void *native_window, unsigned milliseconds);
 CGL_EXPORT void _CGLEndWindowSurfaceChange(void *native_window);
+// The size of the buffer that the last swap attached to a Wayland window's surface; 0 when CGL knows of none.
+CGL_EXPORT int _CGLGetWindowBufferSize(void *native_window, int *width, int *height);
 
 // Refresh rate of the output the context presents on, in millihertz (the unit
 // wl_output reports). A Wayland context keeps its swap interval in software
